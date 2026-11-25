@@ -20,7 +20,11 @@ Este capítulo apresenta o percurso do fenômeno à informação utilizada na de
 
 A @fig-cadeia-representacao sintetiza esse percurso. A pergunta delimita o conceito, orienta a escolha da variável e fundamenta a seleção dos registros e das operações. A documentação acompanha todas as etapas, e a avaliação da utilidade do resultado pode levar à revisão da definição ou do método. As setas representam etapas do trabalho, sem quantificar perdas de informação ou pressupor que a decisão decorra automaticamente do indicador [@jannuzzi2005indicadores].
 
+::: {.figure-with-source}
+
 ![Do fenômeno à informação para decisão](../../assets/figures/arte-cap3-01-cadeia.svg){#fig-cadeia-representacao .lightbox width="100%" print-src="arte-cap3-01-cadeia-print.png" print-width="120mm" fig-alt="Sete etapas ligam fenômeno, conceito, variável, dado, medida derivada, indicador e informação para decisão. Uma cena de observação acompanha o fluxo. A documentação atravessa as etapas e uma seta retorna à pergunta inicial. A cena combina estação em terreno aberto, profissionais, rio e bairro com prédios, casas, ruas e vegetação."}
+
+:::
 
 <!--
 ARTE CAP3-01 — Revisão urbana v2
@@ -83,7 +87,7 @@ Metadados são informações necessárias para compreender, localizar, comparar 
 
 O significado de um valor depende da grandeza representada, do método de produção e de sua referência espacial e temporal. Essas dimensões devem ser examinadas antes de combinar bases climáticas, ambientais e de saúde.
 
-Uma estação meteorológica mede a temperatura do ar em um ponto e sob condições específicas de instalação. Em produtos em grade, os valores podem representar estimativas em pontos da malha ou valores associados a células, conforme o método e os metadados. Sensores orbitais observam radiação, a partir da qual se podem estimar características da superfície. Embora úteis, esses produtos não representam necessariamente a mesma grandeza nem respondem à mesma pergunta [@iso2023geoquality; @wmo2023climatological].
+Uma estação meteorológica mede a temperatura do ar em um ponto e sob condições específicas de instalação. Produtos em grade oferecem estimativas em pontos da malha ou valores associados a células, conforme o método e os metadados. Sensores orbitais observam radiação, a partir da qual se podem estimar características da superfície. A escolha do produto deve corresponder à grandeza e à pergunta de interesse [@iso2023geoquality; @wmo2023climatological].
 
 Esta seção aborda a natureza dos dados, as operações aplicáveis aos valores e sua organização em grade. Localização, resolução, agregação espacial e compatibilidade temporal serão aprofundadas no @sec-espaco-tempo.
 
@@ -119,7 +123,11 @@ Formas frequentes de transformar dados em medidas e indicadores
 
 A @fig-escala-temporal ilustra como observações de temperatura podem gerar medidas de episódios persistentes de calor. Cada transformação exige uma regra e responde a uma pergunta distinta. As definições padronizadas serão apresentadas no @sec-temperatura.
 
+::: {.figure-with-source}
+
 ![Da observação horária às medidas de episódios](../../assets/figures/arte-cap3-02-tempo.svg){#fig-escala-temporal .lightbox width="100%" print-src="arte-cap3-02-tempo-print.png" print-width="120mm" fig-alt="Seis linhas alinhadas ligam observações horárias, máximo entre observações válidas do dia, critério térmico, identificação de sequências, delimitação de episódios e medidas de frequência e duração. Na etapa 4, um calendário ilustrativo usa círculos preenchidos para dias que atendem ao critério, círculos vazios para os que não atendem e interrogação para dado ausente. Um grupo de dias observados consecutivos é destacado, sem incluir a lacuna nem estabelecer duração mínima de episódio. Aquarelas e calendário não representam dados observados."}
+
+:::
 
 <!--
 ARTE CAP3-02 — Revisão editorial de 2026-10-03
@@ -140,21 +148,25 @@ Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições
 
 O número de episódios indica quantas ocorrências distintas foram identificadas; o total de dias em episódios informa sua duração acumulada; a duração máxima corresponde ao episódio mais longo. Duas séries podem apresentar o mesmo valor para uma dessas medidas e valores distintos para as demais. O nome do indicador deve explicitar a operação realizada, pois nenhuma dessas medidas descreve, isoladamente, a intensidade do calor ou seus efeitos sobre a saúde.
 
-No calendário da etapa 4, círculos preenchidos indicam dias que atendem ao critério, círculos vazios representam os demais dias observados e o ponto de interrogação sinaliza ausência de registro. O agrupamento destaca dias observados consecutivos. Uma lacuna não confirma a interrupção do episódio nem permite prolongar a sequência. A duração mínima é definida na etapa 5, independentemente do número de dias ilustrados. A aplicação do método requer documentar fuso horário, completude e tratamento de episódios que atravessam os limites do período de análise, conforme discutido no @sec-espaco-tempo [@wmo2023climatological].
+O calendário da etapa 4 distingue dias que atendem ao critério, dias que não atendem e registros ausentes. A duração mínima é definida na etapa 5. Regras de completude, fuso, continuidade e atribuição de episódios a períodos são discutidas no @sec-espaco-tempo [@wmo2023climatological].
 
 ### Quando precisamos de um substituto
 
 Quando a informação de interesse não está diretamente disponível, pode-se utilizar outra variável como aproximação, ou *proxy*.
 
-O endereço de residência, por exemplo, pode aproximar o local onde uma pessoa permanece parte do tempo, mas não representa seus deslocamentos. A cobertura vegetal caracteriza o ambiente urbano, mas não garante acesso à sombra no período de maior calor. A renda informa parte das condições materiais da população, sem representar todas as possibilidades de proteção e acesso a serviços.
+O endereço de residência aproxima o local onde uma pessoa permanece parte do tempo; dados de mobilidade permitem examinar seus deslocamentos. A cobertura vegetal caracteriza o ambiente urbano, enquanto informações sobre acesso e horários ajudam a avaliar a disponibilidade de sombra. A renda contextualiza as condições materiais da população e deve ser interpretada em conjunto com outros recursos de proteção e acesso a serviços.
 
-O uso de *proxies* exige uma relação conceitual clara com a informação de interesse e a explicitação de seus limites. A disponibilidade de uma variável não garante sua validade como aproximação. Sua seleção requer fundamentação, avaliação da adequação ao contexto e identificação dos grupos que podem estar mal representados [@jannuzzi2005indicadores; @barcellos2006vigilancia].
+A seleção de *proxies* deve partir de uma relação conceitual clara com a informação de interesse. Fundamente a escolha, avalie sua adequação ao contexto e identifique os grupos que podem estar mal representados, considerando tanto a disponibilidade quanto a validade da variável [@jannuzzi2005indicadores; @barcellos2006vigilancia].
 
 A @fig-proxy-limites apresenta um parque arborizado em um condomínio particular, cercado por um bairro com pouca vegetação nas ruas. As duas vistas representam o mesmo local: na vista superior, observa-se a vegetação do parque; na vista da rua, a cerca e o portão fechado restringem o acesso dos moradores vizinhos. Um indicador de cobertura vegetal que inclua áreas públicas e privadas contabiliza a vegetação do parque independentemente das condições de acesso.
 
-Esse indicador caracteriza a cobertura vegetal, mas não mede o acesso dos vizinhos à sombra. Avaliar o acesso exige informações sobre entradas, restrições, percursos, horários e condições de permanência. Embora a vegetação possa beneficiar ambientalmente o entorno, cobertura vegetal e acesso ao parque são dimensões distintas.
+O indicador de cobertura vegetal permite caracterizar a vegetação do bairro e investigar seus benefícios ambientais. Para avaliar o acesso dos vizinhos à sombra, acrescente informações sobre entradas, restrições, percursos, horários e condições de permanência.
+
+::: {.figure-with-source}
 
 ![Vegetação contabilizada não garante acesso à sombra](../../assets/figures/arte-cap3-03-proxy.svg){#fig-proxy-limites .lightbox width="100%" print-src="arte-cap3-03-proxy-print.png" print-width="120mm" fig-alt="Duas vistas correspondentes do mesmo bairro hipotético mostram um parque densamente arborizado dentro de um condomínio particular, delimitado por cerca e portão fechado. Fora do parque, prédios, fachadas de concreto, asfalto e calçadas predominantemente cinza compõem um entorno quase sem arborização. Na vista da rua, dois moradores vizinhos estão do lado de fora do portão. A indicação de acesso exclusivo aos moradores do condomínio contrasta com a inclusão da vegetação privada no indicador de cobertura do bairro. A cena não estima cobertura nem exposição individual."}
+
+:::
 
 <!--
 ARTE CAP3-03 — Revisão editorial de 2026-10-03
@@ -219,15 +231,15 @@ Além do método de produção e da referência temporal, a interpretação exig
 
 Dados em grade organizam valores em posições de uma malha espacial. Uma grade regular pode ser representada por linhas e colunas, com coordenadas e valores associados a uma variável e a um instante ou intervalo. Camadas sucessivas permitem acompanhar mudanças temporais. Em imagens digitais, o pixel é o elemento da imagem associado a essa representação.
 
-A grade é uma forma de organização dos dados, não um método de produção. Seus valores podem resultar de interpolação, sensoriamento, modelagem ou da combinação dessas abordagens. Uma reanálise climática, por exemplo, combina observações e modelos por assimilação de dados para reconstruir condições passadas. A existência de valores em todas as posições da grade não implica a presença de instrumentos de medição em cada uma delas [@hersbach2020era5].
-
-O significado espacial dos valores deve ser verificado nos metadados. Conforme o produto, um valor pode representar uma estimativa em um ponto da malha, uma média em uma célula ou outra operação espacial. Não se deve pressupor que todos os valores sejam médias ou descrevam igualmente os locais e as pessoas dentro de uma célula. Coordenadas, limites e operações espaciais e temporais integram essa interpretação [@eaton2024cf].
-
-No planejamento da resposta ao calor, uma grade de temperatura pode ser relacionada à localização de moradias, unidades de saúde e trajetos. Essa análise identifica condições ambientais relevantes, mas não mede a temperatura de cada residência ou a exposição de seus moradores. A resolução nominal descreve o espaçamento ou o tamanho das unidades da malha, sem garantir a distinção de diferenças entre ruas. Ampliar a imagem ou subdividir células não acrescenta informação observacional. A compatibilização entre grades, municípios e população será aprofundada no @sec-espaco-tempo.
+Os valores de uma grade podem resultar de observações, interpolação, modelagem ou combinações dessas abordagens. Conforme os metadados, representam pontos da malha, médias em células ou outras operações espaciais [@hersbach2020era5; @eaton2024cf]. Para planejar a resposta ao calor, uma grade pode ser relacionada à população e aos serviços; o @sec-espaco-tempo desenvolve resolução, suporte, representatividade e métodos de agregação.
 
 A @fig-dados-grade-sus distingue observações pontuais, valores em grade e a diversidade de ambientes dentro de uma célula.
 
+::: {.figure-with-source}
+
 ![Dados em grade: organização espacial, temporal e limites de interpretação](../../assets/figures/arte-cap2-07-grades.svg){#fig-dados-grade-sus width="100%" print-src="arte-cap2-07-grades-print.png" print-width="110mm" fig-alt="Três cenas distinguem uma estação meteorológica em área aberta, uma malha sobre um território hipotético com prédios, casas, quadras, rio e áreas verdes e ambientes diversos dentro de uma célula, vistos em uma rua urbana. A malha não pressupõe instrumento em cada célula nem valor idêntico em cada residência. Camadas ilustram momentos distintos, sem temperaturas ou escala quantitativa."}
+
+:::
 
 <!--
 ARTE CAP2-07 — Revisão urbana v2
@@ -274,7 +286,11 @@ Considere um índice hipotético que resuma as condições de funcionamento dos 
 
 A @fig-indice-componentes ilustra esse problema sem atribuir pontuações aos serviços. A consulta aos componentes permite identificar uma interrupção de energia que poderia ser ocultada pela média. A escolha entre médias, regras não compensatórias ou apresentação separada das dimensões deve ser fundamentada no modelo conceitual e na finalidade da medida.
 
+::: {.figure-with-source}
+
 ![Uma síntese deve permitir o retorno aos componentes](../../assets/figures/arte-cap3-04-indice.svg){#fig-indice-componentes .lightbox width="100%" print-src="arte-cap3-04-indice-print.png" print-width="120mm" fig-alt="Quatro cenas conceituais representam água, energia, acesso e pessoal. Os componentes podem alimentar uma síntese, mas devem permanecer consultáveis. Um equipamento sem energia ilustra que uma condição indispensável não é compensada automaticamente por outra favorável. As quatro cenas mostram a mesma unidade de saúde de dois pavimentos em contexto urbano, com prédios vizinhos."}
+
+:::
 
 <!--
 ARTE CAP3-04 — Revisão urbana v2
@@ -368,7 +384,11 @@ O módulo 1 do ASISA-Queimadas exemplifica essa compatibilização no cálculo d
 
 A @fig-numerador-denominador ilustra a relação de inclusão necessária ao cálculo de uma proporção. O conjunto externo representa os estabelecimentos elegíveis; o interno, aqueles que possuem plano de contingência. Ambos devem compartilhar os critérios de elegibilidade, o território e a data de referência. A área dos conjuntos e os elementos gráficos não representam quantidades ou percentuais.
 
+::: {.figure-with-source}
+
 ![Uma proporção exige numerador e denominador compatíveis](../../assets/figures/arte-cap3-06-denominador.svg){#fig-numerador-denominador .lightbox width="100%" print-src="arte-cap3-06-denominador-print.png" print-width="120mm" fig-alt="Um conjunto externo representa os estabelecimentos elegíveis e um subconjunto interno aqueles com plano de contingência. A fórmula usa o subconjunto no numerador e o total elegível no denominador, com território, data e critérios comuns. O desenho não representa quantidades. Uma única unidade de saúde urbana de dois pavimentos, com entrada acessível, acompanha uma pasta em branco."}
+
+:::
 
 <!--
 ARTE CAP3-06 — Revisão urbana v2
@@ -395,7 +415,7 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 
 A ausência de informação sobre o plano não comprova sua inexistência. A ficha deve identificar situações desconhecidas e seus efeitos sobre o cálculo e a cobertura. Se a proporção for calculada apenas entre unidades com situação conhecida, esse universo deve constar do denominador e do título ou da interpretação do indicador. Na ausência de unidades elegíveis para o cálculo, a proporção é indefinida, e não igual a zero.
 
-Em populações pequenas, poucos eventos podem alterar substancialmente uma taxa. Contagem, denominador e estabilidade devem ser examinados em conjunto. Além disso, registros de atendimentos ou internações podem incluir eventos repetidos de uma mesma pessoa, de modo que sua contagem não equivale ao número de indivíduos doentes.
+Em populações pequenas, poucos eventos podem alterar substancialmente uma taxa. Examine contagem, denominador e estabilidade em conjunto. Registros de atendimentos ou internações permitem quantificar eventos assistenciais; para contar indivíduos doentes, é preciso identificar ocorrências repetidas de uma mesma pessoa.
 
 ### Quantidade absoluta e medida relativa contam histórias diferentes
 
@@ -413,9 +433,13 @@ Um território pode apresentar maior proporção de moradores em áreas sujeitas
 
 Uma estação produz observações pontuais, enquanto a temperatura média municipal resulta de uma regra de agregação espacial de observações ou células. Um registro de internação descreve um evento administrativo; uma taxa municipal pode representar a ocorrência desses eventos entre residentes. Uma amostra de água se refere a um ponto e momento específicos, enquanto a proporção de conformidade pode sintetizar o desempenho de um sistema ao longo de um período.
 
-A @fig-observacao-analise-populacao distingue essas unidades em três vistas do mesmo bairro. A estação produz registros pontuais; o bairro é a unidade à qual se pretende atribuir uma medida espacial; seus moradores constituem a população-alvo. A proximidade espacial não garante representatividade. A atribuição de uma medida ao território exige métodos e hipóteses explícitos, e seu resultado não representa a temperatura de cada domicílio nem os deslocamentos e microambientes dos moradores.
+A @fig-observacao-analise-populacao distingue essas unidades em três vistas do mesmo bairro. A estação produz registros pontuais; o bairro é a unidade à qual se pretende atribuir uma medida espacial; seus moradores constituem a população-alvo. Atribuir uma medida ao território exige métodos e hipóteses explícitos de representatividade. Para caracterizar a exposição dos moradores, complemente a síntese territorial com informações sobre domicílios, deslocamentos e microambientes.
+
+::: {.figure-with-source}
 
 ![Observar, analisar e definir a população-alvo](../../assets/figures/arte-cap3-07-unidades.svg){#fig-observacao-analise-populacao .lightbox width="100%" print-src="arte-cap3-07-unidades-print.png" print-width="120mm" fig-alt="Três vistas do mesmo bairro urbano hipotético distinguem unidade de observação, unidade de análise e população-alvo. A estação meteorológica aparece em um lote aberto na primeira cena e reaparece nesse lote na vista elevada central. Os mesmos prédios terracota e creme, casas de portas azuis e ruas situam os moradores da terceira cena no território analisado. A proximidade espacial não garante representatividade; atribuir uma medida ao bairro exige método, e o valor territorial não mede a exposição de cada pessoa."}
+
+:::
 
 <!--
 ARTE CAP3-07 — Revisão editorial de 2026-10-03
@@ -435,11 +459,7 @@ Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições
 -->
 
 ::: {.callout-warning icon=false title="O valor do território não é o valor de cada pessoa"}
-**Falácia ecológica** é a inferência indevida sobre indivíduos a partir de relações observadas entre grupos ou territórios. Se municípios com temperaturas mais altas apresentarem maior mortalidade, essa associação não demonstra que os indivíduos mais expostos ao calor foram aqueles que morreram, nem permite transferir diretamente a relação observada entre municípios para seus habitantes [@piantadosi1988ecological].
-
-Concentrações médias municipais de poluentes e temperaturas médias de bairros não descrevem a exposição de cada morador, pois as pessoas circulam e permanecem em ambientes distintos. Médias semelhantes também podem ocultar distribuições diferentes do perigo e das condições de proteção entre bairros e grupos sociais.
-
-Indicadores territoriais são fundamentais à vigilância e ao planejamento, mas sua interpretação deve respeitar o nível de análise. Inferências individuais exigem dados, hipóteses e métodos adicionais [@hernan2020causal]. A identificação de desigualdades também requer desagregação espacial e populacional adequada. O @sec-espaco-tempo aprofunda as implicações da agregação territorial e da falácia ecológica.
+**Falácia ecológica** é a inferência indevida sobre indivíduos a partir de associações entre grupos ou territórios. Indicadores territoriais são úteis para planejamento; inferências individuais exigem informações e hipóteses adicionais. O @sec-espaco-tempo desenvolve esse problema e seus efeitos na análise de desigualdades [@piantadosi1988ecological; @hernan2020causal].
 :::
 
 ### Comparar não é o mesmo que classificar
@@ -452,7 +472,11 @@ Perigo, exposição, vulnerabilidade, efeitos e capacidade de resposta são dime
 
 Na @fig-indicadores-cadeia-risco, o calor intenso representa o perigo; pessoas aguardando o ônibus sob sol direto, a exposição; moradias com proteção térmica limitada, a vulnerabilidade; e serviços com poucos recursos, a baixa capacidade de resposta. Essas dimensões orientam a avaliação do risco e de possíveis efeitos sobre a saúde. O atendimento por mal-estar ilustra um desfecho possível, não inevitável. As setas representam relações conceituais, sem expressar uma soma, probabilidade calculada ou associação empiricamente demonstrada.
 
+::: {.figure-with-source}
+
 ![Dimensões dos indicadores na leitura do risco à saúde](../../assets/figures/arte-cap3-08-risco.svg){#fig-indicadores-cadeia-risco .lightbox width="100%" print-src="arte-cap3-08-risco-print.png" print-width="120mm" fig-alt="Cinco cenas hipotéticas usam calor intenso como exemplo comum. Uma rua sob sol forte representa perigo; três pessoas esperando ônibus sem cobertura, sob sol direto, representam exposição; uma moradia com proteção térmica limitada representa vulnerabilidade; um serviço com poucos recursos representa baixa capacidade de resposta. Quatro setas convergem para risco à saúde, ligado ao possível atendimento de uma pessoa com mal-estar. As setas organizam conceitos, sem equação ou causalidade comprovada; exposição não implica adoecimento inevitável."}
+
+:::
 
 <!--
 ARTE CAP3-08 — Revisão editorial de 2026-10-03
@@ -481,11 +505,11 @@ Sobral e Freitas destacam a importância de organizar indicadores em modelos que
 
 Um indicador ambiental caracteriza uma condição ou mudança no ambiente. Um indicador de saúde ambiental articula ambiente e saúde ao representar, por exemplo, exposição populacional, vulnerabilidade, efeitos sanitários ou capacidade de resposta [@brasil2011saudeambiental, p. 75–78]. Barcellos e Quitério destacam a natureza social e ambiental da exposição, perspectiva que orienta a seleção de indicadores e a organização da vigilância para além das medições ambientais [@barcellos2006vigilancia].
 
-Na poluição do ar, por exemplo, a concentração média territorial caracteriza uma condição ambiental. Ponderá-la pela população produz uma aproximação da exposição nos locais de residência. O número de atendimentos respiratórios descreve eventos assistenciais. A apresentação conjunta dessas medidas não demonstra uma relação causal, cuja investigação exige perguntas e métodos apropriados, discutidos no @sec-efeitos-saude [@hernan2020causal].
+Na poluição do ar, a concentração média territorial caracteriza uma condição ambiental. Ponderá-la pela população aproxima as condições nos locais de residência. Os atendimentos respiratórios descrevem eventos assistenciais. A leitura conjunta dessas medidas permite formular hipóteses epidemiológicas, cuja investigação causal exige perguntas e métodos apropriados, discutidos no @sec-efeitos-saude [@hernan2020causal].
 
 ## Do indicador ao uso
 
-A finalidade orienta a seleção do indicador, mas a medida não determina, isoladamente, a decisão. Uma medida simples, oportuna e compreensível pode ser mais útil à resposta imediata do que um índice complexo disponibilizado com atraso. O planejamento de longo prazo pode exigir outras medidas e períodos de referência.
+A finalidade orienta a seleção do indicador e a forma de utilizá-lo na decisão. Uma medida simples, oportuna e compreensível pode ser mais útil à resposta imediata do que um índice complexo disponibilizado com atraso. O planejamento de longo prazo pode exigir outras medidas e períodos de referência.
 
 Definir a finalidade antes da seleção permite delimitar o fenômeno, a população, o período e o nível de detalhe necessário. Espaço, tempo e qualidade serão aprofundados no @sec-espaco-tempo; fontes e fichas, no @sec-fontes-fichas.
 

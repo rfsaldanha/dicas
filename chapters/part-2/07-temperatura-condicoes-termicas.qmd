@@ -55,7 +55,7 @@ O abrigo de Stevenson é um exemplo dessa proteção: uma caixa branca com venez
 
 A padronização das medições favorece comparações, mas não torna os locais equivalentes. Altitude, relevo, proximidade de água, vegetação e construções condicionam a representatividade das observações. Uma estação em terreno aberto pode representar bem seu entorno, mas não necessariamente o interior de uma residência, uma rua estreita ou um posto de trabalho. O [Apêndice B](../../backmatter/apendice-estacoes.qmd) detalha instrumentos e instalações; o @sec-espaco-tempo distingue a localização da observação do suporte da análise.
 
-Temperaturas instantâneas, médias e extremos descrevem aspectos distintos da variação térmica. Em uma série de leituras horárias, os extremos e a média calculados podem não representar variações ocorridas entre as medições. Observações mais frequentes oferecem maior detalhamento temporal, mas aumentam o volume de dados a processar [@wmo2024instrumentos; @wmo2023climatological].
+Temperaturas instantâneas, médias e extremos descrevem aspectos distintos da variação térmica. Leituras horárias permitem calcular sínteses dos horários observados. Para identificar picos ou quedas entre essas medições, utilize registros mais frequentes, considerando o volume de dados a processar [@wmo2024instrumentos; @wmo2023climatological].
 
 ::: {.callout-note icon=false title="Conceito-chave: média, máxima e mínima"}
 -  $TX$ representa a temperatura máxima diária e $TN$, a mínima diária.
@@ -101,7 +101,7 @@ A @fig-lst-observacao apresenta a mesma paisagem em uma vista convencional e em 
 
 :::
 
-Em áreas urbanas, um pixel de imagem térmica pode reunir telhados, pavimentos e vegetação. A temperatura estimada não descreve cada elemento separadamente e depende das superfícies visíveis ao sensor e do ângulo de observação. Fachadas ocultas, ambientes internos e espaços sob copas não são diretamente caracterizados. A temperatura da superfície e a do ar também podem apresentar padrões espaciais e ciclos diários distintos [@voogt2003thermal].
+Em áreas urbanas, um pixel de imagem térmica pode reunir telhados, pavimentos e vegetação. A estimativa sintetiza as superfícies visíveis ao sensor conforme o ângulo de observação. Para caracterizar fachadas ocultas, ambientes internos e espaços sob copas, são necessárias observações complementares. A temperatura da superfície e a do ar também podem apresentar padrões espaciais e ciclos diários distintos [@voogt2003thermal].
 
 Durante o dia, radiação solar, sombreamento, umidade do solo e propriedades dos materiais influenciam o aquecimento das superfícies. À noite, a liberação do calor armazenado modifica esses contrastes. Imagens diurnas e noturnas representam momentos distintos do comportamento térmico urbano; sua comparação exige horários e procedimentos de processamento compatíveis. Também é necessário distinguir o tamanho dos pixels do arquivo da resolução original da medição: reamostrar para pixels menores não acrescenta, por si só, informação observada [@jin2012uhi; @nasaTemperaturaSuperficie].
 
@@ -133,7 +133,7 @@ A aclimatação consiste em ajustes fisiológicos desenvolvidos pela exposição
 
 Nascer ou viver em uma região quente não garante aclimatação às condições ambientais e às exigências da atividade atual. Mudanças de cidade, estação ou tarefa podem alterar a exposição. Da mesma forma, a origem em uma região fria não assegura proteção diante de vento, umidade, vestimenta insuficiente ou exposição prolongada. A avaliação deve considerar a história de exposição e as condições presentes, sem atribuir tolerância fixa à origem geográfica. As respostas ao frio têm particularidades e não são simplesmente o inverso dos ajustes ao calor [@niosh2026acclimatization; @nioshcold].
 
-A adaptação é mais ampla que a aclimatação fisiológica: abrange práticas cotidianas, moradia, vestimentas, organização do trabalho e serviços capazes de reduzir a exposição e seus efeitos. Pessoas habituadas ao mesmo clima podem ter acesso desigual a esses recursos. A aclimatação não substitui sombra, água, pausas, abrigo ou cuidado em saúde, e sentir-se acostumado ao calor ou ao frio não comprova ausência de risco [@niosh2016heat; @ipcc2022saude; @who2018housing].
+A adaptação é mais ampla que a aclimatação fisiológica: abrange práticas cotidianas, moradia, vestimentas, organização do trabalho e serviços capazes de reduzir a exposição e seus efeitos. Pessoas habituadas ao mesmo clima podem ter acesso desigual a esses recursos. A proteção deve combinar a aclimatação com condições adequadas de sombra, água, pausas, abrigo e cuidado em saúde, considerando os riscos mesmo entre pessoas habituadas ao calor ou ao frio [@niosh2016heat; @ipcc2022saude; @who2018housing].
 
 ### Valores para calor e frio
 
@@ -141,35 +141,7 @@ Valores de referência permitem identificar episódios, acompanhar sua frequênc
 
 Um limiar absoluto é um valor fixo de temperatura, escolhido segundo a finalidade e o contexto. Não há um valor único de calor ou frio relevante para todas as populações. Percepção individual, clima local e critérios de alerta sanitário são perspectivas distintas.
 
-Limiares relativos baseiam-se na distribuição das observações. O percentil 90, por exemplo, delimita aproximadamente os 10% superiores da distribuição. Depende da série, do período-base, da época do ano e do método de cálculo, não podendo ser determinado apenas pelos valores mínimo e máximo. Um dia acima desse limiar em uma região amena pode ser mais frio que um dia habitual em uma região quente. Valores repetidos e diferenças entre o período-base e o período analisado podem alterar a proporção de dias acima do limiar [@zhang2005].
-
-A anomalia expressa a diferença entre uma observação e uma referência compatível, como a média climatológica do mesmo período do ano. Enquanto os percentis definem pontos de corte na distribuição, as anomalias quantificam desvios em relação à referência. Mesmo temperaturas próximas à média podem estar associadas a efeitos adversos: a normal climatológica descreve o clima, não uma faixa de segurança [@wmo2017normals; @gasparrini2015temperature].
-
-A @fig-limiar-percentil-anomalia ilustra três operações: comparação com um limiar fixo, localização de um percentil na distribuição e cálculo da diferença em relação à referência. A anomalia pode ser positiva, nula ou negativa. Nenhuma dessas operações informa, isoladamente, a associação com um desfecho de saúde.
-
-::: {.figure-with-source}
-
-![Limiar absoluto, percentil e anomalia: três operações diferentes](../../assets/figures/arte-cap7-16-limiar-percentil-anomalia.svg){#fig-limiar-percentil-anomalia fig-alt="Três painéis conceituais sem dados. Um eixo de temperatura situa T acima do limiar fixo L; uma faixa ordenada marca P90 e a fração superior de aproximadamente dez por cento; outro eixo mostra a diferença entre temperatura observada e referência. As posições não representam temperaturas numéricas ou limiares sanitários." width="100%" print-src="arte-cap7-16-limiar-percentil-anomalia-print.png"}
-
-[Fonte: elaboração própria; esquema conceitual, sem dados observados.]{.figure-source}
-
-:::
-
-::: {.callout-note icon=false title="Nota técnica: normais climatológicas e seu cálculo"}
-
-A normal climatológica padrão resume 30 anos, como 1991–2020. A Organização Meteorológica Mundial (OMM) recomenda atualizá-la a cada década para descrever o clima recente, mantendo referências fixas para comparações de longo prazo. Médias de poucos anos não recebem automaticamente essa denominação [@wmo2026normals].
-
-Para calcular a normal de temperatura de um mês, obtenha primeiro sua média em cada ano, com observações diárias válidas e método consistente. Em seguida, calcule a média dos valores mensais aceitos após o controle de qualidade e completude do período-base. A normal de janeiro, por exemplo, reúne apenas os janeiros da base:
-
-$$
-N_m = \frac{1}{n_m}\sum_{a \in A_m}\overline{T}_{m,a}.
-$$
-
-$N_m$ é a normal do mês $m$, em °C; $\overline{T}_{m,a}$ é a temperatura média desse mês no ano $a$; $A_m$ reúne os anos com valor mensal aceito, e $n_m$ é seu número. A temperatura média, a média das máximas e a média das mínimas são estatísticas distintas. No produto do Instituto Nacional de Meteorologia (INMET), a média diária compensada tem método próprio, que deve ser preservado ao reproduzir suas normais [@inmet2022normais].
-
-:::
-
-O cálculo deve seguir os critérios de qualidade e completude da referência adotada. Documente dias e anos disponíveis, lacunas e mudanças de instrumento ou localização, sem preencher ausências com zero. Compare a mesma variável, local e período do calendário. Normais mensais não substituem os percentis diários, cujos períodos-base e janelas são definidos no @sec-fichas-temperatura-condicoes-termicas [@wmo2017normals; @inmet2022normais].
+Os limiares relativos identificam condições incomuns em relação à distribuição local; anomalias quantificam desvios em relação a uma referência. O @sec-espaco-tempo apresenta as operações, a @fig-limiar-percentil-anomalia e o cálculo das normais climatológicas. Na análise térmica, um valor acima de um percentil local pode ser inferior à temperatura habitual de outra região; a referência climatológica não constitui limite de segurança [@zhang2005; @wmo2017normals; @gasparrini2015temperature]. Os períodos-base e janelas dos indicadores térmicos são definidos no @sec-fichas-temperatura-condicoes-termicas.
 
 A temperatura associada a um desfecho, como internações ou mortalidade, depende da população, do período, do modelo e das defasagens, não constituindo uma temperatura ideal universal. A carga associada à temperatura pode envolver muitos dias moderadamente desfavoráveis, além dos extremos raros [@gasparrini2015temperature]. A @fig-referencias-termicas compara essas três referências.
 
@@ -239,7 +211,7 @@ A @fig-indices-biometeorologicos relaciona fatores ambientais aos índices de se
 
 :::
 
-Os cinco índices a seguir são organizados em três grupos: aproximações simplificadas de temperatura aparente, um índice baseado em modelo termofisiológico e um índice instrumental de avaliação ocupacional. Cada método tem história e domínio próprios. A síntese das variáveis em um número facilita a comunicação, mas não constitui medida individual de conforto, diagnóstico ou risco clínico.
+Os cinco índices a seguir são organizados em três grupos: aproximações simplificadas de temperatura aparente, um índice baseado em modelo termofisiológico e um índice instrumental de avaliação ocupacional. Cada método tem história e domínio próprios. A síntese das variáveis facilita a comunicação e a avaliação das condições térmicas; a caracterização do conforto individual ou do risco clínico exige informações adicionais sobre a pessoa e a atividade.
 
 ### Índices simplificados de temperatura aparente
 
@@ -283,25 +255,7 @@ A escolha do índice depende do mecanismo e do contexto de exposição. Antes do
 
 ## Ilhas de calor
 
-Ilha de calor designa o contraste térmico entre uma área urbana e um entorno de referência. Sua intensidade pode ser expressa pela diferença de temperatura, desde que variável, horário e método sejam compatíveis. É necessário distinguir a ilha de calor de superfície, estimada por sensoriamento remoto, da ilha de calor do ar, observada ou estimada na atmosfera urbana [@jin2012uhi; @voogt2003thermal].
-
-O contraste decorre de diferenças no balanço de energia. Materiais e geometrias urbanas modificam a absorção, o armazenamento e a liberação de calor; impermeabilização e disponibilidade de água condicionam a energia destinada à evaporação. Edificações alteram sombra, ventilação e trocas radiantes com o céu, enquanto atividades humanas acrescentam fontes de calor. Esses mecanismos variam no espaço e ao longo do dia, inclusive conforme a duração da insolação [@oke1982energy].
-
-Cidade e campo não são categorias termicamente homogêneas. Uma referência rural distante pode introduzir diferenças de altitude, relevo, cobertura ou circulação. Na própria cidade, bairros compactos, áreas abertas, parques e zonas industriais apresentam características distintas. As zonas climáticas locais permitem descrever estrutura, cobertura, materiais e atividade humana de forma comparável, sem dispensar medições [@stewart2012lcz].
-
-A @fig-ilhas-calor-contexto destaca essas propriedades e a necessidade de uma referência. As cenas hipotéticas não representam contagens de árvores ou edifícios, temperaturas ou eficácia de intervenções.
-
-::: {.figure-with-source}
-
-![Estrutura urbana, balanço de energia e referência de comparação](../../assets/figures/arte-cap7-06-ilhas.svg){#fig-ilhas-calor-contexto fig-alt="Dois ambientes urbanos hipotéticos com materiais e cobertura vegetal diferentes. O esquema relaciona geometria e materiais, sombra e evapotranspiração à interpretação do contraste térmico. Comparar exige a mesma variável, período e referência. As cenas não quantificam temperaturas ou benefícios." width="100%" print-src="arte-cap7-06-ilhas-print.png"}
-
-[Fonte: elaboração própria.]{.figure-source}
-
-:::
-
-O sinal e a intensidade do contraste dependem da variável e do momento. Nem toda área urbana é sempre mais quente que sua referência, e contrastes de superfície não equivalem aos do ar. Comparações entre territórios ou intervenções exigem compatibilidade de produto, estação do ano, horário e critérios de seleção, com registro de mudanças na referência.
-
-Na saúde pública, a análise deve incorporar população, tempo de permanência, moradia e acesso à proteção. A vegetação modifica sombreamento e evapotranspiração, mas sua presença não demonstra acesso da população à sombra. Essa distinção articula a análise térmica ao @sec-uso-terra, às fichas de vegetação e espaços públicos (@sec-fichas-uso-cobertura-terra-ambiente-urbano) — [Índice de Vegetação por Diferença Normalizada — NDVI do entorno](../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.qmd#sec-amb-veg-01), [espaço público aberto](../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.qmd#sec-amb-urb-01) e [proximidade de verde público](../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.qmd#sec-amb-urb-02) — e ao @sec-exposicao-vulnerabilidade. A [ficha SUHII](../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.qmd#sec-amb-urb-03) documenta o contraste superficial de um produto específico, sem estimar o benefício sanitário do plantio de árvores ou substituir avaliações locais.
+Ilhas de calor expressam contrastes entre áreas urbanas e referências territoriais. A temperatura de superfície e a temperatura do ar permitem caracterizar componentes distintos desse contraste [@jin2012uhi; @voogt2003thermal]. O @sec-uso-terra desenvolve o balanço de energia urbano, as zonas climáticas locais, as referências de comparação e os indicadores de vegetação e SUHII, incluindo a @fig-ilhas-calor-contexto. A interpretação sanitária integra permanência, moradia, atividades e acesso à proteção.
 
 ## Exposição ocupacional
 
@@ -323,7 +277,7 @@ As fichas biometeorológicas (@sec-fichas-temperatura-condicoes-termicas) delimi
 
 ## Efeitos, defasagens e grupos vulnerabilizados
 
-A análise das relações entre temperatura e saúde começa pela definição do desfecho e do mecanismo plausível. Agravos diretamente relacionados ao calor ou ao frio, descompensações de condições crônicas e mudanças na utilização dos serviços são resultados distintos. Associações cardiovasculares com extremos térmicos, por exemplo, não permitem atribuir a cada episódio os óbitos individuais ocorridos durante ele [@alahmad2023temperature]. O @sec-efeitos-saude distingue contagem, taxa, excesso e atribuição.
+A análise das relações entre temperatura e saúde começa pela definição do desfecho e do mecanismo plausível. Agravos diretamente relacionados ao calor ou ao frio, descompensações de condições crônicas e mudanças na utilização dos serviços são resultados distintos. Estudos sobre extremos térmicos e mortalidade cardiovascular oferecem evidências populacionais para orientar a vigilância [@alahmad2023temperature]. O @sec-efeitos-saude distingue contagem, taxa, excesso e atribuição, incluindo os requisitos para avaliar a contribuição da exposição.
 
 Os efeitos podem ocorrer no mesmo dia ou nos dias subsequentes. Exposição, resposta biológica, procura por cuidado e registro não compartilham necessariamente a mesma data. Modelos não lineares com defasagem distribuída representam a forma da associação e sua distribuição temporal, mas exigem escolhas justificadas de janela e flexibilidade [@gasparrini2010dlnm]. A @fig-temperatura-defasagens distingue esses tempos sem estabelecer uma duração universal para calor ou frio.
 
@@ -337,11 +291,11 @@ Os efeitos podem ocorrer no mesmo dia ou nos dias subsequentes. Exposição, res
 
 A comparação visual entre curvas de temperatura e internações não basta para inferir causalidade. A análise deve considerar tendências, sazonalidade, calendário, qualidade dos registros e fatores associados à exposição e ao desfecho. A poluição atmosférica pode integrar exposições combinadas ou atuar como fator de confusão ou mediador, conforme a pergunta e o modelo causal adotado (@sec-qualidade-ar) [@hernan2020causal].
 
-Os efeitos indiretos também exigem a especificação dos mecanismos. Modelos de arboviroses indicam respostas não lineares à temperatura, mas condições favoráveis ao vetor não demonstram ocorrência de casos. Água, criadouros, população suscetível, circulação do agente e controle vetorial integram o contexto. Nas infecções respiratórias, circulação de patógenos, ventilação, contatos e suscetibilidade também contribuem para a sazonalidade, que não deve ser atribuída exclusivamente à temperatura [@mordecai2017temperature; @ipcc2022saude].
+A investigação dos efeitos indiretos deve especificar os mecanismos. Modelos de arboviroses ajudam a identificar condições térmicas favoráveis à transmissão, com respostas não lineares à temperatura. Sua interpretação epidemiológica deve incorporar água, criadouros, população suscetível, circulação do agente e controle vetorial. Nas infecções respiratórias, examine conjuntamente temperatura, circulação de patógenos, ventilação, contatos e suscetibilidade para compreender a sazonalidade [@mordecai2017temperature; @ipcc2022saude].
 
 Idade, gestação, doenças preexistentes e determinados tratamentos modificam a suscetibilidade; renda, moradia, trabalho, isolamento e acesso aos serviços condicionam a proteção. Chersich e colaboradores documentam associações entre calor e desfechos gestacionais, com heterogeneidade entre estudos. Pesquisas sobre sono e atendimentos por problemas de saúde mental ampliam o conjunto de desfechos relevantes, mas suas populações e medidas não representam automaticamente todos os territórios brasileiros [@chersich2020pregnancy; @minor2022sleep; @norisarma2022mental].
 
-No frio, moradias inadequadas podem prolongar a exposição após a melhora do tempo externo. Isolamento térmico, aquecimento seguro, ventilação e capacidade de custear energia integram a avaliação domiciliar [@who2018housing]. No calor, a mínima externa não representa diretamente a temperatura do dormitório nem a recuperação noturna. Essas diferenças exigem estratificação e conhecimento territorial (@sec-exposicao-vulnerabilidade).
+No frio, moradias inadequadas podem prolongar a exposição após a melhora do tempo externo. Isolamento térmico, aquecimento seguro, ventilação e capacidade de custear energia integram a avaliação domiciliar [@who2018housing]. No calor, a mínima externa ajuda a caracterizar as condições noturnas, e informações sobre os dormitórios permitem avaliar as possibilidades de recuperação térmica. Essas diferenças exigem estratificação e conhecimento territorial (@sec-exposicao-vulnerabilidade).
 
 As fichas de vulnerabilidade e habitação (@sec-fichas-exposicao-vulnerabilidade) — [Índice de Vulnerabilidade Social](../../chapters/part-4/23-fichas-exposicao-vulnerabilidade.qmd#sec-exp-vul-01) e [adensamento domiciliar](../../chapters/part-4/23-fichas-exposicao-vulnerabilidade.qmd#sec-exp-hab-02) — caracterizam o contexto, mas não medem especificamente a suscetibilidade térmica. As fichas de mortalidade e internações hospitalares (@sec-fichas-efeitos-saude) documentam [mortalidade por causas selecionadas](../../chapters/part-4/24-fichas-efeitos-saude.qmd#sec-efe-mor-01), [padronização por idade](../../chapters/part-4/24-fichas-efeitos-saude.qmd#sec-efe-mor-02) e [internações no SUS](../../chapters/part-4/24-fichas-efeitos-saude.qmd#sec-efe-mob-01). A seleção de causas e grupos deve ser explícita, pois nem todas as relações sanitárias discutidas neste capítulo dispõem de ficha própria.
 
@@ -357,11 +311,11 @@ A pergunta orienta a escolha do indicador térmico. Identificar dias incomuns, d
 
 :::
 
-Para extremos, é necessário distinguir o valor máximo da frequência de ultrapassagem de um limiar. Para ondas, a continuidade é central: o número de episódios não informa o total de dias nem a duração do mais longo. A magnitude depende da referência e da operação que sintetiza o excesso térmico. O @qua-indicadores-calor organiza essas medidas complementares.
+Para extremos, o valor máximo caracteriza a intensidade e a frequência de ultrapassagem de um limiar descreve a recorrência. Para ondas, combine número de episódios, total de dias e duração do episódio mais longo. A magnitude depende da referência e da operação que sintetiza o excesso térmico. O @qua-indicadores-calor organiza essas medidas complementares.
 
 A carga térmica depende das variáveis ambientais e das condições de atividade representadas pelo índice; o alcance de um episódio, da área atingida e, quando pertinente, da população exposta. Contrastes urbanos exigem distinguir ar e superfície e definir a referência territorial. O @qua-indicadores-calor-conclusao reúne essas dimensões, que podem complementar um painel conforme a pergunta.
 
-Uma fórmula correta pode receber entradas pouco representativas ou ser interpretada com categorias inadequadas à população e à atividade. Revisões de métricas de calor e saúde mostram que o desempenho depende da definição e do desfecho; resultados locais não estabelecem gatilhos universais [@nawaro2023; @xu2018heatmetrics; @wmoWho2015heat]. As fichas da Parte IV documentam fontes, produtos, versões e procedimentos.
+A aplicação de uma fórmula exige entradas representativas e categorias adequadas à população e à atividade. Revisões de métricas de calor e saúde mostram que o desempenho depende da definição e do desfecho, reforçando a importância da validação local dos gatilhos [@nawaro2023; @xu2018heatmetrics; @wmoWho2015heat]. As fichas da Parte IV documentam fontes, produtos, versões e procedimentos.
 
 ::: {#qua-indicadores-calor}
 
@@ -407,7 +361,7 @@ A reprodução dos indicadores requer definir produto, variável, unidades, cale
 
 ### Entradas e qualidade
 
-A série climática principal das fichas utiliza o ERA5-Land horário, disponível desde 1950. Máximas e mínimas são extraídas de dias UTC completos. Verifique as 24 horas, a conversão de unidades e a máscara válida antes de calcular TX e TN. Cada ficha define o tratamento das lacunas diárias em meses, anos e sequências. Não preencha falhas com zero nem combine observações de estação e reanálise como uma única série.
+A série climática principal das fichas utiliza ERA5-Land horário, com máximas e mínimas extraídas de dias UTC completos. Para estudos epidemiológicos baseados em dias civis locais, pode ser necessário recalcular as estatísticas diárias a partir da série horária, documentando fuso, calendário e cobertura. Essa variante não deve ser confundida com a série padronizada das fichas. O @sec-espaco-tempo fundamenta essa compatibilização.
 
 Os índices biometeorológicos exigem entradas simultâneas. Temperatura máxima e umidade máxima de horas diferentes podem representar uma condição inexistente. Calcule na resolução indicada e agregue posteriormente. Documente fonte, versão e transformações conforme o @sec-fontes-fichas.
 
@@ -419,13 +373,13 @@ Referência climatológica, janela de estimação do percentil e duração do ep
 
 | Família | Referência e regra das fichas |
 |---|---|
-| [TX90p](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-tem-01), [TN90p](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-11), [WSDI](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-01) e [CSDI](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-fri-01) | Base 1961–1990; janela calendário de cinco dias. WSDI e CSDI exigem seis dias consecutivos. |
-| [Ondas TX90](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-02) e aspectos HWN–HWA | Base 1961–1990; janela calendário de 15 dias; TX > P90 por pelo menos três dias. |
-| [EHF](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-09) | Base 1961–1990; P95 de todas as médias diárias da base, sem janela calendário; comparação com condições recentes conforme a fórmula. |
-| [HWMId](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-10) | Base 1981–2010; P90 de TX em janela de 31 dias; pelo menos três dias. Normalização pelos quantis dos máximos anuais. |
-| [Ondas compostas](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-12) e [CEHWI](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-13) | Base 1981–2010; janela de 15 dias; pelo menos dois dias. Componentes, desigualdades e tipos de episódio seguem cada ficha. |
-| [Extensão regional](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-exp-01) | Reprodução do estudo de 1980–2019 com Berkeley Earth e algoritmo espacial próprio. |
-| [Pessoas-dia](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-exp-02) | Base térmica 1986–2005; TX e TN > P95 por pelo menos dois dias; população anual WorldPop de 2000–2020. |
+| [TX90p](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-tem-01), [TN90p](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-11), [WSDI](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-01) e [CSDI](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-fri-01) | Percentis de calendário; WSDI e CSDI exigem persistência de seis dias. |
+| [Ondas TX90](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-02) e aspectos HWN–HWA | Percentis de calendário com janela própria; pelo menos três dias acima do limiar. |
+| [EHF](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-09) | Combina referência climatológica e condições recentes. |
+| [HWMId](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-10) | Magnitude normalizada e referência própria; episódios de pelo menos três dias. |
+| [Ondas compostas](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-12) e [CEHWI](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-cal-13) | Máximas e mínimas; tipos de episódio, limiares e duração conforme a ficha. |
+| [Extensão regional](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-exp-01) | Algoritmo espacial e produto histórico específicos. |
+| [Pessoas-dia](../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-exp-02) | Critério térmico composto e população por faixa etária, conforme a ficha. |
 
 Referências temporais e definições que devem acompanhar o cálculo
 
@@ -435,7 +389,7 @@ TXx, HI, AT e Humidex dispensam base percentílica para o cálculo, mas sua clas
 
 ### Cálculo e agregação
 
-Salvo exceção documentada, calcule o indicador em cada célula antes de agregá-lo pela área de interseção com a malha municipal de 2022 do Instituto Brasileiro de Geografia e Estatística (IBGE). Aplicar o limiar à temperatura média municipal é uma operação distinta. A média territorial de contagens pode ser fracionária e não indica necessariamente um episódio simultâneo em todo o município.
+Em geral, o indicador é calculado em cada célula antes da agregação municipal ponderada pela área de interseção. Aplicar um limiar à média municipal é outra operação: a média de contagens pode ser fracionária e não descreve um episódio simultâneo em todo o território. A malha e as exceções constam nas fichas.
 
 A extensão regional representa a área do componente que intercepta o município e pode superar sua área. Pessoas-dia soma a população exposta em cada dia, separadamente para menores de um ano e pessoas com 65 anos ou mais, sem calcular média municipal por área. O cruzamento das grades deve conservar população e geometria.
 
@@ -445,7 +399,7 @@ As definições de intensidade também diferem: na família TX90, HWM é a médi
 
 “Calculável com dados abertos” indica a existência de entradas públicas especificadas, embora serviços como o Climate Data Store (CDS) possam exigir cadastro gratuito. “Depende de dados locais” refere-se, neste conjunto, ao IBUTG instrumental. Nenhum rótulo afirma que uma série nacional já foi produzida. As fichas distinguem documentação verificada, acesso e eventual cálculo testado.
 
-A saída deve registrar produto, versão, acesso, território, código municipal, fuso, período-base, cobertura e regras de agregação. Preserve as séries intermediárias necessárias à auditoria e identifique observações, reanálises e previsões. A documentação específica está nas fichas, organizadas na seção final do capítulo.
+As fichas registram entradas, versões, referências temporais, completude e agregação. Preserve essas informações e os resultados intermediários conforme o @sec-proveniencia-fichas.
 
 ## Aplicação na vigilância e na gestão
 
@@ -486,6 +440,10 @@ Nos estabelecimentos, acompanhe [interrupções de água](../../chapters/part-4/
 Após o episódio, compare previsão e observação e avalie cobertura das ações, dificuldades de acesso e continuidade dos serviços. Examine mortalidade e internações hospitalares (@sec-fichas-efeitos-saude), explicitando critérios de seleção, janelas e referências conforme o @sec-efeitos-saude. A redução de internações após uma ação não demonstra sua eficácia sem desenho de avaliação adequado, pois mudanças na procura e no acesso também alteram os registros [@hernan2020causal; @cdc2024evaluation].
 
 Preserve as informações disponíveis no momento da decisão e as séries consolidadas posteriores. Esse registro ajuda a distinguir falhas de previsão, atrasos de comunicação, insuficiência da resposta e limitações dos dados. Os resultados devem orientar o próximo ciclo de planejamento, recuperação e adaptação (@sec-resposta).
+
+## Síntese
+
+A temperatura do ar, a temperatura de superfície e os índices biometeorológicos descrevem dimensões complementares. A frequência, a intensidade, a persistência e a recuperação noturna orientam perguntas distintas. A vigilância operacional exige condições previstas e observadas, população e capacidade de resposta; as séries históricas apoiam preparação e avaliação.
 
 ## Localização das fichas operacionais
 

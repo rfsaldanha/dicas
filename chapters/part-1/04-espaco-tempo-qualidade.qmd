@@ -67,7 +67,11 @@ Correção geométrica precisa da imagem recém-gerada: manter posições de rua
 
 -->
 
+::: {.figure-with-source}
+
 ![Localização, suporte e unidade de análise](../../assets/figures/arte-cap4-01-suporte.svg){#fig-suporte-localizacao .lightbox width="100%" print-src="arte-cap4-01-suporte-print.png" print-width="120mm" fig-alt="Três cópias idênticas de um território hipotético visto verticalmente, como mapa, recebem pontos na estação e na residência, células de grade e um limite municipal. Ruas, coberturas, vegetação e rio permanecem na mesma posição."}
+
+:::
 
 ::: {.callout-important icon=false title="Atenção: resolução não garante qualidade"}
 
@@ -131,13 +135,17 @@ Texto alternativo: Três vistas idênticas mostram campo ambiental, localizaçã
 Legenda: Da grade ambiental à média territorial ponderada pela população
 -->
 
+::: {.figure-with-source}
+
 ![Da grade ambiental à média territorial ponderada pela população](../../assets/figures/arte-cap4-08-ponderacao-populacional.svg){#fig-estatistica-zonal-populacao .lightbox width="100%" print-src="arte-cap4-08-ponderacao-populacional-print.png" print-width="120mm" fig-alt="Três vistas idênticas mostram campo ambiental, localização ilustrativa da população e interseção com um território. A fórmula combina os valores ambientais com a população de cada interseção. Os pontos não representam contagens."}
 
 [Fontes conceituais: Barcellos e Bastos (1996); Carvalho e Souza-Santos (2005); fórmula e definições desta seção. Elaboração para esta obra em SVG, com aquarela gerada por IA (image_gen) reutilizada da vista vertical v3 e rótulos editáveis. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso.]{.figure-source}
 
+:::
+
 No painel final, a soma dos produtos dos valores ambientais pelas populações das interseções é dividida pela população incluída. A média por área empregaria áreas como pesos. Os pontos da figura são ilustrativos, não representam contagens de pessoas ou domicílios. Como \(p_{gm}\) já corresponde à população da interseção, multiplicá-la novamente pela fração de área exige justificativa metodológica.
 
-A ponderação populacional aproxima as condições ambientais nos locais de residência, mas não mede exposição individual. Pessoas se deslocam, trabalham e permanecem em ambientes internos, e a própria distribuição populacional pode ser estimada. Ainda assim, essa ponderação pode ser mais informativa que a média territorial para determinadas perguntas de saúde.
+A ponderação populacional aproxima as condições ambientais nos locais de residência e pode ser mais informativa que a média territorial para determinadas perguntas de saúde. Para investigar a exposição individual, considere também os deslocamentos, o trabalho, os ambientes internos e as incertezas da própria estimativa populacional.
 
 ### Situação concreta: três temperaturas para o mesmo estado
 
@@ -145,9 +153,13 @@ A @fig-mudanca-suporte apresenta três sínteses da mesma previsão de temperatu
 
 A escolha da síntese deve anteceder o cálculo e integrar a definição do indicador. Os valores correspondem à rodada inicializada em 28 de julho de 2026, às 00 UTC, com horizonte de 24 horas e validade em 29 de julho de 2026, às 00 UTC. São resumos de uma previsão, não observações de estações nem diferenças universais entre métodos [@cams2026globalforecast; @ibge2022grade; @ibge2024malhas].
 
+::: {.figure-with-source}
+
 ![Como a mudança de suporte altera a síntese territorial: temperatura do ar no estado do Rio de Janeiro](../../assets/figures/mudanca-suporte.svg){#fig-mudanca-suporte .lightbox fig-alt="Três mapas do estado do Rio de Janeiro usam a mesma previsão CAMS de temperatura do ar. A média pela área territorial é 19,9 graus Celsius; a média ponderada pela população do Censo 2022 é 21,3 graus Celsius; e o máximo territorial é 23,9 graus Celsius." width="100%"}
 
 [Fontes: CAMS/ECMWF (temperatura a 2 m; 29 jul. 2026, 00 UTC) e IBGE (Grade Estatística 2022 e Malha 2022), via `geobr`. Elaboração própria; script e proveniência: `data-raw/figures/README.md`. Licenças: termos das fontes e da obra.]{.figure-source}
+
+:::
 
 ### Sobreposição espacial, interpolação areal e ponderação populacional
 
@@ -173,9 +185,13 @@ Texto alternativo: Três faixas distinguem o recorte de uma grade pelo territór
 Legenda: Três operações espaciais e o que cada uma transforma
 -->
 
+::: {.figure-with-source}
+
 ![Três operações espaciais e o que cada uma transforma](../../assets/figures/arte-cap4-09-operacoes-espaciais.svg){#fig-operacoes-espaciais .lightbox width="100%" print-src="arte-cap4-09-operacoes-espaciais-print.png" print-width="120mm" fig-alt="Três faixas distinguem o recorte de uma grade pelo território, a transferência de totais entre duas malhas no mesmo domínio e a ponderação de valores ambientais pela população. Os diagramas não contêm totais observados."}
 
 [Fontes conceituais: Openshaw (1984); ISO 19157-1 (2023); discussão desta seção. Elaboração para esta obra em SVG, com aquarela gerada por IA (image_gen) reutilizada da vista vertical v3 e rótulos editáveis. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso.]{.figure-source}
+
+:::
 
 Na interpolação areal proporcional à área, a quantidade transferida depende da fração do polígono de origem contida em cada destino. Se as duas malhas cobrem integralmente o mesmo domínio, sem sobreposições duplicadas, o total deve ser conservado; diante de recortes ou lacunas, o balanço deve considerar apenas o domínio comum. Informações auxiliares podem alterar os pesos, mas não dispensam a explicitação das hipóteses.
 
@@ -229,9 +245,13 @@ Imagem 1: paisagem de zoneamento a corrigir. Imagem 2: somente referência de es
 Corrigir SOMENTE a perspectiva da imagem 1. Precisamos de VISTA ORTOGONAL VERTICAL, NÁDIR, exatamente de cima, como olhando um mapa ilustrado aéreo: mostrar as coberturas e plantas das construções, NÃO mostrar fachadas verticais nem lados de prédios. Os edifícios altos devem ser identificáveis por coberturas maiores de concreto, pequenas casas de máquinas no topo e sombras suaves discretas, sem vistas laterais. Manter a localização geral de TODOS os elementos: rio sinuoso, mata, campos, núcleo urbano no canto superior esquerdo e núcleo urbano no inferior direito; manter cores, aquarela, ocupação mista de prédios, casas e quadras, formato horizontal 3:2, resolução 1536×1024, bordas irregulares e papel branco. Não acrescentar outras cenas nem detalhes quantitativos. Não incluir setas, grade, limites, legendas, texto, letras, números, escala ou logotipos. Esta imagem será repetida três vezes, com divisões vetoriais distintas, num esquema de escala e zoneamento.
 -->
 
+::: {.figure-with-source}
+
 ![O mesmo território sob diferentes escalas e zoneamentos](../../assets/figures/arte-cap4-02-zoneamento.svg){#fig-escala-zoneamento .lightbox width="100%" print-src="arte-cap4-02-zoneamento-print.png" print-width="120mm" fig-alt="Três cópias idênticas de uma paisagem hipotética vista de cima, com quadras urbanas, coberturas de edifícios e casas, campos, vegetação e rio, recebem divisões diferentes. O segundo painel agrega unidades do primeiro; o terceiro redesenha unidades em escala semelhante à do primeiro. As construções não representam contagens populacionais."}
 
 [Fontes conceituais: Openshaw (1984); Barcellos e Bastos (1996); Carvalho e Souza-Santos (2005). Elaboração e revisão para esta obra, com aquarela gerada por IA (image_gen) e rótulos editáveis. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso.]{.figure-source}
+
+:::
 
 ::: {.callout-warning icon=false title="Atenção: falácia ecológica"}
 
@@ -268,9 +288,13 @@ Invariantes: conserve enquadramento, proporção, escala das figuras humanas, an
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
 -->
 
+::: {.figure-with-source}
+
 ![Tempos do fenômeno, do cuidado e da informação](../../assets/figures/arte-cap4-03-tempos.svg){#fig-tempos-dado .lightbox width="100%" print-src="arte-cap4-03-tempos-print.png" print-width="120mm" fig-alt="Seis vinhetas distinguem condição ambiental, exposição, possível efeito, atendimento, registro e publicação. As conexões não representam durações universais nem causalidade demonstrada. Ruas e praças com prédios próximos e interiores de serviços de saúde compõem os cenários urbanos."}
 
 [Fontes conceituais: Bastos et al. (2019); discussão de temporalidade deste capítulo. Elaboração e revisão para esta obra, com aquarela gerada por IA (image_gen) e rótulos editáveis. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.]{.figure-source}
+
+:::
 
 Na figura, as conexões tracejadas indicam trajetórias possíveis, não inevitáveis. O intervalo até o efeito sanitário, a espera por atendimento e o atraso de registro ou publicação correspondem a processos distintos. O espaçamento das vinhetas não quantifica sua duração. Atrasos de notificação devem ser considerados na interpretação dos dados recentes de vigilância [@bastos2019delays].
 
@@ -301,9 +325,13 @@ Invariantes: conserve enquadramento, proporção, escala das figuras humanas, an
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
 -->
 
+::: {.figure-with-source}
+
 ![Inicialização, horizonte e validade de uma previsão](../../assets/figures/arte-cap4-04-previsao.svg){#fig-tempos-previsao .lightbox width="100%" print-src="arte-cap4-04-previsao-print.png" print-width="120mm" fig-alt="Uma linha temporal apresenta a rodada CAMS de 28 de julho de 2026 às 00 UTC, horizonte de 24 horas e validade em 29 de julho de 2026 às 00 UTC. A previsão permanece uma estimativa. Uma profissional observa informações diante de uma estação em área aberta; a outra cena mostra uma rua urbana com prédios, casas, sol e nuvens."}
 
 [Fontes conceituais: CAMS/ECMWF; datas do metadado do exemplo do Rio de Janeiro. Elaboração e revisão para esta obra, com aquarela gerada por IA (image_gen) e rótulos editáveis. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.]{.figure-source}
+
+:::
 
 ### Dia, semana e mês precisam ser definidos
 
@@ -386,9 +414,13 @@ Texto alternativo: Cinco faixas mostram símbolos de observações, operações 
 Legenda: Média, soma, máximo, contagem e sequência: o que permanece na síntese
 -->
 
+::: {.figure-with-source}
+
 ![Média, soma, máximo, contagem e sequência: o que permanece na síntese](../../assets/figures/arte-cap4-10-transformacoes-temporais.svg){#fig-transformacoes-temporais .lightbox width="100%" print-src="arte-cap4-10-transformacoes-temporais-print.png" print-width="120mm" fig-alt="Cinco faixas mostram símbolos de observações, operações e propriedades preservadas ou perdidas. Contagem e sequência usam o mesmo calendário esquemático: contar dias selecionados difere de identificar um bloco consecutivo. Não há série observacional."}
 
 [Fontes conceituais: Organização Meteorológica Mundial (2023); quadro de transformações temporais desta seção. Elaboração para esta obra em SVG, com rótulos e relações editáveis; sem geração de aquarela. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso.]{.figure-source}
+
+:::
 
 A soma reúne quantidades acumuladas em intervalos sem sobreposição, como precipitação em milímetros. Intensidades em milímetros por hora precisam ser integradas no tempo para obter o acumulado. O máximo identifica um extremo, mas não sua persistência. Contagens reúnem os dias que satisfazem o critério, enquanto a maior sequência identifica o bloco consecutivo mais longo. Ambas exigem regras explícitas para dados ausentes.
 
@@ -420,9 +452,13 @@ Texto alternativo: No primeiro painel, um desfecho em t é examinado com exposi�
 Legenda: Duas formas de organizar a janela de defasagem
 -->
 
+::: {.figure-with-source}
+
 ![Duas formas de organizar a janela de defasagem](../../assets/figures/arte-cap4-11-defasagem.svg){#fig-janelas-defasagem .lightbox width="100%" print-src="arte-cap4-11-defasagem-print.png" print-width="120mm" fig-alt="No primeiro painel, um desfecho em t é examinado com exposições do mesmo dia e de dias anteriores. No segundo, uma exposição em t é acompanhada por possíveis desfechos no mesmo dia e depois. Linhas tracejadas delimitam janelas analíticas, sem demonstrar causalidade."}
 
 [Fontes conceituais: Hernán e Robins (2020); Gasparrini, Armstrong e Kenward (2010). Elaboração para esta obra em SVG, com rótulos e relações editáveis; sem geração de aquarela. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso.]{.figure-source}
+
+:::
 
 Na figura, \(t\) indica o dia de referência e \(k\) delimita a janela de análise. A defasagem zero corresponde à exposição e ao desfecho no mesmo intervalo agregado, sem necessariamente estabelecer sua ordem dentro do dia. A defasagem positiva considera a exposição anterior ao desfecho. A duração da janela depende do fenômeno, e a precedência temporal não demonstra causalidade.
 
@@ -441,7 +477,7 @@ A escolha do período de referência depende da finalidade:
 
 Alterar o período de referência pode modificar substancialmente o indicador. Séries calculadas com as bases 1961–1990 e 1991–2020 podem ser válidas para finalidades distintas, mas não devem ser unidas como se tivessem a mesma definição.
 
-O percentil 90 da temperatura máxima não representa 90% de risco. Ele delimita aproximadamente os 10% superiores da distribuição de referência, conforme a amostra e o método de estimação. Percentis podem ser calculados para todo o período, por estação, para dias específicos do calendário ou em janelas móveis. Essas escolhas integram a definição do indicador [@wmo2017normals; @climdex2024].
+O percentil 90 da temperatura máxima delimita aproximadamente os 10% superiores da distribuição de referência, conforme a amostra e o método de estimação. Percentis permitem caracterizar a posição relativa das temperaturas, enquanto a avaliação do risco sanitário requer informações epidemiológicas. O cálculo pode considerar todo o período, estações, dias específicos do calendário ou janelas móveis; essas escolhas integram a definição do indicador [@wmo2017normals; @climdex2024].
 
 Anomalias também dependem explicitamente da referência:
 
@@ -450,6 +486,32 @@ A_t = x_t - \bar{x}_{ref}.
 $$
 
 Uma anomalia positiva de temperatura indica valor acima da média de referência, não necessariamente um evento extremo ou um dano à saúde. Como o clima e muitos agravos apresentam sazonalidade, a comparação deve distinguir variações sazonais, tendências e outras mudanças na série.
+
+Um limiar absoluto é um valor fixo, definido para uma finalidade; um percentil depende da distribuição de referência; uma anomalia mede um desvio. A @fig-limiar-percentil-anomalia ilustra essas operações com temperatura. A escolha do critério deve ser documentada, inclusive quando utilizada para definir extremos de outras variáveis.
+
+::: {.figure-with-source}
+
+![Limiar absoluto, percentil e anomalia: três operações diferentes](../../assets/figures/arte-cap7-16-limiar-percentil-anomalia.svg){#fig-limiar-percentil-anomalia fig-alt="Três painéis conceituais sem dados. Um eixo de temperatura situa T acima do limiar fixo L; uma faixa ordenada marca P90 e a fração superior de aproximadamente dez por cento; outro eixo mostra a diferença entre temperatura observada e referência. As posições não representam temperaturas numéricas ou limiares sanitários." width="100%" print-src="arte-cap7-16-limiar-percentil-anomalia-print.png"}
+
+[Fonte: elaboração própria; esquema conceitual, sem dados observados.]{.figure-source}
+
+:::
+
+::: {.callout-note icon=false title="Nota técnica: normais climatológicas e seu cálculo"}
+
+A normal climatológica padrão resume 30 anos, como 1991–2020. A Organização Meteorológica Mundial (OMM) recomenda atualizá-la a cada década para descrever o clima recente, mantendo referências fixas para comparações de longo prazo. Médias de poucos anos não recebem automaticamente essa denominação [@wmo2026normals].
+
+Para calcular a normal de temperatura de um mês, obtenha primeiro sua média em cada ano, com observações diárias válidas e método consistente. Em seguida, calcule a média dos valores mensais aceitos após o controle de qualidade e completude do período-base. A normal de janeiro, por exemplo, reúne apenas os janeiros da base:
+
+$$
+N_m = \frac{1}{n_m}\sum_{a \in A_m}\overline{T}_{m,a}.
+$$
+
+$N_m$ é a normal do mês $m$, em °C; $\overline{T}_{m,a}$ é a temperatura média desse mês no ano $a$; $A_m$ reúne os anos com valor mensal aceito, e $n_m$ é seu número. A temperatura média, a média das máximas e a média das mínimas são estatísticas distintas. No produto do Instituto Nacional de Meteorologia (INMET), a média diária compensada tem método próprio, que deve ser preservado ao reproduzir suas normais [@inmet2022normais].
+
+:::
+
+Para outras variáveis, a estatística mensal deve corresponder à grandeza: por exemplo, a normal mensal de precipitação resume totais mensais válidos dos anos de referência. Os critérios de qualidade e completude e a escolha da referência devem acompanhar o resultado. Normais mensais e percentis diários respondem a perguntas distintas.
 
 ## Qualidade: adequado para qual uso?
 
@@ -499,17 +561,23 @@ Invariantes: conserve enquadramento, proporção, escala das figuras humanas, an
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
 -->
 
+::: {.figure-with-source}
+
 ![Dimensões da qualidade orientadas pela finalidade](../../assets/figures/arte-cap4-05-qualidade.svg){#fig-qualidade-uso .lightbox width="100%" print-src="arte-cap4-05-qualidade-print.png" print-width="120mm" fig-alt="A pergunta adequado para qual uso se desdobra em oito dimensões: exatidão e validade, completude, representatividade, oportunidade, consistência, homogeneidade, comparabilidade e rastreabilidade. Duas profissionais examinam instrumento e documentos diante de uma janela com prédios, casas e árvores."}
 
 [Fontes conceituais: Lima et al. (2009); OMS (2023); ISO 19157-1 (2023). Elaboração e revisão para esta obra, com aquarela gerada por IA (image_gen) e rótulos editáveis. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.]{.figure-source}
+
+:::
 
 ### Exatidão, precisão e representatividade não são a mesma coisa
 
 Exatidão refere-se à proximidade de um valor em relação a uma referência apropriada; precisão, à concordância entre medições repetidas. Um sensor pode produzir medidas semelhantes entre si e apresentar viés sistemático. Um modelo pode representar adequadamente padrões regionais e não reproduzir extremos locais.
 
-A representatividade diz respeito à capacidade de descrever o universo de interesse. Uma medição exata em determinado ponto pode não representar o território, especialmente quando uma estação, um estabelecimento ou uma amostra serve de referência para uma população maior.
+A representatividade diz respeito à capacidade de descrever o universo de interesse. Ao utilizar uma estação, um estabelecimento ou uma amostra como referência para uma população maior, examine a adequação da medição ao ponto observado e ao território que se pretende representar.
 
-Cobertura não garante representatividade. Uma rede com milhares de registros pode concentrar observações em capitais, áreas acessíveis ou serviços com maior capacidade de informação. Um sistema de saúde pode apresentar alta completude entre unidades notificantes e deixar de captar grupos com acesso limitado aos serviços. A avaliação deve identificar os locais, períodos e grupos representados, assim como aqueles insuficientemente contemplados.
+A avaliação da cobertura deve examinar também sua distribuição. Uma rede com milhares de registros pode concentrar observações em capitais, áreas acessíveis ou serviços com maior capacidade de informação. Um sistema de saúde pode apresentar alta completude entre unidades notificantes e deixar de captar grupos com acesso limitado. Identifique os locais, períodos e grupos representados e as lacunas de representatividade.
+
+A ausência de informação também pode ser socialmente estruturada. Territórios sem estações, pessoas com dificuldade de acesso aos serviços e grupos pouco representados em inquéritos podem ficar invisíveis nas análises. Mapear lacunas de cobertura e comparar fontes complementares ajuda a identificar essas desigualdades informacionais, sem confundir maior disponibilidade de registros com maior necessidade de saúde [@lima2009qualidade; @who2023dqa].
 
 ### Completude: o que está faltando e por quê?
 
@@ -554,9 +622,13 @@ Invariantes: conserve enquadramento, proporção, escala das figuras humanas, an
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
 -->
 
+::: {.figure-with-source}
+
 ![Cinco situações que não devem receber o mesmo código](../../assets/figures/arte-cap4-06-ausencias.svg){#fig-ausencia-zero .lightbox width="100%" print-src="arte-cap4-06-ausencias-print.png" print-width="120mm" fig-alt="Cinco cartões distinguem zero verdadeiro, registro ausente, abaixo do limite de detecção, não aplicável e dado suprimido. Nenhum cartão contém observações quantitativas inventadas. Prédios ao fundo situam os instrumentos em áreas abertas urbanas, sem alterar os cinco estados ilustrados."}
 
 [Fontes conceituais: discussão de completude e proteção deste capítulo; Lima et al. (2009); LGPD. Elaboração e revisão para esta obra, com aquarela gerada por IA (image_gen) e rótulos editáveis. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.]{.figure-source}
+
+:::
 
 O tratamento deve seguir o dicionário da fonte e o método analítico. A imputação exige justificativa e análise de sensibilidade; registros ausentes não devem ser automaticamente preenchidos com zero. Valores suprimidos devem permanecer protegidos.
 
@@ -564,7 +636,7 @@ O tratamento deve seguir o dicionário da fonte e o método analítico. A imputa
 
 Verificações de consistência identificam valores fisicamente impossíveis, códigos inválidos, duplicidades e relações incoerentes, como temperatura mínima superior à máxima. Essas regras devem sinalizar registros para investigação. Excluir automaticamente valores incomuns pode eliminar extremos reais, justamente os eventos de interesse em estudos de clima e saúde.
 
-A comparação externa pode auxiliar a validação, mas a concordância não constitui confirmação independente quando as fontes compartilham modelos, instrumentos ou procedimentos. Verificações internas, comparações externas e conhecimento substantivo são complementares.
+A comparação externa auxilia a validação, sobretudo quando emprega fontes independentes. Se as bases compartilham modelos, instrumentos ou procedimentos, considere essa dependência ao interpretar a concordância. Verificações internas, comparações externas e conhecimento substantivo são complementares.
 
 ### Homogeneidade e quebras de série
 
@@ -617,9 +689,13 @@ A análise de sensibilidade consiste em repetir o cálculo sob alternativas meto
 
 Métodos estatísticos e conjuntos de modelos podem quantificar componentes adicionais da incerteza. A comparação entre alternativas plausíveis ajuda a identificar quais escolhas metodológicas condicionam as conclusões.
 
+### Desempenho das previsões
+
+A avaliação de uma previsão deve comparar valores emitidos antes do evento com observações compatíveis em espaço, tempo e variável, separando horizontes de previsão. Viés e erro de previsão descrevem aspectos complementares do desempenho; para alertas, interessa também distinguir eventos detectados, eventos não detectados e alertas não confirmados. Uma previsão de temperatura pode ser precisa em média e ainda falhar na identificação de extremos. Quando houver probabilidades previstas, avalie sua calibração. O desempenho deve ser examinado no contexto de aplicação e associado às consequências de agir ou não agir [@wmoWho2015heat; @roux2020alerta].
+
 ## O que os dados permitem concluir: correlação, causalidade e atribuição {#sec-correlacao-causalidade-atribuicao}
 
-Compatibilizar espaço, tempo e população não determina o alcance da inferência. Descrever associações, estimar efeitos causais e atribuir parte de um resultado a uma exposição são tarefas com requisitos próprios. A organização dos dados e a complexidade do modelo não garantem interpretação causal.
+A compatibilização de espaço, tempo e população estabelece a base para a análise. Defina em seguida se a pergunta busca descrever associações, estimar efeitos causais ou atribuir parte de um resultado a uma exposição, selecionando o desenho e as hipóteses correspondentes.
 
 ### Correlação é uma medida de associação
 
@@ -651,7 +727,7 @@ Contar internações durante um período quente informa os eventos registrados n
 
 O excesso pode refletir efeitos do calor, da fumaça, de epidemias e de interrupções assistenciais, sem identificar a contribuição de cada fator. A estimativa do número ou da fração atribuível exige justificar o contrafactual, a relação de risco, as defasagens e sua aplicação à população. Mudanças de referência podem alterar a estimativa sem modificar os registros observados.
 
-Estimativas populacionais de carga atribuível não identificam quais pessoas adoeceram exclusivamente pela exposição, nem correspondem necessariamente à carga evitável por uma política. Uma intervenção pode modificar apenas parte da exposição, ter cobertura limitada ou produzir efeitos gradualmente. Estimar sua contribuição requer um cenário compatível com a ação.
+Estimativas populacionais de carga atribuível quantificam a contribuição da exposição sob um contrafactual definido. Para avaliar a carga evitável por uma política, formule um cenário compatível com sua cobertura, a parcela da exposição que pode modificar e o tempo necessário para produzir efeitos. A identificação de casos individuais permanece fora do alcance da estimativa populacional.
 
 ### Atribuição climática e atribuição sanitária respondem a perguntas diferentes
 
@@ -681,11 +757,7 @@ Perguntas de associação, causalidade e atribuição e seus limites
 
 ## Proveniência, revisões e versionamento
 
-Dados públicos e científicos são continuamente revisados: registros tardios são incorporados, duplicidades removidas, modelos atualizados e estimativas populacionais revistas. A reprodutibilidade exige identificar a versão utilizada.
-
-Dados preliminares podem ser os únicos disponíveis em tempo oportuno para a vigilância. Dados consolidados tendem a ser mais completos, mas podem chegar tarde. Uma queda recente nos registros pode refletir atraso de notificação, não redução real da ocorrência; corrigir esse atraso exige modelagem e avaliação próprias [@bastos2019delays]. Diferentes graus de maturidade e alterações retrospectivas devem permanecer identificados.
-
-A trilha mínima de proveniência deve identificar instituição, produto, versão, data de acesso, período extraído e transformações. O @sec-fontes-fichas detalha a documentação de fontes, arquivos, identificadores, acesso e reutilização. O objetivo é distinguir mudanças no fenômeno de mudanças na versão ou no processamento dos dados.
+Dados públicos e científicos são revisados: registros tardios, correções, algoritmos e populações de referência podem modificar valores anteriores. Dados preliminares podem apoiar decisões oportunas; análises retrospectivas exigem reconhecer a maturidade dos registros e os atrasos de notificação [@bastos2019delays]. O @sec-proveniencia-fichas apresenta a documentação de extrações e o @sec-fontes-fichas trata da manutenção das versões. Preserve a distinção entre mudança do fenômeno e mudança da sua mensuração.
 
 ## Dados de saúde, granularidade e proteção
 
@@ -741,9 +813,13 @@ Invariantes: conserve enquadramento, proporção, escala das figuras humanas, an
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
 -->
 
+::: {.figure-with-source}
+
 ![Da compatibilização dos dados à pergunta analítica](../../assets/figures/arte-cap4-07-interpretacao.svg){#fig-compatibilizacao-inferencia .lightbox width="100%" print-src="arte-cap4-07-interpretacao-print.png" print-width="120mm" fig-alt="Após preparar e avaliar os dados, três perguntas distintas são apresentadas: associação, efeito causal e atribuição. Cada uma tem requisitos próprios; não há setas de progressão entre elas. Uma equipe de três profissionais examina documentos diante de uma janela voltada para um bairro com prédios, casas e árvores."}
 
 [Fontes conceituais: Victora et al. (1997); Hernán e Robins (2020); discussão deste capítulo. Elaboração e revisão para esta obra, com aquarela gerada por IA (image_gen) e rótulos editáveis. Licença dos arquivos autorais: GPL-3.0; fontes mantêm suas condições de uso. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.]{.figure-source}
+
+:::
 
 Uma análise de variação conjunta permite descrever a “associação entre temperatura e internações”, explicitando ajustes e limitações. Interpretar o “efeito da exposição térmica sobre as internações” exige definir o contraste causal e justificar o desenho. Estimar “internações atribuíveis à temperatura” requer também uma exposição de referência e o cálculo da carga sob esse contrafactual. Essas formulações exemplificam conclusões possíveis, sem apresentar resultados empíricos.
 
