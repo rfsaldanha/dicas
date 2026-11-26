@@ -165,7 +165,7 @@ O primeiro script requer Python e Poppler (`pdftotext`). O montador usa Pillow, 
 
 Na implementação, as dependências foram isoladas em `/tmp/dicas-estacoes-env`, com Playwright 1.63.0, Pillow 12.3.0, Matplotlib 3.11.2 e PyMuPDF 1.28.2 (este último somente para revisão do PDF). Esse ambiente temporário não é requisito permanente do projeto.
 
-O filtro `figure_metadata.lua` identifica os dois apêndices pelo título, acrescenta as letras A/B na impressão e configura a numeração das figuras, tabelas e equações. Remissões dos capítulos ao apêndice usam links ao arquivo Quarto, pois seus headings são deliberadamente não numerados no PDF. A edição HTML usa a identificação alfabética nativa do Quarto.
+O filtro `figure_metadata.lua` identifica os apêndices pelo título, acrescenta as letras A, B e C na impressão e configura a numeração das figuras, tabelas e equações. Remissões dos capítulos aos apêndices usam links ao arquivo Quarto, pois seus títulos são deliberadamente não numerados no PDF. A edição HTML usa a identificação alfabética nativa do Quarto.
 
 A revisão operacional da Parte III também é verificada por `python3 scripts/test_part_iii.py` (requer PyYAML). O teste confere a resposta real arquivada do SIDRA, pesos, códigos, fronteiras etárias, janela semanal, não resposta, modelos vazios e códigos retirados. Ele integra `validate_project.R`; os casos de fronteira são entradas técnicas de teste, não dados de estabelecimentos.
 

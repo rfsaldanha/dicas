@@ -16,6 +16,8 @@ validate_book_structure <- function(root = ".", rendered = FALSE) {
     c("index.qmd", "frontmatter/ficha-tecnica.qmd", "frontmatter/sumario.qmd", "frontmatter/bem-vindo.qmd",
       "frontmatter/agradecimentos.qmd", "frontmatter/prefacio.qmd", "frontmatter/siglas.qmd")
   )
+  expected_appendices <- c("backmatter/apendice-metodologico.qmd", "backmatter/apendice-estacoes.qmd",
+                         "backmatter/apendice-clima-desastres.qmd")
   for (i in seq_along(configs)) {
     check(identical(vapply(parts[[i]], `[[`, character(1L), "part"), expected_parts), "O livro deve conter as quatro partes aprovadas.")
     check(identical(vapply(parts[[i]][1:3], function(x) length(x$chapters), integer(1L)), c(5L, 6L, 5L)), "Ordem ou quantidade de capítulos das partes I–III incorreta.")
@@ -32,7 +34,7 @@ validate_book_structure <- function(root = ".", rendered = FALSE) {
     check(!any(excluded %in% configured), "Página retirada ainda incluída no perfil do livro.")
     check(identical(tail(top, 2L), c("backmatter/glossario.qmd", "backmatter/referencias.qmd")), "Glossário e referências devem ser entradas independentes ao final.")
     check(identical(tail(configs[[i]]$book$chapters, 2L), as.list(c("backmatter/glossario.qmd", "backmatter/referencias.qmd"))), "Glossário e referências devem ficar após a Parte IV.")
-    check(identical(unlist(configs[[i]]$book$appendices), c("backmatter/apendice-metodologico.qmd", "backmatter/apendice-estacoes.qmd")), "Ordem dos apêndices A/B incorreta.")
+    check(identical(unlist(configs[[i]]$book$appendices), expected_appendices), "Ordem dos apêndices A/B/C incorreta.")
   }
   check(identical(parts[[1]], parts[[2]]), "As partes devem ter a mesma composição nas duas edições.")
   paths <- unlist(lapply(parts[[1]], `[[`, "chapters"), use.names = FALSE)

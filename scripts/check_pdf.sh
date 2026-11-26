@@ -142,6 +142,10 @@ if command -v pdftotext >/dev/null 2>&1; then
     printf 'Apêndice B ausente no PDF.\n' >&2
     exit 1
   fi
+  if ! grep -F "Apêndice C — Clima e desastres" "$text_file" >/dev/null || ! grep -F "Quadro C.1" "$text_file" >/dev/null; then
+    printf 'Apêndice C ou quadro de coordenações ausente no PDF.\n' >&2
+    exit 1
+  fi
   for element in "Figura B.1" "Figura B.7" "Tabela B.1" "Tabela B.5"; do
     if ! tr '\302\240' ' ' < "$text_file" | grep -E "$(printf '%s' "$element" | sed 's/ /[[:space:]]+/g')" >/dev/null; then
       printf 'Numeração do apêndice B ausente ou incorreta: %s\n' "$element" >&2

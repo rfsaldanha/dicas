@@ -62,7 +62,7 @@ make
 ## Edição preliminar no GitHub Pages
 
 A edição pública em <https://rfsaldanha.github.io/dicas/> apresenta as partes I e II
-(capítulos 1–11), os elementos iniciais, o glossário, as referências e os dois
+(capítulos 1–11), os elementos iniciais, o glossário, as referências e os três
 apêndices. As partes III e IV e os catálogos ficam fora do site; suas remissões
 permanecem como texto, sem links. O repositório público continua contendo a obra
 completa, inclusive seus fontes e PDF.

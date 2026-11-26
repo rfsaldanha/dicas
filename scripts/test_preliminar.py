@@ -95,6 +95,16 @@ class Artifact(unittest.TestCase):
         finally:
             path.write_text(original)
 
+    def test_rejects_relative_link_to_sibling_project(self):
+        path = self.site / "index.html"
+        original = path.read_text()
+        try:
+            path.write_text(original + '<a href="../seca_amazonia/">Painel</a>')
+            with self.assertRaisesRegex(RuntimeError, "Link escapa de /dicas/"):
+                self.check()
+        finally:
+            path.write_text(original)
+
     def test_rejects_full_book_pdf(self):
         path = self.site / "livro-completo.pdf"
         try:

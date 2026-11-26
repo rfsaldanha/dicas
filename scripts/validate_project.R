@@ -28,7 +28,8 @@ required <- c(
   "backmatter/referencias.qmd", "backmatter/glossario.qmd",
   "backmatter/indice-indicadores.qmd", "backmatter/indice-fontes.qmd",
   "backmatter/indice-instituicoes.qmd", "backmatter/apendice-metodologico.qmd",
-  "backmatter/apendice-estacoes.qmd", "scripts/build_estacoes_data.py",
+  "backmatter/apendice-estacoes.qmd", "backmatter/apendice-clima-desastres.qmd",
+  "scripts/build_estacoes_data.py",
   "scripts/build_estacoes_art.py", "assets/figures/estacoes-manifest.json",
   "backmatter/lista-fichas.qmd", "backmatter/lista-tabelas.qmd",
   "backmatter/lista-figuras.qmd", "indicators/generated-index-alphabetical.qmd",
@@ -630,13 +631,6 @@ for (a in appendix_art) {
   check_file(file.path("assets/figures", a$print))
   if (!grepl(a$svg, appendix_html, fixed = TRUE)) fail("Figura ausente no HTML do apêndice B: ", a$svg)
 }
-for (profile in c("_quarto-web.yml", "_quarto-print.yml")) {
-  config <- yaml::read_yaml(profile)
-  if (!identical(unlist(config$book$appendices), c("backmatter/apendice-metodologico.qmd", "backmatter/apendice-estacoes.qmd"))) {
-    fail("Ordem dos apêndices A/B incorreta: ", profile)
-  }
-}
-
 if (system2("python3", "scripts/test_part_iii.py") != 0L) {
   fail("Falha nos testes de aceite da especificação da Parte III.")
 }

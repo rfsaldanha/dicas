@@ -40,7 +40,8 @@ end
 local in_print_appendix = false
 local appendix_titles = {
   ["Apêndice metodológico"] = { letter = "A", title = "Apêndice A — Apêndice metodológico" },
-  ["Estações meteorológicas e de qualidade do ar"] = { letter = "B", title = "Apêndice B — Estações meteorológicas e de qualidade do ar" }
+  ["Estações meteorológicas e de qualidade do ar"] = { letter = "B", title = "Apêndice B — Estações meteorológicas e de qualidade do ar" },
+  ["Clima e desastres no Ministério da Saúde e na Fiocruz"] = { letter = "C", title = "Apêndice C — Clima e desastres no Ministério da Saúde e na Fiocruz" }
 }
 
 function Header(header)

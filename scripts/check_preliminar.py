@@ -29,11 +29,11 @@ class Document(HTMLParser):
                 self.ids.add(attrs[key])
         for key in ("href", "src", "poster", "data-src"):
             if attrs.get(key):
-                self.links.append(attrs[key])
+                self.links.append((attrs[key], tag == "a" and key == "href"))
         if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
             match = re.search(r"url=(.*)", attrs.get("content", ""), re.I)
             if match:
-                self.links.append(match[1].strip(" '\""))
+                self.links.append((match[1].strip(" '\""), False))
 
 
 def inspect(root, profile):
@@ -67,7 +67,7 @@ def check_site(root, output):
         "index.qmd", "frontmatter/agradecimentos.qmd", "frontmatter/prefacio.qmd",
         "frontmatter/siglas.qmd", *expected_chapters, "backmatter/glossario.qmd",
         "backmatter/referencias.qmd", "backmatter/apendice-metodologico.qmd",
-        "backmatter/apendice-estacoes.qmd",
+        "backmatter/apendice-estacoes.qmd", "backmatter/apendice-clima-desastres.qmd",
     ]
     require(inputs == expected_inputs, "Páginas editoriais ou ordem diferentes da edição aprovada.")
     require(book["site-url"] == BASE, "Endereço público incorreto.")
@@ -104,12 +104,14 @@ def check_site(root, output):
 
     checked = set()
 
-    def check_link(source, href):
+    def check_link(source, href, hyperlink=False):
         resolved = urlsplit(urljoin(BASE + source, href))
         if resolved.scheme not in ("http", "https") or resolved.netloc != urlsplit(BASE).netloc:
             return
-        require(resolved.path.startswith("/dicas/"), f"Link escapa de /dicas/: {source}: {href}")
         if not resolved.path.startswith("/dicas/"):
+            # Um hiperlink absoluto pode citar outro projeto no mesmo GitHub Pages.
+            require(hyperlink and bool(urlsplit(href).netloc),
+                    f"Link escapa de /dicas/: {source}: {href}")
             return
         relative = unquote(resolved.path[len("/dicas/"):])
         if not relative or relative.endswith("/"):
@@ -128,8 +130,8 @@ def check_site(root, output):
                     f"Âncora inexistente: {source}: {href}")
 
     for relative, document in documents.items():
-        for href in document.links:
-            check_link(relative, href)
+        for href, hyperlink in document.links:
+            check_link(relative, href, hyperlink)
     for css in output.rglob("*.css"):
         for href in re.findall(r"url\(\s*['\"]?([^'\"\s)]+)", css.read_text()):
             check_link(css.relative_to(output).as_posix(), href)
