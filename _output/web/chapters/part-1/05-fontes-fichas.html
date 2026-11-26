@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-1/04-espaco-tempo-qualidade.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -137,7 +138,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -160,6 +161,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -189,13 +191,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -289,6 +297,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -303,13 +312,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/05-fontes-fichas.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/05-fontes-fichas.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -320,13 +329,13 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -363,13 +372,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-saude.html" class="sidebar-item-text sidebar-link">
@@ -410,13 +416,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -457,13 +460,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/13-exposicao-vulnerabilidade.html" class="sidebar-item-text sidebar-link">
@@ -492,13 +492,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -587,13 +584,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -614,7 +608,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -646,10 +640,10 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-1/05-fontes-fichas.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/05-fontes-fichas.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/05-fontes-fichas.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap5-fontes-fichas-web.webp" alt="Paisagem hipotética sem pessoas de um pequeno núcleo urbano: instalação de monitoramento ambiental, estação meteorológica em gramado aberto, sensor junto ao rio e estabelecimento de saúde integrado às ruas, casas e prédios. A cena remete a diferentes origens dos dados." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -671,22 +665,16 @@ window.Quarto = {
 </header>
 
 
-<p>Relacionar clima, ambiente e saúde exige reunir evidências sobre fenômenos observados de maneiras diferentes. A temperatura do ar descreve uma condição ambiental; dados populacionais ajudam a identificar quem pode estar exposto; registros de internação informam a utilização de serviços por determinados agravos; dados sobre equipes e infraestrutura permitem examinar a capacidade de resposta. A análise de situação articula essas informações no território, como apresenta o livro <em>Curso análise de situação de saúde ambiental: ASISA-Queimadas</em> <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 16, 31–35</a>)</span>.</p>
-<p>Os capítulos anteriores distinguiram perigo, exposição, vulnerabilidade, efeitos e resposta, além de discutir como representá-los por indicadores. Para aplicar esses conceitos, é necessário encontrar fontes que forneçam as variáveis requeridas e verificar se seus territórios, períodos e populações são compatíveis. A escolha das fontes concretiza, assim, as definições do <a href="03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a> e os cuidados de espaço, tempo e qualidade do <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
-<p>Qualificar um indicador envolve avaliar sua adequação à finalidade pretendida e explicitar conceito, método, fontes e limites de interpretação. A ficha padronizada organiza essas informações e permite que equipes diferentes reconheçam a medida, examinem sua adequação e reconstruam seu cálculo <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>. A padronização estabelece uma estrutura comum de documentação, preservando as particularidades de cada indicador e tornando visíveis as diferenças entre aplicações.</p>
-<p>Este capítulo acompanha o percurso da pergunta aos requisitos de informação, à escolha das fontes e à ficha de qualificação. Em seguida, trata da obtenção e preservação dos dados, da validação e da atualização. A ficha começa a ser preenchida durante as escolhas e acompanha todo o processo; os resultados e as limitações encontrados orientam sua revisão.</p>
+<p>Uma equipe de vigilância precisa escolher dados para acompanhar os efeitos do calor. A pergunta sobre os dias quentes exige uma série de temperatura. A pergunta sobre quem esteve exposto acrescenta informações sobre a população. A investigação das internações requer ainda um registro assistencial e uma definição do desfecho <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 16, 31–35</a>)</span>.</p>
+<p>Qualificar a fonte é verificar se ela permite responder à pergunta no território e no tempo de interesse (<a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>). A ficha reúne a definição da medida, sua origem, o cálculo e os limites de interpretação. Assim, outra equipe pode compreender a escolha e repetir o procedimento <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>.</p>
 <section id="da-pergunta-aos-requisitos-de-informação" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="da-pergunta-aos-requisitos-de-informação"><span class="header-section-number">5.1</span> Da pergunta aos requisitos de informação</h2>
-<p>Na produção brasileira sobre indicadores, Jannuzzi ressalta a necessidade de escolher medidas em função da pergunta e da etapa da política pública <span class="citation" data-cites="jannuzzi2005indicadores">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>. Definir o uso pretendido orienta quais dimensões de clima e saúde precisam ser representadas e quais informações devem ser procuradas.</p>
-<p>Para acompanhar a frequência de dias de calor segundo um critério definido, por exemplo, a equipe precisa especificar a variável térmica, o limiar, o território e o período. Se a pergunta incluir a população potencialmente exposta, será necessário incorporar dados sobre sua distribuição e definir como relacioná-los às condições térmicas. Examinar efeitos sobre a saúde acrescenta outras exigências: desfechos, população de referência e janelas temporais coerentes com a hipótese investigada. Cada ampliação da pergunta modifica os requisitos de dados e de interpretação.</p>
-<p>Antes de comparar fontes, registre quais variáveis são necessárias, em que unidades, para quais territórios e períodos e com qual atraso máximo aceitável. Requisitos de uma análise de tendência podem ser diferentes dos de uma rotina de alerta. Essa especificação inicial, apoiada na definição do indicador, orientará a busca e a qualificação das fontes.</p>
-<p>Fonte, referência metodológica e ficha cumprem funções distintas. A fonte fornece registros ou estimativas; a referência metodológica especifica a medida; a literatura de aplicação sustenta seus usos e limites; a ficha conecta essas informações. Uma página institucional pode ajudar a localizar o dado sem explicar a fórmula, e um artigo que utiliza um indicador pode não ser a publicação que o definiu.</p>
+<p>Comece pela decisão. Para planejar a equipe de amanhã, importa quando a previsão estará disponível. Para estudar a frequência de dias quentes, importam a extensão da série, a variável e a estabilidade do método. Defina território, período, unidade e atraso aceitável antes de comparar as fontes <span class="citation" data-cites="jannuzzi2005indicadores">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
 </section>
 <section id="identificar-a-fonte-além-do-nome-da-instituição" class="level2 page-columns page-full" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="identificar-a-fonte-além-do-nome-da-instituição"><span class="header-section-number">5.2</span> Identificar a fonte além do nome da instituição</h2>
-<p>Fonte de dados é o recurso do qual se obtêm os registros ou as estimativas empregados na análise. Ela deve ser descrita em uma cadeia que distingue produção, produto e acesso. Uma rede de estações produz observações; uma base reúne os registros; um portal oferece acesso; uma consulta seleciona uma parte do conteúdo. Essas funções podem estar sob responsabilidade de uma mesma organização ou de várias.</p>
-<p>O Instituto Nacional de Meteorologia (INMET) e o Instituto Brasileiro de Geografia e Estatística (IBGE) são instituições. Informar seus nomes é necessário, mas insuficiente para identificar o que foi utilizado. De modo semelhante, citar apenas o Departamento de Informática do Sistema Único de Saúde (DATASUS) não distingue sistemas, tabelas, arquivos e datas de extração. A referência precisa chegar ao produto, à variável e ao recorte efetivamente usados.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: responsabilidades na cadeia do dado">
+<p>A instituição responde pelo dado, mas pode oferecer vários produtos. Para uma série do Instituto Nacional de Meteorologia (INMET), por exemplo, identifique a estação ou o produto, a variável, o período e a edição consultada. Esses elementos permitem localizar a entrada usada no cálculo.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -696,10 +684,10 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Produtor é quem gera o dado; custodiante é quem responde por sua manutenção; distribuidor oferece o acesso; a equipe usuária seleciona, processa e interpreta. Esses papéis podem se sobrepor. Um cálculo próprio baseado em dados oficiais deve identificar tanto o produtor dos dados quanto a equipe responsável pela transformação e pelo resultado <span class="citation" data-cites="w3c2013prov">(<a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>.</p>
+<p>O produtor gera o dado; o custodiante responde por sua manutenção; o distribuidor oferece acesso; e a equipe usuária seleciona, processa e interpreta os registros. Esses papéis podem se sobrepor. Em cálculos próprios com dados oficiais, identifique tanto o produtor quanto a equipe responsável pelo processamento e pelo resultado <span class="citation" data-cites="w3c2013prov">(<a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>.</p>
 </div>
 </div>
-<p>O <a href="#qua-entidade-recurso" class="quarto-xref">Quadro&nbsp;<span>5.1</span></a> organiza os níveis de identificação. Eles são perguntas de documentação, e não uma hierarquia administrativa universal: alguns produtos não pertencem a um programa formal, e uma plataforma pode distribuir bases de diferentes produtores.</p>
+<p>O <a href="#qua-entidade-recurso" class="quarto-xref">Quadro&nbsp;<span>5.1</span></a> organiza os elementos de identificação da fonte. São requisitos de documentação, não uma hierarquia administrativa universal: nem todo produto pertence a um programa formal, e uma plataforma pode distribuir bases de diferentes produtores.</p>
 <div id="qua-entidade-recurso" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-entidade-recurso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -755,7 +743,8 @@ Quadro&nbsp;5.1: Entidade responsável e recurso usado
 </div>
 </figure>
 </div>
-<p>A <a href="#fig-identificacao-fonte" class="quarto-xref">Figura&nbsp;<span>5.1</span></a> mostra a passagem de uma referência ampla para uma extração identificável. Leia os blocos de cima para baixo: cada pergunta acrescenta informação que o nome da instituição não fornece. As cenas de observação, arquivo e consulta ilustram atividades da cadeia; não representam uma instituição ou base específica. Os papéis podem ser distribuídos entre diferentes organizações.</p>
+<p>A <a href="#fig-identificacao-fonte" class="quarto-xref">Figura&nbsp;<span>5.1</span></a> apresenta as informações necessárias para identificar uma extração, desde a instituição responsável até a consulta realizada. As cenas ilustram atividades de observação, arquivamento e consulta, sem representar instituições ou bases específicas. Essas atividades podem ser distribuídas entre organizações.</p>
+<div class="figure-with-source page-columns page-full">
 <div id="fig-identificacao-fonte" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" alt="Seis blocos detalham instituição responsável, programa ou sistema, produto e versão, variável, via de acesso e extração datada. Cenas conceituais de observação, arquivo e consulta acompanham as perguntas. As setas indicam detalhamento documental, não subordinação institucional. As cenas mostram observação em terreno aberto, arquivo e consulta, com bairros de prédios, casas e vegetação ao fundo." data-print-src="arte-cap5-01-identificacao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-identificacao-fonte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
@@ -766,36 +755,55 @@ Figura&nbsp;5.1: Da instituição à extração que pode ser reconstruída
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: Elaboração própria; cenas conceituais, sem dados observados. Direção editorial: autor da obra; ilustração: ferramenta integrada image_gen; composição: edição desta obra. Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas licenças. Prompts e originais preservados no repositório. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.</span></p>
+</div>
 <!--
+
 ARTE CAP5-01 — Revisão urbana v2
+
 Finalidade e descrição acessível: Seis blocos detalham instituição responsável, programa ou sistema, produto e versão, variável, via de acesso e extração datada. Cenas conceituais de observação, arquivo e consulta acompanham as perguntas. As setas indicam detalhamento documental, não subordinação institucional. As cenas mostram observação em terreno aberto, arquivo e consulta, com bairros de prédios, casas e vegetação ao fundo.
+
 Arte incorporada: assets/figures/arte-cap5-01-identificacao.svg.
+
 Impressão: assets/figures/arte-cap5-01-identificacao-print.png.
+
 Original da edição: assets/figures/arte-cap5-01-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap5-01-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap5-01-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap5_art.py 01; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Conserve a página vertical e as três cenas conectadas: estação e técnico no topo, arquivo no meio, profissional ao computador embaixo. Na cena superior, mantenha a estação em campo aberto e inclua prédios próximos no bairro ao fundo, casas e vias urbanas. Na janela do arquivo intermediário e na vista atrás do computador inferior, repita esse bairro misto com edifícios, árvores e rio. Preserve técnicos, gestos, estantes, pastas sem rótulos, tela inteiramente branca e documentos. Não mude alturas, cortes ou posições das três cenas.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1086 × 1448; resolução igual ou superior. Uma única imagem final editada.
+
 -->
-<p>Uma fonte deve ser identificada no nível que permite reconstruir o uso. A data de acesso não substitui a versão: a primeira informa quando houve a consulta; a segunda distingue uma edição do produto. Quando não há versionamento pelo produtor, registre essa limitação, preserve a extração permitida e identifique-a de forma inequívoca. Metadados, proveniência, licenças e identificadores persistentes sustentam a reutilização dos dados <span class="citation" data-cites="w3c2017dwbp">(<a href="../../backmatter/referencias.html#ref-w3c2017dwbp" role="doc-biblioref">World Wide Web Consortium, 2017</a>)</span>.</p>
-<p>O <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a> apresenta instrumentos, redes observacionais e caminhos de acesso aos dados do INMET e de qualidade do ar, com exemplos reais comentados.</p>
+<p>A data de acesso situa a consulta. A versão identifica qual edição do produto foi usada.</p>
+<p>O <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a> apresenta instrumentos, redes observacionais e formas de acesso aos dados do INMET e de qualidade do ar, com exemplos reais comentados.</p>
 </section>
 <section id="reconhecer-como-o-dado-foi-produzido" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="reconhecer-como-o-dado-foi-produzido"><span class="header-section-number">5.3</span> Reconhecer como o dado foi produzido</h2>
-<p>A natureza da produção condiciona o que se pode inferir. Medição por instrumento, declaração em entrevista, registro de atendimento e estimativa por modelo podem ser fontes úteis, mas descrevem objetos diferentes. A avaliação começa pela correspondência entre o conteúdo disponível e o conceito do indicador.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: dados primários e secundários">
+<p>A forma de produção dos dados condiciona as inferências possíveis. Medições instrumentais, declarações em entrevistas, registros de atendimento e estimativas modeladas descrevem objetos distintos. A avaliação deve verificar se o dado disponível corresponde ao conceito do indicador.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -805,19 +813,15 @@ Formato: mesma proporção do original 1086 × 1448; resolução igual ou superi
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Em uma pesquisa, costuma-se chamar de primários os dados coletados para sua própria finalidade e de secundários aqueles já produzidos para outra finalidade. Na descrição da linhagem, também se distingue o registro de origem dos produtos dele derivados. É necessário explicitar o sentido adotado: dados originais de uma estação podem ser secundários para uma pesquisa que apenas os reutiliza. O rótulo não determina qualidade nem dispensa a descrição da produção.</p>
+<p>Em pesquisa, dados primários são aqueles coletados para a finalidade do estudo; dados secundários são os produzidos anteriormente para outra finalidade. A descrição da proveniência distingue também o registro original dos produtos derivados. Dados originais de uma estação podem ser secundários para uma pesquisa que os reutiliza. Em ambos os casos, documente a produção e avalie a qualidade conforme o uso.</p>
 </div>
 </div>
-<p>Uma observação instrumental depende de instalação, calibração e controle de qualidade. Um produto de sensoriamento remoto depende também do sensor, do algoritmo e da coleção. Uma reanálise combina observações e modelo por assimilação de dados; seus valores são estimativas, e não medições em cada célula da grade <span class="citation" data-cites="hersbach2020era5">(<a href="../../backmatter/referencias.html#ref-hersbach2020era5" role="doc-biblioref"><span class="nocase">Hersbach et al.</span>, 2020</a>)</span>. Esses aspectos devem aparecer na ficha quando afetarem a interpretação, com os cuidados de suporte e agregação discutidos no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
-<p>Registros administrativos respondem a finalidades de serviço, gestão ou vigilância. O número registrado pode depender de acesso, cobertura do sistema, critérios de inclusão e práticas de preenchimento. Em inquéritos amostrais, estimativas populacionais dependem do desenho, dos pesos e do tratamento da não resposta. Disponibilidade de microdados não autoriza ignorar essas condições nem tratar todos os registros como observações independentes de uma amostra aleatória simples.</p>
-<p>Lima, Schramm, Coeli e Silva sistematizaram dimensões de qualidade aplicadas aos sistemas de informação em saúde brasileiros, incluindo cobertura, completitude, consistência, confiabilidade, validade e oportunidade <span class="citation" data-cites="lima2009qualidade">(<a href="../../backmatter/referencias.html#ref-lima2009qualidade" role="doc-biblioref">Lima et al., 2009</a>)</span>. A distinção entre cobertura e completitude é especialmente útil: uma base pode ter campos bem preenchidos nos registros recebidos e ainda deixar de captar parte dos eventos de interesse. Uma avaliação deve declarar qual dimensão examinou, para qual variável, território e período; a conclusão não se estende automaticamente à base inteira.</p>
-<p>Previsões e projeções exigem documentação adicional. Para uma previsão, guarde a rodada, o momento de emissão, o horizonte e o período de validade. Para uma projeção, identifique cenário, modelos, período de referência e método de regionalização. A previsão recebida antes de um evento e a série consolidada depois dele cumprem funções diferentes; projeções expressam futuros condicionais às hipóteses adotadas <span class="citation" data-cites="wmoWho2015heat ipcc2022glossario">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
-<p>Combinar fontes pode ampliar a compreensão, mas exige examinar sua dependência. Dois painéis podem distribuir a mesma base; um produto derivado e sua reanálise de origem compartilham parte da informação. Concordância entre eles não equivale a confirmação independente. Quando os valores divergem, investigue definição, cobertura, período, revisão e processamento antes de escolher uma série <span class="citation" data-cites="w3c2013prov">(<a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>.</p>
+<p>Uma estação mede o ambiente no ponto de instalação. Uma reanálise combina observações e modelos. Uma internação registrada depende tanto do adoecimento quanto da chegada da pessoa ao serviço. Ao escolher a fonte, identifique o que produz cada valor e quem pode ter ficado sem registro <span class="citation" data-cites="hersbach2020era5 lima2009qualidade">(<a href="../../backmatter/referencias.html#ref-hersbach2020era5" role="doc-biblioref"><span class="nocase">Hersbach et al.</span>, 2020</a>; <a href="../../backmatter/referencias.html#ref-lima2009qualidade" role="doc-biblioref">Lima et al., 2009</a>)</span>.</p>
+<p>Em previsões, documente a emissão e o período de validade. Em projeções, registre o cenário. Dois painéis que reproduzem a mesma base compartilham suas limitações. Confira a origem antes de tratar sua concordância como confirmação independente <span class="citation" data-cites="wmoWho2015heat ipcc2022glossario w3c2013prov">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>; <a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>.</p>
 </section>
 <section id="selecionar-fontes-para-uma-finalidade-definida" class="level2 page-columns page-full" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="selecionar-fontes-para-uma-finalidade-definida"><span class="header-section-number">5.4</span> Qualificar e selecionar as fontes</h2>
-<p>Com os requisitos definidos e a origem dos dados identificada, é possível avaliar as fontes candidatas. Qualificar uma fonte, neste percurso, significa examinar sua adequação ao indicador e ao uso pretendido, documentando cobertura, método de produção, qualidade e limitações. Essa avaliação sustenta a escolha e fornece parte das informações que acompanharão o indicador na ficha.</p>
-<p>O <a href="#qua-criterios-fonte" class="quarto-xref">Quadro&nbsp;<span>5.2</span></a> orienta essa avaliação. Os critérios devem ser aplicados à edição e ao recorte pretendidos; reputação institucional e aparência do portal não bastam para estabelecer adequação.</p>
+<p>Use o <a href="#qua-criterios-fonte" class="quarto-xref">Quadro&nbsp;<span>5.2</span></a> para verificar se cada produto atende aos requisitos da pergunta. Compare a edição e o recorte que a equipe realmente usará.</p>
 <div id="qua-criterios-fonte" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-criterios-fonte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -877,8 +881,9 @@ Quadro&nbsp;5.2: Critérios para selecionar a fonte de cálculo
 </div>
 </figure>
 </div>
-<p>A seleção deve separar requisitos indispensáveis de vantagens desejáveis. Correspondência conceitual, cobertura suficiente para o uso e condições de acesso precisam ser atendidas. Entre as fontes elegíveis, podem-se comparar atraso, resolução, estabilidade e custo de manutenção. Uma soma de pontos não deve permitir que facilidade de acesso compense uma variável incompatível.</p>
-<p>A <a href="#fig-selecao-fontes" class="quarto-xref">Figura&nbsp;<span>5.2</span></a> apresenta essa sequência. Primeiro define-se a pergunta e verificam-se os requisitos; uma fonte incompatível exige procurar outra opção ou rever a pergunta, com justificativa. A comparação de vantagens só ocorre entre alternativas elegíveis. O retorno lateral representa revisão da escolha, e não autorização para flexibilizar critérios apenas porque o resultado de uma fonte parece conveniente.</p>
+<p>Distinga requisitos indispensáveis de características desejáveis. Correspondência conceitual, cobertura suficiente e condições de acesso são requisitos essenciais. Entre as fontes elegíveis, compare atraso, resolução, estabilidade e custo de manutenção. A facilidade de acesso não deve compensar uma incompatibilidade conceitual em um sistema de pontuação.</p>
+<p>A <a href="#fig-selecao-fontes" class="quarto-xref">Figura&nbsp;<span>5.2</span></a> sintetiza a seleção: definir a pergunta, verificar os requisitos, excluir fontes incompatíveis e comparar as alternativas elegíveis. Quando nenhuma fonte atender aos critérios, busque outra opção ou reveja a pergunta de forma justificada, sem flexibilizar requisitos apenas pela conveniência dos resultados.</p>
+<div class="figure-with-source page-columns page-full">
 <div id="fig-selecao-fontes" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" alt="Fluxo parte da pergunta e dos requisitos de uso, examina fontes candidatas e separa opções incompatíveis das elegíveis. Apenas as elegíveis passam à comparação de vantagens e à escolha documentada. A revisão da pergunta ou a busca de outra fonte retorna ao início. Três profissionais examinam documentos; pela janela aparecem uma área aberta de observação e quarteirões com prédios, casas e árvores." data-print-src="arte-cap5-02-selecao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-selecao-fontes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
@@ -889,52 +894,68 @@ Figura&nbsp;5.2: Selecionar a fonte conforme a pergunta e os requisitos de uso
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: Elaboração própria; cenas conceituais, sem dados observados. Direção editorial: autor da obra; ilustração: ferramenta integrada image_gen; composição: edição desta obra. Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas licenças. Prompts e originais preservados no repositório. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.</span></p>
+</div>
 <!--
+
 ARTE CAP5-02 — Revisão urbana v2
+
 Finalidade e descrição acessível: Fluxo parte da pergunta e dos requisitos de uso, examina fontes candidatas e separa opções incompatíveis das elegíveis. Apenas as elegíveis passam à comparação de vantagens e à escolha documentada. A revisão da pergunta ou a busca de outra fonte retorna ao início. Três profissionais examinam documentos; pela janela aparecem uma área aberta de observação e quarteirões com prédios, casas e árvores.
+
 Arte incorporada: assets/figures/arte-cap5-02-selecao.svg.
+
 Impressão: assets/figures/arte-cap5-02-selecao-print.png.
+
 Original da edição: assets/figures/arte-cap5-02-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap5-02-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap5-02-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap5_art.py 02; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Mude apenas a vista pela janela: preserve a estação em área aberta com vegetação e acrescente além dela quarteirões brasileiros com prédios residenciais de 4–8 pavimentos, casas, ruas e árvores. Edifícios perceptíveis e próximos, com afastamento suficiente da estação. Preserve exatamente os três profissionais, rostos, mãos, poses, mesa, três pastas, folha branca central, mapa abstrato sem nomes e margens brancas. Não acrescente dados, selos, marcas ou novos objetos na mesa.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1086 × 1448; resolução igual ou superior. Uma única imagem final editada.
+
 -->
-<p>Considere uma equipe que procura uma série de temperatura do ar para acompanhar condições térmicas relevantes à vigilância. Uma imagem de temperatura da superfície não substitui essa variável apenas por apresentar maior detalhe espacial. Uma grade pode ampliar a cobertura territorial, mas precisa de avaliação compatível com o uso; uma estação oferece observação local, sem representar automaticamente todo o município. A escolha exige registrar essas diferenças e justificar o método de atribuição territorial <span class="citation" data-cites="wmo2023climatological hersbach2020era5">(<a href="../../backmatter/referencias.html#ref-hersbach2020era5" role="doc-biblioref"><span class="nocase">Hersbach et al.</span>, 2020</a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
-<p>Combinações devem definir a função de cada entrada: fonte de cálculo, referência de comparação, informação auxiliar ou alternativa de contingência. Uma série consolidada pode apoiar tendências e outra, mais oportuna, acompanhar a situação recente. Elas devem permanecer identificadas. Para mudar a fonte no meio de uma série, planeje a comparação no período de sobreposição, quando disponível, e documente os efeitos sobre a comparabilidade.</p>
-<p>Registre também por que alternativas plausíveis foram descartadas. Incompatibilidade conceitual, cobertura insuficiente, atraso excessivo ou falta de documentação são razões verificáveis. Se nenhuma fonte atender aos requisitos, a ficha deve informar a limitação; preencher a lacuna com um valor sem sustentação não resolve a ausência de dados.</p>
+<p>Para um indicador de temperatura do ar, uma estação informa condições locais e uma grade pode ampliar a cobertura. Uma imagem térmica de superfície mede outra variável. Registre a fonte escolhida e o motivo pelo qual atende à finalidade. Quando combinar fontes, indique qual entra no cálculo e qual serve para comparação <span class="citation" data-cites="wmo2023climatological hersbach2020era5">(<a href="../../backmatter/referencias.html#ref-hersbach2020era5" role="doc-biblioref"><span class="nocase">Hersbach et al.</span>, 2020</a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
 </section>
 <section id="usar-indicadores-publicados-ou-calcular-uma-variante" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="usar-indicadores-publicados-ou-calcular-uma-variante"><span class="header-section-number">5.5</span> Usar indicadores publicados ou calcular uma variante</h2>
-<p>Sistemas oficiais e observatórios também fornecem indicadores prontos. Utilizá-los pode preservar comparabilidade e reduzir processamento, desde que sejam conhecidos definição, método, universo, versão e limitações. Recalcular não é necessariamente melhor: a equipe local pode não ter acesso aos ajustes, pesos ou registros considerados na publicação <span class="citation" data-cites="ripsa2026 un2014statistics">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>)</span>.</p>
+<p>Sistemas oficiais e observatórios também disponibilizam indicadores calculados. Seu uso pode preservar a comparabilidade e reduzir o processamento, desde que definição, método, universo, versão e limitações sejam conhecidos. Recalcular não é necessariamente melhor, pois a equipe local pode não dispor dos ajustes, pesos ou registros utilizados na publicação <span class="citation" data-cites="ripsa2026 un2014statistics">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>)</span>.</p>
 <p>Há três situações que precisam ser identificadas na ficha:</p>
 <ol type="1">
-<li>Uso do valor publicado: selecionam-se indicador, edição, território e período, preservando sua definição e atribuindo o resultado ao produtor.</li>
-<li>Reprodução do método: executam-se as regras publicadas para conferir ou obter o resultado; a equipe documenta entradas, diferenças e verificações.</li>
-<li>Adaptação: alteram-se componentes, população, período de referência ou outra regra substantiva; a variante recebe identificação e justificativa próprias.</li>
+<li>Uso do valor publicado: selecionar indicador, edição, território e período, preservando a definição e atribuindo o resultado ao produtor.</li>
+<li>Reprodução do método: aplicar as regras publicadas para obter ou conferir o resultado, documentando entradas, diferenças e verificações.</li>
+<li>Adaptação: alterar componentes, população, período de referência ou outra regra substantiva, atribuindo à variante identificação e justificativa próprias.</li>
 </ol>
-<p>No caso da concentração média anual de material particulado com diâmetro aerodinâmico igual ou inferior a 2,5 µm (PM2,5), a ficha AMB-AR-01 trata do indicador 11.6.2 dos Objetivos de Desenvolvimento Sustentável (ODS). Uma média de monitor local e uma média populacional obtida por modelo não são valores intercambiáveis. Uma estimativa própria não deve ser atribuída à Organização Mundial da Saúde (OMS), agência custodiante do indicador, apenas porque usa uma fórmula semelhante <span class="citation" data-cites="who2026pm25">(<a href="../../backmatter/referencias.html#ref-who2026pm25" role="doc-biblioref">World Health Organization, 2026</a>)</span>.</p>
-<p>Antes de adotar ou reproduzir um resultado, compare conceito, unidade, população, suporte espacial, período e edição. Em caso de divergência, investigue também arredondamento, critérios de inclusão, atualizações e revisões. A identificação de cálculo próprio deve acompanhar o valor, a ficha e a visualização em que ele aparece.</p>
-<p>Essas distinções precisam integrar a documentação do indicador. A ficha de qualificação reúne a definição adotada, as fontes selecionadas e as condições em que o resultado pode ser interpretado.</p>
+<p>A ficha AMB-AR-01 apresenta uma adaptação municipal do indicador 11.6.2 dos Objetivos de Desenvolvimento Sustentável (ODS), considerando a concentração média anual de material particulado fino (PM2,5, com diâmetro aerodinâmico de corte nominal de 2,5 µm). A média de uma estação e a média ponderada pela população obtida por modelagem não são intercambiáveis. Uma estimativa própria não deve ser atribuída à Organização Mundial da Saúde (OMS), agência custodiante do indicador, apenas por utilizar fórmula semelhante <span class="citation" data-cites="who2026pm25">(<a href="../../backmatter/referencias.html#ref-who2026pm25" role="doc-biblioref">World Health Organization, 2026</a>)</span>.</p>
+<p>Se alterar o método, dê nome à variante e indique quais resultados continuam comparáveis ao indicador publicado.</p>
 </section>
 <section id="sec-ficha-ripsa" class="level2 page-columns page-full" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="sec-ficha-ripsa"><span class="header-section-number">5.6</span> A ficha de qualificação da RIPSA e sua contribuição para este livro</h2>
-<p>A Rede Interagencial de Informações para a Saúde (RIPSA) articula instituições produtoras e usuárias de informações para a saúde no Brasil. Sua Ficha de Qualificação do Indicador (FQI) organiza a documentação que acompanha cada medida: ajuda o leitor a reconhecer o que está sendo representado e a equipe a reproduzir o cálculo e avaliar os usos possíveis. A terceira edição de <em>Indicadores Básicos para a Saúde no Brasil</em>, conhecida como <em>Livro Verde</em>, apresenta a versão com 16 campos <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026, p. 27–28</a>)</span>.</p>
-<p>A FQI da RIPSA serviu de inspiração e referência estrutural para as fichas deste livro. Sua contribuição central é reunir o número e as condições de sua interpretação em uma mesma documentação. Uma fórmula isolada não informa, por exemplo, quais registros podem entrar no cálculo, quando uma comparação deixa de ser válida ou quem deve acompanhar a atualização.</p>
-<p>O guia de saúde ambiental de 2011 já utilizava a ficha da RIPSA para exemplificar indicadores do modelo Força Motriz–Pressão–Situação–Exposição–Efeito–Ação, articulando conceito, interpretação, usos, limitações, fontes e cálculo <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 95</a>)</span>.</p>
-<p>O <a href="#qua-campos-fqi-ripsa" class="quarto-xref">Quadro&nbsp;<span>5.3</span></a> apresenta os campos e sua função. Trata-se de uma síntese explicativa da estrutura de 2026, não de uma ficha oficial preenchida nem de um novo indicador da Rede.</p>
+<p>A Rede Interagencial de Informações para a Saúde (RIPSA) articula instituições produtoras e usuárias de informações em saúde no Brasil. Sua Ficha de Qualificação do Indicador (FQI) documenta cada medida, facilitando a identificação, a reprodução do cálculo e a avaliação dos usos. A terceira edição de <em>Indicadores Básicos para a Saúde no Brasil</em>, conhecida como <em>Livro Verde</em>, apresenta uma ficha com 16 campos <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026, p. 27–28</a>)</span>.</p>
+<p>A FQI da RIPSA é a referência estrutural das fichas deste livro. Sua principal contribuição é reunir a medida e as condições de interpretação. A fórmula documenta a operação; os demais campos esclarecem quais registros incluir, quais comparações realizar e quem responde pela atualização.</p>
+<p>O guia de saúde ambiental de 2011 já utilizava a ficha da RIPSA para exemplificar indicadores do modelo Força Motriz–Pressão–Situação–Exposição–Efeito–Ação, integrando conceito, interpretação, usos, limitações, fontes e cálculo <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 95</a>)</span>.</p>
+<p>O <a href="#qua-campos-fqi-ripsa" class="quarto-xref">Quadro&nbsp;<span>5.3</span></a> sintetiza os campos da FQI de 2026 e suas funções. Não se trata de uma ficha oficial preenchida nem de um novo indicador da Rede.</p>
 <div id="qua-campos-fqi-ripsa" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-campos-fqi-ripsa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1022,8 +1043,9 @@ Quadro&nbsp;5.3: Campos da Ficha de Qualificação do Indicador da RIPSA: sínte
 </div>
 </figure>
 </div>
-<p>Para ler uma ficha, convém confrontar campos que parecem próximos. Retomando o exemplo didático do <a href="03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a> — número anual de dias com temperatura máxima do ar acima de um limiar <span class="math inline">\(L\)</span> justificado para a aplicação —, o conceito é a frequência de dias que atendem ao critério; a interpretação explica o que significa uma contagem maior. O uso pode ser acompanhar a frequência ao longo do tempo; a limitação lembra que essa contagem não demonstra adoecimento. A fórmula expressa a soma dos dias elegíveis que ultrapassam <span class="math inline">\(L\)</span>, enquanto o método deve especificar seleção da série, cobertura mínima, controle de qualidade e tratamento de ausências. São perguntas complementares, não campos intercambiáveis.</p>
-<p>A <a href="#fig-ficha-ripsa-livro" class="quarto-xref">Figura&nbsp;<span>5.3</span></a> agrupa a documentação em cinco blocos para facilitar sua leitura. Os blocos são uma organização didática deste livro, não uma classificação oficial adicional da RIPSA. A seta de inspiração indica a origem metodológica; a faixa inferior mostra as informações acrescentadas para representar clima, ambiente e suas relações com a saúde.</p>
+<p>O exemplo do <a href="03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a> — número anual de dias com temperatura máxima do ar acima de um limiar <span class="math inline">\(L\)</span> justificado para a aplicação — ajuda a distinguir os campos da ficha. O conceito define a frequência de dias que atendem ao critério; a interpretação explica o significado de uma contagem maior; e o uso pode ser acompanhar sua evolução temporal. Uma limitação é que a contagem não demonstra adoecimento. A fórmula soma os dias elegíveis acima de <span class="math inline">\(L\)</span>; o método especifica seleção da série, cobertura mínima, controle de qualidade e tratamento de ausências.</p>
+<p>A <a href="#fig-ficha-ripsa-livro" class="quarto-xref">Figura&nbsp;<span>5.3</span></a> reúne a documentação em cinco blocos didáticos, que não constituem uma classificação oficial da RIPSA. A figura identifica a origem metodológica e as informações acrescentadas para representar clima, ambiente e suas relações com a saúde.</p>
+<div class="figure-with-source page-columns page-full">
 <div id="fig-ficha-ripsa-livro" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" alt="Organograma editorial: a ficha da RIPSA inspira a ficha do livro. Cinco blocos organizam identificação, significado, cálculo, recortes e gestão e comunicação. Uma faixa apresenta as extensões de clima, ambiente e saúde. Os códigos e as adaptações são próprios do livro. Duas profissionais examinam uma ficha diante de uma janela voltada para prédios, casas e árvores." data-print-src="arte-cap3-05-ficha-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ficha-ripsa-livro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
@@ -1034,35 +1056,53 @@ Figura&nbsp;5.3: Da ficha de qualificação da RIPSA às fichas deste livro
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: Organização didática própria inspirada na FQI da RIPSA (Organização Pan-Americana da Saúde, 2026, p.&nbsp;27–28). Direção editorial: autor da obra; ilustração: ferramenta integrada image_gen; composição e revisão: edição desta obra. Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas licenças. Prompts e originais preservados no repositório. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.</span></p>
+<p><span class="figure-source">Fonte: Organização didática própria inspirada na FQI da RIPSA (Organização Pan-Americana da Saúde, 2026, p.&nbsp;27–28).</span></p>
+</div>
 <!--
+
 ARTE CAP3-05 — Revisão urbana v2
+
 Finalidade e descrição acessível: Organograma editorial: a ficha da RIPSA inspira a ficha do livro. Cinco blocos organizam identificação, significado, cálculo, recortes e gestão e comunicação. Uma faixa apresenta as extensões de clima, ambiente e saúde. Os códigos e as adaptações são próprios do livro. Duas profissionais examinam uma ficha diante de uma janela voltada para prédios, casas e árvores.
+
 Arte incorporada: assets/figures/arte-cap3-05-ficha.svg.
+
 Impressão: assets/figures/arte-cap3-05-ficha-print.png.
+
 Original da edição: assets/figures/arte-cap3-05-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap3-05-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap3-05-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap3_art.py 05; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Mude somente a paisagem pela janela atrás das duas profissionais: bairro brasileiro misto com prédios residenciais próximos de 5–10 pavimentos, pequenas casas, uma rua e árvores, perceptíveis sem competir com as pessoas. Preserve exatamente as duas mulheres, rostos, poses, mãos, lupa, folha de qualificação em branco, papéis, livros, mesa, plantas internas, moldura da janela e margens brancas. Não desenhe texto nem símbolos de aprovação.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1086 × 1448; resolução igual ou superior. Uma única imagem final editada.
+
 -->
-<p>Nas fichas deste livro, o código é um identificador editorial próprio: não corresponde a um código oficial da RIPSA e não implica inclusão no catálogo da Rede. O núcleo é adaptado e ampliado com resolução espacial e temporal, período e limiar de referência, acesso e processamento, qualidade e incerteza, comparabilidade, defasagens e aplicação na gestão. Granularidade descreve a desagregação recomendada do resultado; resolução espacial original descreve o suporte do dado de entrada. A disponibilidade de uma malha fina não garante que o indicador seja válido em qualquer recorte pequeno.</p>
-<p>Também é necessário distinguir documentar uma análise de apresentar resultados. A FQI oficial prevê uma análise descritiva contextualizada. As fichas deste livro orientam quais distribuições, recortes e verificações devem acompanhar o indicador; resultados dependentes de território e período só podem ser apresentados quando houver dados identificados e análise realizada. Preencher a ficha não certifica a qualidade da base nem transforma o indicador em protocolo operacional.</p>
+<p>Os códigos das fichas pertencem a este livro. Cada ficha identifica a referência metodológica e indica quais distribuições examinar quando houver resultados para o território.</p>
 <section id="organizar-os-campos-sem-repetir-informações" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="organizar-os-campos-sem-repetir-informações"><span class="header-section-number">5.6.1</span> Organizar os campos sem repetir informações</h3>
-<p>A ficha deve permitir três verificações: identidade, reprodução e interpretação. Na primeira, duas equipes reconhecem se estão tratando da mesma medida. Na segunda, conseguem reconstruir o cálculo com as entradas e regras documentadas. Na terceira, identificam as conclusões sustentadas e as que ultrapassariam o indicador. A presença dos campos, por si só, não garante esses resultados.</p>
-<p>O <a href="#qua-blocos-ficha" class="quarto-xref">Quadro&nbsp;<span>5.4</span></a> detalha a organização funcional das fichas da obra. Esses blocos ampliam a apresentação didática da <a href="#fig-ficha-ripsa-livro" class="quarto-xref">Figura&nbsp;<span>5.3</span></a> e ajudam a localizar informações; não substituem os campos da FQI nem criam uma classificação oficial da RIPSA.</p>
+<p>O <a href="#qua-blocos-ficha" class="quarto-xref">Quadro&nbsp;<span>5.4</span></a> ajuda a localizar, em cada ficha, a informação necessária para identificar a medida, repetir o cálculo e interpretar o resultado (<a href="#fig-ficha-ripsa-livro" class="quarto-xref">Figura&nbsp;<span>5.3</span></a>).</p>
 <div id="qua-blocos-ficha" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-blocos-ficha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1138,14 +1178,13 @@ Quadro&nbsp;5.4: Blocos das fichas de indicadores
 </div>
 </figure>
 </div>
-<p>Campos não aplicáveis precisam ser distinguidos de informação desconhecida. Uma contagem pode não ter denominador; isso deve ser indicado, sem criar um denominador artificial. Uma fonte cuja incerteza não foi quantificada tem uma limitação a registrar, não uma incerteza nula. Expressões como “não informado pelo produtor” e “não aplicável a esta medida” descrevem situações diferentes.</p>
-<p>Para clima e ambiente, a ficha precisa explicitar ainda o suporte da entrada, o método de agregação, o período de referência e as regras de limiar ou sequência quando existirem. Fuso, calendário, ausências e defasagens podem alterar o cálculo e o uso. Remeter ao manual é útil, mas as escolhas adotadas na aplicação devem estar identificadas na própria ficha ou em documentação vinculada.</p>
+<p>Quando um campo não se aplica, indique o motivo. Quando a informação falta, registre a lacuna. Por exemplo, uma contagem dispensa denominador, mas a ausência da unidade de temperatura impede interpretar o valor.</p>
 </section>
 <section id="ler-uma-ficha-junto-das-fontes" class="level3" data-number="5.6.2">
 <h3 data-number="5.6.2" class="anchored" data-anchor-id="ler-uma-ficha-junto-das-fontes"><span class="header-section-number">5.6.2</span> Ler uma ficha junto das fontes</h3>
-<p>A leitura pode começar por quatro perguntas: o conceito corresponde ao problema; os usos incluem a finalidade pretendida; as limitações permitem aquela comparação; e as fontes atendem ao recorte necessário? Só então convém examinar a fórmula e o processamento. Essa ordem evita que a possibilidade de executar uma operação seja confundida com sua adequação.</p>
-<p>Considere novamente a ficha AMB-AR-01. Sua resolução temporal anual orienta análises de exposição de longo prazo; não informa, sozinha, a intensidade de um episódio diário de fumaça. A ponderação populacional exige identificar também a população de referência. Mudar essa entrada pode alterar a síntese mesmo sem mudança na superfície de concentração. Esse exercício de leitura relaciona conceito, método, tempo e limitações sem atribuir resultados a um território inexistente <span class="citation" data-cites="who2026pm25">(<a href="../../backmatter/referencias.html#ref-who2026pm25" role="doc-biblioref">World Health Organization, 2026</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Nota técnica: o que cada referência sustenta">
+<p>A leitura da ficha deve começar pelo conceito, pelos usos previstos, pelas limitações e pela adequação das fontes ao recorte pretendido. Em seguida, examine a fórmula e o processamento para verificar tanto a viabilidade quanto a pertinência do cálculo.</p>
+<p>A resolução temporal anual da ficha AMB-AR-01 favorece análises de exposição de longo prazo, mas não caracteriza a intensidade de episódios diários de fumaça. A ponderação populacional exige identificar a população de referência, cuja alteração pode modificar o resultado mesmo sem mudanças na superfície de concentração. O exemplo relaciona conceito, método, tempo e limitações, sem apresentar resultados territoriais <span class="citation" data-cites="who2026pm25">(<a href="../../backmatter/referencias.html#ref-who2026pm25" role="doc-biblioref">World Health Organization, 2026</a>)</span>.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1155,32 +1194,21 @@ Quadro&nbsp;5.4: Blocos das fichas de indicadores
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A referência metodológica define a medida e seu cálculo; a documentação da fonte descreve os dados de entrada; estudos de validação examinam desempenho; a literatura epidemiológica sustenta interpretações sobre saúde; documentos operacionais registram usos em vigilância ou gestão. Um estudo de associação não estabelece sozinho um protocolo, e a documentação de uma fórmula não demonstra seus efeitos sanitários.</p>
+<p>A referência metodológica define a medida e o cálculo; a documentação da fonte descreve as entradas; os estudos de validação avaliam o desempenho; a literatura epidemiológica fundamenta as interpretações sanitárias; e os documentos operacionais descrevem aplicações em vigilância e gestão. A construção de um protocolo deve integrar evidências sobre saúde, critérios de cálculo e condições operacionais.</p>
 </div>
 </div>
-<p>As fontes devem ser consultadas em conjunto com as referências metodológicas. Registre autoria, título, edição e ano de cada documento; acrescente identificador de objeto digital (DOI), endereço e data de acesso quando cabíveis. A ficha deve permitir localizar a referência que sustenta cada definição, procedimento e interpretação.</p>
 </section>
 </section>
 <section id="sec-proveniencia-fichas" class="level2 page-columns page-full" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="sec-proveniencia-fichas"><span class="header-section-number">5.7</span> Acesso, preservação e proveniência</h2>
-<p>A ficha especifica as fontes e os procedimentos necessários para produzir o indicador. Ao obter os dados, a equipe precisa registrar como essa especificação foi executada: quais arquivos recebeu, quais filtros aplicou e quais decisões tomou durante o tratamento. A preservação dessas evidências permite conferir o resultado e repetir o trabalho em uma atualização.</p>
+<p>A ficha especifica fontes e procedimentos de cálculo. Durante a obtenção dos dados, registre os arquivos recebidos, os filtros aplicados e as decisões de tratamento. A preservação dessas informações permite conferir o resultado e reproduzir o trabalho em atualizações.</p>
 <section id="painéis-serviços-e-arquivos" class="level3" data-number="5.7.1">
 <h3 data-number="5.7.1" class="anchored" data-anchor-id="painéis-serviços-e-arquivos"><span class="header-section-number">5.7.1</span> Painéis, serviços e arquivos</h3>
-<p>O painel é uma interface de consulta; pode arredondar valores, aplicar filtros e ocultar etapas do cálculo. Uma interface de programação de aplicações (API) permite automatizar consultas, mas sua resposta depende de parâmetros, paginação, versão e momento do acesso. Um repositório reúne depósitos cuja autoria e documentação precisam ser examinadas individualmente. Um arquivo datado pode ser mais fácil de preservar, mas continua a exigir dicionário e identificação de origem <span class="citation" data-cites="w3c2017dwbp">(<a href="../../backmatter/referencias.html#ref-w3c2017dwbp" role="doc-biblioref">World Wide Web Consortium, 2017</a>)</span>.</p>
-<p>A transparência envolve tanto os dados quanto as condições de acesso. Os princípios FAIR, do inglês <em>Findable, Accessible, Interoperable and Reusable</em>, orientam encontrabilidade, acessibilidade, interoperabilidade e reutilização. Acessibilidade pode incluir procedimentos de autenticação e autorização; não significa que todo dado deva ser aberto. Esses princípios favorecem a reutilização, mas não certificam a validade de uma medida para qualquer finalidade <span class="citation" data-cites="wilkinson2016fair">(<a href="../../backmatter/referencias.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span>, 2016</a>)</span>.</p>
-<p>Para documentar uma extração, registre:</p>
-<ul>
-<li>Produto, edição ou versão e endereço de acesso, também chamado URL (<em>Uniform Resource Locator</em>);</li>
-<li>Arquivos ou consultas, variáveis, filtros, parâmetros e ordenação quando relevante;</li>
-<li>Data e hora da extração, com fuso, e período a que os dados se referem;</li>
-<li>Formato, codificação de caracteres, unidades, calendário e dicionário de campos;</li>
-<li>Paginação, limites do serviço, falhas e verificações de que a extração foi concluída;</li>
-<li>Condições de uso e local de preservação da cópia, quando permitido;</li>
-<li>Versão do código e das ferramentas usadas para obter e preparar os dados.</li>
-</ul>
-<p>O formato também requer cuidado. Um arquivo de valores separados por vírgulas (CSV) normalmente não descreve, por si só, tipos e unidades. Códigos territoriais podem perder zeros à esquerda ao serem lidos como números. Datas ambíguas podem ser interpretadas em ordem incorreta, e códigos de ausência podem ser confundidos com observações. Preserve o original e faça conversões em uma cópia de trabalho, com regras explícitas.</p>
-<p>Uma contribuição brasileira para essa etapa é o pacote <code>microdatasus</code>, apresentado por Saldanha, Bastos e Barcellos para download e pré-processamento de microdados distribuídos pelo DATASUS <span class="citation" data-cites="saldanha2019microdatasus">(<a href="../../backmatter/referencias.html#ref-saldanha2019microdatasus" role="doc-biblioref">Saldanha; Bastos; Barcellos, 2019</a>)</span>. Ao usar uma ferramenta desse tipo, cite tanto a base quanto o software. Registre a versão empregada e as transformações realizadas: automatizar acesso e recodificação não decide qual população, desfecho ou recorte é adequado à pergunta.</p>
-<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Boa prática: preservar a extração verificável">
+<p>Painéis são interfaces de consulta que podem arredondar valores, aplicar filtros e ocultar etapas do cálculo. Interfaces de programação de aplicações (APIs) permitem automatizar consultas, mas suas respostas dependem dos parâmetros, da paginação, da versão e do momento de acesso. Em repositórios, examine a autoria e a documentação de cada depósito. Arquivos datados podem facilitar a preservação, mas exigem dicionário e identificação da origem <span class="citation" data-cites="w3c2017dwbp">(<a href="../../backmatter/referencias.html#ref-w3c2017dwbp" role="doc-biblioref">World Wide Web Consortium, 2017</a>)</span>.</p>
+<p>A transparência abrange os dados e as condições de acesso. Os princípios FAIR, do inglês <em>Findable, Accessible, Interoperable and Reusable</em>, orientam a encontrabilidade, a acessibilidade, a interoperabilidade e a reutilização. Acessibilidade admite autenticação e autorização, não implicando abertura irrestrita. Esses princípios favorecem a reutilização, mas não certificam a validade de uma medida para qualquer finalidade <span class="citation" data-cites="wilkinson2016fair">(<a href="../../backmatter/referencias.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span>, 2016</a>)</span>.</p>
+<p>Para repetir a extração, outra equipe precisa do produto e da versão, da data da consulta, dos filtros, das variáveis e do código utilizado. Guarde o dicionário junto dos arquivos. Ao importar um CSV, por exemplo, leia códigos territoriais como texto para conservar os zeros à esquerda.</p>
+<p>O pacote <code>microdatasus</code>, apresentado por Saldanha, Bastos e Barcellos, facilita o download e o pré-processamento de microdados distribuídos pelo DATASUS <span class="citation" data-cites="saldanha2019microdatasus">(<a href="../../backmatter/referencias.html#ref-saldanha2019microdatasus" role="doc-biblioref">Saldanha; Bastos; Barcellos, 2019</a>)</span>. Ao utilizá-lo, cite a base e o software, registre a versão e documente as transformações. Defina previamente a população, o desfecho e o recorte, para orientar as operações automatizadas.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1190,14 +1218,15 @@ Quadro&nbsp;5.4: Blocos das fichas de indicadores
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Guarde, quando permitido, os arquivos originais, o dicionário e um manifesto que relacione nomes, origem, data de obtenção e identificadores. Uma soma de verificação (<em>hash</em>) ajuda a detectar se o conteúdo de um arquivo mudou; não demonstra a qualidade dos dados nem substitui a identificação da fonte. Credenciais e dados protegidos devem permanecer fora da documentação pública.</p>
+<p>Quando permitido, preserve os arquivos originais, o dicionário e um manifesto com nomes, origem, datas de obtenção e identificadores. Uma soma de verificação (<em>hash</em>) permite verificar alterações no conteúdo de um arquivo, mas não atesta a qualidade dos dados nem substitui a identificação da fonte. Exclua credenciais e dados protegidos da documentação pública.</p>
 </div>
 </div>
 </section>
 <section id="reconstruir-o-caminho-até-o-resultado" class="level3 page-columns page-full" data-number="5.7.2">
 <h3 data-number="5.7.2" class="anchored" data-anchor-id="reconstruir-o-caminho-até-o-resultado"><span class="header-section-number">5.7.2</span> Reconstruir o caminho até o resultado</h3>
-<p>Proveniência é o registro de como um resultado foi produzido: quais entradas foram usadas, quais operações ocorreram e quem assumiu cada responsabilidade. O modelo PROV do Consórcio World Wide Web organiza essa descrição em entidades, atividades e agentes <span class="citation" data-cites="w3c2013prov">(<a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>. Na prática, é preciso conectar arquivo de origem, extração, tratamento, cálculo, verificações e publicação.</p>
-<p>A <a href="#fig-proveniencia" class="quarto-xref">Figura&nbsp;<span>5.4</span></a> representa esse percurso. A coluna de etapas permite acompanhar o resultado desde a versão da fonte até a revisão; a documentação registra o que foi utilizado e decidido em cada passagem. O retorno ao início indica que atualizações podem exigir nova extração e recálculo. A sequência não transforma uma verificação de software em validação científica: a adequação do conceito e da interpretação precisa ser examinada durante todo o trabalho.</p>
+<p>Proveniência descreve como um resultado foi produzido, identificando entradas, operações e responsáveis. O modelo PROV do Consórcio World Wide Web organiza essa descrição em entidades, atividades e agentes <span class="citation" data-cites="w3c2013prov">(<a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>. Sua aplicação relaciona origem, extração, tratamento, cálculo, verificações e publicação.</p>
+<p>A <a href="#fig-proveniencia" class="quarto-xref">Figura&nbsp;<span>5.4</span></a> representa as etapas entre a identificação da fonte e a revisão do resultado. A documentação registra entradas e decisões em cada etapa; atualizações podem exigir nova extração e recálculo. Verificações de software não substituem a avaliação científica do conceito e da interpretação, necessária durante todo o processo.</p>
+<div class="figure-with-source page-columns page-full">
 <div id="fig-proveniencia" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" alt="Oito etapas ligam fonte e versão, extração datada, originais preservados, tratamento e qualidade, cálculo, validação, publicação e uso, e revisão. Uma faixa indica a documentação de todas as etapas e uma seta retorna da revisão à fonte. Uma profissional compara duas folhas diante de um computador; a janela mostra uma estação em terreno aberto e prédios residenciais ao fundo." data-print-src="arte-cap5-03-proveniencia-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-proveniencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
@@ -1208,52 +1237,58 @@ Figura&nbsp;5.4: Cadeia mínima de proveniência de um indicador
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: Elaboração própria; cenas conceituais, sem dados observados. Direção editorial: autor da obra; ilustração: ferramenta integrada image_gen; composição: edição desta obra. Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas licenças. Prompts e originais preservados no repositório. Revisão urbana da aquarela: image_gen, com o original e a referência visual da série.</span></p>
+</div>
 <!--
+
 ARTE CAP5-03 — Revisão urbana v2
+
 Finalidade e descrição acessível: Oito etapas ligam fonte e versão, extração datada, originais preservados, tratamento e qualidade, cálculo, validação, publicação e uso, e revisão. Uma faixa indica a documentação de todas as etapas e uma seta retorna da revisão à fonte. Uma profissional compara duas folhas diante de um computador; a janela mostra uma estação em terreno aberto e prédios residenciais ao fundo.
+
 Arte incorporada: assets/figures/arte-cap5-03-proveniencia.svg.
+
 Impressão: assets/figures/arte-cap5-03-proveniencia-print.png.
+
 Original da edição: assets/figures/arte-cap5-03-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap5-03-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap5-03-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap5_art.py 03; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Mude somente a paisagem pela janela: preserve a estação meteorológica e seu recinto aberto, acrescente além dela prédios de apartamentos próximos de 4–8 pavimentos, casas e arborização de um bairro urbano brasileiro. Preserve a profissional, duas folhas totalmente brancas nas mãos, laptop com tela branca, arquivo de pastas sem rótulos, caixas, livros, plantas e moldura da janela. Não acrescente texto, gráficos, logotipos ou sinais de aprovação.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1086 × 1448; resolução igual ou superior. Uma única imagem final editada.
+
 -->
-<p>Além de guardar o código, documente as decisões que ele executa. Seleção de estações, retirada de registros, tratamento de ausências, definição de limiar, uso de pesos e agregação territorial modificam o resultado. Uma justificativa deve permitir entender a escolha, enquanto o código permite reproduzir a operação. A equipe deve conseguir identificar os dados descartados ou transformados e a razão de cada tratamento.</p>
-<p>O conjunto preservado deve reunir entradas permitidas, manifesto, dicionários, parâmetros, código, versões das dependências, registros das verificações e saída publicada. Quando não for possível redistribuir a entrada, documente o procedimento legítimo de acesso e as restrições à reprodução. Separar arquivo original, base preparada e resultado evita que uma correção elimine a evidência do estado anterior.</p>
+<p>Guarde também as decisões que mudam o resultado, como a exclusão de estações ou o tratamento de dias ausentes. Se a licença restringir a redistribuição, documente como uma equipe autorizada pode obter as entradas.</p>
 </section>
 </section>
 <section id="validar-atualizar-e-manter-a-interpretação" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="validar-atualizar-e-manter-a-interpretação"><span class="header-section-number">5.8</span> Validar, atualizar e manter a interpretação</h2>
-<p>A qualificação prossegue quando os dados são obtidos e o indicador é calculado. Antes de publicar a ficha e os resultados ou incorporá-los a uma rotina, recomenda-se revisão de quatro aspectos: correspondência entre conceito e fenômeno; coerência do cálculo; sustentação das interpretações sanitárias; e viabilidade de acesso, atualização e resposta. Esses aspectos se relacionam: uma fórmula correta pode usar uma variável inadequada, e uma estimativa válida pode chegar tarde para a decisão.</p>
-<p>A revisão é favorecida por colaboração entre áreas. Especialistas ambientais examinam a medida do fenômeno; epidemiologia verifica desfechos, populações e inferências; geografia revisa suporte e agregação; a equipe de dados examina acesso, processamento e rastreabilidade; a gestão define responsabilidades e condições de uso. A divisão deve ser ajustada à equipe disponível, com responsabilidades explícitas.</p>
-<p>Verificações automáticas ajudam a detectar campos ausentes, identificadores duplicados, referências inexistentes, unidades incompatíveis e falhas de processamento. Elas precisam ser acompanhadas de análise dos dados: cobertura, completitude, consistência, duplicidade e oportunidade, conforme o sistema e a finalidade <span class="citation" data-cites="lima2009qualidade who2023dqa">(<a href="../../backmatter/referencias.html#ref-lima2009qualidade" role="doc-biblioref">Lima et al., 2009</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023</a>)</span>. Para índices compostos, também se avalia a sensibilidade a normalização, pesos e agregação <span class="citation" data-cites="oecd2008composite">(<a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>)</span>.</p>
+<p>Antes de divulgar um valor, refaça o cálculo para um caso conhecido. Confira as unidades, a população, os períodos ausentes e a interpretação com a equipe que usará o indicador. Registre os testes e os limites encontrados conforme o <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
 <section id="distinguir-atualização-de-dados-e-revisão-de-método" class="level3" data-number="5.8.1">
 <h3 data-number="5.8.1" class="anchored" data-anchor-id="distinguir-atualização-de-dados-e-revisão-de-método"><span class="header-section-number">5.8.1</span> Distinguir atualização de dados e revisão de método</h3>
-<p>Uma nova observação pode ampliar a série sem alterar a definição. A chegada de registros atrasados pode corrigir períodos anteriores. Já mudanças de algoritmo, população de referência, malha territorial ou critério de inclusão podem exigir recálculo e comprometer comparações entre versões. O histórico deve permitir distinguir essas situações.</p>
-<p>Cada revisão deve registrar:</p>
-<ul>
-<li>Data, responsável e versão da ficha ou do produto;</li>
-<li>Campos, fontes ou procedimentos alterados;</li>
-<li>Motivo e documentação que sustentam a mudança;</li>
-<li>Períodos, territórios e resultados afetados;</li>
-<li>Necessidade de recálculo e compatibilidade com a versão anterior;</li>
-<li>Forma de comunicar a alteração aos usuários.</li>
-</ul>
-<p>A substituição silenciosa de valores impede avaliar se a mudança decorre do fenômeno, de registros adicionais ou da mensuração. Preserve versões anteriores quando permitido e mantenha uma nota de revisão ligada ao resultado atualizado <span class="citation" data-cites="w3c2017dwbp">(<a href="../../backmatter/referencias.html#ref-w3c2017dwbp" role="doc-biblioref">World Wide Web Consortium, 2017</a>)</span>. A rotina também deve prever quem acompanha a disponibilidade da fonte, como identifica atrasos e como sinaliza uma interrupção.</p>
-<div class="callout callout-style-default callout-warning no-icon callout-titled" title="Atenção: ausência de atualização não é estabilidade">
+<p>A entrada de um novo mês amplia a série. Uma correção de registros pode alterar meses anteriores. Já a troca de algoritmo, população ou malha pode exigir o recálculo de todo o período. Em cada revisão, registre a mudança, o responsável, a data, os resultados afetados e sua comparabilidade com a versão anterior. Vincule a nota ao resultado publicado <span class="citation" data-cites="w3c2017dwbp">(<a href="../../backmatter/referencias.html#ref-w3c2017dwbp" role="doc-biblioref">World Wide Web Consortium, 2017</a>)</span>.</p>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1263,16 +1298,16 @@ Formato: mesma proporção do original 1086 × 1448; resolução igual ou superi
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Um painel que mantém o último valor não demonstra que a situação permaneceu igual. Exiba o período de referência e a data da última atualização bem-sucedida. Se a fonte atrasar ou falhar, comunique a condição; não substitua o dado ausente por zero nem apresente um valor antigo como atual.</p>
+<p>A manutenção do último valor em um painel não demonstra estabilidade. Exiba o período de referência e a data da última atualização bem-sucedida. Em caso de atraso ou falha, informe a situação, sem substituir ausências por zero nem apresentar valores antigos como atuais.</p>
 </div>
 </div>
 </section>
 </section>
 <section id="do-repertório-temático-às-fichas-do-catálogo" class="level2" data-number="5.9">
 <h2 data-number="5.9" class="anchored" data-anchor-id="do-repertório-temático-às-fichas-do-catálogo"><span class="header-section-number">5.9</span> Do repertório temático às fichas do catálogo</h2>
-<p>Os capítulos temáticos apresentam mecanismos, relações com a saúde e um repertório de indicadores com remissões às fichas da Parte IV. Esse repertório permite distinguir medidas de ocorrência, frequência, duração, intensidade, exposição, efeitos e resposta. A seleção não procura um indicador capaz de resumir todas essas dimensões: busca medidas cujo significado corresponda à pergunta <span class="citation" data-cites="jannuzzi2005indicadores">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
-<p>Para ondas de calor, por exemplo, contar episódios, somar dias participantes e identificar a duração máxima responde a perguntas diferentes. Uma medida de estresse térmico ou de população exposta acrescenta outras informações. As definições de cada família são discutidas no <a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>, e suas especificações estão nas fichas da Parte IV; aqui, interessa reconhecer que proximidade temática não implica equivalência metodológica.</p>
-<p>O <a href="#qua-criterios-indicador" class="quarto-xref">Quadro&nbsp;<span>5.5</span></a> explicita os requisitos de inclusão no catálogo. Eles orientam a seleção editorial; não constituem uma certificação emitida pelas instituições citadas.</p>
+<p>Os capítulos temáticos apresentam mecanismos, relações com a saúde e indicadores vinculados às fichas da Parte IV. As medidas distinguem ocorrência, frequência, duração, intensidade, exposição, efeitos e resposta. A seleção deve buscar indicadores adequados à pergunta, e não uma medida única para todas essas dimensões <span class="citation" data-cites="jannuzzi2005indicadores">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
+<p>Para ondas de calor, contar episódios, somar dias em ondas e identificar a duração máxima são operações distintas. Medidas de estresse térmico e de população exposta acrescentam outras dimensões. As definições são discutidas no <a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a> e especificadas nas fichas da Parte IV. A proximidade temática não implica equivalência metodológica.</p>
+<p>O <a href="#qua-criterios-indicador" class="quarto-xref">Quadro&nbsp;<span>5.5</span></a> apresenta os requisitos editoriais de inclusão no catálogo, que não constituem certificação pelas instituições citadas.</p>
 <div id="qua-criterios-indicador" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-criterios-indicador-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1328,19 +1363,16 @@ Quadro&nbsp;5.5: Requisitos de inclusão de um indicador no catálogo
 </div>
 </figure>
 </div>
-<p>Quando não se encontra definição suficiente, quando o mesmo nome reúne métodos incompatíveis ou quando a aplicação depende de dados indisponíveis sem alternativa validada, a inclusão deve ser adiada ou delimitada. Isso não invalida a proposta; explicita que ainda não há sustentação para uma ficha completa. O livro não cria indicadores para preencher espaços do catálogo nem inventa resultados para ilustrar sua aplicação.</p>
+<p>A inclusão deve ser adiada ou delimitada quando a definição for insuficiente, a nomenclatura reunir métodos incompatíveis ou os dados forem indisponíveis sem alternativa validada. Isso indica a falta de sustentação para uma ficha completa, sem invalidar a proposta. O catálogo não inclui indicadores apenas para preencher lacunas nem apresenta resultados inventados.</p>
 <section id="consultar-as-fichas-e-preparar-o-uso" class="level3" data-number="5.9.1">
 <h3 data-number="5.9.1" class="anchored" data-anchor-id="consultar-as-fichas-e-preparar-o-uso"><span class="header-section-number">5.9.1</span> Consultar as fichas e preparar o uso</h3>
-<p>As fichas estão reunidas na Parte IV, em nove capítulos que seguem a sequência temática das partes II e III. A <a href="../../backmatter/lista-fichas.html">lista de fichas</a> e o <a href="../../backmatter/indice-fontes.html">catálogo de fontes</a> facilitam a localização, mas a interpretação depende também do contexto apresentado no capítulo.</p>
-<p>Para uma aplicação, selecione a dimensão necessária, leia conceito e limitações, confira fontes e versão e avalie se o recorte espacial e temporal atende à pergunta. Depois, documente os procedimentos, examine a qualidade e vincule o resultado a responsabilidades de acompanhamento. Um indicador adequado ao monitoramento não se transforma automaticamente em gatilho de alerta: esse uso requer critérios e procedimentos próprios, discutidos no <a href="06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>.</p>
+<p>As fichas estão reunidas na Parte IV, em nove capítulos que seguem a sequência temática das partes II e III. A <a href="../../backmatter/lista-fichas.html">lista de fichas</a> e o <a href="../../backmatter/indice-fontes.html">catálogo de fontes</a> facilitam a consulta. A interpretação deve considerar também o contexto dos capítulos temáticos.</p>
+<p>Selecione a dimensão de interesse, examine conceito e limitações, confira fontes e versões e avalie a adequação do recorte espacial e temporal. Documente os procedimentos, verifique a qualidade e atribua responsabilidades pelo acompanhamento. Um indicador adequado ao monitoramento não é necessariamente um gatilho de alerta, cujo uso requer critérios e procedimentos específicos, discutidos no <a href="06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>.</p>
 </section>
 </section>
 <section id="síntese" class="level2" data-number="5.10">
 <h2 data-number="5.10" class="anchored" data-anchor-id="síntese"><span class="header-section-number">5.10</span> Síntese</h2>
-<p>A pergunta de clima e saúde define as dimensões a representar e os requisitos de informação. A qualificação das fontes verifica se os dados disponíveis atendem a esses requisitos. A ficha reúne conceito, método, fontes, usos e limitações em uma estrutura comum, inspirada na RIPSA e ampliada para explicitar as escolhas de espaço, tempo, referência e incerteza.</p>
-<p>A documentação da extração e do processamento permite reconstruir o resultado; a validação verifica a coerência entre a especificação, os dados utilizados e a interpretação. Esses registros ajudam a distinguir diferenças no fenômeno de diferenças na forma de produzir o indicador.</p>
-<p>A qualidade desse conjunto depende também da manutenção. Saber quem verifica uma mudança, quais resultados precisam ser recalculados e como a revisão será comunicada é parte do uso responsável da informação, desde a primeira publicação até as atualizações seguintes.</p>
-<p>Com fontes e fichas documentadas, o próximo passo é vincular os indicadores às decisões que devem apoiar. O <a href="06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> encerra os fundamentos e métodos com um roteiro para selecionar painéis, definir regras de ação, atribuir responsabilidades e avaliar resultados.</p>
+<p>No exemplo do calor, uma boa ficha informa qual temperatura foi usada, de onde veio a série, como foram tratados os dias sem registro e para que decisão o resultado serve. Se a fonte mudar, essa documentação permite identificar o que precisa ser recalculado e comunicar a mudança. O <a href="06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> acompanha o passo seguinte, quando a equipe reúne as medidas para escolher e avaliar uma ação.</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
@@ -1362,9 +1394,6 @@ LIMA, Claudia Risso de Araujo <em>et al.</em> Revisão das dimensões de qualida
 <div id="ref-ipcc2022glossario" class="csl-entry" role="listitem">
 MATTHEWS, J. B. Robin <em>et al.</em> <a href="https://doi.org/10.1017/9781009325844.029">Annex II: Glossary</a>. <em>In</em>: PÖRTNER, Hans-Otto <em>et al.</em> (Orgs). <strong>Climate Change 2022: Impacts, Adaptation and Vulnerability</strong>. Cambridge: Cambridge University Press, 2022. p. 2897–2930.
 </div>
-<div id="ref-oecd2008composite" class="csl-entry" role="listitem">
-ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT; EUROPEAN UNION; EUROPEAN COMMISSION. JOINT RESEARCH CENTRE. <strong><a href="https://doi.org/10.1787/9789264043466-en">Handbook on constructing composite indicators: methodology and user guide</a></strong>. Paris: OECD Publishing, 2008.
-</div>
 <div id="ref-ripsa2026" class="csl-entry" role="listitem">
 ORGANIZAÇÃO PAN-AMERICANA DA SAÚDE. <strong><a href="https://doi.org/10.37774/9789275731659">Indicadores Básicos para a Saúde no Brasil: conceitos e aplicações</a></strong>. 3. ed. Brasília, DF: Organização Pan-Americana da Saúde, 2026.
 </div>
@@ -1376,9 +1405,6 @@ UNITED NATIONS GENERAL ASSEMBLY. <strong>Fundamental Principles of Official Stat
 </div>
 <div id="ref-wilkinson2016fair" class="csl-entry" role="listitem">
 <span class="nocase">WILKINSON, Mark D. <em>et al.</em></span> The FAIR Guiding Principles for scientific data management and stewardship. <strong>Scientific Data</strong>, v. 3, p. 160018, 2016. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.1038/sdata.2016.18">10.1038/sdata.2016.18</a>&gt;.
-</div>
-<div id="ref-who2023dqa" class="csl-entry" role="listitem">
-WORLD HEALTH ORGANIZATION. <strong><a href="https://www.who.int/publications/i/item/9789240047365">Data quality assurance: module 1: framework and metrics</a></strong>. Geneva: World Health Organization, 2023.
 </div>
 <div id="ref-who2026pm25" class="csl-entry" role="listitem">
 WORLD HEALTH ORGANIZATION. <strong>WHO Ambient Air Quality Database: update 2026</strong>. 2026. Disponível em: &lt;<a href="https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database">https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database</a>&gt;. Acesso em: 28 jul. 2026.
@@ -1403,15 +1429,50 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1486,11 +1547,30 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1504,8 +1584,70 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1519,6 +1661,7 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1681,44 +1824,54 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1817,7 +1970,10 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-1/04-espaco-tempo-qualidade.html" class="pagination-link" aria-label="Integração de dados: espaço, tempo e qualidade">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Integração de dados: espaço, tempo e qualidade</span></span>

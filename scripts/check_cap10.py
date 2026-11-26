@@ -7,7 +7,7 @@ import re
 import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from book_refs import chapter_remission, section_ids
+from book_refs import chapter_remission, section_ids, illustrated_sections
 
 ROOT=Path(__file__).resolve().parent.parent
 CHAPTER=ROOT/'chapters/part-2/10-agua-saneamento-qualidade-ambiental.qmd'
@@ -18,13 +18,14 @@ def check(rendered=False):
     records=json.loads((ROOT/'assets/figures/arte-cap10-manifest.json').read_text())
     assert len(records)==14 and len({r['id'] for r in records})==14
     assert sum(r['watercolor'] for r in records)==7
-    assert len(re.findall(r'(?m)^## ',body))==9
+    assert len(re.findall(r'(?m)^## ',body))==10
     assert len(re.findall(r'(?m)^### ',body))==4
-    assert not re.search(r'(?m)^## Síntese',body)
+    assert '## Síntese' in body
     assert 'FIG10:' not in body and '[[C:' not in body
     assert '#fig-cadeia-agua-saneamento' in body
     assert '/chapters/part-2/08-agua-saneamento-qualidade-ambiental.html' in body
-    parts=re.split(r'(?m)^#{2,3} ',body)
+    parts=illustrated_sections(body, r'(?m)^#{2,3} ')
+    assert len(parts) == len(records)
     for part,r in zip(parts,records):
         assert len(re.findall(r'\{#fig-',part))==1, 'Figura ausente ou duplicada: '+r['number']
         assert '{#'+r['id'] in part and '@'+r['id'] in part
@@ -76,7 +77,7 @@ def check(rendered=False):
         assert '10-agua-saneamento-qualidade-ambiental.html' in alias and 'window.location.hash' in alias
         assert '## Síntese' not in html
         assert 'href="../../chapters/part-4/20-fichas-agua-saneamento-qualidade-ambiental.html#sec-san-agu-01"' in html
-    print(f'Capítulo 10: 14 figuras (7 aquarelas), 9 seções, 4 subseções, 9 âncoras, {len(refs-set(r["id"] for r in records)-section_ids())} referências; integração válida.')
+    print(f'Capítulo 10: 14 figuras (7 aquarelas), 10 seções, 4 subseções, 9 âncoras, {len(refs-set(r["id"] for r in records)-section_ids())} referências; integração válida.')
 
 
 if __name__=='__main__':

@@ -6,7 +6,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from book_refs import chapter_remission, section_ids
+from book_refs import chapter_remission, section_ids, illustrated_sections
 
 ROOT = Path(__file__).resolve().parent.parent
 CHAPTER = ROOT/'chapters/part-2/07-temperatura-condicoes-termicas.qmd'
@@ -15,13 +15,18 @@ CHAPTER = ROOT/'chapters/part-2/07-temperatura-condicoes-termicas.qmd'
 def check(rendered=False):
     text=CHAPTER.read_text()
     manifest=json.loads((ROOT/'assets/figures/arte-cap7-manifest.json').read_text())
-    sections=re.split(r'(?m)^## ',text)
-    assert len(sections)==13, 'Esperadas introdução e 12 seções.'
-    assert not re.search(r'(?m)^## Síntese',text), 'Síntese ainda presente.'
+    sections = illustrated_sections(text, r'(?m)^## ')
+    assert '## Síntese' in text and '## Localização das fichas operacionais' in text
     assert not re.search(r'(?im)^\s*(?:TODO|FIXME)\b', text), 'Pendência editorial no capítulo.'
-    assert len(manifest)==17 and len({r['id'] for r in manifest})==17
-    figure_ids=re.findall(r'\{#(fig-[\w-]+)',text)
-    assert len(figure_ids)==17 and set(figure_ids)=={r['id'] for r in manifest}, 'Figuras e manifesto divergem.'
+    assert len(manifest) == len({r['id'] for r in manifest}) == 18
+    displayed = [r for r in manifest if r.get('display_chapter', 7) == 7]
+    figure_ids = re.findall(r'\{#(fig-[\w-]+)', text)
+    assert len(figure_ids) == 16 and set(figure_ids) == {r['id'] for r in displayed}
+    transferred = {'fig-ilhas-calor-contexto': 11, 'fig-limiar-percentil-anomalia': 4}
+    for identifier, number in transferred.items():
+        chapter = next((ROOT / 'chapters').glob(f'part-*/{number:02d}-*.qmd'))
+        assert '{#' + identifier in chapter.read_text()
+        assert next(r for r in manifest if r['id'] == identifier)['display_chapter'] == number
     sections_by_figure={}
     for section in sections:
         ids=re.findall(r'\{#(fig-[\w-]+)',section)
@@ -32,14 +37,15 @@ def check(rendered=False):
     assert sections_by_figure['fig-abrigo-stevenson'].startswith('Temperatura do ar\n')
     assert sections_by_figure['fig-termometro-infravermelho'].startswith('Temperatura de superfície\n')
     assert sections_by_figure['fig-lst-observacao'].startswith('Temperatura de superfície\n')
-    assert sections_by_figure['fig-limiar-percentil-anomalia'].startswith('Calor e frio\n')
+    assert sections_by_figure['fig-ilhas-calor-medicao'].startswith('Ilhas de calor\n')
     bib=set(re.findall(r'(?m)^@\w+\{([^,]+)',(ROOT/'references.bib').read_text()))
     cited=set(re.findall(r'@([A-Za-z][\w-]+)',text))
-    crossrefs=set(re.findall(r'\{#((?:fig|qua)-[\w-]+)',text)) | section_ids()
+    crossrefs=set(re.findall(r'\{#((?:fig|qua)-[\w-]+)',text)) | section_ids() | set(transferred)
     assert not (cited-bib-crossrefs), 'Referência não resolvida.'
+    assert '@qua-conversao-temperaturas' in (ROOT/'backmatter/lista-tabelas.qmd').read_text()
     assert '@qua-indices-biometeorologicos' in (ROOT/'backmatter/lista-tabelas.qmd').read_text()
     figure_list=(ROOT/'backmatter/lista-figuras.qmd').read_text()
-    for r in manifest:
+    for r in displayed:
         section=sections_by_figure[r['id']]
         assert '{#'+r['id'] in section and '@'+r['id'] in section
         assert '@'+r['id'] in figure_list
@@ -75,7 +81,7 @@ def check(rendered=False):
     if rendered:
         html=(ROOT/'_output/web/chapters/part-2/07-temperatura-condicoes-termicas.html').read_text()
         assert 'id="qua-indices-biometeorologicos"' in html
-        for r in manifest:
+        for r in displayed:
             assert 'id="'+r['id']+'"' in html
         for a in anchors:
             assert 'id="'+a+'"' in html
@@ -84,7 +90,7 @@ def check(rendered=False):
             relative=(CHAPTER.parent/file).resolve().relative_to(ROOT)
             dest=(ROOT/'_output/web'/relative).with_suffix('.html')
             assert 'id="'+anchor+'"' in dest.read_text(),str(dest)+'#'+anchor
-    print('Capítulo 7: 17 figuras, 12 seções, 23 âncoras; citações, links e artefatos válidos; sem TODOs.')
+    print('Capítulo 7: 16 figuras, incluindo a introdução a ilhas de calor, 23 âncoras; citações, links e artefatos válidos; sem TODOs.')
 
 
 if __name__=='__main__':

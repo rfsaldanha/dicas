@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-1/05-fontes-fichas.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -108,7 +109,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -131,6 +132,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -160,13 +162,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -260,6 +268,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -274,13 +283,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/06-indicador-decisao.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Análise de situação de saúde e decisão pública</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/06-indicador-decisao.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Análise de situação de saúde e decisão pública</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -291,13 +300,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -334,13 +343,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-saude.html" class="sidebar-item-text sidebar-link">
@@ -381,13 +387,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -428,13 +431,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/13-exposicao-vulnerabilidade.html" class="sidebar-item-text sidebar-link">
@@ -463,13 +463,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -558,13 +555,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -585,7 +579,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -598,6 +592,7 @@ div.csl-indent {
   <li><a href="#território-população-e-tempo" id="toc-território-população-e-tempo" class="nav-link" data-scroll-target="#território-população-e-tempo"><span class="header-section-number">6.4</span> Território, população e tempo</a>
   <ul class="collapse">
   <li><a href="#o-calendário-da-decisão" id="toc-o-calendário-da-decisão" class="nav-link" data-scroll-target="#o-calendário-da-decisão"><span class="header-section-number">6.4.1</span> O calendário da decisão</a></li>
+  <li><a href="#diagnóstico-histórico-e-operação" id="toc-diagnóstico-histórico-e-operação" class="nav-link" data-scroll-target="#diagnóstico-histórico-e-operação"><span class="header-section-number">6.4.2</span> Diagnóstico histórico e operação</a></li>
   </ul></li>
   <li><a href="#linha-de-base-comparação-e-regra-de-ação" id="toc-linha-de-base-comparação-e-regra-de-ação" class="nav-link" data-scroll-target="#linha-de-base-comparação-e-regra-de-ação"><span class="header-section-number">6.5</span> Linha de base, comparação e regra de ação</a></li>
   <li><a href="#da-leitura-territorial-à-síntese-de-necessidades" id="toc-da-leitura-territorial-à-síntese-de-necessidades" class="nav-link" data-scroll-target="#da-leitura-territorial-à-síntese-de-necessidades"><span class="header-section-number">6.6</span> Da leitura territorial à síntese de necessidades</a>
@@ -624,10 +619,10 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-1/06-indicador-decisao.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/06-indicador-decisao.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Análise de situação de saúde e decisão pública</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/06-indicador-decisao.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Análise de situação de saúde e decisão pública</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap6-indicador-decisao-web.webp" alt="Aquarela de cidade brasileira hipotética sem pessoas, com rio, ponte ligando bairros, vias ribeirinhas, praça arborizada e edifícios públicos. Luz suave e traços delicados destacam as conexões entre território, acesso e serviços." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -649,16 +644,16 @@ div.csl-indent {
 </header>
 
 
-<p>Indicadores tornam-se instrumentos públicos quando ajudam a compreender necessidades de saúde e a definir uma ação, uma responsabilidade e um resultado a acompanhar. Para isso, é preciso interpretar as medidas em relação à população, às condições de vida e à organização dos serviços. Um painel pode mostrar calor intenso, internações e cobertura assistencial sem esclarecer quem permanece desprotegido, quais problemas merecem prioridade ou que resposta é viável. A análise de situação de saúde (ASIS) organiza essa passagem dos dados ao conhecimento útil para a decisão <span class="citation" data-cites="brasil2015asis">(<a href="../../backmatter/referencias.html#ref-brasil2015asis" role="doc-biblioref">Brasil. Ministério da Saúde; Universidade Federal de Goiás, 2015, p. 10–15</a>)</span>.</p>
-<p>Este capítulo encerra a Parte I, ligando os conceitos de clima, ambiente e saúde à qualificação dos dados e às fichas de indicadores discutidas no <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>. As fichas permitem conhecer o significado, a origem e os limites de cada medida; a ASIS reúne essas medidas, o contexto territorial e a experiência de trabalhadores e comunidades para orientar vigilância, planejamento e avaliação. Os exemplos utilizam indicadores consolidados, apresentados nas partes II e III e documentados na Parte IV. O percurso começa por um problema de saúde ou uma necessidade de gestão, define a pergunta e retorna a ela depois da ação.</p>
+<p>Os indicadores subsidiam decisões públicas ao identificar necessidades de saúde, orientar ações e responsabilidades e acompanhar resultados. Sua interpretação considera a população, as condições de vida e a organização dos serviços. Um painel pode mostrar calor intenso, internações e cobertura assistencial sem esclarecer quem permanece desprotegido, quais problemas são prioritários ou que resposta é viável. A análise de situação de saúde (ASIS) transforma esses dados em conhecimento útil à decisão <span class="citation" data-cites="brasil2015asis">(<a href="../../backmatter/referencias.html#ref-brasil2015asis" role="doc-biblioref">Brasil. Ministério da Saúde; Universidade Federal de Goiás, 2015, p. 10–15</a>)</span>.</p>
+<p>Este capítulo encerra a Parte I e articula os conceitos de clima, ambiente e saúde à avaliação da qualidade dos dados e às fichas de indicadores discutidas no <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>. As fichas documentam o significado, a origem e os limites das medidas; a ASIS integra essas informações ao contexto territorial e à experiência de trabalhadores e comunidades para orientar a vigilância, o planejamento e a avaliação. Os exemplos utilizam indicadores apresentados nas Partes II e III e documentados na Parte IV. O percurso parte de uma pergunta de gestão ou de saúde, retomada após a intervenção.</p>
 <section id="análise-de-situação-de-saúde-clima-e-ambiente" class="level2 page-columns page-full" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="análise-de-situação-de-saúde-clima-e-ambiente"><span class="header-section-number">6.1</span> Análise de situação de saúde, clima e ambiente</h2>
-<p>A ASIS é um processo de análise e síntese que caracteriza as condições de saúde de uma população, examina seus determinantes e identifica necessidades, prioridades e possibilidades de intervenção. Seu objeto inclui adoecimento, morte, condições de vida, proteção, acesso e resposta dos serviços. É contínua porque tanto a situação do território quanto as capacidades e as decisões públicas mudam <span class="citation" data-cites="brasil2015asis">(<a href="../../backmatter/referencias.html#ref-brasil2015asis" role="doc-biblioref">Brasil. Ministério da Saúde; Universidade Federal de Goiás, 2015, p. 10–15</a>)</span>.</p>
-<p>No livro <em>Curso análise de situação de saúde ambiental: ASISA-Queimadas</em>, organizado por Renata Gracie e Jessica Muzy Rodrigues, essa abordagem é aplicada às relações entre ambiente e saúde. O módulo 1 articula análise, interpretação, disseminação e respostas informadas por evidências, considerando os problemas da população e a participação dos atores envolvidos <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>. Neste capítulo, a perspectiva ambiental da ASIS conecta os perigos climáticos e ambientais às formas de exposição, às desigualdades e às condições de cuidado.</p>
-<p>O livro <em>Saúde ambiental: guia básico para construção de indicadores</em> complementa esse percurso ao orientar a seleção de medidas relevantes e a explicitação de suas relações conceituais e limitações <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 81–83, 92–95</a>)</span>. Um indicador bem documentado oferece uma medida interpretável; a análise de situação estabelece o que ela significa naquele território, em conjunto com outras evidências, e quais decisões pode apoiar. As fontes e as fichas padronizadas são, portanto, parte da base técnica desse processo.</p>
-<p>A <a href="#fig-fluxo-indicador-decisao" class="quarto-xref">Figura&nbsp;<span>6.1</span></a> organiza o percurso adotado neste capítulo. O trabalho combina indicadores qualificados, conhecimento do território e escuta de moradores e trabalhadores. A interpretação produz uma síntese das necessidades e das desigualdades; a pactuação define prioridades e responsabilidades; o acompanhamento das respostas pode levar à revisão da pergunta e dos próprios dados.</p>
+<p>A ASIS é um processo de análise e síntese que caracteriza as condições de saúde de uma população, examina seus determinantes e identifica necessidades, prioridades e possibilidades de intervenção. Abrange morbidade, mortalidade, condições de vida, proteção, acesso e resposta dos serviços. É um processo contínuo, pois as condições do território, as capacidades institucionais e as decisões públicas mudam ao longo do tempo <span class="citation" data-cites="brasil2015asis">(<a href="../../backmatter/referencias.html#ref-brasil2015asis" role="doc-biblioref">Brasil. Ministério da Saúde; Universidade Federal de Goiás, 2015, p. 10–15</a>)</span>.</p>
+<p>O livro <em>Curso análise de situação de saúde ambiental: ASISA-Queimadas</em>, organizado por Renata Gracie e Jessica Muzy Rodrigues, aplica essa abordagem às relações entre ambiente e saúde. O módulo 1 articula análise, interpretação, disseminação de informações e respostas fundamentadas em evidências, considerando os problemas da população e a participação dos atores envolvidos <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>. Essa perspectiva permite relacionar perigos climáticos e ambientais às exposições, às desigualdades e às condições de cuidado.</p>
+<p>O livro <em>Saúde ambiental: guia básico para construção de indicadores</em> complementa essa abordagem ao orientar a seleção de medidas relevantes e a explicitação de suas relações conceituais e limitações <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 81–83, 92–95</a>)</span>. A documentação de um indicador permite interpretá-lo; a ASIS estabelece seu significado no território, em conjunto com outras evidências, e identifica as decisões que ele pode subsidiar. As fontes e as fichas padronizadas integram a base técnica desse processo.</p>
+<p>A <a href="#fig-fluxo-indicador-decisao" class="quarto-xref">Figura&nbsp;<span>6.1</span></a> sintetiza esse percurso. Indicadores qualificados, conhecimento do território e escuta de moradores e trabalhadores permitem identificar necessidades e desigualdades. A pactuação define prioridades e responsabilidades, enquanto o acompanhamento das respostas orienta a revisão da pergunta e dos dados.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-fluxo-indicador-decisao" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap6-01-asis-print.png" alt="Uma aquarela mostra uma agente comunitária, uma moradora idosa e um trabalhador junto a uma unidade de saúde em bairro com casas, edifícios e rio. Ao lado, seis etapas ligam pergunta, evidências, interpretação, prioridades, ação e acompanhamento, com retorno ao início. Uma faixa indica participação e documentação em todo o processo." data-print-width="120mm">
+<div id="fig-fluxo-indicador-decisao" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Uma aquarela mostra uma agente comunitária, uma moradora idosa e um trabalhador junto a uma unidade de saúde em bairro com casas, edifícios e rio. Ao lado, seis etapas ligam pergunta, evidências, interpretação, prioridades, ação e acompanhamento, com retorno ao início. Uma faixa indica participação e documentação em todo o processo." data-print-width="120mm" data-print-src="arte-cap6-01-asis-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-fluxo-indicador-decisao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap6-01-asis.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;6.1: Análise de situação de saúde: do território à decisão e à revisão"><img src="../../assets/figures/arte-cap6-01-asis.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Uma aquarela mostra uma agente comunitária, uma moradora idosa e um trabalhador junto a uma unidade de saúde em bairro com casas, edifícios e rio. Ao lado, seis etapas ligam pergunta, evidências, interpretação, prioridades, ação e acompanhamento, com retorno ao início. Uma faixa indica participação e documentação em todo o processo."></a>
@@ -668,10 +663,9 @@ Figura&nbsp;6.1: Análise de situação de saúde: do território à decisão e 
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: Síntese didática própria a partir de Brasil e Universidade Federal de Goiás (2015, p.&nbsp;10–15) e Gracie e Rodrigues (2024, p.&nbsp;11–16). Cenas conceituais em território hipotético, sem dados observados. Ilustração: ferramenta integrada image_gen; composição e revisão: edição desta obra. Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas licenças. Prompts e originais preservados no repositório.</span></p>
 </div>
 <!-- ARTE CAP6-01: original assets/figures/arte-cap6-01-v1.png; prompt assets/figures/arte-cap6-01-v1.prompt.txt; composição e reprodução scripts/build_cap6_art.py; metadados assets/figures/arte-cap6-manifest.json. -->
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: análise, produto e acompanhamento">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -681,14 +675,14 @@ Figura&nbsp;6.1: Análise de situação de saúde: do território à decisão e 
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A ASIS é o processo que relaciona evidências, contexto e necessidades de saúde. Um perfil territorial, uma nota técnica ou um painel são produtos que podem apoiá-la. O monitoramento acompanha mudanças e entregas; a avaliação examina a implementação e os resultados das respostas. Esses trabalhos se articulam, mas a publicação de um painel, por si só, não assegura interpretação, participação ou decisão <span class="citation" data-cites="brasil2015asis gracie2024asisa cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-brasil2015asis" role="doc-biblioref">Brasil. Ministério da Saúde; Universidade Federal de Goiás, 2015, p. 10–15</a>; <a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>.</p>
+<p>A ASIS relaciona evidências, contexto e necessidades de saúde. Perfis territoriais, notas técnicas e painéis são produtos que podem subsidiá-la. O monitoramento acompanha mudanças e entregas, enquanto a avaliação examina a implementação e os resultados das respostas. Esses processos se complementam, mas a publicação de um painel não assegura, por si só, interpretação, participação ou decisão <span class="citation" data-cites="brasil2015asis gracie2024asisa cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-brasil2015asis" role="doc-biblioref">Brasil. Ministério da Saúde; Universidade Federal de Goiás, 2015, p. 10–15</a>; <a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>.</p>
 </div>
 </div>
 </section>
 <section id="começar-pela-pergunta" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="começar-pela-pergunta"><span class="header-section-number">6.2</span> Começar pela pergunta</h2>
-<p>Uma pergunta operacional contém verbo, objeto, população, lugar e tempo. “Monitorar calor” é amplo demais. “Decidir até 12h se o município ativará visitas domiciliares e ampliará pontos de água para pessoas idosas que vivem sozinhas nos bairros sob alerta nas próximas 72 horas” orienta fontes, atualização e responsabilidades. O uso pretendido deve ser definido antes da seleção de medidas, porque descrição, detecção, preparação, resposta e avaliação exigem evidências e periodicidades distintas <span class="citation" data-cites="cdc2024evaluation brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 81–83</a>; <a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>.</p>
-<p>Perguntas comuns pertencem a funções diferentes:</p>
+<p>Uma pergunta operacional explicita a ação, o objeto, a população, o território e o período de interesse. “Monitorar calor” é uma formulação ampla. “Decidir até as 12h se o município ativará visitas domiciliares e ampliará os pontos de distribuição de água para pessoas idosas que vivem sozinhas nos bairros sob alerta nas próximas 72 horas” permite orientar a seleção das fontes, a frequência de atualização e a atribuição de responsabilidades. A finalidade deve preceder a seleção das medidas, pois descrição, detecção, preparação, resposta e avaliação exigem evidências e periodicidades distintas <span class="citation" data-cites="cdc2024evaluation brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 81–83</a>; <a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>.</p>
+<p>As perguntas orientam diferentes funções decisórias:</p>
 <div id="qua-funcoes-decisorias" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-funcoes-decisorias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -736,20 +730,20 @@ Quadro&nbsp;6.1: Funções decisórias e produtos de informação
 </tr>
 <tr class="even">
 <td>Avaliação</td>
-<td>A intervenção foi entregue e reduziu o problema?</td>
-<td>Comparação com linha de base e contrafactual</td>
+<td>A intervenção foi implementada e reduziu o problema?</td>
+<td>Comparação com linha de base e, quando pertinente, contrafactual</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>Misturar funções leva a erros. Um mapa anual de vulnerabilidade apoia preparação, mas não substitui previsão de curto prazo. Uma taxa de mortalidade consolidada avalia tendências, mas chega tarde para ativar resposta. Um alerta meteorológico informa perigo e antecedência, mas não dimensiona sozinho pessoas expostas nem capacidade assistencial.</p>
+<p>As funções exigem informações em diferentes escalas temporais. Mapas anuais de vulnerabilidade subsidiam a preparação; previsões de curto prazo orientam a resposta; taxas de mortalidade consolidadas permitem avaliar tendências. Alertas meteorológicos oferecem antecedência e caracterizam o perigo previsto, devendo ser articulados a informações sobre exposição populacional e capacidade assistencial.</p>
 </section>
 <section id="seleção-de-um-painel-mínimo" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="seleção-de-um-painel-mínimo"><span class="header-section-number">6.3</span> Seleção de um painel mínimo</h2>
-<p>Na ASIS, o painel mínimo deve cobrir as dimensões necessárias à pergunta sem duplicar medidas. A estrutura a seguir organiza perigo, exposição, vulnerabilidade, efeitos e capacidade de resposta como dimensões relacionadas, a serem interpretadas no contexto territorial. Ela retoma modelos de indicadores ambientais e de sistemas de saúde resilientes <span class="citation" data-cites="who2003environmentalindicators who2024resilienceindicators">(<a href="../../backmatter/referencias.html#ref-who2003environmentalindicators" role="doc-biblioref">World Health Organization, 2003</a>, <a href="../../backmatter/referencias.html#ref-who2024resilienceindicators" role="doc-biblioref">2024a</a>)</span>:</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Dimensões para selecionar indicadores">
+<p>O painel mínimo da ASIS deve contemplar as dimensões necessárias à pergunta, sem duplicar medidas. A estrutura a seguir organiza perigo, exposição, vulnerabilidade, efeitos e capacidade de resposta em dimensões relacionadas, interpretadas no contexto territorial. Essa estrutura retoma modelos de indicadores ambientais e de sistemas de saúde resilientes <span class="citation" data-cites="who2003environmentalindicators who2024resilienceindicators">(<a href="../../backmatter/referencias.html#ref-who2003environmentalindicators" role="doc-biblioref">World Health Organization, 2003</a>, <a href="../../backmatter/referencias.html#ref-who2024resilienceindicators" role="doc-biblioref">2024a</a>)</span>:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -768,24 +762,24 @@ Quadro&nbsp;6.1: Funções decisórias e produtos de informação
 </ol>
 </div>
 </div>
-<p>Essas dimensões não constituem uma sequência que, por si só, demonstre causalidade. Nem toda decisão precisa de um indicador de cada dimensão. Um alerta imediato pode usar perigo, exposição e capacidade. Uma avaliação de impacto pode exigir efeito, exposição e contrafactual. A omissão deve ser justificada pela pergunta, não pela conveniência dos dados.</p>
+<p>Essas dimensões não constituem, por si só, uma cadeia causal, nem precisam estar presentes em todas as decisões. Um alerta imediato pode exigir informações sobre perigo, exposição e capacidade de resposta; uma avaliação de impacto pode requerer medidas de efeito e exposição, além de um cenário contrafactual. A pergunta, e não apenas a disponibilidade dos dados, orienta a seleção.</p>
 <section id="critérios-de-escolha" class="level3" data-number="6.3.1">
 <h3 data-number="6.3.1" class="anchored" data-anchor-id="critérios-de-escolha"><span class="header-section-number">6.3.1</span> Critérios de escolha</h3>
-<p>Para cada candidato, registre:</p>
+<p>Para cada indicador candidato, registre:</p>
 <ul>
 <li>Definição e referência metodológica;</li>
 <li>Decisão apoiada;</li>
 <li>Fonte e responsável;</li>
 <li>Cobertura e atualização;</li>
 <li>Resolução espacial e temporal;</li>
-<li>População representada e invisível;</li>
+<li>População representada e grupos não contemplados;</li>
 <li>Regra de qualidade;</li>
 <li>Antecedência ou defasagem;</li>
 <li>Possibilidade de ação;</li>
 <li>Custo de produção e manutenção.</li>
 </ul>
-<p>Indicadores consolidados não dispensam adequação local. Relevância, validade, comparabilidade, oportunidade, transparência e custo formam um conjunto de critérios, não uma propriedade única; a seleção deve documentar também limitações e revisões <span class="citation" data-cites="ripsa2026 un2014statistics who2023dqa brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 81–83</a>; <a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023a</a>)</span>. O WSDI (Índice de Duração de Períodos Quentes) usa referência climatológica e é valioso para comparação; um protocolo de alerta pode usar EHF (Fator de excesso de calor) ou outro índice validado e uma previsão. O indicador escolhido para caracterizar clima não precisa ser o mesmo usado para ativar uma equipe, mas a diferença deve ser explícita.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Regra prática">
+<p>Mesmo indicadores consolidados precisam ser adequados ao contexto local. A seleção considera relevância, validade, comparabilidade, oportunidade, transparência e custo, com documentação das limitações e revisões <span class="citation" data-cites="ripsa2026 un2014statistics who2023dqa brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 81–83</a>; <a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023a</a>)</span>. O Índice de Duração de Períodos Quentes (WSDI) utiliza uma referência climatológica e favorece comparações. Já um protocolo de alerta pode combinar o Fator de Excesso de Calor (EHF), ou outro índice validado, com previsões meteorológicas. O indicador que caracteriza o clima não precisa ser o mesmo que orienta a mobilização de uma equipe, desde que essa distinção seja explícita.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -795,28 +789,28 @@ Quadro&nbsp;6.1: Funções decisórias e produtos de informação
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Se retirar um indicador não muda nenhuma decisão, prioridade, mensagem ou avaliação, ele provavelmente não pertence ao painel operacional.</p>
+<p>Se a exclusão de um indicador não altera decisões, prioridades, mensagens ou avaliações, sua inclusão no painel operacional deve ser reconsiderada.</p>
 </div>
 </div>
 </section>
 </section>
 <section id="território-população-e-tempo" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="território-população-e-tempo"><span class="header-section-number">6.4</span> Território, população e tempo</h2>
-<p>Município, área de abrangência de unidade, bacia, setor censitário e célula de grade não são divisões equivalentes. O território da decisão deve corresponder à autoridade e à rede capaz de agir. O território da exposição deve corresponder ao fenômeno. Ambos podem exigir uma tabela de correspondência. A ASIS também considera como as pessoas vivem, trabalham, circulam e acessam cuidado: essas relações podem ultrapassar os limites administrativos <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>.</p>
+<p>Municípios, áreas de abrangência de unidades de saúde, bacias hidrográficas, setores censitários e células de grade são recortes espaciais distintos. O território da decisão deve corresponder à autoridade e à rede responsável pela resposta; o da exposição, à distribuição do fenômeno. A integração desses recortes pode exigir tabelas de correspondência. A ASIS considera também como as pessoas vivem, trabalham, circulam e acessam os serviços, relações que podem ultrapassar os limites administrativos <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>.</p>
 <p>Antes da análise, fixe:</p>
 <ul>
-<li>Unidade de perigo;</li>
-<li>Unidade de população;</li>
+<li>Unidade espacial de caracterização do perigo;</li>
+<li>Unidade espacial de referência da população;</li>
 <li>Residência, presença ou local de ocorrência;</li>
 <li>Unidade gestora;</li>
 <li>Período e fuso horário;</li>
 <li>Regra para fronteiras e áreas sem dados;</li>
 <li>Versão das malhas e populações.</li>
 </ul>
-<p>A agregação pode esconder extremos. Uma média municipal de temperatura não identifica bairros quentes; um setor pequeno com poucos óbitos produz taxa instável. Mudanças de escala ou zoneamento podem modificar padrões e associações, mesmo quando os registros originais são os mesmos <span class="citation" data-cites="openshaw1984 piantadosi1988ecological">(<a href="../../backmatter/referencias.html#ref-openshaw1984" role="doc-biblioref">Openshaw, 1984</a>; <a href="../../backmatter/referencias.html#ref-piantadosi1988ecological" role="doc-biblioref">Piantadosi; Byar; Green, 1988</a>)</span>. O suporte final deve equilibrar validade, estabilidade, confidencialidade e possibilidade de ação, conforme os princípios do <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e os requisitos de qualidade de dados geográficos <span class="citation" data-cites="iso2023geoquality">(<a href="../../backmatter/referencias.html#ref-iso2023geoquality" role="doc-biblioref">International Organization for Standardization, 2023</a>)</span>.</p>
+<p>A agregação espacial pode ocultar extremos: uma média municipal de temperatura não identifica bairros mais quentes, enquanto poucos óbitos em um setor censitário podem produzir taxas instáveis. Mudanças de escala ou zoneamento podem alterar padrões e associações, mesmo com os mesmos registros originais <span class="citation" data-cites="openshaw1984 piantadosi1988ecological">(<a href="../../backmatter/referencias.html#ref-openshaw1984" role="doc-biblioref">Openshaw, 1984</a>; <a href="../../backmatter/referencias.html#ref-piantadosi1988ecological" role="doc-biblioref">Piantadosi; Byar; Green, 1988</a>)</span>. O suporte espacial deve equilibrar validade, estabilidade, confidencialidade e possibilidade de ação, conforme o <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e os requisitos de qualidade dos dados geográficos <span class="citation" data-cites="iso2023geoquality">(<a href="../../backmatter/referencias.html#ref-iso2023geoquality" role="doc-biblioref">International Organization for Standardization, 2023</a>)</span>.</p>
 <section id="o-calendário-da-decisão" class="level3" data-number="6.4.1">
 <h3 data-number="6.4.1" class="anchored" data-anchor-id="o-calendário-da-decisão"><span class="header-section-number">6.4.1</span> O calendário da decisão</h3>
-<p>Cada uso tem um relógio:</p>
+<p>A frequência de atualização e a resolução temporal dos dados devem ser compatíveis com o horizonte da decisão:</p>
 <div id="qua-horizontes-decisao" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-horizontes-decisao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -862,14 +856,18 @@ Quadro&nbsp;6.2: Horizontes temporais da decisão
 </div>
 </figure>
 </div>
-<p>Um indicador anual não deve receber aparência de tempo real. Dados preliminares podem orientar resposta se forem marcados e posteriormente revistos. O painel precisa manter a data de competência, a data do evento e a data de atualização <span class="citation" data-cites="un2014statistics who2023dqa">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023a</a>)</span>.</p>
+<p>Indicadores anuais não devem ser apresentados como informações em tempo real. Dados preliminares podem orientar respostas, desde que identificados como tais e posteriormente revisados. O painel deve informar as datas de competência, ocorrência e atualização, conforme aplicável <span class="citation" data-cites="un2014statistics who2023dqa">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023a</a>)</span>.</p>
+</section>
+<section id="diagnóstico-histórico-e-operação" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="diagnóstico-histórico-e-operação"><span class="header-section-number">6.4.2</span> Diagnóstico histórico e operação</h3>
+<p>Um painel pode reunir informações de diferentes horizontes, desde que identifique sua função. A análise histórica caracteriza tendências e extremos; a preparação sazonal combina climatologia, população e capacidade dos serviços; a vigilância operacional utiliza observações recentes, previsões e informações atualizadas sobre o funcionamento da rede; a avaliação retrospectiva examina os impactos e as respostas. Os estudos de caso distinguem essas funções: indicadores anuais contextualizam e orientam planejamento, enquanto sinais oportunos e regras pactuadas orientam a ativação de ações.</p>
 </section>
 </section>
 <section id="linha-de-base-comparação-e-regra-de-ação" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="linha-de-base-comparação-e-regra-de-ação"><span class="header-section-number">6.5</span> Linha de base, comparação e regra de ação</h2>
-<p>Uma regra de ação declara em que condição uma resposta começa, aumenta, diminui ou termina. Pode combinar limite absoluto, percentil, previsão, duração e capacidade. Não deve ser escolhida retrospectivamente para maximizar uma associação. Sistemas de alerta eficazes vinculam informação do perigo a impactos esperados, comunicação, responsabilidades e medidas previamente acordadas <span class="citation" data-cites="wmoWho2015heat who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023b</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
-<p>Existem quatro referências frequentes:</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Tipos de referência">
+<p>Uma regra de ação estabelece as condições para iniciar, intensificar, reduzir ou encerrar uma resposta. Pode combinar limiares absolutos, percentis, previsões, duração e capacidade de resposta. Seus critérios não devem ser selecionados retrospectivamente apenas para maximizar associações. Sistemas de alerta eficazes articulam informações sobre o perigo, impactos esperados, comunicação, responsabilidades e medidas previamente acordadas <span class="citation" data-cites="wmoWho2015heat who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023b</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
+<p>Quatro tipos de referência podem subsidiar essas regras:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -887,7 +885,7 @@ Quadro&nbsp;6.2: Horizontes temporais da decisão
 </ul>
 </div>
 </div>
-<p>Os limiares podem ter efeitos diferentes por população. Isso não exige inventar um índice. Um mesmo alerta pode acionar ações adicionais em territórios com maior exposição residencial, moradia inadequada ou concentração de pessoas clinicamente suscetíveis.</p>
+<p>As consequências associadas a um mesmo limiar podem variar entre populações. Sem necessariamente criar novos índices, um alerta pode acionar medidas adicionais em territórios com maior exposição residencial, condições habitacionais inadequadas ou concentração de pessoas clinicamente suscetíveis.</p>
 <p>Toda regra deve informar:</p>
 <ol type="1">
 <li>Dados necessários;</li>
@@ -900,11 +898,10 @@ Quadro&nbsp;6.2: Horizontes temporais da decisão
 <li>Validade e critério de encerramento;</li>
 <li>Registro das decisões excepcionais.</li>
 </ol>
-<p>Sem uma ação associada, cor é decoração. Sem autoridade, o limiar é apenas uma observação.</p>
 </section>
 <section id="da-leitura-territorial-à-síntese-de-necessidades" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="da-leitura-territorial-à-síntese-de-necessidades"><span class="header-section-number">6.6</span> Da leitura territorial à síntese de necessidades</h2>
-<p>Depois de definir a pergunta, as medidas e os recortes, a equipe precisa interpretar a situação de saúde. Isso exige confrontar fontes, observar tendências, reconhecer desigualdades e discutir explicações plausíveis com quem conhece o território. Um roteiro para organizar essa leitura é:</p>
+<p>Definidas a pergunta, as medidas e os recortes, a interpretação da situação de saúde exige confrontar fontes, examinar tendências, reconhecer desigualdades e discutir hipóteses com quem conhece o território. O roteiro a seguir organiza essa análise:</p>
 <ol type="1">
 <li>Descrever a população, as condições de vida e a organização do Sistema Único de Saúde (SUS);</li>
 <li>Identificar perigos climáticos e ambientais, sua sazonalidade e mudanças relevantes;</li>
@@ -915,12 +912,12 @@ Quadro&nbsp;6.2: Horizontes temporais da decisão
 <li>Discutir os achados com trabalhadores, gestores e comunidades, registrando divergências e informações ausentes;</li>
 <li>Sintetizar necessidades e problemas sobre os quais se podem pactuar prioridades, ações e acompanhamento.</li>
 </ol>
-<p>O roteiro aplica a orientação territorial e participativa do ASISA-Queimadas <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>. Por exemplo, poucos atendimentos durante um episódio de calor podem coexistir com barreiras de acesso. Antes de interpretar o registro como baixa necessidade de cuidado, é preciso examinar cobertura, transporte, funcionamento das unidades e relatos das equipes e dos moradores. Esses relatos devem ter origem, período e forma de obtenção registrados, assim como os dados quantitativos. Divergências entre fontes são questões a investigar.</p>
-<p>A síntese deve distinguir achados observados, hipóteses explicativas e lacunas de informação. Determinantes, exposições, desfechos e capacidade de resposta precisam manter seus significados; proximidade espacial ou temporal não demonstra que uma exposição causou um desfecho <span class="citation" data-cites="who2010sdhframework hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>; <a href="../../backmatter/referencias.html#ref-who2010sdhframework" role="doc-biblioref">Solar; Irwin, 2010</a>)</span>. Reconhecer esse limite permite orientar ações proporcionais com a evidência disponível e formular análises específicas quando a pergunta exigir atribuição causal.</p>
-<p>Mapas devem ser acompanhados por contagens, denominadores e séries. Valores absolutos dimensionam recursos; taxas e proporções favorecem comparação; percentis mostram posição relativa; limites normativos indicam conformidade. Um único mapa não cumpre todas essas funções. A leitura conjunta deve resultar em uma síntese que informe qual problema foi identificado, quem é afetado, o que sustenta a interpretação, quais incertezas permanecem e que resposta pode ser discutida.</p>
+<p>O roteiro aplica a perspectiva territorial e participativa do ASISA-Queimadas <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>. Poucos atendimentos durante um episódio de calor podem, por exemplo, coexistir com barreiras de acesso. Antes de interpretar esses registros como baixa necessidade de cuidado, examine a cobertura, o transporte, o funcionamento das unidades e os relatos de equipes e moradores. Assim como os dados quantitativos, esses relatos devem ter origem, período e forma de obtenção documentados. Divergências entre fontes devem ser investigadas.</p>
+<p>A síntese deve distinguir achados observados, hipóteses explicativas e lacunas de informação. Relacione determinantes, exposições, desfechos e capacidade de resposta para formular hipóteses e orientar ações proporcionais às evidências disponíveis. Quando a pergunta exigir atribuição causal, utilize um desenho de estudo compatível com essa finalidade <span class="citation" data-cites="who2010sdhframework hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>; <a href="../../backmatter/referencias.html#ref-who2010sdhframework" role="doc-biblioref">Solar; Irwin, 2010</a>)</span>.</p>
+<p>Mapas devem ser acompanhados de contagens, denominadores e séries temporais. Valores absolutos dimensionam necessidades de recursos; taxas e proporções favorecem comparações; percentis expressam posições relativas; limites normativos permitem avaliar conformidade. Essas medidas se complementam. A síntese deve identificar o problema, a população afetada, as evidências, as incertezas e as possibilidades de resposta.</p>
 <section id="perfis-municipais-e-estaduais" class="level3" data-number="6.6.1">
 <h3 data-number="6.6.1" class="anchored" data-anchor-id="perfis-municipais-e-estaduais"><span class="header-section-number">6.6.1</span> Perfis municipais e estaduais</h3>
-<p>O perfil territorial é uma síntese datada da ASIS. Deve ser curto o suficiente para ser atualizado e detalhado o suficiente para sustentar ação, com vínculos para fontes, fichas e análises completas. A estrutura do <a href="#qua-perfil-territorial" class="quarto-xref">Quadro&nbsp;<span>6.3</span></a> inclui condições de saúde e capacidade de resposta, terminando nas decisões a pactuar. IVS significa Índice de Vulnerabilidade Social.</p>
+<p>O perfil territorial apresenta uma síntese da ASIS para determinado período. Deve ser conciso para facilitar sua atualização, mas suficientemente detalhado para subsidiar ações, com links para fontes, fichas e análises completas. O <a href="#qua-perfil-territorial" class="quarto-xref">Quadro&nbsp;<span>6.3</span></a> reúne condições de saúde, capacidade de resposta e decisões a pactuar. IVS significa Índice de Vulnerabilidade Social.</p>
 <div id="qua-perfil-territorial" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-perfil-territorial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -968,28 +965,28 @@ Quadro&nbsp;6.3: Estrutura recomendada de perfil territorial
 </div>
 </figure>
 </div>
-<p>Perfis estaduais devem mostrar desigualdade municipal e organização regional. Perfis municipais devem mostrar desigualdade intraurbana quando os dados permitirem. A escala nacional é referência, não substituta das necessidades locais <span class="citation" data-cites="who2024sdhequity iso2023geoquality">(<a href="../../backmatter/referencias.html#ref-iso2023geoquality" role="doc-biblioref">International Organization for Standardization, 2023</a>; <a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024b</a>)</span>.</p>
+<p>Perfis estaduais devem evidenciar desigualdades entre municípios e a organização regional dos serviços; perfis municipais, desigualdades intraurbanas, quando os dados permitirem. Informações nacionais oferecem referências, mas não substituem o diagnóstico das necessidades locais <span class="citation" data-cites="who2024sdhequity iso2023geoquality">(<a href="../../backmatter/referencias.html#ref-iso2023geoquality" role="doc-biblioref">International Organization for Standardization, 2023</a>; <a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024b</a>)</span>.</p>
 </section>
 </section>
 <section id="painéis-e-séries" class="level2 page-columns page-full" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="painéis-e-séries"><span class="header-section-number">6.7</span> Painéis e séries</h2>
-<p>O painel operacional acompanha as questões priorizadas na ASIS. Sua apresentação deve permitir chegar às definições e às fontes das medidas e responder rapidamente:</p>
+<p>O painel operacional acompanha as questões priorizadas na ASIS. Deve facilitar o acesso às definições e fontes das medidas e responder às seguintes perguntas:</p>
 <ul>
-<li>Qual é a situação;</li>
-<li>Onde está;</li>
-<li>Quem é afetado;</li>
-<li>Como se compara;</li>
-<li>Quão confiável é;</li>
-<li>Que ação está ativa;</li>
-<li>Quando será atualizado.</li>
+<li>Qual é a situação?</li>
+<li>Onde ocorre?</li>
+<li>Quem é afetado?</li>
+<li>Como se compara à referência?</li>
+<li>Qual é a confiabilidade da informação?</li>
+<li>Que ação está em execução?</li>
+<li>Quando os dados serão atualizados?</li>
 </ul>
-<p>Para isso, cada gráfico precisa de título informativo, unidade, período, fonte, data de atualização e observação sobre dados preliminares. Mapas precisam de legenda, escala, ausência de dados e denominador. Séries precisam mostrar quebra metodológica e intervalo de referência. Metadados, política de revisão e comunicação de limitações são partes da qualidade estatística, não anexos opcionais <span class="citation" data-cites="un2014statistics who2023dqa">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023a</a>)</span>.</p>
-<p>Filtros não devem permitir combinações estatisticamente inválidas. Se pequenas contagens ameaçam confidencialidade ou estabilidade, o sistema deve agregar ou suprimir segundo regra pública. Exportações precisam levar metadados; uma planilha sem definição reproduz números, não conhecimento.</p>
+<p>Cada gráfico deve apresentar título informativo, unidade, período, fonte, data de atualização e indicação de dados preliminares, quando aplicável. Mapas devem incluir legenda, escala, sinalização de áreas sem dados e denominadores pertinentes. Séries temporais devem identificar rupturas metodológicas e períodos de referência. Metadados, políticas de revisão e comunicação das limitações integram a qualidade estatística <span class="citation" data-cites="un2014statistics who2023dqa">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023a</a>)</span>.</p>
+<p>Os filtros devem impedir combinações estatisticamente inválidas. Quando pequenas contagens comprometem a confidencialidade ou a estabilidade das estimativas, o sistema deve agregar ou suprimir valores segundo critérios públicos. Os arquivos exportados devem incluir metadados que permitam interpretar os resultados.</p>
 <section id="monitoramento-sazonal" class="level3 page-columns page-full" data-number="6.7.1">
 <h3 data-number="6.7.1" class="anchored" data-anchor-id="monitoramento-sazonal"><span class="header-section-number">6.7.1</span> Monitoramento sazonal</h3>
-<p>A análise de situação deve ser atualizada antes dos períodos de maior risco e sempre que mudanças relevantes no território ou nos serviços alterarem as necessidades de proteção. A <a href="#fig-calendario-sazonal" class="quarto-xref">Figura&nbsp;<span>6.2</span></a> organiza preparação, resposta e revisão em relação à ocorrência do perigo, mantendo a vigilância ao longo de todo o ciclo <span class="citation" data-cites="who2023framework cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023b</a>)</span>.</p>
+<p>A ASIS deve ser atualizada antes dos períodos de maior risco e sempre que mudanças relevantes no território ou nos serviços alterarem as necessidades de proteção. A <a href="#fig-calendario-sazonal" class="quarto-xref">Figura&nbsp;<span>6.2</span></a> organiza preparação, resposta e revisão em função da ocorrência do perigo, com vigilância contínua <span class="citation" data-cites="who2023framework cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023b</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-calendario-sazonal" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap6-02-sazonal-print.png" alt="Três vinhetas em aquarela mostram preparação de uma unidade, oferta de água a uma pessoa idosa à sombra e revisão por profissionais. Blocos distinguem antes do período de maior risco, durante o episódio e depois dele. O fluxo retorna à preparação e uma faixa mantém vigilância e escuta em todas as fases, sem meses fixos." data-print-width="120mm">
+<div id="fig-calendario-sazonal" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três vinhetas em aquarela mostram preparação de uma unidade, oferta de água a uma pessoa idosa à sombra e revisão por profissionais. Blocos distinguem antes do período de maior risco, durante o episódio e depois dele. O fluxo retorna à preparação e uma faixa mantém vigilância e escuta em todas as fases, sem meses fixos." data-print-width="120mm" data-print-src="arte-cap6-02-sazonal-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-calendario-sazonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap6-02-sazonal.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;6.2: Preparar, responder e revisar com acompanhamento contínuo"><img src="../../assets/figures/arte-cap6-02-sazonal.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três vinhetas em aquarela mostram preparação de uma unidade, oferta de água a uma pessoa idosa à sombra e revisão por profissionais. Blocos distinguem antes do período de maior risco, durante o episódio e depois dele. O fluxo retorna à preparação e uma faixa mantém vigilância e escuta em todas as fases, sem meses fixos."></a>
@@ -999,15 +996,14 @@ Figura&nbsp;6.2: Preparar, responder e revisar com acompanhamento contínuo
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: Organização didática própria com base em WHO (2023) e CDC (2024). Cenas conceituais em território hipotético, sem dados observados. Ilustração: ferramenta integrada image_gen; composição e revisão: edição desta obra. Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas licenças. Prompts e originais preservados no repositório.</span></p>
 </div>
 <!-- ARTE CAP6-02: original assets/figures/arte-cap6-02-v1.png; prompt assets/figures/arte-cap6-02-v1.prompt.txt; composição e reprodução scripts/build_cap6_art.py; metadados assets/figures/arte-cap6-manifest.json. -->
-<p>O calendário deve seguir o clima, os vetores, os incêndios e a rede de cada território. As fases podem se sobrepor, e eventos fora da época habitual também exigem resposta. A preparação inclui revisar quem está exposto e quais lacunas persistem; durante o episódio, acompanham-se perigo, necessidades e capacidade; depois, avaliam-se entregas e resultados para atualizar a ASIS e os planos. As setas representam essa organização do trabalho, sem fixar meses ou duração universal.</p>
+<p>O calendário deve considerar o clima, a dinâmica dos vetores, os incêndios e a organização dos serviços em cada território. As fases podem se sobrepor, e eventos fora da época habitual também exigem resposta. Na preparação, revisam-se as exposições e as lacunas de proteção; durante o episódio, acompanham-se o perigo, as necessidades e a capacidade de resposta; depois, avaliam-se as entregas e os resultados para atualizar a ASIS e os planos. A figura não estabelece meses ou durações universais.</p>
 </section>
 </section>
 <section id="planejamento-e-orçamento" class="level2" data-number="6.8">
 <h2 data-number="6.8" class="anchored" data-anchor-id="planejamento-e-orçamento"><span class="header-section-number">6.8</span> Planejamento e orçamento</h2>
-<p>As prioridades pactuadas a partir da ASIS devem entrar nos instrumentos de planejamento com diagnóstico, meta, iniciativa, custo e responsabilidade. A passagem à ação precisa manter explícitos a necessidade identificada, a população a alcançar e a razão da escolha da intervenção. Metas sem orçamento tendem a permanecer documentais; orçamento sem indicador de entrega não permite avaliação. Uma cadeia explícita entre insumos, atividades, produtos, resultados e efeitos permite verificar tanto a implantação quanto a contribuição da intervenção <span class="citation" data-cites="cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>.</p>
+<p>As prioridades pactuadas na ASIS devem integrar os instrumentos de planejamento, com diagnóstico, metas, ações, custos e responsabilidades. É necessário explicitar a necessidade identificada, a população a alcançar e a justificativa da intervenção. Metas sem orçamento podem não ser executadas; recursos sem indicadores de entrega dificultam a avaliação. A articulação entre insumos, atividades, produtos, resultados e efeitos permite examinar a implementação e a contribuição da intervenção <span class="citation" data-cites="cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>.</p>
 <p>Uma ficha de ação pode conter:</p>
 <div id="qua-ficha-acao" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
@@ -1072,12 +1068,12 @@ Quadro&nbsp;6.4: Campos para vincular indicador, ação e orçamento
 </div>
 </figure>
 </div>
-<p>Metas devem especificar numerador e denominador. “Ampliar planos para 90%” é incompleto se não definir estabelecimento elegível, critérios do plano e data. Para obras, convém acompanhar marcos físicos e conformidade final. Para capacitação, presença não basta; competências e desempenho em exercício são mais informativos.</p>
+<p>Metas proporcionais devem especificar numerador e denominador. “Ampliar planos para 90%”, por exemplo, exige definir os estabelecimentos elegíveis, os critérios de adequação dos planos e a data de referência. Em obras, convém acompanhar etapas de execução e conformidade final; em capacitações, avaliar competências e desempenho em exercícios, além da presença dos participantes.</p>
 </section>
 <section id="avaliação" class="level2" data-number="6.9">
 <h2 data-number="6.9" class="anchored" data-anchor-id="avaliação"><span class="header-section-number">6.9</span> Avaliação</h2>
-<p>O monitoramento acompanha a evolução da situação de saúde, a execução das atividades e os produtos entregues. A avaliação examina a implementação, os resultados e a contribuição das respostas, conforme a pergunta e o desenho adotados. Uma intervenção pode ser entregue conforme planejado e não reduzir o risco; pode falhar na entrega e ainda assim coincidir com melhora por outras causas. Por isso, avaliação requer explicitar o modelo da intervenção, as perguntas, o contexto e os usos pretendidos, além de escolher um desenho compatível <span class="citation" data-cites="cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>.</p>
-<p>O desenho depende da intervenção:</p>
+<p>O monitoramento acompanha a situação de saúde, a execução das atividades e os produtos entregues. A avaliação examina a implementação, os resultados e a contribuição das intervenções, conforme a pergunta e o desenho adotados. Uma intervenção pode ser executada como previsto sem reduzir o risco; uma falha na execução pode coincidir com melhorias decorrentes de outras causas. A avaliação exige, portanto, explicitar o modelo da intervenção, as perguntas, o contexto e os usos pretendidos, além de selecionar um desenho adequado <span class="citation" data-cites="cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>.</p>
+<p>Entre as abordagens de avaliação, destacam-se:</p>
 <ul>
 <li>Comparação antes e depois para mudança claramente datada;</li>
 <li>Série temporal interrompida quando há observações suficientes;</li>
@@ -1086,12 +1082,12 @@ Quadro&nbsp;6.4: Campos para vincular indicador, ação e orçamento
 <li>Avaliação de processo e mecanismos;</li>
 <li>Análise de equidade e efeitos não desejados.</li>
 </ul>
-<p>Linha de base, grupo de comparação e desfechos devem ser definidos antes da implementação sempre que possível. Eventos extremos variam entre anos; comparar apenas o número de mortes de dois verões pode confundir intensidade do perigo e efeito da intervenção. Ajustar ou estratificar por exposição é essencial, e a interpretação causal deve considerar confundimento, seleção e erro de mensuração <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
-<p>Os achados da avaliação retornam à ASIS: podem revelar necessidades não atendidas, grupos que ficaram sem acesso ou medidas que precisam ser revistas. Atualizar o diagnóstico e devolver às equipes os problemas encontrados nos registros também contribui para qualificar as fontes <span class="citation" data-cites="brasil2015asis">(<a href="../../backmatter/referencias.html#ref-brasil2015asis" role="doc-biblioref">Brasil. Ministério da Saúde; Universidade Federal de Goiás, 2015, p. 10–15</a>)</span>.</p>
+<p>Sempre que possível, a linha de base, o grupo de comparação e os desfechos devem ser definidos antes da implementação. Como a intensidade dos eventos extremos varia entre anos, comparar apenas os óbitos de dois verões pode confundir a intensidade do perigo com o efeito da intervenção. O ajuste ou a estratificação pela exposição deve ser considerado conforme a pergunta e o modelo causal, assim como o confundimento, a seleção e os erros de mensuração <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
+<p>A avaliação retroalimenta a ASIS ao revelar necessidades não atendidas, grupos sem acesso ou medidas que precisam ser revistas. A atualização do diagnóstico e a comunicação dos problemas de registro às equipes também contribuem para qualificar as fontes <span class="citation" data-cites="brasil2015asis">(<a href="../../backmatter/referencias.html#ref-brasil2015asis" role="doc-biblioref">Brasil. Ministério da Saúde; Universidade Federal de Goiás, 2015, p. 10–15</a>)</span>.</p>
 </section>
 <section id="comunicação-de-risco-e-resultados" class="level2" data-number="6.10">
 <h2 data-number="6.10" class="anchored" data-anchor-id="comunicação-de-risco-e-resultados"><span class="header-section-number">6.10</span> Comunicação de risco e resultados</h2>
-<p>Comunicação pública precisa separar os diferentes estatutos da evidência e tornar a incerteza inteligível para a ação <span class="citation" data-cites="wmoWho2015heat un2014statistics">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>:</p>
+<p>A comunicação pública deve distinguir a natureza das informações e explicar as incertezas relevantes para a ação <span class="citation" data-cites="wmoWho2015heat un2014statistics">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>:</p>
 <ul>
 <li>Fato observado;</li>
 <li>Previsão;</li>
@@ -1101,13 +1097,13 @@ Quadro&nbsp;6.4: Campos para vincular indicador, ação e orçamento
 <li>Incerteza;</li>
 <li>Recomendação.</li>
 </ul>
-<p>Uma mensagem de alerta deve começar pelo perigo, local, período e ação. Detalhes metodológicos ficam acessíveis em camada complementar. Uma publicação analítica precisa fornecer métodos suficientes para reprodução.</p>
-<p>Não se deve comunicar “risco alto” sem explicar alto em relação a quê. Tampouco divulgar bairros como “vulneráveis” sem mostrar condições específicas, recursos existentes e responsabilidades públicas. Linguagem centrada em condições evita estigma e favorece ação.</p>
-<p>A devolutiva da ASIS deve permitir que trabalhadores e comunidades compreendam as prioridades, apontem problemas não representados e acompanhem as respostas pactuadas. Disponibilizar o painel é apenas uma parte dessa comunicação: a síntese precisa explicar os achados, as limitações e as razões das decisões <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>.</p>
-<p>O <a href="../part-3/16-comunicacao-risco-saude-clima.html" class="quarto-xref"><span>Capítulo 16</span></a> aprofunda a relação entre escuta, compreensão, condições materiais de proteção e responsabilidades públicas, com exemplos de comunicação para enchentes, calor e fumaça.</p>
-<p>Durante uma emergência, registre versões e horários. Quando a previsão mudar, atualize a orientação e explique a mudança. Incerteza não é motivo para silêncio; é parte da decisão e pode ser convertida em ações proporcionais e reversíveis.</p>
-<p>Uma arquitetura decisória completa liga pergunta, evidência, regra, autoridade, ação e avaliação. Se qualquer elo estiver ausente, o indicador tende a permanecer descritivo. A regra precisa dizer quando agir; a autoridade, quem pode ativar ou suspender; a ação, o que será entregue; e a avaliação, como se saberá se a decisão foi oportuna, alcançou a população e reduziu risco <span class="citation" data-cites="cdc2024evaluation who2023framework">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023b</a>)</span>.</p>
-<div class="callout callout-style-default callout-important no-icon callout-titled" title="Conceito-chave: regra, decisão e exceção">
+<p>Uma mensagem de alerta deve destacar o perigo, o local, o período e as ações recomendadas, disponibilizando os detalhes metodológicos em material complementar. Publicações analíticas devem apresentar métodos suficientes para a reprodução dos resultados.</p>
+<p>A expressão “risco alto” exige uma referência explícita. A comunicação sobre territórios vulnerabilizados deve identificar condições específicas, recursos disponíveis e responsabilidades públicas. Uma linguagem centrada nessas condições evita a estigmatização e favorece a ação.</p>
+<p>A devolutiva da ASIS deve permitir que trabalhadores e comunidades compreendam as prioridades, identifiquem problemas não representados e acompanhem as respostas pactuadas. Além de disponibilizar o painel, é necessário explicar os achados, as limitações e as razões das decisões <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>.</p>
+<p>O <a href="../part-3/16-comunicacao-risco-saude-clima.html" class="quarto-xref"><span>Capítulo 16</span></a> aprofunda as relações entre escuta, compreensão, condições materiais de proteção e responsabilidades públicas, com exemplos de comunicação sobre inundações, calor e fumaça.</p>
+<p>Durante emergências, registre versões e horários das informações. Mudanças na previsão devem ser acompanhadas de orientações atualizadas e da explicação dos motivos. A incerteza deve ser comunicada e considerada na definição de ações proporcionais e reversíveis.</p>
+<p>A regra de ação, as responsabilidades e a avaliação devem permanecer documentadas, inclusive nas situações que exigem uma decisão excepcional.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1117,28 +1113,29 @@ Quadro&nbsp;6.4: Campos para vincular indicador, ação e orçamento
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Regra é o critério previamente pactuado para orientar uma resposta. Decisão é o ato situado de aplicar, escalonar, adaptar ou encerrar essa resposta. Exceção é o afastamento justificado da regra diante de informação relevante não incorporada. Sistemas responsáveis permitem exceções, mas registram evidência, autoridade, motivo e consequência para revisão posterior.</p>
+<p>Regra é o critério previamente pactuado para orientar a resposta. Decisão é o ato de aplicar, intensificar, adaptar ou encerrar essa resposta em determinado contexto. Exceção é o afastamento justificado da regra diante de informações relevantes que ela não contempla. As exceções devem ser documentadas, com evidências, autoridade responsável, justificativa e consequências, para revisão posterior.</p>
 </div>
 </div>
-<p>O painel mínimo não é o painel com menos gráficos; é o menor conjunto que preserva as dimensões necessárias. Deve mostrar perigo, exposição, condições de proteção, efeitos e capacidade apenas quando cada elemento altera uma ação. Variáveis redundantes podem ser removidas. Lacunas críticas devem aparecer como ausência, não ser disfarçadas por um índice composto.</p>
-<p>A regra de ação pode usar níveis, mas cada nível precisa de verbo e responsável. “Atenção” ou “vermelho” sem conduta é classificação sem protocolo. Ações também precisam de critérios de cobertura: mensagem emitida não é mensagem recebida; ponto de apoio aberto não é acesso; equipe mobilizada não é atendimento entregue. Indicadores de processo aproximam a execução e ajudam a interpretar desfechos.</p>
-<p>Incerteza deve mudar a estratégia, não apenas aparecer em nota. Quando o perigo é plausível, o dano potencial é alto e a ação é reversível, pode ser adequado agir com antecedência. Quando a ação tem custo elevado ou efeito adverso, pode ser necessário confirmar sinais ou usar etapas. Faixas de incerteza, cenários e gatilhos escalonados permitem respostas proporcionais. O protocolo deve dizer quem reavalia e em qual intervalo <span class="citation" data-cites="who2021edrmresearch un2014statistics">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2021edrmresearch" role="doc-biblioref">World Health Organization, 2022</a>)</span>.</p>
-<p>O registro de decisão precisa preservar o estado da informação naquele momento. Deve incluir dados e versões consultados, regra aplicável, exceções, horário, autoridade, ação, destinatários e atualização posterior. Avaliar apenas com a base consolidada cria retrospectiva injusta e impede medir se o sistema funcionou com os dados disponíveis.</p>
-<p>A avaliação fecha o ciclo em três perguntas. A implementação ocorreu como previsto? A população e os serviços prioritários foram alcançados? O resultado mudou em relação a uma comparação defensável? As duas primeiras podem ser respondidas mesmo quando o evento é raro; a terceira exige desenho e ajuste pela intensidade da exposição. Separá-las evita concluir ineficácia por falha de entrega ou eficácia por coincidência <span class="citation" data-cites="cdc2024evaluation hernan2020causal">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
-<p>Os estudos de caso aplicam essa arquitetura sem fixar limiares universais. Cada território deve preservar as especificações dos indicadores e pactuar regras compatíveis com sua população, capacidade e autoridade.</p>
+<p>Na revisão do painel mínimo, exclua medidas redundantes e explicite lacunas críticas, sem ocultá-las em índices compostos.</p>
+<p>Cada nível de alerta deve estar associado a uma conduta e a um responsável. Indicadores de processo permitem acompanhar a execução e interpretar desfechos: registre o recebimento das mensagens, o acesso aos pontos de apoio e os atendimentos efetivamente realizados pelas equipes mobilizadas.</p>
+<p>A incerteza deve orientar a estratégia de resposta. Quando o perigo é plausível, o dano potencial é elevado e a ação é reversível, pode ser adequado agir preventivamente. Ações de alto custo ou com possíveis efeitos adversos podem exigir confirmação dos sinais ou implementação em etapas. Faixas de incerteza, cenários e gatilhos escalonados favorecem respostas proporcionais. O protocolo deve indicar quem reavalia a situação e com que frequência <span class="citation" data-cites="who2021edrmresearch un2014statistics">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2021edrmresearch" role="doc-biblioref">World Health Organization, 2022</a>)</span>.</p>
+<p>Preserve o estado da informação no momento da decisão, incluindo fontes, versões, horário, autoridade, exceções, ação e destinatários; isso permite avaliar a resposta com as evidências disponíveis naquele momento.</p>
+<p>A avaliação encerra o ciclo com três perguntas: a intervenção foi implementada como previsto? A população e os serviços prioritários foram alcançados? O resultado mudou em relação a uma referência adequada? As duas primeiras podem ser respondidas mesmo quando o evento é raro; a terceira exige um desenho compatível e consideração da intensidade da exposição. Essa distinção evita confundir falhas de implementação com ineficácia ou coincidências com efeitos da intervenção <span class="citation" data-cites="cdc2024evaluation hernan2020causal">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
+<p>Os estudos de caso aplicam esses princípios, respeitando as especificações dos indicadores e as responsabilidades locais.</p>
+<p>Para comunicar uma previsão incerta, indique o perigo esperado, a área, o intervalo de validade e o que pode mudar na atualização seguinte. Por exemplo, uma previsão de calor persistente com extensão territorial incerta pode justificar verificar equipes e contatos antes de ampliar as ações. A avaliação posterior deve separar entrega das medidas, redução da exposição e benefícios sanitários; uma intervenção ambiental pode melhorar um indicador sem demonstrar, por si, redução dos agravos <span class="citation" data-cites="cdc2024evaluation wmoWho2015heat">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
 </section>
 <section id="estudos-de-caso" class="level2 page-columns page-full" data-number="6.11">
 <h2 data-number="6.11" class="anchored" data-anchor-id="estudos-de-caso"><span class="header-section-number">6.11</span> Estudos de caso</h2>
-<p>Os casos seguintes são exemplos didáticos de aplicação da ASIS, sem apresentar resultados observados de um município. Cada painel deve ser lido em conjunto com as necessidades de saúde, as condições de acesso e a capacidade de resposta do território. Os limiares operacionais precisam ser validados e pactuados localmente; não são produzidos pela simples soma dos indicadores. Índices compostos, quando usados, exigem modelo conceitual, normalização, ponderação, agregação e análise de sensibilidade transparentes <span class="citation" data-cites="oecd2008composite">(<a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>)</span>.</p>
-<p>Para aprofundar as medidas usadas nos casos, consulte os capítulos de temperatura (<a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>), qualidade do ar (<a href="../part-2/09-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 9</span></a>), precipitação (<a href="../part-2/08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>) e desastres (<a href="../part-2/12-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 12</span></a>). As dimensões de exposição e vulnerabilidade (<a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>), efeitos em saúde (<a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>) e capacidade de resposta (<a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>) são desenvolvidas na Parte III. Nesta primeira leitura, os casos mostram como organizar a decisão; as definições e as fichas permitem depois examinar cada medida em detalhe.</p>
+<p>Os casos ilustram a aplicação da ASIS em situações hipotéticas, sem apresentar dados observados de municípios. Os painéis devem ser interpretados à luz das necessidades de saúde, das condições de acesso e da capacidade de resposta. Limiares operacionais exigem validação e pactuação local, e não decorrem da simples soma dos indicadores. O uso de índices compostos requer transparência no modelo conceitual, na normalização, na ponderação, na agregação e na análise de sensibilidade <span class="citation" data-cites="oecd2008composite">(<a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>)</span>.</p>
+<p>Os capítulos de temperatura (<a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>), qualidade do ar (<a href="../part-2/09-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 9</span></a>), precipitação (<a href="../part-2/08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>) e desastres (<a href="../part-2/12-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 12</span></a>) aprofundam as medidas empregadas nos casos. As dimensões de exposição e vulnerabilidade (<a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>), efeitos sobre a saúde (<a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>) e capacidade de resposta (<a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>) são desenvolvidas na Parte III.</p>
 <section id="preparação-e-resposta-a-ondas-de-calor" class="level3" data-number="6.11.1">
 <h3 data-number="6.11.1" class="anchored" data-anchor-id="preparação-e-resposta-a-ondas-de-calor"><span class="header-section-number">6.11.1</span> Preparação e resposta a ondas de calor</h3>
 <p><span class="field-label">Decisão.</span></p>
-<p>Ativar, escalonar e encerrar medidas de proteção durante calor perigoso, com antecedência suficiente para alcançar pessoas e serviços.</p>
+<p>Ativar, intensificar e encerrar medidas de proteção durante episódios de calor perigoso, com antecedência suficiente para alcançar a população e os serviços prioritários.</p>
 <p><span class="field-label">Leitura da situação.</span></p>
-<p>Além de caracterizar o calor, a equipe deve examinar moradia, trabalho, disponibilidade de água e sombra, condições clínicas e acesso ao cuidado. A escuta das equipes e dos moradores ajuda a identificar barreiras às medidas previstas. O resultado esperado dessa análise é reconhecer onde e para quem a proteção precisa ser reforçada, com as incertezas registradas.</p>
+<p>Além do calor, a equipe deve examinar as condições de moradia e trabalho, a disponibilidade de água e sombra, as condições clínicas e o acesso ao cuidado. A escuta de equipes e moradores ajuda a identificar barreiras à proteção. A análise deve indicar onde e para quem reforçar as medidas, explicitando as incertezas.</p>
 <p><span class="field-label">Painel mínimo.</span></p>
-<p>No quadro, HWF representa o número total de dias em ondas de calor (<em>heatwave frequency</em>) e HWD, sua duração máxima (<em>heatwave duration</em>).</p>
+<p>No quadro, HWF representa o total de dias em ondas de calor (<em>heatwave frequency</em>), e HWD, a duração do episódio mais longo (<em>heatwave duration</em>).</p>
 <div id="qua-caso-calor" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-caso-calor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1161,23 +1158,23 @@ Quadro&nbsp;6.5: Painel mínimo para ondas de calor
 <tbody>
 <tr class="odd">
 <td>Perigo</td>
-<td>ocorrência de onda de calor (CLI-CAL-02), EHF (CLI-CAL-09) ou índice validado</td>
+<td>Operacional: previsão e observação de temperatura; critério de onda ou EHF calculado com dados oportunos e validado localmente</td>
 <td>Detectar e classificar</td>
 </tr>
 <tr class="even">
 <td>Duração</td>
-<td>HWF (CLI-CAL-04) e HWD (CLI-CAL-05)</td>
-<td>Preparar persistência</td>
+<td>Operacional: duração prevista; histórico: HWF (CLI-CAL-04) e HWD (CLI-CAL-05)</td>
+<td>Planejar resposta a episódios persistentes</td>
 </tr>
 <tr class="odd">
 <td>Noite</td>
-<td>TN90p (CLI-CAL-11) ou onda composta (CLI-CAL-12)</td>
-<td>Identificar ausência de recuperação noturna</td>
+<td>Operacional: mínimas noturnas previstas; histórico: TN90p (CLI-CAL-11) e ondas compostas (CLI-CAL-12)</td>
+<td>Caracterizar condições de recuperação noturna</td>
 </tr>
 <tr class="even">
 <td>Exposição</td>
-<td>pessoas-dia de grupos definidos (CLI-EXP-02)</td>
-<td>Dimensionar alcance</td>
+<td>população potencialmente exposta; pessoas-dia de grupos definidos (CLI-EXP-02) para análise histórica</td>
+<td>Dimensionar o alcance</td>
 </tr>
 <tr class="odd">
 <td>Vulnerabilidade</td>
@@ -1200,17 +1197,17 @@ Quadro&nbsp;6.5: Painel mínimo para ondas de calor
 </figure>
 </div>
 <p><span class="field-label">Protocolo.</span></p>
-<p>A vigilância recebe previsão e observação, valida o nível e territorializa a exposição. A coordenação ativa comunicação, atenção primária, urgência, assistência social, saúde do trabalhador, água e defesa civil. Ações incluem contato e busca ativa conforme critérios, água segura, ajuste de horários, pontos de resfriamento acessíveis, orientação medicamentosa por profissionais, proteção ocupacional, equipes e insumos. O protocolo deve ser construído com antecedência, comunicar ações específicas por nível e considerar exposição, grupos suscetíveis e capacidade local <span class="citation" data-cites="wmoWho2015heat who2026heat">(<a href="../../backmatter/referencias.html#ref-who2026heat" role="doc-biblioref">World Health Organization, 2026</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
+<p>A vigilância analisa previsões e observações, valida o nível de alerta e identifica as áreas e populações expostas. A coordenação mobiliza comunicação, atenção primária, urgência, assistência social, saúde do trabalhador, abastecimento de água e defesa civil. As ações podem incluir contato e busca ativa conforme critérios definidos, oferta de água segura, adequação de horários, espaços acessíveis de resfriamento, orientação sobre medicamentos por profissionais de saúde, proteção ocupacional e mobilização de equipes e insumos. O protocolo deve ser elaborado previamente e definir ações por nível de alerta, considerando a exposição, os grupos suscetíveis e a capacidade local <span class="citation" data-cites="wmoWho2015heat who2026heat">(<a href="../../backmatter/referencias.html#ref-who2026heat" role="doc-biblioref">World Health Organization, 2026</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
 <p><span class="field-label">Avaliação.</span></p>
-<p>Comparar alcance das mensagens e ações, tempo de ativação, pessoas contatadas, interrupções de energia e água, demanda assistencial, excesso e eventos atribuíveis quando o desenho permitir. Um verão menos quente não prova sucesso; a exposição precisa entrar na comparação.</p>
+<p>Avaliar a cobertura das mensagens e ações, o tempo de ativação, as pessoas contatadas, as interrupções de água e energia e a demanda assistencial. Examinar o excesso de eventos e os eventos atribuíveis quando o desenho permitir. Na comparação entre temporadas, considere a intensidade da exposição para distinguir mudanças no perigo de possíveis efeitos da intervenção.</p>
 </section>
 <section id="resposta-à-fumaça-de-incêndios" class="level3" data-number="6.11.2">
 <h3 data-number="6.11.2" class="anchored" data-anchor-id="resposta-à-fumaça-de-incêndios"><span class="header-section-number">6.11.2</span> Resposta à fumaça de incêndios</h3>
-<p>O ASISA-Queimadas oferece exercícios de taxas de internação, mapas e séries temporais, além de uma nota técnica sobre o Maranhão que exemplifica sua interpretação conjunta para a vigilância <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 149, 175–176, 237, 258–265</a>)</span>.</p>
+<p>O ASISA-Queimadas apresenta exercícios com taxas de internação, mapas e séries temporais, além de uma nota técnica sobre o Maranhão que exemplifica a interpretação conjunta dessas medidas para a vigilância <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 149, 175–176, 237, 258–265</a>)</span>.</p>
 <p><span class="field-label">Decisão.</span></p>
-<p>Definir quando e onde intensificar vigilância, proteção de ambientes, orientação pública e capacidade assistencial durante episódios de fumaça.</p>
-<p>A leitura da situação relaciona a ocorrência de fumaça às condições de moradia e trabalho, à proteção disponível e ao acesso aos serviços. Relatos de dificuldade respiratória ou de barreiras ao cuidado complementam os registros assistenciais, sem substituir a medição ambiental ou demonstrar isoladamente a origem dos agravos.</p>
-<p>PM2,5 significa material particulado com diâmetro aerodinâmico igual ou inferior a 2,5 µm.</p>
+<p>Definir quando e onde intensificar a vigilância, a proteção dos ambientes, a orientação pública e a capacidade assistencial durante episódios de fumaça.</p>
+<p>A análise relaciona a ocorrência de fumaça às condições de moradia e trabalho, aos recursos de proteção e ao acesso aos serviços. Relatos de dificuldades respiratórias ou de barreiras ao cuidado complementam os registros assistenciais, mas não substituem as medições ambientais nem demonstram, isoladamente, a origem dos agravos.</p>
+<p>PM2,5 designa a fração de material particulado fino definida por um corte aerodinâmico nominal de 2,5 µm.</p>
 <div id="qua-caso-fumaca" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-caso-fumaca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1233,13 +1230,13 @@ Quadro&nbsp;6.6: Painel mínimo para episódios de fumaça
 <tbody>
 <tr class="odd">
 <td>Perigo</td>
-<td>P99 de PM2,5 em 24 horas (AMB-AR-02) e IQAr (AMB-AR-03)</td>
-<td>Qualificar concentração de curto prazo</td>
+<td>Operacional: concentrações recentes e previstas de PM2,5, IQAr com dados atuais; histórico: P99 anual (AMB-AR-02) e série retrospectiva de IQAr (AMB-AR-03)</td>
+<td>Caracterizar o episódio e sua referência histórica</td>
 </tr>
 <tr class="even">
 <td>Atribuição da fonte</td>
-<td>PM2,5 atribuível à fumaça ponderado pela população (AMB-FUM-01)</td>
-<td>Separar contribuição de incêndios quando disponível</td>
+<td>Operacional: focos, pluma e produtos atuais de atribuição, quando disponíveis; histórico: concentração de PM2,5 atribuível ao fogo ponderada pela população (AMB-FUM-01)</td>
+<td>Investigar e contextualizar a contribuição do fogo</td>
 </tr>
 <tr class="odd">
 <td>Exposição</td>
@@ -1266,17 +1263,17 @@ Quadro&nbsp;6.6: Painel mínimo para episódios de fumaça
 </div>
 </figure>
 </div>
-<p>Rede de monitoramento, produto modelado e observação de satélite cumprem funções diferentes. Focos de calor não medem concentração respirada. O protocolo deve declarar qual medida aciona resposta e como lidar com locais sem monitor; valores de referência de qualidade do ar e categorias comunicacionais também não devem ser confundidos com estimativas individuais de dose <span class="citation" data-cites="who2021air brasil2024conama506 brasil2025iqar">(<a href="../../backmatter/referencias.html#ref-brasil2024conama506" role="doc-biblioref">Brasil. Conselho Nacional do Meio Ambiente, 2024</a>; <a href="../../backmatter/referencias.html#ref-brasil2025iqar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, 2025</a>; <a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
-<p>Ações podem incluir mensagens sobre redução de exposição, proteção ocupacional, avaliação de ambientes internos, disponibilidade de locais com ar mais limpo, manutenção de filtros e ampliação da capacidade clínica. Recomendações precisam considerar custo, acesso e condição individual; máscaras e purificadores não podem ser a única resposta pública.</p>
-<p>Depois do episódio, revisar oportunidade do alerta, cobertura, falhas de monitoramento, concentração e duração, utilização dos serviços e desigualdades de acesso às medidas. Atribuição de internações à fumaça requer desenho analítico, não coincidência com mapas de fogo. A distinção entre compreender a situação territorial e demonstrar uma associação específica também orienta a introdução do ASISA-Queimadas <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–14</a>)</span>.</p>
+<p>Estações de monitoramento e produtos modelados caracterizam concentrações de poluentes; focos de fogo e outras observações de satélite ajudam a investigar a origem e a distribuição da fumaça. O protocolo deve definir a medida que aciona a resposta e os procedimentos para áreas sem monitoramento. Valores de referência da qualidade do ar e categorias de comunicação orientam a proteção; a estimativa da dose individual requer informações adicionais sobre o contato com os poluentes <span class="citation" data-cites="who2021air brasil2024conama506 brasil2025iqar">(<a href="../../backmatter/referencias.html#ref-brasil2024conama506" role="doc-biblioref">Brasil. Conselho Nacional do Meio Ambiente, 2024</a>; <a href="../../backmatter/referencias.html#ref-brasil2025iqar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, 2025</a>; <a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
+<p>As ações podem incluir orientações para reduzir a exposição, proteção ocupacional, avaliação de ambientes internos, oferta de locais com ar mais limpo, manutenção de filtros e ampliação da capacidade assistencial. As recomendações devem considerar custos, acesso e condições individuais. Máscaras e purificadores não devem constituir a única resposta pública.</p>
+<p>Após o episódio, avalie a oportunidade e a cobertura do alerta, as falhas de monitoramento, as concentrações e a duração da exposição, a utilização dos serviços e as desigualdades no acesso às medidas. Atribuir internações à fumaça exige um desenho analítico, e não apenas a coincidência com mapas de fogo. Essa distinção entre a análise territorial e a investigação de associações específicas também orienta a introdução do ASISA-Queimadas <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–14</a>)</span>.</p>
 </section>
 <section id="análise-de-risco-de-inundações" class="level3" data-number="6.11.3">
 <h3 data-number="6.11.3" class="anchored" data-anchor-id="análise-de-risco-de-inundações"><span class="header-section-number">6.11.3</span> Análise de risco de inundações</h3>
 <p><span class="field-label">Decisão.</span></p>
-<p>Priorizar preparação territorial e ativar resposta quando chuva, nível hidrológico e condições locais indicarem ameaça a pessoas, serviços e infraestrutura.</p>
-<p>A ASIS deve identificar também necessidades que podem permanecer após a retirada da água, como continuidade de tratamentos, água segura, moradia e apoio psicossocial. Registros de serviços, experiências de eventos anteriores e conhecimento dos moradores ajudam a reconhecer essas necessidades e a planejar seu acompanhamento.</p>
-<p>Rx1day significa maior precipitação em um dia.</p>
-<p>Rx5day significa maior precipitação acumulada em cinco dias consecutivos.</p>
+<p>Priorizar a preparação territorial e ativar a resposta quando a precipitação, o nível dos corpos d’água e as condições locais indicarem ameaça à população, aos serviços e à infraestrutura.</p>
+<p>A ASIS deve identificar necessidades que persistem após o recuo das águas, como continuidade de tratamentos, acesso à água segura, moradia e apoio psicossocial. Registros dos serviços, experiências de eventos anteriores e conhecimentos dos moradores subsidiam a identificação dessas necessidades e seu acompanhamento.</p>
+<p>Rx1day corresponde ao maior acumulado diário de precipitação no período analisado.</p>
+<p>Rx5day corresponde ao maior acumulado de precipitação em cinco dias consecutivos no período analisado.</p>
 <div id="qua-caso-inundacao" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-caso-inundacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1299,18 +1296,18 @@ Quadro&nbsp;6.7: Painel mínimo para risco de inundação
 <tbody>
 <tr class="odd">
 <td>Perigo meteorológico</td>
-<td>Rx1day, Rx5day e R95pTOT</td>
-<td>Caracterizar chuva extrema</td>
+<td>Operacional: observações e previsões de chuva; histórico: Rx1day, Rx5day e R95p</td>
+<td>Caracterizar o episódio e os extremos históricos</td>
 </tr>
 <tr class="even">
 <td>Perigo hidrológico</td>
-<td>nível, vazão, saturação, previsão e mancha</td>
-<td>Aproximar inundação real</td>
+<td>nível, vazão, saturação, previsão e mancha de inundação</td>
+<td>Caracterizar a resposta hidrológica e a área atingida ou ameaçada</td>
 </tr>
 <tr class="odd">
 <td>Exposição</td>
 <td>população, estabelecimentos, rotas, água e saneamento na mancha</td>
-<td>Dimensionar ativos</td>
+<td>Dimensionar a população e a infraestrutura expostas</td>
 </tr>
 <tr class="even">
 <td>Vulnerabilidade</td>
@@ -1332,17 +1329,17 @@ Quadro&nbsp;6.7: Painel mínimo para risco de inundação
 </div>
 </figure>
 </div>
-<p>Chuva extrema não equivale a inundação. Drenagem, solo, ocupação, maré, reservatórios e bacia modificam o resultado. O território de análise deve seguir a dinâmica hidrológica; a ação deve ser traduzida para áreas administrativas e redes de serviço. A avaliação de risco deve manter separados perigo, exposição, vulnerabilidade e capacidade, conforme a terminologia de redução do risco de desastres <span class="citation" data-cites="undrr2017terminology">(<a href="../../backmatter/referencias.html#ref-undrr2017terminology" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017</a>)</span>.</p>
-<p>Antes da estação, atualizar rotas, abrigos acessíveis, unidades na mancha, transporte, estoques, cadeia de frio, geradores e fontes de água. Durante o evento, monitorar isolamento, contaminação, feridos, continuidade e pessoas deslocadas. Depois, manter vigilância de doenças, saúde mental e cuidados crônicos, qualificar registros de afetados e acompanhar recuperação.</p>
+<p>A análise do risco de inundação articula chuva extrema, drenagem, condições do solo, ocupação, maré, reservatórios e características da bacia. A investigação deve acompanhar a dinâmica hidrológica, enquanto as ações são organizadas nos recortes administrativos e nas redes de serviços. Distinga perigo, exposição, vulnerabilidade e capacidade de resposta, conforme a terminologia de redução do risco de desastres <span class="citation" data-cites="undrr2017terminology">(<a href="../../backmatter/referencias.html#ref-undrr2017terminology" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017</a>)</span>.</p>
+<p>Antes da estação de maior risco, atualize as rotas, identifique abrigos acessíveis e unidades em áreas inundáveis e verifique transporte, estoques, cadeia de frio, geradores e fontes de água. Durante o evento, monitore o isolamento, a contaminação, os feridos, a continuidade do cuidado e as pessoas deslocadas. Depois, mantenha a vigilância de doenças, o acompanhamento da saúde mental e o cuidado de condições crônicas, qualifique os registros de pessoas afetadas e acompanhe a recuperação.</p>
 </section>
 <section id="perfil-municipal-integrado" class="level3 page-columns page-full" data-number="6.11.4">
 <h3 data-number="6.11.4" class="anchored" data-anchor-id="perfil-municipal-integrado"><span class="header-section-number">6.11.4</span> Perfil municipal integrado</h3>
 <p><span class="field-label">Decisão.</span></p>
-<p>Pactuar um conjunto viável de prioridades para o ciclo municipal de planejamento e preparar ações anuais e sazonais, com responsabilidades e recursos definidos.</p>
-<p>O perfil não deve colocar um indicador por tema apenas para parecer completo. A seleção parte da magnitude, tendência, desigualdade, possibilidade de prevenção, capacidade local e obrigações legais. A desigualdade precisa aparecer tanto nos resultados quanto nos determinantes e na cobertura das respostas <span class="citation" data-cites="who2024sdhequity">(<a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024b</a>)</span>.</p>
-<p>A <a href="#fig-priorizacao-municipal" class="quarto-xref">Figura&nbsp;<span>6.3</span></a> mostra como transformar a síntese territorial em escolhas justificadas. Critérios públicos orientam a discussão entre necessidades concorrentes; a decisão deve registrar as razões da escolha, as limitações e as demandas que continuarão em acompanhamento. A pontuação de indicadores, quando utilizada, apoia essa discussão, sem substituir a pactuação.</p>
+<p>Pactuar prioridades viáveis para o ciclo municipal de planejamento e preparar ações anuais e sazonais, com responsabilidades e recursos definidos.</p>
+<p>A seleção de indicadores para o perfil deve considerar magnitude, tendência, desigualdade, possibilidade de prevenção, capacidade local e obrigações legais, e não apenas a cobertura temática. As desigualdades devem ser examinadas nos desfechos, nos determinantes e na cobertura das respostas <span class="citation" data-cites="who2024sdhequity">(<a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024b</a>)</span>.</p>
+<p>A <a href="#fig-priorizacao-municipal" class="quarto-xref">Figura&nbsp;<span>6.3</span></a> apresenta o percurso entre a síntese territorial e a definição de prioridades. Critérios públicos orientam a discussão de necessidades concorrentes. A decisão deve registrar as justificativas, as limitações e as demandas que continuarão em acompanhamento. A pontuação de indicadores, quando utilizada, oferece subsídios à pactuação entre os atores envolvidos.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-priorizacao-municipal" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap6-03-prioridades-print.png" alt="Uma aquarela representa moradores e profissionais reunidos em torno de um mapa esquemático. Ao lado, critérios de magnitude, tendência, desigualdade, prevenção e viabilidade orientam a pactuação de prioridades. O fluxo segue para ações, recursos e responsabilidades, acompanhamento e revisão. Os critérios não são apresentados como uma fórmula automática." data-print-width="120mm">
+<div id="fig-priorizacao-municipal" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Uma aquarela representa moradores e profissionais reunidos em torno de um mapa esquemático. Ao lado, critérios de magnitude, tendência, desigualdade, prevenção e viabilidade orientam a pactuação de prioridades. O fluxo segue para ações, recursos e responsabilidades, acompanhamento e revisão. Os critérios não são apresentados como uma fórmula automática." data-print-width="120mm" data-print-src="arte-cap6-03-prioridades-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-priorizacao-municipal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap6-03-prioridades.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;6.3: Da síntese territorial às prioridades pactuadas"><img src="../../assets/figures/arte-cap6-03-prioridades.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Uma aquarela representa moradores e profissionais reunidos em torno de um mapa esquemático. Ao lado, critérios de magnitude, tendência, desigualdade, prevenção e viabilidade orientam a pactuação de prioridades. O fluxo segue para ações, recursos e responsabilidades, acompanhamento e revisão. Os critérios não são apresentados como uma fórmula automática."></a>
@@ -1352,10 +1349,10 @@ Figura&nbsp;6.3: Da síntese territorial às prioridades pactuadas
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: Síntese didática própria a partir de Brasil e Universidade Federal de Goiás (2015, p.&nbsp;10–15), Gracie e Rodrigues (2024, p.&nbsp;11–16) e CDC (2024). Cenas conceituais em território hipotético, sem dados observados. Ilustração: ferramenta integrada image_gen; composição e revisão: edição desta obra. Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas licenças. Prompts e originais preservados no repositório.</span></p>
+<p><span class="figure-source">Fonte: Síntese didática própria a partir de Brasil e Universidade Federal de Goiás (2015, p.&nbsp;10–15), Gracie e Rodrigues (2024, p.&nbsp;11–16) e CDC (2024).</span></p>
 </div>
 <!-- ARTE CAP6-03: original assets/figures/arte-cap6-03-v1.png; prompt assets/figures/arte-cap6-03-v1.prompt.txt; composição e reprodução scripts/build_cap6_art.py; metadados assets/figures/arte-cap6-manifest.json. -->
-<p>Um quadro final pode ter uma linha por prioridade:</p>
+<p>O quadro a seguir exemplifica a organização das prioridades:</p>
 <div id="qua-sintese-municipal" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-sintese-municipal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1394,7 +1391,7 @@ Quadro&nbsp;6.8: Exemplo de síntese decisória para perfil municipal
 <td>coordenação definida</td>
 <td>antes do verão</td>
 <td>cobertura das ações</td>
-<td>menor interrupção e carga</td>
+<td>redução das interrupções e da carga de doença</td>
 </tr>
 <tr class="even">
 <td>Fumaça sazonal</td>
@@ -1421,12 +1418,12 @@ Quadro&nbsp;6.8: Exemplo de síntese decisória para perfil municipal
 </div>
 </figure>
 </div>
-<p>Cada célula deve apontar para definição, fonte e documentação completas. O perfil é a porta de entrada; as fichas reunidas na Parte IV preservam os detalhes necessários para calcular e interpretar.</p>
+<p>O quadro deve remeter às definições, às fontes e aos procedimentos de cálculo e interpretação das fichas da Parte IV.</p>
 </section>
 </section>
 <section id="governança-do-processo" class="level2" data-number="6.12">
 <h2 data-number="6.12" class="anchored" data-anchor-id="governança-do-processo"><span class="header-section-number">6.12</span> Governança do processo</h2>
-<p>A continuidade da ASIS depende de integrar produção de informação, interpretação e decisão às rotinas dos serviços. A participação de trabalhadores e comunidades deve ocorrer desde a identificação dos problemas até a revisão das respostas, com devolutiva dos resultados. Um fluxo sustentável requer princípios de independência técnica, transparência, documentação e acesso, combinados com responsabilidades definidas pelo uso dos dados <span class="citation" data-cites="un2014statistics wilkinson2016fair">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span>, 2016</a>)</span>:</p>
+<p>A continuidade da ASIS depende da incorporação da produção de informações, da interpretação e da decisão às rotinas dos serviços. Trabalhadores e comunidades devem participar desde a identificação dos problemas até a revisão das respostas, com devolutiva dos resultados. O processo exige independência técnica, transparência, documentação, acesso e responsabilidades definidas quanto ao uso dos dados <span class="citation" data-cites="un2014statistics wilkinson2016fair">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span>, 2016</a>)</span>:</p>
 <ul>
 <li>Comissão ou espaço de coordenação com mandato;</li>
 <li>Responsáveis técnicos pelas fontes;</li>
@@ -1438,12 +1435,12 @@ Quadro&nbsp;6.8: Exemplo de síntese decisória para perfil municipal
 <li>Mecanismo de correção pública;</li>
 <li>Avaliação depois de exercícios e eventos.</li>
 </ul>
-<p>Decisões extraordinárias podem contrariar o limiar por informação não captada. Isso deve ser permitido e registrado com justificativa. Governança não é automatizar a decisão, mas tornar visíveis evidência, autoridade e responsabilidade. Registros de versões, decisões e exceções também permitem aprendizagem depois de exercícios, emergências e ciclos de avaliação <span class="citation" data-cites="cdc2024evaluation who2021edrmresearch">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2021edrmresearch" role="doc-biblioref">World Health Organization, 2022</a>)</span>.</p>
+<p>Decisões excepcionais podem divergir dos critérios de um limiar diante de informações não contempladas pela regra, desde que justificadas e documentadas. A governança explicita as evidências, a autoridade e as responsabilidades pela decisão, sem automatizá-la. O registro de versões, decisões e exceções favorece a aprendizagem após exercícios, emergências e avaliações <span class="citation" data-cites="cdc2024evaluation who2021edrmresearch">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2021edrmresearch" role="doc-biblioref">World Health Organization, 2022</a>)</span>.</p>
 </section>
 <section id="síntese" class="level2" data-number="6.13">
 <h2 data-number="6.13" class="anchored" data-anchor-id="síntese"><span class="header-section-number">6.13</span> Síntese</h2>
-<p>A análise de situação de saúde reúne indicadores qualificados, conhecimento do território e participação social para reconhecer necessidades, interpretar desigualdades e orientar decisões. As fichas sustentam a leitura das medidas; os perfis e painéis comunicam a síntese; as prioridades pactuadas orientam ações e recursos. Monitoramento e avaliação devolvem novas perguntas ao processo, permitindo rever fontes, explicações e respostas. Esse percurso dá continuidade aos fundamentos dos capítulos anteriores e liga a qualidade da informação à proteção das pessoas e à continuidade do cuidado.</p>
-<p>Esse roteiro completa o percurso de fundamentos, métodos e decisão em saúde da Parte I. A Parte II apresenta os fenômenos climáticos e ambientais, começando pelas condições térmicas no <a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>; a Parte III examina exposição, vulnerabilidade, efeitos e resposta em saúde. A Parte IV reúne suas fichas e fontes de dados. Ao consultar esses capítulos, retome a pergunta de gestão para selecionar as medidas adequadas e definir como seus resultados serão utilizados.</p>
+<p>A ASIS integra indicadores qualificados, conhecimento territorial e participação social para identificar necessidades de saúde, interpretar desigualdades e orientar decisões. As fichas documentam as medidas; perfis e painéis comunicam a síntese; e prioridades pactuadas orientam ações e recursos. O monitoramento e a avaliação permitem revisar fontes, hipóteses e respostas, articulando a qualidade da informação à proteção da população e à continuidade do cuidado.</p>
+<p>Este capítulo encerra a Parte I, dedicada aos fundamentos, métodos e decisões em saúde. A Parte II aborda os fenômenos climáticos e ambientais, a começar pelas condições térmicas (<a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>); a Parte III discute exposição, vulnerabilidade, efeitos e resposta; e a Parte IV reúne as fichas e fontes de dados. A pergunta de gestão deve orientar a seleção das medidas nesses capítulos e a utilização dos resultados.</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
@@ -1533,15 +1530,50 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1616,11 +1648,30 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1634,8 +1685,70 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1649,6 +1762,7 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1811,44 +1925,54 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1947,7 +2071,10 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-1/05-fontes-fichas.html" class="pagination-link" aria-label="Seleção de fontes e qualificação de indicadores">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></span>

@@ -7,7 +7,7 @@ import re
 import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from book_refs import chapter_remission, section_ids
+from book_refs import chapter_remission, section_ids, illustrated_sections
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
@@ -38,15 +38,18 @@ def check(rendered=False):
     records = json.loads((ROOT/"assets/figures/arte-cap11-manifest.json").read_text())
     assert len(records) == 9 and len({r["id"] for r in records}) == 9
     assert sum(r["watercolor"] for r in records) == 6
-    assert len(re.findall(r"(?m)^## ", body)) == 8
-    assert not re.search(r"(?m)^### |^## Síntese|%%FIG|%%LEGACY", body)
+    assert len(re.findall(r"(?m)^## ", body)) == 10
+    assert not re.search(r"(?m)^### |%%FIG|%%LEGACY", body)
     ids = {r["id"] for r in records}
     assert {"fig-terra-saude", "fig-camadas-urbanas"} <= ids
-    parts = re.split(r"(?m)^## ", body)
+    parts = illustrated_sections(body, r"(?m)^## ")
     assert len(parts) == len(records)
     for part, r in zip(parts, records):
-        assert len(re.findall(r"\{#fig-", part)) == 1, r["number"]
-        assert "{#"+r["id"] in part and "@"+r["id"] in part
+        expected_ids = [r["id"]]
+        if r["id"] == "fig-terra-calor":
+            expected_ids.append("fig-ilhas-calor-contexto")
+        assert re.findall(r"\{#(fig-[\w-]+)", part) == expected_ids
+        assert all("@" + identifier in part for identifier in expected_ids)
         assert chapter_remission(part, part=4), r["number"]
         assert re.search(r"\[@[a-zA-Z]", part), "Seção sem referência: "+r["number"]
     bib = re.findall(r"(?m)^@\w+\{([^,]+)", (ROOT/"references.bib").read_text())
@@ -54,6 +57,10 @@ def check(rendered=False):
     refs = set(re.findall(r"@([A-Za-z][\w-]+)", body))
     citations = {ref for ref in refs if not ref.startswith(("fig-", "qua-", "sec-"))}
     assert not citations-set(bib), citations-set(bib)
+    imported = json.loads((ROOT/"assets/figures/arte-cap7-manifest.json").read_text())
+    records += [r for r in imported if r.get("display_chapter") == 11]
+    ids = {r["id"] for r in records}
+    assert len(ids) == 10 and "fig-ilhas-calor-contexto" in ids
     listing = (ROOT/"backmatter/lista-figuras.qmd").read_text()
     ns = {"s": "http://www.w3.org/2000/svg"}
     for r in records:
@@ -111,7 +118,7 @@ def check(rendered=False):
         assert any("11-uso-cobertura-terra-ambiente-urbano.html" in h for h in Page(card_html).links)
         alias = (web/"chapters/part-2/09-uso-cobertura-terra-ambiente-urbano.html").read_text()
         assert "11-uso-cobertura-terra-ambiente-urbano.html" in alias and "window.location.hash" in alias
-    print(f"Capítulo 11: oito seções, nove figuras (seis aquarelas), quatro âncoras e {len(citations)} referências válidas.")
+    print(f"Capítulo 11: dez seções, dez figuras, quatro âncoras e {len(citations)} referências válidas.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

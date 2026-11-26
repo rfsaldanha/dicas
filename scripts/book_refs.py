@@ -33,3 +33,9 @@ def chapter_remission(text, part=None):
     referenced = set(re.findall(r'@(sec-[\w-]+)', text))
     return any(identifier in referenced and (part is None or f'part-{part}/' in item['path'])
                for identifier, item in chapters().items())
+
+
+def illustrated_sections(body, heading_pattern):
+    """As sínteses e a navegação final podem ficar fora do percurso ilustrado."""
+    sections = re.split(heading_pattern, visible(body))
+    return [section for section in sections if re.search(r'^!\[.*?\]\(.*?\)\{#fig-', section, re.M)]

@@ -7,7 +7,7 @@ import re
 import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from book_refs import chapter_remission, section_ids
+from book_refs import chapter_remission, section_ids, illustrated_sections
 
 ROOT=Path(__file__).resolve().parent.parent
 CHAPTER=ROOT/'chapters/part-2/12-eventos-severos-desastres.qmd'
@@ -18,9 +18,9 @@ def check(rendered=False):
     records=json.loads((ROOT/'assets/figures/arte-cap12-manifest.json').read_text())
     assert len(records)==10 and len({r['id'] for r in records})==10
     assert sum(r['watercolor'] for r in records)==5
-    parts=re.split(r'(?m)^## ',body)
-    assert len(parts)==10,'Esperadas introdução e nove seções'
-    assert not re.search(r'(?m)^## Síntese',body)
+    parts=illustrated_sections(body, r'(?m)^## ')
+    assert len(parts)==10,'Esperados dez trechos ilustrados'
+    assert '## Síntese' in body and '## Localização das fichas operacionais' in body
     assert 'FIG12:' not in body
     assert '#sec-desastres}' in body
     assert '/chapters/part-2/10-eventos-severos-desastres.html' in body
@@ -75,7 +75,7 @@ def check(rendered=False):
         assert not re.search(r'<h2[^>]*>[^<]*Síntese',html)
         assert 'href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-01"' in html
         assert not re.search(r'href="(?!https?://)[^"]+\.qmd(?:#|\")',html),'Link QMD não convertido'
-    print(f'Capítulo 12: 10 figuras (5 aquarelas), 9 seções, 4 âncoras, {len(refs-set(crossrefs))} referências e {len(targets)} destinos; integração válida.')
+    print(f'Capítulo 12: 10 figuras (5 aquarelas), 11 seções, 4 âncoras, {len(refs-set(crossrefs))} referências e {len(targets)} destinos; integração válida.')
 
 
 if __name__=='__main__':

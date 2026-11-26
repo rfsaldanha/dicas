@@ -40,16 +40,16 @@ SPECS = [
  'Esquema relaciona chuva, déficit e resposta territorial a seis vias: energia da água e detritos; água e saneamento; habitats de vetores; alimentos e ar; perdas e deslocamentos; serviços e acesso. Efeitos dependem da exposição, vulnerabilidade, capacidade e tempo.',False,'IPCC (2022); OMS; capítulos 13 a 15.'),
 ('09','recuperacao','fig-recuperacao-exposicoes','Exposições durante o evento, o retorno e a recuperação',
  'Duas cenas hipotéticas mostram rua inundada sem pessoas na água e preparação de limpeza após a água baixar. Adultos usam roupas compridas, botas e luvas. O esquema distingue perigos do evento, exposições no retorno e necessidade de acompanhamento; a cena não é um protocolo de limpeza.',True,'OMS (2014); OMS (2022), pesquisa em gestão de riscos de emergências e desastres.'),
-('10','agua','fig-agua-contato','Da água no ambiente ao contato e ao consumo',
- 'Três vinhetas hipotéticas mostram córrego turvo, infraestrutura de abastecimento e uso doméstico. O esquema distingue transporte de contaminantes, tratamento e distribuição, armazenamento e uso. Um ramo separa ingestão de contato com água ou lama; leptospirose é uma zoonose bacteriana, sem vetor mosquito.',True,'Levy et al. (2016); Ministério da Saúde, Leptospirose.'),
+('10','agua','fig-agua-contato','Excesso e déficit de chuva alteram as vias de exposição à água',
+ 'O mesmo bairro aparece sob inundação, com bueiro e soleiras cercados por água barrenta, e durante seca, com córrego baixo e armazenamento doméstico. Os rótulos distinguem contato com lama e ingestão de água e indicam barreiras sanitárias. Cenas hipotéticas.',True,'Levy et al. (2016); Ministério da Saúde, Leptospirose.'),
 ('11','vetores','fig-chuva-vetores','Chuva e seca podem modificar habitats por caminhos distintos',
  'Quintais hipotéticos contrastam recipiente enchido pela chuva e tambor aberto usado para armazenamento durante período seco. Agente observa o segundo recipiente. O esquema relaciona água nos recipientes, manejo, temperatura e vetor à possibilidade de transmissão, condicionada ao agente e à população suscetível.',True,'Lowe et al. (2021); IPCC (2022).'),
 ('12','alimento-ar','fig-seca-alimento-ar','Seca, acesso a alimentos e exposição à poeira e fumaça',
  'Vinhetas hipotéticas de produção e acesso a alimentos e de ambiente seco com fumaça distante. Duas vias distinguem produção, renda e acesso de emissões, transporte e concentração. SPI e CDD não medem diretamente nutrição nem material particulado.',True,'OMS, Drought; IPCC (2022); OMS (2021), qualidade do ar.'),
-('13','deslocamento','fig-deslocamento-cuidado','Perdas, deslocamento e continuidade do apoio psicossocial',
- 'Pessoa com bagagem em acolhimento temporário e conversa reservada com profissional em outra vinheta. O esquema relaciona perdas, mudança da rotina, redes de apoio e acompanhamento. As pessoas têm expressões sérias; a imagem não atribui diagnósticos.',True,'Waite et al. (2017); OMS; Freitas et al. (2014).'),
-('14','servicos','fig-continuidade-hidrica','Dependências que sustentam o atendimento',
- 'Unidade de saúde hipotética com reservação de água, acesso viário e ambiente de atendimento. O esquema separa infraestrutura, chegada de pessoas e insumos e cuidado continuado. Unidade fora da inundação também pode perder capacidade.',True,'OMS (2023), sistemas de saúde resilientes ao clima.'),
+('13','deslocamento','fig-deslocamento-cuidado','Perdas abruptas e graduais e o tempo do apoio',
+ 'Pessoas com bagagem em acolhimento temporário ilustram a perda abrupta da moradia em inundação. O cultivo seco junto ao reservatório representa perdas graduais de produção e renda. As necessidades de apoio podem mudar e persistir em ambos os casos.',True,'Waite et al. (2017); OMS; Freitas et al. (2014).'),
+('14','servicos','fig-continuidade-hidrica','Dependências hídricas e de acesso que sustentam o atendimento',
+ 'Uma unidade de saúde hipotética é vista da rua e da sala de atendimento. A inundação pode interromper vias e entregas. A seca pode limitar a água para higiene e o transporte fluvial. O prédio pode continuar de pé mesmo quando a rede perde capacidade.',True,'OMS (2023), sistemas de saúde resilientes ao clima.'),
 ('15','relogios','fig-relogios-hidrometeorologicos','Relógios do fenômeno, da exposição e do registro sanitário',
  'Quatro faixas distinguem precipitação ou déficit, resposta hidrológica, contato e deslocamento, e sintomas, atendimento e notificação. Setas não têm escala de tempo; defasagem física, biológica e atraso informacional são distintos.',False,'Gasparrini et al. (2010); Levy et al. (2016); capítulos 4 e 14.'),
 ('16','fontes','fig-fontes-hidrometeorologicas','Cinco camadas de informação para perguntas diferentes',
@@ -146,11 +146,42 @@ def layout(n):
         p += [arrow('M900 770 V835'),panel(40,850,1720,220,'Exposição e efeitos',['População, lugar, duração, vulnerabilidade e capacidade de resposta']),text(900,1150,'As vias se relacionam; as setas não demonstram causalidade local.',size=44)]
         return 1220,p
     if n=='09':return scene([('Evento',['Água, detritos','e estruturas instáveis']),('Retorno',['Contato, limpeza','e deslocamentos']),('Recuperação',['Acompanhamento','e acesso ao cuidado'])],['A exposição pode continuar depois de a água baixar.'])
-    if n=='10':return scene([('Ambiente',['Transporte e diluição','de contaminantes']),('Abastecimento',['Tratamento','e distribuição']),('Uso doméstico',['Armazenamento,','consumo e higiene'])],['Leptospirose: zoonose bacteriana associada a contato; sem mosquito vetor.'],[('Ingestão',['Água e alimentos contaminados']),('Contato',['Água ou lama contaminadas'])])
+    if n == '10':
+        parts = [picture()] + row(615, [
+            ('Inundação', ['Água e lama alcançam ruas e casas.',
+                           'A rede de água pode sofrer danos.']),
+            ('Seca', ['O fornecimento pode falhar.',
+                      'Mudam as fontes e o armazenamento.']),
+        ])
+        parts.extend([
+            text(900, 925, 'Vias de exposição e barreiras sanitárias', size=50, weight=700),
+            text(900, 1015, 'Contato com água ou lama • proteção durante a limpeza', size=47),
+            text(900, 1100, 'Ingestão • tratamento e armazenamento protegido da água', size=47),
+        ])
+        return 1180, parts
     if n=='11':return scene([('Com chuva',['Recipientes podem','acumular água']),('Durante seca',['Falhas no abastecimento','podem ampliar armazenamento'])],['Temperatura, manejo, agente e população suscetível condicionam transmissão.','Chuvas fortes também podem remover formas imaturas de certos habitats.'],[('Habitat e vetor',['Água disponível e condições locais']),('Contato e transmissão',['Exposição, circulação do agente e tempo'])])
     if n=='12':return scene([('Produção e acesso',['Cultivos, renda, preços','e proteção social']),('Qualidade do ar',['Poeira, fogo, transporte','e concentração'])],['SPI e CDD não medem nutrição nem material particulado.'],[('Alimentação',['Disponibilidade e acesso','precisam de medida própria']),('Exposição respiratória',['Concentração e presença','humana precisam de dados'])])
-    if n=='13':return scene([('Perdas',['Moradia, bens,','renda e vínculos']),('Deslocamento',['Abrigo e mudanças','na rotina e no acesso']),('Acompanhamento',['Redes de apoio','e cuidado continuado'])],['Sofrimento não equivale automaticamente a diagnóstico.'])
-    if n=='14':return scene([('Infraestrutura',['Água, energia,','comunicação e insumos']),('Acesso',['Pacientes, trabalhadores','e transporte']),('Cuidado',['Atendimento, vigilância','e seguimento'])],['Uma unidade fora da área inundada também pode perder capacidade.'])
+    if n == '13':
+        # Recortes dos originais: acolhimento à esquerda e cultivo seco à direita.
+        width, height = 2172, 724
+        parts = []
+        for x, image_id in [(30, 'acolhimento'), (915, 'seca')]:
+            parts.append(f'<svg x="{x}" y="20" width="845" height="530" '
+                         f'viewBox="0 0 {width // 2} {height}" overflow="hidden">'
+                         f'<use href="#{image_id}"/></svg>')
+        parts += row(585, [('Inundação', ['A saída de casa pode ser súbita.',
+                                         'O abrigo oferece apoio imediato.']),
+                           ('Seca', ['Perdas de safra e de renda',
+                                     'podem se acumular aos poucos.'])])
+        parts.append(text(900, 902, ['Nos dois casos, escuta e redes de apoio importam.',
+                                     'O acompanhamento varia com as necessidades.'], size=47))
+        return 1020, parts
+    if n == '14':
+        return scene([('Excesso de água', ['A inundação pode bloquear estradas',
+                                           'e interromper entregas à unidade.']),
+                      ('Déficit de água', ['A seca pode limitar água para higiene',
+                                           'e transporte fluvial de pacientes.'])],
+                     ['Mesmo com o prédio intacto, o acesso e o atendimento podem mudar.'])
     if n=='15':return comparison([('Meteorológico',['Chuva ou déficit','Início, duração e intensidade'],['Quando a condição','ambiental ocorreu?']),('Hidrológico',['Solo, rios e inundação','Resposta da bacia'],['Quando e onde','a água se modificou?']),('Exposição',['Contato e presença','Deslocamento e interrupções'],['Quem foi exposto,','como e por quanto tempo?']),('Sanitário',['Sintomas e cuidado','Atendimento e notificação'],['Quando houve adoecimento','e quando foi registrado?'])],'Faixas sem escala: defasagem biológica e atraso de registro são distintos.')
     if n=='16':return comparison([('Precipitação',['Estação, radar, satélite','ou reanálise'],['Quantidade, distribuição','e resolução']),('Processo físico',['Nível, vazão, umidade','ou mancha inundada'],['Resposta do sistema','no lugar e no tempo']),('Exposição',['População, presença','e serviços no território'],['Quem ou o que pode','entrar em contato']),('Impacto registrado',['Ocorrência, dano','e interrupção'],['Consequência documentada','segundo o cadastro']),('Saúde',['Caso, atendimento','ou óbito'],['Desfecho e cobertura','da fonte sanitária'])],'Conservar fonte, versão, calendário e definição de cada camada.')
     if n=='17':
@@ -182,7 +213,8 @@ def build(spec):
               license='Composição autoral sob GPL-3.0, conforme LICENSE; fontes externas mantêm suas condições de uso.')
     definition=''
     if watercolor:
-        original=ART/f'arte-cap8-{number}-v1.png'
+        version = 'v2' if number == '10' else 'v1'
+        original = ART / f'arte-cap8-{number}-{version}.png'
         sw,sh=Image.open(original).size
         meta.update(raster=original.name,prompt=original.with_suffix('.prompt.txt').name,
                     tool='image_gen',tool_version='Não informada pela ferramenta',
@@ -194,6 +226,20 @@ def build(spec):
             meta['reference_delivery']='Folha de contato das composições 00 a 11, 15 a 17 e 19 exibida como referência imediata; mesmo parágrafo de direção de arte da série.'
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
         definition=f'<image id="aquarela" width="1740" height="580" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{encoded}"/>'
+        if number == '10':
+            meta['reference_delivery'] = 'Referência de estilo da obra e arte CAP8-10 v1 fornecidas à ferramenta.'
+            meta['previous_raster'] = 'arte-cap8-10-v1.png'
+        if number == '13':
+            drought = ART / 'arte-cap8-05-v1.png'
+            meta['additional_raster'] = drought.name
+            meta['additional_prompt'] = drought.with_suffix('.prompt.txt').name
+            meta['sha256_additional'] = hashlib.sha256(drought.read_bytes()).hexdigest()
+            definition = ''
+            for image_id, path in [('acolhimento', original), ('seca', drought)]:
+                data = base64.b64encode(path.read_bytes()).decode('ascii')
+                w, h = Image.open(path).size
+                definition += (f'<image id="{image_id}" width="{w}" height="{h}" '
+                               f'href="data:image/png;base64,{data}"/>')
     document=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="{height}" viewBox="0 0 1800 {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(title)}</title><desc id="desc">{escape(alt)}</desc>
 <metadata>{escape(json.dumps(meta,ensure_ascii=False))}</metadata>

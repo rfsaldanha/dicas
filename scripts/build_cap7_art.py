@@ -90,6 +90,10 @@ SPECS = [
  'Limiar absoluto, percentil e anomalia: três operações diferentes',
  'Três painéis conceituais sem dados: um eixo de temperatura posiciona T em relação ao limiar fixo L; uma faixa ordenada marca P90 e a fração superior de aproximadamente dez por cento; outro eixo mostra a diferença entre temperatura observada e referência. Posições não indicam temperaturas numéricas nem limiares de segurança.',
  False, 'OMM, práticas climatológicas e normais; Zhang et al. (2005).'),
+('17', 'ilhas-medicao', 'fig-ilhas-calor-medicao',
+ 'Como observar uma ilha de calor no ar e na superfície',
+ 'Duas cenas da mesma cidade, na mesma tarde, mostram um abrigo meteorológico em praça pavimentada e outro em área gramada. Termômetros nos abrigos medem o ar. Um sensor térmico pode observar telhados, pavimento e copas. O contraste depende da variável e da referência territorial. Ilustração conceitual, sem temperaturas medidas.',
+ True, 'Oke (1982); Voogt e Oke (2003); Jin (2012).'),
 ]
 
 
@@ -376,6 +380,16 @@ def layout(n):
               text(900,1470,'Esquema conceitual, sem dados ou temperaturas numéricas.',size=43),
               text(900,1530,'Limiar, percentil e anomalia não estabelecem segurança sanitária.',size=43)]
         return 1590,p
+    if n == '17':
+        return 1090, [
+            text(450, 67, 'Área construída', size=51, weight=700),
+            text(1350, 67, 'Área de referência', size=51, weight=700),
+            picture(n, 30, 105, 1740, 580),
+            text(900, 755, 'Nos dois locais, observe a mesma variável', size=50, weight=700),
+            text(900, 844, 'Ar • termômetros nos abrigos, à mesma altura e horário', size=47),
+            text(900, 925, 'Superfície • telhados, pavimento e copas vistos pelo sensor', size=47),
+            text(900, 1020, 'A referência territorial e o horário acompanham cada comparação.', size=44),
+        ]
     raise ValueError(n)
 
 
@@ -389,6 +403,8 @@ def build(spec):
               license='Composição autoral sob GPL-3.0, conforme LICENSE; fontes externas mantêm suas condições de uso.',
               conceptual=True,print_width='100%',max_print_width_mm=120,
               review='Relações conceituais, legibilidade, anatomia e instrumentos conferidos; sem dados observados.')
+    if number in {'06', '16'}:
+        meta['display_chapter'] = {'06': 11, '16': 4}[number]
     definition=''
     if watercolor:
         original=raster_path(number)
@@ -399,6 +415,8 @@ def build(spec):
                     reference_delivery='Prévia JPEG de 800 × 533 px da referência, exibida na conversa.',
                     original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
                     min_effective_raster_ppi=round(sw/(120/25.4),1))
+        if number == '17':
+            meta['reference_delivery'] = 'Referência visual original fornecida para estilo.'
         if number=='00':
             meta.update(
                 previous_raster='arte-cap7-00-v1.png',

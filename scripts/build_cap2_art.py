@@ -207,33 +207,33 @@ def layout(number, sw, sh):
             label(900, 1790, 'Responsabilidades, comunicação, recursos e protocolo', 46),
         ]
     elif number == '06':
-        slug, title, width, height = 'indicadores', 'Seis dimensões complementares para interpretar o risco e a resposta', 1800, 2310
-        desc = (
-            'Seis cenas com o mesmo destaque representam perigo, exposição e proteção, vulnerabilidade, '
-            'efeito em saúde, impacto em desastres e resposta e capacidade. Cada dimensão possui uma '
-            'pergunta própria. A disposição não define uma sequência causal nem soma as medidas em uma '
-            'nota. Ausência de registro não comprova ausência de dano, e recursos disponíveis não '
-            'comprovam desempenho. As cenas incluem prédios, casas, ruas e serviços urbanos; a estação '
-            'permanece em terreno aberto.'
-        )
+        slug, title = 'indicadores', 'Cinco dimensões de análise e os impactos em desastres como domínio transversal'
+        width, height = 1800, 1450
+        desc = ('Cinco módulos ilustram perigo, exposição, vulnerabilidade e proteção, efeitos em saúde '
+                'e resposta e capacidade. Uma faixa transversal associa os registros de desastres a '
+                'danos humanos, materiais e institucionais. A proteção pode modificar o contato, '
+                'a vulnerabilidade e a resposta. Cenas conceituais.')
         parts = []
         scenes = [
-            ('perigo', (0, 0, 768, 348), 450, 65, 'Perigo', ['Que condição ocorreu', 'ou pode ocorrer?']),
-            ('exposicao', (768, 0, 768, 348), 1350, 65, 'Exposição e proteção', ['Onde pode ocorrer contato', 'e que proteção existe?']),
-            ('vulnerabilidade', (0, 350, 768, 318), 450, 725, 'Vulnerabilidade', ['O que pode ampliar danos', 'ou limitar proteção?']),
-            ('saude', (768, 350, 768, 318), 1350, 725, 'Efeito em saúde', ['Que desfecho foi registrado', 'ou estimado?']),
-            ('impacto', (0, 670, 768, 354), 450, 1385, 'Impacto em desastres', ['Que consequências ocorreram?']),
-            ('resposta', (768, 670, 768, 354), 1350, 1385, 'Resposta e capacidade', ['O que existia, funcionou', 'e chegou à população?']),
+            ('perigo', (0, 0, 768, 348), 310, 25, 'Perigo', 'Qual fenômeno?'),
+            ('exposicao', (768, 0, 768, 348), 900, 25, 'Exposição', 'Quem teve contato?'),
+            ('vulnerabilidade', (0, 350, 768, 318), 1490, 25, 'Vulnerabilidade e proteção', 'O que agrava ou protege?'),
+            ('saude', (768, 350, 768, 318), 605, 470, 'Efeitos em saúde', 'Que agravos ocorreram?'),
+            ('resposta', (768, 670, 768, 354), 1195, 470, 'Resposta e capacidade', 'Quem recebeu cuidado?'),
         ]
         for name, crop, x, y, heading, question in scenes:
-            parts += [label(x, y, heading, 50),
-                      picture(name, crop, x - 415, y + 65, 830, 400),
-                      label(x, y + 530, question, 44)]
-        parts += [
-            box(80, 2040, 1640, 110),
-            label(900, 2110, 'O que cada medida mostra e o que deixa de fora?', 49),
-            label(900, 2210, 'Leitura conjunta, significados preservados', 46),
-        ]
+            parts.extend([box(x - 280, y, 560, 415), label(x, y + 65, heading, 41, weight='bold'),
+                          picture(name, crop, x - 260, y + 90, 520, 235),
+                          label(x, y + 375, question, 44)])
+        parts.extend([
+            label(900, 967, 'A proteção modifica o contato, a vulnerabilidade e a resposta.', 45),
+            box(30, 1030, 1740, 370),
+            picture('impacto', (0, 670, 768, 354), 65, 1060, 590, 300),
+            label(1200, 1130, 'Impactos em desastres', 54, weight='bold'),
+            label(1200, 1210, ['Registros de danos humanos, materiais',
+                               'e institucionais podem atravessar',
+                               'várias dimensões.'], 47),
+        ])
     else:
         raise SystemExit('Arte ainda não configurada: ' + number)
     return slug, title, width, height, desc, parts

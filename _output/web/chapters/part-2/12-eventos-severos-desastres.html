@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-2/11-uso-cobertura-terra-ambiente-urbano.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -108,7 +109,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -131,6 +132,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -160,13 +162,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -260,6 +268,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -274,13 +283,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/12-eventos-severos-desastres.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Eventos meteorológicos severos e desastres</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/12-eventos-severos-desastres.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Eventos meteorológicos severos e desastres</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -291,13 +300,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -334,13 +343,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-saude.html" class="sidebar-item-text sidebar-link">
@@ -381,13 +387,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -428,13 +431,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/13-exposicao-vulnerabilidade.html" class="sidebar-item-text sidebar-link">
@@ -463,13 +463,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -558,13 +555,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -585,11 +579,14 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#perigos-meteorológicos-de-início-rápido" id="toc-perigos-meteorológicos-de-início-rápido" class="nav-link active" data-scroll-target="#perigos-meteorológicos-de-início-rápido"><span class="header-section-number">12.1</span> Perigos meteorológicos de início rápido</a></li>
+  <li><a href="#perigos-meteorológicos-de-início-rápido" id="toc-perigos-meteorológicos-de-início-rápido" class="nav-link active" data-scroll-target="#perigos-meteorológicos-de-início-rápido"><span class="header-section-number">12.1</span> Perigos meteorológicos de início rápido</a>
+  <ul class="collapse">
+  <li><a href="#perigos-de-evolução-lenta-e-episódios-compostos" id="toc-perigos-de-evolução-lenta-e-episódios-compostos" class="nav-link" data-scroll-target="#perigos-de-evolução-lenta-e-episódios-compostos"><span class="header-section-number">12.1.1</span> Perigos de evolução lenta e episódios compostos</a></li>
+  </ul></li>
   <li><a href="#conceitos-de-desastre-e-risco" id="toc-conceitos-de-desastre-e-risco" class="nav-link" data-scroll-target="#conceitos-de-desastre-e-risco"><span class="header-section-number">12.2</span> Conceitos de desastre e risco</a></li>
   <li><a href="#danos-humanos-e-materiais" id="toc-danos-humanos-e-materiais" class="nav-link" data-scroll-target="#danos-humanos-e-materiais"><span class="header-section-number">12.3</span> Danos humanos e materiais</a></li>
   <li><a href="#impactos-sobre-serviços-de-saúde" id="toc-impactos-sobre-serviços-de-saúde" class="nav-link" data-scroll-target="#impactos-sobre-serviços-de-saúde"><span class="header-section-number">12.4</span> Impactos sobre serviços de saúde</a></li>
@@ -598,14 +595,16 @@ div.csl-indent {
   <li><a href="#fontes-seleção-e-principais-indicadores" id="toc-fontes-seleção-e-principais-indicadores" class="nav-link" data-scroll-target="#fontes-seleção-e-principais-indicadores"><span class="header-section-number">12.7</span> Fontes, seleção e principais indicadores</a></li>
   <li><a href="#protocolo-de-cálculo-e-disponibilidade" id="toc-protocolo-de-cálculo-e-disponibilidade" class="nav-link" data-scroll-target="#protocolo-de-cálculo-e-disponibilidade"><span class="header-section-number">12.8</span> Protocolo de cálculo e disponibilidade</a></li>
   <li><a href="#aplicação-na-gestão" id="toc-aplicação-na-gestão" class="nav-link" data-scroll-target="#aplicação-na-gestão"><span class="header-section-number">12.9</span> Aplicação na gestão</a></li>
+  <li><a href="#síntese" id="toc-síntese" class="nav-link" data-scroll-target="#síntese"><span class="header-section-number">12.10</span> Síntese</a></li>
+  <li><a href="#localização-das-fichas-operacionais" id="toc-localização-das-fichas-operacionais" class="nav-link" data-scroll-target="#localização-das-fichas-operacionais"><span class="header-section-number">12.11</span> Localização das fichas operacionais</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-2/12-eventos-severos-desastres.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/12-eventos-severos-desastres.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Eventos meteorológicos severos e desastres</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/12-eventos-severos-desastres.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Eventos meteorológicos severos e desastres</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap12-eventos-severos-desastres-web.webp" alt="Aquarela de bairro brasileiro hipotético sem pessoas após tempestade: galhos e uma árvore caída interrompem uma rua lateral, há alagamento localizado e uma via seca conduz a um edifício público. A cena relaciona danos e acesso aos serviços." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -630,7 +629,7 @@ div.csl-indent {
 <p>Eventos meteorológicos severos podem afetar a saúde por caminhos simultâneos: produzir lesões, modificar condições ambientais, deslocar pessoas e interromper os serviços dos quais depende o cuidado. Uma tempestade pode causar trauma por queda de objetos e, ao danificar a rede elétrica, comprometer equipamentos e conservação de insumos. Mesmo depois de cessar o fenômeno, perdas de moradia, renda e vínculos sociais podem prolongar as necessidades de atenção. A análise sanitária precisa, portanto, acompanhar pessoas e serviços em diferentes momentos <span class="citation" data-cites="freitas2014desastres ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-freitas2014desastres" role="doc-biblioref">Freitas et al., 2014</a>)</span>.</p>
 <p>Evento extremo e evento severo respondem a perguntas diferentes. O Painel Intergovernamental sobre Mudança do Clima (IPCC) situa os extremos em seu contexto climático de referência. Extremo qualifica a raridade de uma condição em relação a uma distribuição de referência, considerando lugar, época do ano e duração. Severo qualifica sua intensidade ou seu potencial de produzir danos, segundo critérios próprios do fenômeno e do sistema de monitoramento. Uma ocorrência pode reunir as duas características, mas raridade estatística não mede, sozinha, gravidade sanitária. É necessário explicitar a definição usada, em continuidade com os fundamentos de clima, ambiente e saúde (<a href="../part-1/01-clima-ambiente-saude.html" class="quarto-xref"><span>Capítulo 1</span></a>) <span class="citation" data-cites="ipcc2021extremes ipcc2022glossario">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-ipcc2021extremes" role="doc-biblioref">Seneviratne et al., 2021</a>)</span>.</p>
 <p>Na terminologia do Escritório das Nações Unidas para a Redução do Risco de Desastres (UNDRR), desastre é uma perturbação grave do funcionamento de uma comunidade ou sociedade, resultante da interação de eventos perigosos com condições de exposição, vulnerabilidade e capacidade. O fenômeno físico participa dessa interação, mas sua ocorrência não determina, por si só, um desastre. A possibilidade de perdas é o risco; os danos efetivamente observados precisam ser registrados e investigados. Também pode haver feridos ou interrupções localizadas sem uma perturbação social caracterizada como desastre <span class="citation" data-cites="undrr2017terminology">(<a href="../../backmatter/referencias.html#ref-undrr2017terminology" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: do fenômeno ao impacto sanitário">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -645,7 +644,7 @@ div.csl-indent {
 </div>
 <p>A <a href="#fig-risco-desastre" class="quarto-xref">Figura&nbsp;<span>12.1</span></a> organiza essas distinções. As relações abrangem efeitos diretos, como ferimentos, e indiretos, como agravamentos associados à interrupção do tratamento. A distribuição dos impactos depende de moradia, ocupação, mobilidade, redes de apoio e acesso aos serviços. A gestão dos riscos de emergências e desastres em saúde, proposta pela Organização Mundial da Saúde (OMS), integra prevenção, preparação, resposta e recuperação e envolve todo o sistema de saúde, além de outros setores <span class="citation" data-cites="who2019edrmframework">(<a href="../../backmatter/referencias.html#ref-who2019edrmframework" role="doc-biblioref">World Health Organization, 2019</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-risco-desastre" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-00-conceitos-print.png" alt="Paisagem hipotética mostra chuva, moradias próximas ao rio e uma unidade de saúde em área mais alta. Oito campos distinguem extremo, severo, perigo, exposição, vulnerabilidade, capacidade, risco e desastre. Efeitos diretos e indiretos na saúde dependem da interação no território; não há uma sequência inevitável de risco para desastre.">
+<div id="fig-risco-desastre" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Paisagem hipotética mostra chuva, moradias próximas ao rio e uma unidade de saúde em área mais alta. Oito campos distinguem extremo, severo, perigo, exposição, vulnerabilidade, capacidade, risco e desastre. Efeitos diretos e indiretos na saúde dependem da interação no território; não há uma sequência inevitável de risco para desastre." data-print-src="arte-cap12-00-conceitos-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-risco-desastre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-00-conceitos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;12.1: Evento, risco, desastre e saúde: conceitos complementares"><img src="../../assets/figures/arte-cap12-00-conceitos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética mostra chuva, moradias próximas ao rio e uma unidade de saúde em área mais alta. Oito campos distinguem extremo, severo, perigo, exposição, vulnerabilidade, capacidade, risco e desastre. Efeitos diretos e indiretos na saúde dependem da interação no território; não há uma sequência inevitável de risco para desastre."></a>
@@ -655,7 +654,7 @@ Figura&nbsp;12.1: Evento, risco, desastre e saúde: conceitos complementares
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de UNDRR (2017); IPCC (2021, 2022); OMS (2019). Autoria: composição própria; aquarela produzida com IA (image_gen). Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de UNDRR (2017); IPCC (2021, 2022); OMS (2019).</span></p>
 </div>
 <p>Este capítulo concentra-se nos perigos meteorológicos de início rápido e na interpretação de perdas, danos e interrupções. Calor, seca e processos hidrológicos são desenvolvidos no <a href="07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a> e no <a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>. A relação com mudança climática exige análise específica de atribuição; não se presume que todo desastre tenha essa origem. A discussão conecta a resposta do Sistema Único de Saúde (SUS) (<a href="../part-1/02-mudanca-climatica-resposta-sus.html" class="quarto-xref"><span>Capítulo 2</span></a>) aos capítulos de exposição e vulnerabilidade (<a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>), efeitos na saúde (<a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>) e resposta e resiliência (<a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>). As definições operacionais estão nas fichas de desastres do <a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>.</p>
 <section id="perigos-meteorológicos-de-início-rápido" class="level2 page-columns page-full" data-number="12.1">
@@ -669,7 +668,7 @@ Figura&nbsp;12.1: Evento, risco, desastre e saúde: conceitos complementares
 <p>Descargas atmosféricas podem ocorrer dentro das nuvens, entre elas e entre nuvem e solo. A medida de atividade elétrica precisa informar o tipo de descarga, a área, o período e as características da rede de detecção. Raios que atingem pessoas ou estruturas podem causar lesões e mortes, iniciar incêndios e afetar energia e comunicação. Densidade de descargas é uma medida do perigo; mortes atribuídas são efeitos, que exigem informação sobre as circunstâncias da ocorrência <span class="citation" data-cites="undrr2025lightning">(<a href="../../backmatter/referencias.html#ref-undrr2025lightning" role="doc-biblioref">United Nations Office for Disaster Risk Reduction; International Science Council, 2025e</a>)</span>.</p>
 <p>A <a href="#fig-desastre-perigos" class="quarto-xref">Figura&nbsp;<span>12.2</span></a> compara alguns desses mecanismos, sem representar frequência ou magnitude observada. As medidas de precipitação e os processos de inundação, enxurrada e movimento de massa são detalhados no <a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a> e nas fichas do <a href="../part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 18</span></a>. Seus impactos devem ser articulados às fichas de desastres (<a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>), sem usar quantidade de alertas como substituto de ocorrência confirmada. Em particular, a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-01">ficha DES-HUM-01</a> mede mortes e desaparecimentos registrados, não a intensidade meteorológica.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desastre-perigos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-01-perigos-print.png" alt="Quatro vinhetas hipotéticas mostram tempestade com raio, vento, granizo e tornado. Os rótulos relacionam perigos a lesões, danos à moradia e falhas de infraestrutura. Não representam frequência, escala comparável ou intensidade observada.">
+<div id="fig-desastre-perigos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro vinhetas hipotéticas mostram tempestade com raio, vento, granizo e tornado. Os rótulos relacionam perigos a lesões, danos à moradia e falhas de infraestrutura. Não representam frequência, escala comparável ou intensidade observada." data-print-src="arte-cap12-01-perigos-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desastre-perigos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-01-perigos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;12.2: Perigos distintos e vias de dano em tempestades"><img src="../../assets/figures/arte-cap12-01-perigos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro vinhetas hipotéticas mostram tempestade com raio, vento, granizo e tornado. Os rótulos relacionam perigos a lesões, danos à moradia e falhas de infraestrutura. Não representam frequência, escala comparável ou intensidade observada."></a>
@@ -679,13 +678,17 @@ Figura&nbsp;12.2: Perigos distintos e vias de dano em tempestades
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de UNDRR/ISC, Hazard Information Profiles (2025). Autoria: composição própria; aquarela produzida com IA (image_gen). Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de UNDRR/ISC, Hazard Information Profiles (2025).</span></p>
 </div>
+<section id="perigos-de-evolução-lenta-e-episódios-compostos" class="level3" data-number="12.1.1">
+<h3 data-number="12.1.1" class="anchored" data-anchor-id="perigos-de-evolução-lenta-e-episódios-compostos"><span class="header-section-number">12.1.1</span> Perigos de evolução lenta e episódios compostos</h3>
+<p>Desastres também podem resultar de secas persistentes, calor extremo e incêndios, cujos mecanismos ambientais são detalhados no <a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>, <a href="07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a> e <a href="09-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 9</span></a>. Uma seca pode comprometer progressivamente água, renda e acesso ao cuidado; calor e fumaça podem coincidir e sobrecarregar serviços. Em todos esses casos, o registro de desastre depende das consequências e da perturbação do funcionamento social, não apenas da intensidade do perigo. Os eventos compostos e efeitos em cascata discutidos no <a href="../part-1/02-mudanca-climatica-resposta-sus.html" class="quarto-xref"><span>Capítulo 2</span></a> orientam a investigação das dependências dos serviços <span class="citation" data-cites="ipcc2022saude who2023framework undrr2017terminology">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-undrr2017terminology" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023a</a>)</span>.</p>
+</section>
 </section>
 <section id="conceitos-de-desastre-e-risco" class="level2 page-columns page-full" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="conceitos-de-desastre-e-risco"><span class="header-section-number">12.2</span> Conceitos de desastre e risco</h2>
-<p>O risco deve ser situado em um território, período e conjunto de consequências. Perguntar apenas onde pode ocorrer chuva forte descreve um perigo; perguntar onde essa chuva pode interromper o acesso à maternidade exige também examinar população atendida, vias, alternativas e capacidade assistencial. O risco é dinâmico: varia com ocupação, infraestrutura, condições sociais e decisões institucionais <span class="citation" data-cites="undrr2017terminology who2021vulnerability">(<a href="../../backmatter/referencias.html#ref-undrr2017terminology" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017</a>; <a href="../../backmatter/referencias.html#ref-who2021vulnerability" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: componentes do risco">
+<p>O <a href="../part-1/01-clima-ambiente-saude.html" class="quarto-xref"><span>Capítulo 1</span></a> estabelece as definições gerais de perigo, exposição, vulnerabilidade e risco. Aqui, essas dimensões são aplicadas à possibilidade de perdas e de interrupção do funcionamento de comunidades e serviços.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -703,10 +706,10 @@ Figura&nbsp;12.2: Perigos distintos e vias de dano em tempestades
 </div>
 </div>
 <p>Exposição não se limita à população residente. Trabalhadores, estudantes, turistas e pessoas em trânsito podem estar em áreas atingidas; pacientes dependem de serviços localizados fora de seu bairro ou município. A unidade escolhida muda a pergunta: residentes em uma área inundável, pessoas presentes durante a ocorrência e usuários sem acesso ao cuidado são universos diferentes. A integração deve preservar essas distinções, conforme o <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>.</p>
-<p>Vulnerabilidade não é uma qualidade natural de uma pessoa ou grupo. Moradia insegura, barreiras de comunicação, segregação territorial e acesso desigual à proteção resultam de processos sociais e institucionais. Idade e condição de saúde podem modificar necessidades, mas não substituem a análise dessas condições. A perspectiva da justiça socioambiental acrescenta a pergunta sobre quem participa das decisões, recebe investimentos e suporta os custos da prevenção e da reconstrução <span class="citation" data-cites="lacerdaFreitas2024justica">(<a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>.</p>
+<p>Na gestão de desastres, as condições de vulnerabilidade devem orientar a identificação de necessidades específicas: acessibilidade de abrigos, proteção de pessoas com dependência de cuidado e alternativas para quem enfrenta barreiras de mobilidade e comunicação. O <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a> aprofunda essas dimensões.</p>
 <p>Capacidade precisa ser observada em funcionamento. A existência de um abrigo não garante acessibilidade; um gerador instalado pode depender de combustível, manutenção e equipe. Redes comunitárias e conhecimento local também contribuem para a proteção. Entretanto, reconhecer esses recursos não transfere às comunidades a responsabilidade por suprir carências estruturais. A <a href="#fig-desastre-componentes" class="quarto-xref">Figura&nbsp;<span>12.3</span></a> compara configurações de risco sem lhes atribuir pesos ou uma classificação quantitativa.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desastre-componentes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-02-componentes-print.png" alt="Um mesmo perigo é considerado em duas configurações hipotéticas. Uma tem ocupação exposta, moradias frágeis e acesso único; a outra combina menor exposição, estruturas protegidas e alternativas de cuidado. A comparação distingue exposição, vulnerabilidade e capacidade, sem pesos, escores ou garantia de ausência de impactos.">
+<div id="fig-desastre-componentes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Um mesmo perigo é considerado em duas configurações hipotéticas. Uma tem ocupação exposta, moradias frágeis e acesso único; a outra combina menor exposição, estruturas protegidas e alternativas de cuidado. A comparação distingue exposição, vulnerabilidade e capacidade, sem pesos, escores ou garantia de ausência de impactos." data-print-src="arte-cap12-02-componentes-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desastre-componentes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-02-componentes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;12.3: Condições do território modificam o risco"><img src="../../assets/figures/arte-cap12-02-componentes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Um mesmo perigo é considerado em duas configurações hipotéticas. Uma tem ocupação exposta, moradias frágeis e acesso único; a outra combina menor exposição, estruturas protegidas e alternativas de cuidado. A comparação distingue exposição, vulnerabilidade e capacidade, sem pesos, escores ou garantia de ausência de impactos."></a>
@@ -716,7 +719,7 @@ Figura&nbsp;12.3: Condições do território modificam o risco
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de UNDRR (2017); OMS (2021); Lacerda e Freitas (2024). Autoria: composição vetorial própria. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de UNDRR (2017); OMS (2021); Lacerda e Freitas (2024).</span></p>
 </div>
 <p>Eventos compostos e efeitos em cascata ampliam essa análise. Vento e chuva podem ocorrer juntos, enquanto a interrupção de energia pode desencadear problemas no abastecimento, na comunicação e na assistência. A coexistência de perigos não demonstra, por si só, interação causal; é preciso descrever a sequência e as dependências. Da mesma forma, multiplicar escores de perigo, exposição e vulnerabilidade não produz automaticamente uma probabilidade de dano: escalas, pesos e compensações exigem justificativa <span class="citation" data-cites="ipcc2022glossario who2021edrmresearch">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-who2021edrmresearch" role="doc-biblioref">World Health Organization, 2022</a>)</span>.</p>
 <p>Nas fichas de vulnerabilidade social e adensamento domiciliar (<a href="../part-4/23-fichas-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 23</span></a>), a <a href="../../chapters/part-4/23-fichas-exposicao-vulnerabilidade.html#sec-exp-vul-01">EXP-VUL-01</a> apresenta o Índice de Vulnerabilidade Social do Instituto de Pesquisa Econômica Aplicada (Ipea). Ele oferece contexto territorial, sem representar sozinho risco de um desastre específico. No <a href="../part-4/25-fichas-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 25</span></a>, a <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-ris-01">RES-RIS-01</a> verifica perfis de risco documentados nos estabelecimentos. A interpretação dessas capacidades é desenvolvida no <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>.</p>
@@ -729,7 +732,7 @@ Figura&nbsp;12.3: Condições do território modificam o risco
 <p>Danos materiais descrevem comprometimento de bens e infraestrutura; perdas econômicas incluem consequências que podem persistir depois do dano inicial. A destruição de um equipamento e a interrupção da atividade que ele permitia realizar respondem a dimensões diferentes. Para a saúde pública, valor monetário e importância funcional precisam ser lidos conjuntamente. A perda de uma pequena unidade remota pode suprimir o único acesso próximo ao cuidado, embora seu custo de reposição seja inferior ao de uma grande instalação urbana <span class="citation" data-cites="undrr2017terminology">(<a href="../../backmatter/referencias.html#ref-undrr2017terminology" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017</a>)</span>.</p>
 <p>A <a href="#fig-desastre-danos" class="quarto-xref">Figura&nbsp;<span>12.4</span></a> distingue pessoas, moradias e meios de vida. Ao estimar ocupantes a partir de imóveis, devem ser explicitados o coeficiente de ocupação, sua origem e a possibilidade de imóveis vazios ou de uso não residencial. Em levantamentos locais, a identificação protegida de pessoas e domicílios permite revisar categorias e acompanhar necessidades, respeitando acesso restrito e finalidade do registro.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desastre-danos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-03-danos-print.png" alt="Três cenas conceituais mostram atendimento de uma pessoa, moradia com telhado danificado e comércio afetado por inundação. O esquema distingue componentes de afetação e destaca que uma pessoa pode aparecer em mais de um componente. Mortes e desaparecimentos são acompanhados separadamente; as vinhetas não representam contagens.">
+<div id="fig-desastre-danos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas conceituais mostram atendimento de uma pessoa, moradia com telhado danificado e comércio afetado por inundação. O esquema distingue componentes de afetação e destaca que uma pessoa pode aparecer em mais de um componente. Mortes e desaparecimentos são acompanhados separadamente; as vinhetas não representam contagens." data-print-src="arte-cap12-03-danos-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desastre-danos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-03-danos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;12.4: Pessoas, moradias e meios de vida: unidades diferentes"><img src="../../assets/figures/arte-cap12-03-danos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas conceituais mostram atendimento de uma pessoa, moradia com telhado danificado e comércio afetado por inundação. O esquema distingue componentes de afetação e destaca que uma pessoa pode aparecer em mais de um componente. Mortes e desaparecimentos são acompanhados separadamente; as vinhetas não representam contagens."></a>
@@ -739,7 +742,7 @@ Figura&nbsp;12.4: Pessoas, moradias e meios de vida: unidades diferentes
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de Nações Unidas (2024), metadados ODS 1.5.1; fichas <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-01">DES-HUM-01</a> e <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-02">DES-HUM-02</a>. Autoria: composição própria; aquarela produzida com IA (image_gen). Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de Nações Unidas (2024), metadados ODS 1.5.1; fichas <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-01">DES-HUM-01</a> e <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-02">DES-HUM-02</a>.</span></p>
 </div>
 <p>A expressão por 100 mil habitantes facilita algumas comparações, mas não elimina diferenças de cobertura ou de composição populacional. Em municípios pequenos, poucos registros podem gerar taxas muito variáveis. Apresentar contagem, denominador, período e versão é indispensável. Para caracterizar quem estava efetivamente exposto, a população municipal pode ser insuficiente; a taxa oficial e uma análise específica da população atingida devem conservar nomes e denominadores próprios.</p>
 <p>Os métodos operacionais estão no <a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>. Sua interpretação pode ser combinada com o <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a> e as fichas do <a href="../part-4/23-fichas-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 23</span></a>, para contexto social, e com o <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> e as fichas do <a href="../part-4/24-fichas-efeitos-saude.html" class="quarto-xref"><span>Capítulo 24</span></a>, para leitura dos registros de saúde. Essas últimas abrangem causas selecionadas de mortalidade e internação e não substituem a investigação de lesões e mortes relacionadas ao desastre.</p>
@@ -748,9 +751,9 @@ Figura&nbsp;12.4: Pessoas, moradias e meios de vida: unidades diferentes
 <h2 data-number="12.4" class="anchored" data-anchor-id="impactos-sobre-serviços-de-saúde"><span class="header-section-number">12.4</span> Impactos sobre serviços de saúde</h2>
 <p>Serviços de saúde são simultaneamente recursos de resposta e sistemas expostos ao desastre. Sua continuidade depende do edifício, dos equipamentos, das pessoas e das redes externas. Dano estrutural afeta elementos resistentes da construção; danos não estruturais podem atingir instalações, mobiliário e equipamentos. A perda de funcionamento também pode ocorrer com a edificação intacta, por falta de acesso, água, energia ou insumos <span class="citation" data-cites="un2024infrastructure who2024resilienceindicators">(<a href="../../backmatter/referencias.html#ref-un2024infrastructure" role="doc-biblioref">United Nations Statistics Division, 2024b</a>; <a href="../../backmatter/referencias.html#ref-who2024resilienceindicators" role="doc-biblioref">World Health Organization, 2024</a>)</span>.</p>
 <p>O indicador ODS 11.5.3 distingue infraestrutura crítica danificada ou destruída e interrupções de serviços básicos. Para o setor saúde, contar instalações físicas e contar episódios de interrupção são operações diferentes. Uma unidade pode sofrer dano sem suspender toda a assistência; outra pode interromper diferentes serviços por causas relacionadas. A informação sobre quais atividades ficaram indisponíveis é necessária para dimensionar consequências assistenciais <span class="citation" data-cites="un2024infrastructure">(<a href="../../backmatter/referencias.html#ref-un2024infrastructure" role="doc-biblioref">United Nations Statistics Division, 2024b</a>)</span>.</p>
-<p>As dependências representadas na <a href="#fig-desastre-servicos" class="quarto-xref">Figura&nbsp;<span>12.5</span></a> precisam ser examinadas em conjunto. Energia sustenta equipamentos e refrigeração; água e saneamento permitem higiene e procedimentos; comunicação coordena encaminhamentos; vias e transporte conectam usuários e trabalhadores à rede. Alternativas devem ser verificadas quanto à segurança e à capacidade real de atender. Sua simples presença em um inventário não comprova continuidade <span class="citation" data-cites="who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023a</a>)</span>.</p>
+<p>As dependências representadas na <a href="#fig-desastre-servicos" class="quarto-xref">Figura&nbsp;<span>12.5</span></a> precisam ser examinadas em conjunto. Energia sustenta equipamentos e refrigeração; água e saneamento permitem higiene e procedimentos; comunicação coordena encaminhamentos; vias e transporte conectam usuários e trabalhadores à rede. Utilize os inventários para localizar alternativas e verifique sua segurança, disponibilidade e capacidade real de sustentar o atendimento <span class="citation" data-cites="who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023a</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desastre-servicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-04-servicos-print.png" alt="Unidade de saúde hipotética permanece fisicamente intacta, enquanto um poste danificado e uma via alagada afetam seu entorno. Água, energia, acesso, equipes e insumos são dependências do funcionamento. Dano físico, interrupção e alternativa assistencial são registros distintos; equipamentos desenhados não comprovam funcionamento.">
+<div id="fig-desastre-servicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Unidade de saúde hipotética permanece fisicamente intacta, enquanto um poste danificado e uma via alagada afetam seu entorno. Água, energia, acesso, equipes e insumos são dependências do funcionamento. Dano físico, interrupção e alternativa assistencial são registros distintos; equipamentos desenhados não comprovam funcionamento." data-print-src="arte-cap12-04-servicos-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desastre-servicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-04-servicos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;12.5: A continuidade depende do prédio, das redes e do cuidado"><img src="../../assets/figures/arte-cap12-04-servicos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Unidade de saúde hipotética permanece fisicamente intacta, enquanto um poste danificado e uma via alagada afetam seu entorno. Água, energia, acesso, equipes e insumos são dependências do funcionamento. Dano físico, interrupção e alternativa assistencial são registros distintos; equipamentos desenhados não comprovam funcionamento."></a>
@@ -760,10 +763,10 @@ Figura&nbsp;12.5: A continuidade depende do prédio, das redes e do cuidado
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de Nações Unidas (2024), metadados ODS 11.5.3; OMS (2023, 2024). Autoria: composição própria; aquarela produzida com IA (image_gen). Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de Nações Unidas (2024), metadados ODS 11.5.3; OMS (2023, 2024).</span></p>
 </div>
 <p>Continuidade não significa manter qualquer atividade a qualquer custo. Um serviço pode necessitar de transferência, redução temporária ou reorganização para funcionar com segurança. O registro deve distinguir suspensão total, limitação parcial, alternativa implantada e necessidade ainda não atendida. Também deve especificar início, fim, estabelecimento, serviço e vínculo com o evento. Aumento da procura e redução da oferta podem ocorrer juntos; queda na produção assistencial, isoladamente, não comprova interrupção.</p>
-<p>A <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-01">ficha DES-SAU-01</a> soma registros de instalações públicas de saúde danificadas ou destruídas no Atlas. Ela não identifica todos os estabelecimentos únicos nem cobre automaticamente o setor privado. A <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-02">DES-SAU-02</a> requer documentação local de episódios por estabelecimento, serviço e intervalo. Contagem, duração e capacidade assistencial perdida devem ser analisadas separadamente, conforme as definições do <a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>.</p>
+<p>A <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-01">ficha DES-SAU-01</a> soma registros de instalações públicas de saúde danificadas ou destruídas no Atlas. Para identificar estabelecimentos distintos e caracterizar o setor privado, são necessários registros complementares. A <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-02">DES-SAU-02</a> requer documentação local de episódios por estabelecimento, serviço e intervalo. Analise separadamente contagem, duração e capacidade assistencial perdida, conforme o <a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>.</p>
 <p>Os indicadores de condições de funcionamento complementam essa leitura. As fichas <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-wat-01">RES-WAT-01</a> e <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-ene-01">RES-ENE-01</a> tratam de interrupções de água e energia na semana anterior à avaliação; não exigem, por si, atribuição a desastre. A <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-was-01">RES-WAS-01</a> caracteriza serviços básicos de água, saneamento, higiene, resíduos e limpeza. Os fundamentos estão no <a href="10-agua-saneamento-qualidade-ambiental.html" class="quarto-xref"><span>Capítulo 10</span></a> e no <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>, com medidas ambientais complementares nas fichas do <a href="../part-4/20-fichas-agua-saneamento-qualidade-ambiental.html" class="quarto-xref"><span>Capítulo 20</span></a>.</p>
 </section>
 <section id="efeitos-humanos-deslocamento-e-recuperação" class="level2 page-columns page-full" data-number="12.5">
@@ -777,7 +780,7 @@ Figura&nbsp;12.5: A continuidade depende do prédio, das redes e do cuidado
 <p>Saúde mental exige acompanhamento proporcional às necessidades e ao tempo de evolução. Medo, tristeza e sofrimento após perdas não devem ser automaticamente classificados como transtorno. Acolhimento, apoio social e continuidade da atenção a pessoas com condições preexistentes integram a resposta; situações de sofrimento persistente ou grave requerem avaliação e cuidado apropriados. Estudos sobre inundações mostram a relevância de acompanhar efeitos além da fase aguda, sem transferir estimativas de outros contextos diretamente para a população brasileira <span class="citation" data-cites="who2025mentalEmergencies waite2017flooding">(<a href="../../backmatter/referencias.html#ref-waite2017flooding" role="doc-biblioref">Waite et al., 2017</a>; <a href="../../backmatter/referencias.html#ref-who2025mentalEmergencies" role="doc-biblioref">World Health Organization, 2025</a>)</span>.</p>
 <p>A <a href="#fig-desastre-recuperacao" class="quarto-xref">Figura&nbsp;<span>12.6</span></a> organiza o percurso de acompanhamento sem sugerir uma recuperação linear. Restabelecer água, moradia, renda, serviços e vínculos pode exigir tempos diferentes. A reabertura de uma unidade não encerra a necessidade de reabilitação e atenção psicossocial. Reconstruir com redução de risco implica rever localização, acessibilidade e condições de funcionamento, evitando reproduzir as vulnerabilidades anteriores <span class="citation" data-cites="who2024resilienceindicators">(<a href="../../backmatter/referencias.html#ref-who2024resilienceindicators" role="doc-biblioref">World Health Organization, 2024</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desastre-recuperacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-05-recuperacao-print.png" alt="Três vinhetas conceituais mostram acolhimento de uma família, consulta de acompanhamento e cuidado no território em recuperação. Uma faixa temporal qualitativa destaca necessidades sobrepostas, continuidade do tratamento e apoio psicossocial. Não há duração fixa nem promessa de recuperação linear.">
+<div id="fig-desastre-recuperacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três vinhetas conceituais mostram acolhimento de uma família, consulta de acompanhamento e cuidado no território em recuperação. Uma faixa temporal qualitativa destaca necessidades sobrepostas, continuidade do tratamento e apoio psicossocial. Não há duração fixa nem promessa de recuperação linear." data-print-src="arte-cap12-05-recuperacao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desastre-recuperacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-05-recuperacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;12.6: Acompanhamento da saúde durante o deslocamento e a recuperação"><img src="../../assets/figures/arte-cap12-05-recuperacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três vinhetas conceituais mostram acolhimento de uma família, consulta de acompanhamento e cuidado no território em recuperação. Uma faixa temporal qualitativa destaca necessidades sobrepostas, continuidade do tratamento e apoio psicossocial. Não há duração fixa nem promessa de recuperação linear."></a>
@@ -787,7 +790,7 @@ Figura&nbsp;12.6: Acompanhamento da saúde durante o deslocamento e a recuperaç
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de Freitas et al.&nbsp;(2014); Ministério da Saúde (2024); OMS (2025). Autoria: composição própria; aquarela produzida com IA (image_gen). Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de Freitas et al.&nbsp;(2014); Ministério da Saúde (2024); OMS (2025).</span></p>
 </div>
 <p>Acompanhar recuperação requer combinar necessidades populacionais, contexto e capacidade. Os <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a> e <a href="../part-4/23-fichas-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 23</span></a> apoiam a leitura das desigualdades. Os <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a> e <a href="../part-4/25-fichas-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 25</span></a> orientam a avaliação de preparação e continuidade. A <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-02">DES-SAU-02</a> permite documentar o encerramento das interrupções, preservando o critério de retorno e os episódios ainda abertos.</p>
 </section>
@@ -796,7 +799,7 @@ Figura&nbsp;12.6: Acompanhamento da saúde durante o deslocamento e a recuperaç
 <p>Vigilância em desastres precisa transformar registros incompletos e rapidamente mutáveis em informação útil para a proteção. Isso exige combinar detecção, verificação, análise, comunicação e acompanhamento das ações. A resposta articula avaliação rápida, assistência, laboratório, logística, proteção dos trabalhadores e continuidade dos serviços, com responsabilidades definidas entre saúde, proteção e defesa civil e outros setores <span class="citation" data-cites="who2019edrmframework">(<a href="../../backmatter/referencias.html#ref-who2019edrmframework" role="doc-biblioref">World Health Organization, 2019</a>)</span>.</p>
 <p>Emergência em saúde pública demanda medidas urgentes de proteção e pode decorrer de eventos com diferentes origens. O termo não é sinônimo obrigatório de desastre: a necessidade de resposta sanitária não depende apenas de uma perturbação grave do funcionamento social. É preciso distinguir a situação observada, sua avaliação sanitária e os procedimentos administrativos de reconhecimento, que têm finalidades próprias <span class="citation" data-cites="undrr2017terminology brasil2024inundacoesaps">(<a href="../../backmatter/referencias.html#ref-brasil2024inundacoesaps" role="doc-biblioref">Brasil. Ministério da Saúde. Secretaria de Atenção Primária à Saúde, 2024</a>; <a href="../../backmatter/referencias.html#ref-undrr2017terminology" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017</a>)</span>.</p>
 <p>O alerta é prospectivo: informa condições esperadas, território, validade e incerteza. A ocorrência é o fenômeno observado em um local e intervalo. A investigação do impacto verifica quem ou o que foi atingido e de que maneira. Esses registros devem poder ser relacionados sem perder sua identidade. O <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> apresenta a passagem do indicador à decisão, incluindo responsabilidades e critérios de ação.</p>
-<div class="callout callout-style-default callout-important no-icon callout-titled" title="Conceito-chave: ocorrência, impacto atribuído e efeito em saúde">
+<div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -812,7 +815,7 @@ Figura&nbsp;12.6: Acompanhamento da saúde durante o deslocamento e a recuperaç
 <p>Na avaliação rápida, a prioridade é identificar necessidades que mudam a decisão: áreas sem acesso, pessoas sem atendimento, água insegura, medicamentos indisponíveis e serviços interrompidos. A seleção de síndromes e agravos deve acompanhar os mecanismos plausíveis de exposição e o perfil local, em vez de aplicar uma lista indiferenciada. A busca ativa e o conhecimento territorial da atenção primária ajudam a reconhecer necessidades que não aparecem na demanda espontânea <span class="citation" data-cites="brasil2024inundacoesaps">(<a href="../../backmatter/referencias.html#ref-brasil2024inundacoesaps" role="doc-biblioref">Brasil. Ministério da Saúde. Secretaria de Atenção Primária à Saúde, 2024</a>)</span>.</p>
 <p>Um identificador persistente do episódio facilita a ligação entre alertas, boletins, áreas afetadas, abrigos, estabelecimentos e desfechos. Ele deve coexistir com os identificadores originais dos sistemas. Pessoa, atendimento, estabelecimento, serviço e intervalo são unidades distintas; reuni-las em uma única contagem produz resultados ambíguos. A <a href="#fig-desastre-vigilancia" class="quarto-xref">Figura&nbsp;<span>12.7</span></a> representa o fluxo de informação e a devolução necessária para corrigir registros e decisões.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desastre-vigilancia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-06-vigilancia-print.png" alt="Fluxo liga alerta, verificação local, decisão, ação e acompanhamento. Retorno tracejado orienta revisar a informação e a decisão. Um identificador de episódio conecta registros preservando fonte, horário, versão, unidade e incerteza.">
+<div id="fig-desastre-vigilancia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Fluxo liga alerta, verificação local, decisão, ação e acompanhamento. Retorno tracejado orienta revisar a informação e a decisão. Um identificador de episódio conecta registros preservando fonte, horário, versão, unidade e incerteza." data-print-src="arte-cap12-06-vigilancia-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desastre-vigilancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-06-vigilancia.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;12.7: Da informação verificada à ação e ao acompanhamento"><img src="../../assets/figures/arte-cap12-06-vigilancia.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Fluxo liga alerta, verificação local, decisão, ação e acompanhamento. Retorno tracejado orienta revisar a informação e a decisão. Um identificador de episódio conecta registros preservando fonte, horário, versão, unidade e incerteza."></a>
@@ -822,19 +825,19 @@ Figura&nbsp;12.7: Da informação verificada à ação e ao acompanhamento
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de OMS (2019, 2022, 2023); <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>. Autoria: composição vetorial própria. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de OMS (2019, 2022, 2023); <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>.</span></p>
 </div>
 <p>Cada atualização deve conservar horário de referência, fonte, cobertura territorial, responsável e status de validação. Dados preliminares podem orientar uma ação antes da consolidação, desde que sua condição esteja explícita. Revisões posteriores não devem apagar o que estava disponível no momento da decisão. Falta de comunicação ou de cobertura é informação sobre o sistema de observação e não demonstra ausência de casos <span class="citation" data-cites="who2023dqa un2014statistics">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023b</a>)</span>.</p>
-<p>Comunicação de risco deve traduzir a informação em orientações compreensíveis e executáveis, reconhecendo idiomas, acessibilidade e condições materiais para agir. Avisar sobre um perigo não garante que as pessoas tenham recebido a mensagem ou disponham de transporte, abrigo e apoio. O acompanhamento deve distinguir emissão, recebimento, compreensão e ação. A coordenação também precisa proteger equipes e evitar que a coleta de dados comprometa o atendimento.</p>
+<p>A comunicação de risco traduz informações em orientações compreensíveis e executáveis, considerando idiomas, acessibilidade e condições materiais para agir. Acompanhe emissão, recebimento, compreensão e ação, identificando necessidades de transporte, abrigo e apoio. A coordenação também precisa proteger equipes e organizar a coleta de dados de modo a preservar o atendimento.</p>
 <p>A <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-alr-01">RES-ALR-01</a> descreve o nível nacional brasileiro de alerta precoce e resposta no instrumento de autoavaliação dos Estados Partes do Regulamento Sanitário Internacional (SPAR), componente C5.1. Ela não mede o desempenho de um alerta municipal específico. Para a organização dos estabelecimentos, as fichas <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-gov-01">RES-GOV-01</a> e <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-pla-01">RES-PLA-01</a> tratam de responsabilidade designada e planos de emergência com continuidade. A interpretação segue o <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>, combinada às fichas de desastres (<a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>) e às fichas de mortalidade e internações hospitalares (<a href="../part-4/24-fichas-efeitos-saude.html" class="quarto-xref"><span>Capítulo 24</span></a>), dentro de seus respectivos escopos.</p>
 </section>
 <section id="fontes-seleção-e-principais-indicadores" class="level2 page-columns page-full" data-number="12.7">
 <h2 data-number="12.7" class="anchored" data-anchor-id="fontes-seleção-e-principais-indicadores"><span class="header-section-number">12.7</span> Fontes, seleção e principais indicadores</h2>
 <p>A fonte deve ser escolhida pela pergunta, pela unidade observada e pelo momento do episódio. O <a href="../../backmatter/indice-fontes.html#s2id">Sistema Integrado de Informações sobre Desastres (S2iD)</a> organiza registros administrativos brasileiros de desastres, danos e perdas. O <a href="../../backmatter/indice-fontes.html#atlas-2026-v11">Atlas Digital de Desastres</a> oferece uma base consolidada desses registros. A consolidação favorece análises históricas, mas não transforma o produto em vigilância clínica nem elimina diferenças de notificação <span class="citation" data-cites="atlas2026manual">(<a href="../../backmatter/referencias.html#ref-atlas2026manual" role="doc-biblioref">Ministério da Integração e do Desenvolvimento Regional, 2026</a>)</span>.</p>
-<p>Os sistemas disponíveis pelo <a href="../../backmatter/indice-fontes.html#datasus">Departamento de Informática do SUS (DATASUS)</a> registram dimensões próprias. O Sistema de Informações sobre Mortalidade (SIM) informa óbitos e suas causas; o Sistema de Informações Hospitalares do SUS (SIH/SUS) registra internações em seu universo de cobertura; o Cadastro Nacional de Estabelecimentos de Saúde (CNES) identifica serviços e recursos cadastrados. A existência desses registros não comprova vínculo com um desastre. Para esse fim, são necessários critérios de seleção, vinculação e investigação <span class="citation" data-cites="brasil2026sim brasil2026sih brasil2026cnes">(<a href="../../backmatter/referencias.html#ref-brasil2026sim" role="doc-biblioref">Brasil. Ministério da Saúde, 2026a</a>, <a href="../../backmatter/referencias.html#ref-brasil2026sih" role="doc-biblioref">2026b</a>, <a href="../../backmatter/referencias.html#ref-brasil2026cnes" role="doc-biblioref">2026c</a>)</span>.</p>
+<p>Os sistemas disponíveis pelo <a href="../../backmatter/indice-fontes.html#datasus">Departamento de Informática do SUS (DATASUS)</a> registram dimensões complementares. O Sistema de Informações sobre Mortalidade (SIM) informa óbitos e suas causas; o Sistema de Informações Hospitalares do SUS (SIH/SUS) registra internações em seu universo de cobertura; o Cadastro Nacional de Estabelecimentos de Saúde (CNES) identifica serviços e recursos cadastrados. Para investigar relações com um desastre, estabeleça critérios de seleção, vinculação e investigação desses registros <span class="citation" data-cites="brasil2026sim brasil2026sih brasil2026cnes">(<a href="../../backmatter/referencias.html#ref-brasil2026sim" role="doc-biblioref">Brasil. Ministério da Saúde, 2026a</a>, <a href="../../backmatter/referencias.html#ref-brasil2026sih" role="doc-biblioref">2026b</a>, <a href="../../backmatter/referencias.html#ref-brasil2026cnes" role="doc-biblioref">2026c</a>)</span>.</p>
 <p>Fontes meteorológicas e o Centro Nacional de Monitoramento e Alertas de Desastres Naturais (Cemaden) oferecem observações e produtos prospectivos, com recortes e objetivos próprios. O <a href="../../backmatter/indice-fontes.html#ibge">Instituto Brasileiro de Geografia e Estatística (IBGE)</a> fornece população e referências territoriais. Registros locais de acolhimento e de funcionamento dos serviços completam perguntas não respondidas pelos totais nacionais. A <a href="#fig-desastre-fontes" class="quarto-xref">Figura&nbsp;<span>12.8</span></a> mostra por que combinar fontes exige conservar o significado original de cada uma <span class="citation" data-cites="cemaden2026alerta">(<a href="../../backmatter/referencias.html#ref-cemaden2026alerta" role="doc-biblioref">Centro Nacional de Monitoramento e Alertas de Desastres Naturais, <em>[S.d.]</em></a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desastre-fontes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-07-fontes-print.png" alt="Matriz associa condições esperadas a alertas, danos a S2iD e Atlas, eventos de saúde aos sistemas sanitários, continuidade a registros locais e população ao IBGE. A integração exige compatibilidade temporal, territorial e conceitual; vinculação não é automática.">
+<div id="fig-desastre-fontes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Matriz associa condições esperadas a alertas, danos a S2iD e Atlas, eventos de saúde aos sistemas sanitários, continuidade a registros locais e população ao IBGE. A integração exige compatibilidade temporal, territorial e conceitual; vinculação não é automática." data-print-src="arte-cap12-07-fontes-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desastre-fontes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-07-fontes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;12.8: Pergunta, fonte e unidade de observação"><img src="../../assets/figures/arte-cap12-07-fontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Matriz associa condições esperadas a alertas, danos a S2iD e Atlas, eventos de saúde aos sistemas sanitários, continuidade a registros locais e população ao IBGE. A integração exige compatibilidade temporal, territorial e conceitual; vinculação não é automática."></a>
@@ -844,9 +847,9 @@ Figura&nbsp;12.8: Pergunta, fonte e unidade de observação
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de Atlas Digital de Desastres; DATASUS; IBGE; Cemaden; <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>. Autoria: composição vetorial própria. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de Atlas Digital de Desastres; DATASUS; IBGE; Cemaden; <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</span></p>
 </div>
-<p>Antes da integração, verificar data do evento e data de registro, local de residência e de ocorrência, unidade territorial e versão. Um mesmo episódio pode envolver vários municípios; um município pode registrar ocorrências distintas no mesmo dia. Coincidência de data, município e tipo de desastre não constitui, sozinha, uma chave segura de deduplicação. A rastreabilidade segue os princípios discutidos no <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
+<p>Antes da integração, verifique data do evento e data de registro, local de residência e de ocorrência, unidade territorial e versão. Um mesmo episódio pode envolver vários municípios; um município pode registrar ocorrências distintas no mesmo dia. Data, município e tipo de desastre ajudam a identificar possíveis duplicações; a confirmação exige identificadores e informações adicionais sobre o episódio. A rastreabilidade segue os princípios discutidos no <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
 <p>O <a href="#qua-indicadores-desastre" class="quarto-xref">Quadro&nbsp;<span>12.1</span></a> relaciona medidas consolidadas e usos sanitários. As especificações internacionais organizam a comparação; as fichas informam o que pode ser operacionalizado com as fontes adotadas. Manter essa diferença explícita evita apresentar uma aproximação administrativa como reprodução integral de um indicador internacional <span class="citation" data-cites="un2024disasters un2024infrastructure">(<a href="../../backmatter/referencias.html#ref-un2024disasters" role="doc-biblioref">United Nations Statistics Division, 2024a</a>, <a href="../../backmatter/referencias.html#ref-un2024infrastructure" role="doc-biblioref">2024b</a>)</span>.</p>
 <div id="qua-indicadores-desastre" class="desastre-table quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
@@ -869,12 +872,12 @@ Quadro&nbsp;12.1: Indicadores de desastre e alcance de sua interpretação em sa
 <td>Dados agregados não permitem auditar pessoas únicas</td>
 </tr>
 <tr class="even">
-<td><a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-02">Diretamente afetados — DES-HUM-02</a></td>
+<td><a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-02">Registros de afetação direta — DES-HUM-02</a></td>
 <td>Quais componentes de afetação estão presentes?</td>
-<td>A soma Sendai B-2 a B-5 admite sobreposição entre componentes</td>
+<td>A soma Sendai B-2 a B-5 pode contar uma pessoa em mais de um componente</td>
 </tr>
 <tr class="odd">
-<td><a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-01">Danos em instalações públicas de saúde — DES-SAU-01</a></td>
+<td><a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-01">Registros de danos em instalações públicas de saúde — DES-SAU-01</a></td>
 <td>Qual dano físico foi registrado na infraestrutura?</td>
 <td>Soma por evento; não corresponde a estabelecimentos únicos</td>
 </tr>
@@ -898,7 +901,7 @@ Quadro&nbsp;12.1: Indicadores de desastre e alcance de sua interpretação em sa
 <section id="protocolo-de-cálculo-e-disponibilidade" class="level2 page-columns page-full" data-number="12.8">
 <h2 data-number="12.8" class="anchored" data-anchor-id="protocolo-de-cálculo-e-disponibilidade"><span class="header-section-number">12.8</span> Protocolo de cálculo e disponibilidade</h2>
 <p>O protocolo transforma a definição em regras de seleção, cálculo e publicação. Deve identificar produto, versão, campos, chaves, unidade de contagem, período e tratamento de incompletude. A distinção entre dado, variável e indicador, apresentada no <a href="../part-1/03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a>, ajuda a entender por que obter uma coluna de valores é apenas uma etapa. A compatibilidade espacial e temporal segue o <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
-<p>O Atlas deve ser interpretado segundo sua documentação e as regras de consolidação <span class="citation" data-cites="atlas2026manual">(<a href="../../backmatter/referencias.html#ref-atlas2026manual" role="doc-biblioref">Ministério da Integração e do Desenvolvimento Regional, 2026</a>)</span>. As duas implementações baseadas em dados abertos usam a edição do Atlas 1991–2025, v1.1 de 6 de agosto de 2026, fixada nas fichas do <a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>. A identificação combina protocolo e município; a agregação anual usa a data do evento. Não se somam versões diferentes da base. Duplicatas exatas podem ser removidas, enquanto conflitos não resolvidos devem ser sinalizados, com sua consequência para a completude do total.</p>
+<p>A documentação do Atlas define as regras de consolidação <span class="citation" data-cites="atlas2026manual">(<a href="../../backmatter/referencias.html#ref-atlas2026manual" role="doc-biblioref">Ministério da Integração e do Desenvolvimento Regional, 2026</a>)</span>. As fichas identificam a edição, as chaves e a data de referência; mantenha versões separadas e sinalize conflitos ou incompletude.</p>
 <div class="desastre-table">
 <table class="caption-top table">
 <thead>
@@ -934,7 +937,7 @@ Quadro&nbsp;12.1: Indicadores de desastre e alcance de sua interpretação em sa
 </div>
 <p>A <a href="#fig-desastre-protocolo" class="quarto-xref">Figura&nbsp;<span>12.9</span></a> diferencia os caminhos de cálculo. Na <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-01">DES-HUM-01</a>, os campos de mortos e desaparecidos são somados por município e ano, mantendo suas parcelas. A taxa divide essa soma pela população de referência e multiplica por 100 mil. A compatibilidade territorial deve ser verificada antes da divisão; códigos iguais ou semelhantes não dispensam a conferência de alterações de limites. Quando falta denominador compatível, a contagem pode ser apresentada e a taxa permanece ausente.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desastre-protocolo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-08-protocolo-print.png" alt="Duas colunas separam dados abertos do Atlas, usados nas fichas DES-HUM-01 e DES-SAU-01, de dados locais necessários às fichas DES-HUM-02 e DES-SAU-02. O fluxo destaca versão, completude, unidade e publicação. Ausência de registro, incompletude e zero informado permanecem distintos.">
+<div id="fig-desastre-protocolo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas colunas separam dados abertos do Atlas, usados nas fichas DES-HUM-01 e DES-SAU-01, de dados locais necessários às fichas DES-HUM-02 e DES-SAU-02. O fluxo destaca versão, completude, unidade e publicação. Ausência de registro, incompletude e zero informado permanecem distintos." data-print-src="arte-cap12-08-protocolo-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desastre-protocolo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-08-protocolo.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;12.9: Quatro fichas e dois caminhos de obtenção dos dados"><img src="../../assets/figures/arte-cap12-08-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas colunas separam dados abertos do Atlas, usados nas fichas DES-HUM-01 e DES-SAU-01, de dados locais necessários às fichas DES-HUM-02 e DES-SAU-02. O fluxo destaca versão, completude, unidade e publicação. Ausência de registro, incompletude e zero informado permanecem distintos."></a>
@@ -944,13 +947,13 @@ Figura&nbsp;12.9: Quatro fichas e dois caminhos de obtenção dos dados
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de Protocolos das quatro fichas do <a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>. Autoria: composição vetorial própria. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de Protocolos das quatro fichas do <a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>.</span></p>
 </div>
-<p>A ficha especifica Censos nos anos censitários e publicações anuais do IBGE nos demais, com uma ressalva para 2023: a relação publicada naquele ano usa a população do Censo 2022 com atualização territorial. O ano populacional deve ser registrado, sem apresentar esse produto como estimativa demográfica de 2023. Comparações históricas através de mudanças municipais podem exigir agregação em áreas mínimas comparáveis, baseada em correspondências oficiais.</p>
-<p>A <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-02">DES-HUM-02</a> requer apurar os quatro componentes de afetação. Deduplicar dentro de cada componente não elimina necessariamente a sobreposição entre eles. Dano e destruição da moradia devem ser categorias mutuamente exclusivas na situação final. Se um componente não puder ser apurado, o total permanece ausente. O campo de total de danos humanos diretos do Atlas inclui categorias diferentes, como mortes e desaparecimentos, e não reproduz a soma de afetados definida na ficha.</p>
-<p>Na <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-01">DES-SAU-01</a>, somam-se os registros de instalações públicas danificadas e destruídas, preservando ambas as parcelas. Campos monetários não entram nessa soma. Uma instalação pode reaparecer em diferentes eventos; por isso, o resultado não deve ser denominado número de estabelecimentos únicos. Município-ano sem registro recebe a condição de ausência de registro e valor ausente. Zero exige registros elegíveis completos com zero informado; componente faltante torna o total incompleto.</p>
-<p>Para a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-02">DES-SAU-02</a>, os registros locais identificam estabelecimento, serviço, evento, início, fim, fuso e tipo de interrupção. Intervalos sobrepostos ou contíguos da mesma combinação são unidos; cada intervalo resultante constitui um episódio. O protocolo classifica como total o episódio que contenha algum trecho de interrupção total, sinalizando a mistura quando houver trechos parciais. Os episódios são contados pelo ano de início; duração é publicada separadamente e permanece censurada quando o episódio ainda está aberto.</p>
-<div class="callout callout-style-default callout-important no-icon callout-titled" title="Atenção: ausência, zero e substitutos inadequados">
+<p>Os denominadores populacionais precisam corresponder à malha e ao período de referência. A ficha DES-HUM-01 especifica as fontes e a particularidade da publicação de 2023 baseada no Censo 2022.</p>
+<p>A DES-HUM-02 apura componentes de afetação segundo a definição adotada. Mesmo com deduplicação dentro dos componentes, a soma pode incluir a mesma pessoa em mais de uma categoria. O total direto de danos humanos do Atlas tem outro significado. Informe componentes, cobertura e unidade de contagem.</p>
+<p>A DES-SAU-01 soma registros de instalações públicas danificadas e destruídas. Uma instalação pode reaparecer em diferentes eventos: a unidade de contagem é o registro de dano por evento, não o estabelecimento distinto. Diferencie zero informado, ausência de registro e total incompleto.</p>
+<p>A DES-SAU-02 reúne registros locais por estabelecimento, serviço, evento e intervalo. A ficha estabelece a união de intervalos sobrepostos ou contíguos, a classificação do episódio e a atribuição anual. Episódios ainda abertos devem ser identificados; sua duração não equivale a uma duração final.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -963,18 +966,13 @@ Figura&nbsp;12.9: Quatro fichas e dois caminhos de obtenção dos dados
 <p>Registro ausente, evento não notificado e zero informado têm significados diferentes. Despesa de assistência médica no Atlas, cadastro de estabelecimento e redução de produção assistencial não comprovam interrupção de serviço. As regras das fichas preservam essas distinções e não autorizam preencher uma série nacional com substitutos sem evidência.</p>
 </div>
 </div>
-<p>Os métodos completos, campos e limitações estão nas quatro fichas operacionais:</p>
-<p><span id="sec-des-hum-01"></span> Consulte a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-01">ficha DES-HUM-01 — Mortes e desaparecimentos registrados</a>, na Parte IV.</p>
-<p><span id="sec-des-hum-02"></span> Consulte a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-02">ficha DES-HUM-02 — Pessoas diretamente afetadas por desastres</a>, na Parte IV.</p>
-<p><span id="sec-des-sau-01"></span> Consulte a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-01">ficha DES-SAU-01 — Danos registrados em instalações públicas de saúde</a>, na Parte IV.</p>
-<p><span id="sec-des-sau-02"></span> Consulte a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-02">ficha DES-SAU-02 — Interrupções de serviços de saúde</a>, na Parte IV.</p>
 </section>
 <section id="aplicação-na-gestão" class="level2 page-columns page-full" data-number="12.9">
 <h2 data-number="12.9" class="anchored" data-anchor-id="aplicação-na-gestão"><span class="header-section-number">12.9</span> Aplicação na gestão</h2>
 <p>A comunicação integra a prevenção, a resposta e a recuperação. O <a href="../part-3/16-comunicacao-risco-saude-clima.html" class="quarto-xref"><span>Capítulo 16</span></a> discute como relacionar avisos, participação e acesso à proteção, sem culpabilizar as pessoas atingidas nem diluir responsabilidades institucionais.</p>
 <p>Na gestão, o indicador precisa estar ligado a uma pergunta e a uma responsabilidade. Antes do evento, interessa reconhecer populações e serviços expostos, alternativas de acesso e necessidades de continuidade. Durante a resposta, mudam a frequência de atualização e a urgência das decisões. Na recuperação, ganham importância a duração das interrupções, o retorno seguro dos serviços e a persistência de necessidades. A <a href="#fig-linha-tempo-desastre" class="quarto-xref">Figura&nbsp;<span>12.10</span></a> relaciona esses momentos, retomando o percurso do <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-linha-tempo-desastre" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap12-09-gestao-print.png" alt="Cinco etapas relacionam preparação, alerta, impacto e resposta, recuperação e avaliação. Cada etapa distingue os registros necessários e as decisões correspondentes. O retorno ao planejamento indica correções e aprendizagem; as fases podem se sobrepor.">
+<div id="fig-linha-tempo-desastre" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Cinco etapas relacionam preparação, alerta, impacto e resposta, recuperação e avaliação. Cada etapa distingue os registros necessários e as decisões correspondentes. O retorno ao planejamento indica correções e aprendizagem; as fases podem se sobrepor." data-print-src="arte-cap12-09-gestao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-linha-tempo-desastre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap12-09-gestao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;12.10: Registros e decisões ao longo de um desastre"><img src="../../assets/figures/arte-cap12-09-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco etapas relacionam preparação, alerta, impacto e resposta, recuperação e avaliação. Cada etapa distingue os registros necessários e as decisões correspondentes. O retorno ao planejamento indica correções e aprendizagem; as fases podem se sobrepor."></a>
@@ -984,13 +982,25 @@ Figura&nbsp;12.10: Registros e decisões ao longo de um desastre
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual a partir de OMS (2019, 2024); <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> e <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>. Autoria: composição vetorial própria. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de OMS (2019, 2024); <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> e <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>.</span></p>
 </div>
 <p>Um quadro de situação deve combinar perigo observado ou previsto, exposição, impactos verificados, necessidades, recursos disponíveis e ações em andamento. Cada atualização deve trazer horário, cobertura e condição de validação. Mapas precisam distinguir área do perigo, residência, local do agravo, atendimento e serviço interrompido; localizar todos os registros no endereço da unidade de saúde pode deslocar artificialmente a interpretação territorial.</p>
 <p>A priorização pode considerar gravidade das necessidades, número e perfil das pessoas atingidas, disponibilidade de alternativas e desigualdades de acesso. Indicadores apoiam essa decisão, mas seus totais não expressam todos esses critérios. Uma interrupção isolada pode ser decisiva se afetar o único serviço acessível. A leitura conjunta da <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-02">DES-SAU-02</a> com a <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-pla-01">RES-PLA-01</a> ajuda a relacionar impacto e preparação, sem presumir que ter um plano assegure sua execução.</p>
 <p>Na recuperação, definir o que significa restabelecer: funcionamento parcial, plena capacidade ou operação segura com adaptação. O marco de início e o critério de término precisam ser verificáveis. Acompanhar apenas unidades reabertas pode ocultar falta de pessoal, redução de serviços ou dependência de soluções temporárias. A perspectiva de resiliência desenvolvida no <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a> e no <a href="../part-4/25-fichas-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 25</span></a> orienta o exame dessas condições <span class="citation" data-cites="who2024resilienceindicators">(<a href="../../backmatter/referencias.html#ref-who2024resilienceindicators" role="doc-biblioref">World Health Organization, 2024</a>)</span>.</p>
 <p>A avaliação pós-evento deve reconstruir previsão, alerta, decisão, cobertura, tempos e resultados. Dano baixo pode refletir menor intensidade, pouca exposição, proteção eficaz ou sub-registro. Um alerta sem impacto não é automaticamente falso; a avaliação precisa considerar o que foi previsto e o que ocorreu, além das ações tomadas. Atribuir êxito ou falha apenas ao desfecho final ignora explicações alternativas <span class="citation" data-cites="cdc2024evaluation hernan2020causal">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
 <p>O acompanhamento se completa quando os achados geram ações verificáveis: corrigir acessos, rever procedimentos, manter recursos, atualizar perfis de risco e incorporar a experiência das comunidades e dos trabalhadores. Registrar responsável, prazo, evidência de execução e nova avaliação conecta as fichas de desastres (<a href="../part-4/22-fichas-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>) às fichas de preparação e continuidade dos serviços de saúde (<a href="../part-4/25-fichas-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 25</span></a>). Esse percurso permite usar a experiência do episódio para reduzir riscos e sustentar o cuidado no território.</p>
+</section>
+<section id="síntese" class="level2" data-number="12.10">
+<h2 data-number="12.10" class="anchored" data-anchor-id="síntese"><span class="header-section-number">12.10</span> Síntese</h2>
+<p>Desastres resultam da interação entre perigos, exposição, vulnerabilidade e capacidade. Os registros de danos e afetação representam consequências documentadas; os registros locais de interrupção permitem acompanhar a continuidade e a recuperação. A vigilância deve integrar essas informações aos riscos e às necessidades ainda não atendidas.</p>
+</section>
+<section id="localização-das-fichas-operacionais" class="level2" data-number="12.11">
+<h2 data-number="12.11" class="anchored" data-anchor-id="localização-das-fichas-operacionais"><span class="header-section-number">12.11</span> Localização das fichas operacionais</h2>
+<p>As fichas a seguir apresentam as especificações completas dos indicadores.</p>
+<p><span id="sec-des-hum-01"></span> Consulte a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-01">ficha DES-HUM-01 — Mortes e desaparecimentos registrados</a>, na Parte IV.</p>
+<p><span id="sec-des-hum-02"></span> Consulte a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-02">ficha DES-HUM-02 — Pessoas diretamente afetadas por desastres</a>, na Parte IV.</p>
+<p><span id="sec-des-sau-01"></span> Consulte a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-01">ficha DES-SAU-01 — Danos registrados em instalações públicas de saúde</a>, na Parte IV.</p>
+<p><span id="sec-des-sau-02"></span> Consulte a <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-sau-02">ficha DES-SAU-02 — Interrupções de serviços de saúde</a>, na Parte IV.</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
@@ -1023,9 +1033,6 @@ FREITAS, Carlos Machado de <em>et al.</em> Desastres naturais e saúde: uma aná
 </div>
 <div id="ref-hernan2020causal" class="csl-entry" role="listitem">
 HERNÁN, Miguel A.; ROBINS, James M. <strong><a href="https://miguelhernan.org/whatifbook">Causal inference: what if</a></strong>. Boca Raton: Chapman &amp; Hall/CRC, 2020.
-</div>
-<div id="ref-lacerdaFreitas2024justica" class="csl-entry" role="listitem">
-LACERDA, Luiz Felipe Barboza; FREITAS, Carlos Machado de. Justiça socioambiental para gestão integral de riscos de desastres. <strong>Em Pauta: teoria social e realidade contemporânea</strong>, v. 22, n. 55, p. 148–159, 2024. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.12957/rep.2024.79890">10.12957/rep.2024.79890</a>&gt;.
 </div>
 <div id="ref-levy2016waterborne" class="csl-entry" role="listitem">
 LEVY, Karen <em>et al.</em> Untangling the impacts of climate change on waterborne diseases: a systematic review of relationships between diarrheal diseases and temperature, rainfall, flooding, and drought. <strong>Environmental Science &amp; Technology</strong>, v. 50, n. 10, p. 4905–4922, 2016. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.1021/acs.est.5b06186">10.1021/acs.est.5b06186</a>&gt;.
@@ -1098,15 +1105,50 @@ WORLD HEALTH ORGANIZATION. <strong>Mental health in emergencies</strong>. 6 maio
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1181,11 +1223,30 @@ WORLD HEALTH ORGANIZATION. <strong>Mental health in emergencies</strong>. 6 maio
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1199,8 +1260,70 @@ WORLD HEALTH ORGANIZATION. <strong>Mental health in emergencies</strong>. 6 maio
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1214,6 +1337,7 @@ WORLD HEALTH ORGANIZATION. <strong>Mental health in emergencies</strong>. 6 maio
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1376,44 +1500,54 @@ WORLD HEALTH ORGANIZATION. <strong>Mental health in emergencies</strong>. 6 maio
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1512,7 +1646,10 @@ WORLD HEALTH ORGANIZATION. <strong>Mental health in emergencies</strong>. 6 maio
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-2/11-uso-cobertura-terra-ambiente-urbano.html" class="pagination-link" aria-label="Uso e cobertura da terra, vegetação e ambiente urbano">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Uso e cobertura da terra, vegetação e ambiente urbano</span></span>

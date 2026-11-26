@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-1/01-clima-ambiente-saude.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -105,7 +106,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -128,6 +129,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -157,13 +159,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -257,6 +265,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -271,13 +280,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/02-mudanca-climatica-resposta-sus.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/02-mudanca-climatica-resposta-sus.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -288,13 +297,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -331,13 +340,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-saude.html" class="sidebar-item-text sidebar-link">
@@ -378,13 +384,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -425,13 +428,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/13-exposicao-vulnerabilidade.html" class="sidebar-item-text sidebar-link">
@@ -460,13 +460,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -555,13 +552,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -582,7 +576,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -591,24 +585,25 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#quando-os-eventos-se-combinam-e-os-efeitos-se-propagam" id="toc-quando-os-eventos-se-combinam-e-os-efeitos-se-propagam" class="nav-link" data-scroll-target="#quando-os-eventos-se-combinam-e-os-efeitos-se-propagam"><span class="header-section-number">2.2.1</span> Quando os eventos se combinam e os efeitos se propagam</a></li>
   <li><a href="#previsões-projeções-e-decisões" id="toc-previsões-projeções-e-decisões" class="nav-link" data-scroll-target="#previsões-projeções-e-decisões"><span class="header-section-number">2.2.2</span> Previsões, projeções e decisões</a></li>
+  <li><a href="#serviços-climáticos-para-a-saúde" id="toc-serviços-climáticos-para-a-saúde" class="nav-link" data-scroll-target="#serviços-climáticos-para-a-saúde"><span class="header-section-number">2.2.3</span> Serviços climáticos para a saúde</a></li>
   </ul></li>
-  <li><a href="#os-efeitos-chegam-às-pessoas-e-também-ao-sus" id="toc-os-efeitos-chegam-às-pessoas-e-também-ao-sus" class="nav-link" data-scroll-target="#os-efeitos-chegam-às-pessoas-e-também-ao-sus"><span class="header-section-number">2.3</span> Os efeitos chegam às pessoas — e também ao SUS</a>
+  <li><a href="#os-efeitos-chegam-às-pessoas-e-também-ao-sus" id="toc-os-efeitos-chegam-às-pessoas-e-também-ao-sus" class="nav-link" data-scroll-target="#os-efeitos-chegam-às-pessoas-e-também-ao-sus"><span class="header-section-number">2.3</span> Os efeitos chegam às pessoas e também ao SUS</a>
   <ul class="collapse">
   <li><a href="#acompanhar-trajetórias-e-sustentar-a-adaptação-contínua" id="toc-acompanhar-trajetórias-e-sustentar-a-adaptação-contínua" class="nav-link" data-scroll-target="#acompanhar-trajetórias-e-sustentar-a-adaptação-contínua"><span class="header-section-number">2.3.1</span> Acompanhar trajetórias e sustentar a adaptação contínua</a></li>
   </ul></li>
   <li><a href="#da-informação-à-decisão-no-sus" id="toc-da-informação-à-decisão-no-sus" class="nav-link" data-scroll-target="#da-informação-à-decisão-no-sus"><span class="header-section-number">2.4</span> Da informação à decisão no SUS</a>
   <ul class="collapse">
-  <li><a href="#ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota" id="toc-ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota" class="nav-link" data-scroll-target="#ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota"><span class="header-section-number">2.4.1</span> Ler indicadores em conjunto sem transformá-los em uma única nota</a></li>
+  <li><a href="#ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota" id="toc-ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota" class="nav-link" data-scroll-target="#ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota"><span class="header-section-number">2.4.1</span> Ler indicadores em conjunto, sem transformá-los em uma única nota</a></li>
   </ul></li>
   <li><a href="#síntese" id="toc-síntese" class="nav-link" data-scroll-target="#síntese"><span class="header-section-number">2.5</span> Síntese</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-1/02-mudanca-climatica-resposta-sus.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/02-mudanca-climatica-resposta-sus.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/02-mudanca-climatica-resposta-sus.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap2-planejamento-resposta-sus-web.webp" alt="Paisagem urbana hipotética sem pessoas: unidade de saúde com entrada coberta e rampa, ruas arborizadas, casas e prédios, drenagem, jardim de chuva e reservatório de água, sob nuvens de chuva ao fundo. A infraestrutura remete ao acesso e ao funcionamento dos serviços diante das condições climáticas." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -631,6 +626,7 @@ div.csl-indent {
 
 
 <!--
+
 DIREÇÃO DE ARTE — CAPÍTULO 2
 
 As seis marcações ARTE CAP2-01 a ARTE CAP2-06 documentam as artes incorporadas como Figuras 2.1 a 2.6. Cada comentário preserva função, prompt, montagem e legenda proposta, além dos caminhos dos arquivos produzidos. Os comentários não integram o texto renderizado. Os códigos de produção foram preservados; a arte CAP2-07, sobre dados em grade, foi transferida com sua seção para o capítulo 3, onde corresponde à Figura 3.4.
@@ -646,18 +642,20 @@ Ordem no texto:
 3. ARTE CAP2-03: Necessidade de cuidado, oferta e atendimento observado — infográfico conceitual.
 4. ARTE CAP2-04: Acompanhamento e adaptação contínua — diagrama de ações e revisão.
 5. ARTE CAP2-05: Informação e ação em diferentes horizontes — prancha de síntese.
-6. ARTE CAP2-06: Ler em conjunto, preservar o significado — prancha com as seis dimensões do quadro revisado.
+6. ARTE CAP2-06: cinco dimensões de análise e faixa transversal de impactos em desastres.
+
 -->
-<p>Compreender os caminhos entre clima, ambiente e saúde permite formular uma pergunta de gestão: em que momentos e sobre quais condições é possível agir? Para o Sistema Único de Saúde (SUS), a resposta envolve prevenir agravos, preparar serviços, sustentar o cuidado durante os eventos e acompanhar consequências que podem persistir depois deles. Envolve também mudanças graduais que reorganizam a exposição e a demanda por serviços, mesmo quando não há uma emergência claramente delimitada.</p>
-<p>Essas tarefas exigem aproximar informações que descrevem partes diferentes do problema. Uma previsão caracteriza uma condição ambiental; um mapa populacional ajuda a localizar pessoas potencialmente expostas; registros assistenciais mostram atendimentos realizados; informações sobre transporte, energia e equipes permitem avaliar a capacidade de cuidar. Nenhuma dessas fontes, isoladamente, representa toda a relação entre clima e saúde. Sua articulação depende de uma pergunta, de um território e de um período de análise coerentes <span class="citation" data-cites="barcellos2009clima corvalan1999links">(<a href="../../backmatter/referencias.html#ref-barcellos2009clima" role="doc-biblioref">Barcellos et al., 2009</a>; <a href="../../backmatter/referencias.html#ref-corvalan1999links" role="doc-biblioref">Corvalán; Kjellström; Smith, 1999</a>)</span>.</p>
-<p>Este capítulo retoma os conceitos do <a href="01-clima-ambiente-saude.html" class="quarto-xref"><span>Capítulo 1</span></a> e os aproxima do planejamento. Primeiro, examina mudanças nas referências climáticas e os tipos de informação usados para acompanhá-las. Em seguida, distingue efeitos sobre a população e pressões sobre os serviços. Por fim, relaciona essas informações a decisões em diferentes horizontes. O objetivo é compreender o que precisa ser conhecido para agir; a construção detalhada das medidas será desenvolvida no <a href="03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a>.</p>
+<p>Compreender as relações entre clima, ambiente e saúde permite identificar quando e sobre quais condições a gestão pode agir. Para o SUS, isso envolve prevenir agravos, preparar serviços, assegurar a continuidade do cuidado durante eventos climáticos e acompanhar consequências persistentes. Exige também considerar mudanças graduais na exposição e na demanda por serviços, mesmo na ausência de uma emergência definida.</p>
+<p>Essas tarefas exigem integrar informações complementares. Previsões caracterizam condições ambientais; mapas populacionais ajudam a localizar pessoas potencialmente expostas; registros assistenciais documentam atendimentos; e informações sobre transporte, energia e equipes permitem avaliar a capacidade de resposta. Nenhuma fonte representa isoladamente toda a relação entre clima e saúde. Sua integração exige compatibilidade entre a pergunta, o território e o período de análise <span class="citation" data-cites="barcellos2009clima corvalan1999links">(<a href="../../backmatter/referencias.html#ref-barcellos2009clima" role="doc-biblioref">Barcellos et al., 2009</a>; <a href="../../backmatter/referencias.html#ref-corvalan1999links" role="doc-biblioref">Corvalán; Kjellström; Smith, 1999</a>)</span>.</p>
+<p>Este capítulo aplica os conceitos do <a href="01-clima-ambiente-saude.html" class="quarto-xref"><span>Capítulo 1</span></a> ao planejamento do SUS. Inicialmente, examina as referências climáticas e as informações utilizadas para acompanhar suas mudanças. Em seguida, distingue os efeitos sobre a população das pressões sobre os serviços e relaciona essas informações às decisões em diferentes horizontes temporais. A construção dos indicadores será detalhada no <a href="03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a>.</p>
 <section id="variabilidade-e-mudança-climática-a-referência-também-muda" class="level2 page-columns page-full" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="variabilidade-e-mudança-climática-a-referência-também-muda"><span class="header-section-number">2.1</span> Variabilidade e mudança climática: a referência também muda</h2>
-<p>Variabilidade climática corresponde às flutuações das condições climáticas em diferentes escalas de tempo e espaço. Mudança climática corresponde a alterações persistentes em características dessas condições, como médias, variabilidade ou frequência de extremos. As duas podem coexistir: um ano relativamente frio pode ocorrer em um clima que se aquece ao longo das décadas. Da mesma forma, uma chuva intensa durante uma seca não demonstra, por si só, o fim da deficiência de água acumulada <span class="citation" data-cites="ipcc2022glossario">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>)</span>.</p>
-<p>Para a gestão, essa distinção tem uma consequência: a experiência passada continua útil, mas pode deixar de descrever suficientemente as condições para as quais os serviços precisam se preparar. Planejar apenas com base no evento mais recente também é insuficiente. É necessário examinar séries, sazonalidade, persistência e extremos, articulando-os às transformações da ocupação do território e das condições de proteção <span class="citation" data-cites="barcellos2009clima">(<a href="../../backmatter/referencias.html#ref-barcellos2009clima" role="doc-biblioref">Barcellos et al., 2009</a>)</span>.</p>
-<p>O período de referência define com que conjunto de condições uma medida será comparada. Manter uma base histórica fixa permite acompanhar mudanças em relação ao mesmo referencial. Usar uma normal climatológica mais recente aproxima a descrição de um período recente, embora não elimine a necessidade de acompanhar tendências em curso. A escolha deve corresponder à pergunta e permanecer explícita <span class="citation" data-cites="wmo2023climatological wmo2017normals">(<a href="../../backmatter/referencias.html#ref-wmo2017normals" role="doc-biblioref">World Meteorological Organization, 2017</a>, <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">2023</a>)</span>.</p>
-<p>A <a href="#fig-referencias-climaticas-sus" class="quarto-xref">Figura&nbsp;<span>2.1</span></a> organiza essas duas finalidades. O esquema separa a escolha da referência estatística da avaliação das consequências para a saúde.</p>
-<div id="fig-referencias-climaticas-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-01-referencias-print.png" alt="Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas.">
+<p>A variabilidade climática compreende flutuações das condições climáticas em diferentes escalas espaciais e temporais. A mudança climática caracteriza alterações persistentes nessas condições, como nas médias, na variabilidade ou na frequência de extremos. Ambas podem coexistir: um ano relativamente frio pode ocorrer em um clima que se aquece ao longo das décadas. Da mesma forma, uma chuva intensa durante um período de seca não indica, por si só, o fim do déficit hídrico acumulado <span class="citation" data-cites="ipcc2022glossario">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>)</span>.</p>
+<p>A experiência passada oferece uma base para o planejamento. Para preparar os serviços diante de condições futuras, é necessário examinar séries históricas e verificar sazonalidade, persistência e extremos, considerando mudanças na ocupação do território e nas condições de proteção da população <span class="citation" data-cites="barcellos2009clima">(<a href="../../backmatter/referencias.html#ref-barcellos2009clima" role="doc-biblioref">Barcellos et al., 2009</a>)</span>.</p>
+<p>O período de referência determina as condições com as quais uma medida será comparada. Uma base histórica fixa permite acompanhar mudanças em relação ao mesmo referencial; uma normal climatológica recente caracteriza melhor as condições das últimas décadas, sem dispensar a análise de tendências. A escolha deve ser explícita e coerente com a pergunta <span class="citation" data-cites="wmo2023climatological wmo2017normals">(<a href="../../backmatter/referencias.html#ref-wmo2017normals" role="doc-biblioref">World Meteorological Organization, 2017</a>, <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">2023a</a>)</span>.</p>
+<p>A <a href="#fig-referencias-climaticas-sus" class="quarto-xref">Figura&nbsp;<span>2.1</span></a> distingue essas duas finalidades e separa a escolha da referência estatística da avaliação das consequências para a saúde.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-referencias-climaticas-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas." data-print-src="arte-cap2-01-referencias-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-referencias-climaticas-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap2-01-referencias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas.">
@@ -667,44 +665,64 @@ Figura&nbsp;2.1: Duas finalidades para escolher a referência climática
 </figcaption>
 </figure>
 </div>
-<p>No caminho da esquerda, a pergunta é quanto as condições se afastaram de um passado definido. Considere a contagem de dias cuja temperatura supera um valor calculado a partir de uma distribuição histórica: manter essa referência permite comparar a frequência de excedências sem mudar simultaneamente a régua. Se a referência for recalculada a cada período, parte da diferença pode decorrer dessa atualização. Uma mudança na classificação dos dias não deve ser interpretada automaticamente como mudança equivalente do perigo.</p>
-<p>No caminho da direita, a pergunta é como caracterizar as condições de um período recente para apoiar o planejamento. Essa referência pode ajudar a descrever a sazonalidade enfrentada pelos serviços, mas não informa sozinha se a infraestrutura suporta o calor ou se a população consegue se proteger. As escolhas não são mutuamente exclusivas: uma normal recente também pode ser mantida fixa em uma comparação. O diagrama distingue finalidades de uso, não duas fontes obrigatoriamente incompatíveis.</p>
-<p>A convergência dos caminhos destaca que uma normal climatológica é uma referência estatística, não um limite sanitário. Uma condição frequente pode ser danosa. O fato de um episódio deixar de parecer excepcional em relação a uma referência atualizada não demonstra redução de seus efeitos sobre a saúde. A avaliação exige observar exposição, vulnerabilidade e capacidade de resposta, além do comportamento da variável climática.</p>
+</div>
+<p>No painel esquerdo, busca-se identificar quanto as condições se afastaram de uma referência histórica. Ao contar dias com temperatura acima de um limiar calculado nessa distribuição, manter a referência fixa permite comparar a frequência de excedências. Se o limiar for recalculado a cada período, parte da diferença poderá decorrer dessa atualização, e não de uma mudança equivalente do perigo.</p>
+<p>No painel direito, uma referência recente caracteriza a sazonalidade enfrentada pelos serviços e subsidia o planejamento. Sua interpretação ganha relevância sanitária quando articulada à capacidade da infraestrutura de suportar o calor e às possibilidades de proteção da população. As abordagens são complementares: uma normal recente também pode permanecer fixa para comparações posteriores.</p>
+<p>Uma normal climatológica é uma referência estatística, não um limite de segurança sanitária. Condições frequentes podem ser danosas, e um episódio que deixa de ser excepcional após a atualização da referência não se torna necessariamente menos prejudicial à saúde. A avaliação deve considerar também exposição, vulnerabilidade e capacidade de resposta.</p>
 <!--
+
 ARTE CAP2-01 — Revisão urbana v2
+
 Finalidade e descrição acessível: Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas.
+
 Arte incorporada: assets/figures/arte-cap2-01-referencias.svg.
+
 Impressão: assets/figures/arte-cap2-01-referencias-print.png.
+
 Original da edição: assets/figures/arte-cap2-01-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap2-01-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap2-01-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap2_art.py 01; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Conserve os dois painéis lado a lado com as mesmas equipes, gestos, arquivos antigos à esquerda, registros recentes à direita e duas estações meteorológicas. Urbanize os fundos: bairro brasileiro misto de prédios de 4–8 pavimentos, casas e arborização visível atrás da equipe da esquerda; à direita, unidade de saúde de arquitetura urbana junto de edifícios residenciais. As estações continuam em terreno aberto, afastadas dos edifícios. Preserve os documentos sem texto, os espaços brancos, a altura dos painéis e a distinção entre arquivo histórico e planejamento.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
+
 -->
 </section>
 <section id="gestão-apoiada-por-evidências" class="level2 page-columns page-full" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="gestão-apoiada-por-evidências"><span class="header-section-number">2.2</span> Gestão apoiada por evidências</h2>
-<p>Para acompanhar essas dimensões e orientar o planejamento, é necessário organizar os dados em indicadores vinculados a perguntas de gestão. Eles permitem acompanhar mudanças, comparar situações e avaliar respostas, desde que seus critérios de construção sejam conhecidos. No exemplo do calor, indicadores sobre a frequência de dias quentes, a população potencialmente exposta e o funcionamento dos serviços oferecem informações complementares. Sua utilidade depende de explicitar o que cada medida representa, qual referência utiliza e quais são seus limites de interpretação.</p>
-<p>Para documentar esses critérios, a Ficha de Qualificação do Indicador, utilizada na Rede Interagencial de Informações para a Saúde (RIPSA), oferece uma estrutura de referência. Ela reúne conceito, interpretação, usos, limitações, fontes, fórmula e método de cálculo, além de recortes de análise e atualização. Esses campos permitem distinguir o que uma medida pretende representar, como foi obtida e em quais condições pode ser utilizada <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>.</p>
-<p>Aplicada ao exemplo do calor, essa lógica exige documentar qual tipo de temperatura foi usada, a que local e período se refere, como se definiu a referência e como dias sem informação foram tratados. Duas equipes podem contar “dias quentes” e obter resultados diferentes porque adotaram critérios distintos. A ficha permite reconhecer essa diferença antes de atribuí-la ao clima. Neste livro, as fichas temáticas seguem essa preocupação com rastreabilidade; de inspirando no padrão da RIPSA. Sua estrutura será apresentada no <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
+<p>Indicadores vinculados a perguntas de gestão permitem acompanhar mudanças, comparar situações e avaliar respostas. No caso do calor, a frequência de dias quentes, a população potencialmente exposta e o funcionamento dos serviços oferecem informações complementares. Sua interpretação exige conhecer o significado, a referência e as limitações de cada medida.</p>
+<p>A documentação dos indicadores deste livro segue a estrutura de qualificação da Rede Interagencial de Informações para a Saúde (RIPSA), adaptada no <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>. Para o planejamento, importa distinguir mudanças reais das condições climáticas de mudanças na definição das medidas.</p>
 <section id="quando-os-eventos-se-combinam-e-os-efeitos-se-propagam" class="level3 page-columns page-full" data-number="2.2.1">
 <h3 data-number="2.2.1" class="anchored" data-anchor-id="quando-os-eventos-se-combinam-e-os-efeitos-se-propagam"><span class="header-section-number">2.2.1</span> Quando os eventos se combinam e os efeitos se propagam</h3>
-<p>Eventos compostos envolvem a combinação de perigos ou condições que contribuem conjuntamente para um risco. A combinação pode ocorrer ao mesmo tempo, em sequência ou em lugares conectados. Calor e fumaça podem coincidir; uma seca pode anteceder queimadas e comprometer o abastecimento; chuvas intensas sucessivas podem alcançar um território ainda em recuperação. A questão é identificar como os componentes interagem, sem presumir que seus efeitos correspondam à soma dos efeitos isolados <span class="citation" data-cites="ipcc2022glossario ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>)</span>.</p>
-<p>Efeitos em cascata são consequências que se propagam entre sistemas interdependentes. Uma inundação pode bloquear vias; o bloqueio pode impedir a chegada de trabalhadores e medicamentos; a falta desses recursos pode interromper atendimentos. Outra ramificação pode passar pela energia e pela comunicação. O estabelecimento pode permanecer estruturalmente intacto e perder capacidade operacional. Aqui, a análise acompanha as dependências que sustentam o cuidado, além da extensão do fenômeno inicial <span class="citation" data-cites="who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
-<p>As duas situações podem coexistir, mas orientam perguntas diferentes. Na combinação de perigos, interessa saber quais condições se encontram e por quanto tempo. Na cascata, interessa localizar quais funções dependem umas das outras e onde uma interrupção pode se propagar. Essa distinção ajuda a selecionar dados sobre clima, mobilidade, abastecimento, equipes e serviços, sem reduzir o acompanhamento a um único indicador do evento.</p>
-<p>A <a href="#fig-eventos-compostos-cascatas" class="quarto-xref">Figura&nbsp;<span>2.2</span></a> aproxima essas duas leituras: a coexistência de perigos e a propagação de interrupções pelas redes que sustentam o cuidado.</p>
-<div id="fig-eventos-compostos-cascatas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-02-cascatas-print.png" alt="À esquerda, calor e fumaça atingem simultaneamente um bairro urbano hipotético com edifícios, casas e comércio. À direita, uma via inundada entre prédios se ramifica em interrupção de acesso e falha de energia, comprometendo chegada de equipes e insumos, equipamentos e comunicação. Os caminhos convergem na redução da capacidade operacional de uma unidade de saúde com prédio intacto.">
+<p>Eventos compostos envolvem perigos ou condições que contribuem conjuntamente para um risco, de forma simultânea, sucessiva ou em lugares conectados. Calor e fumaça podem coincidir; uma seca pode anteceder queimadas e comprometer o abastecimento; chuvas intensas sucessivas podem atingir um território ainda em recuperação. A análise deve investigar a interação entre esses componentes, sem pressupor que seus efeitos sejam a soma dos efeitos isolados <span class="citation" data-cites="ipcc2022glossario ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>)</span>.</p>
+<p>Efeitos em cascata são consequências que se propagam entre sistemas interdependentes. Uma inundação pode bloquear vias, dificultar a chegada de trabalhadores e medicamentos e interromper atendimentos. Outras consequências podem envolver energia e comunicação. Mesmo sem danos estruturais, um estabelecimento pode perder capacidade operacional. A análise deve considerar as dependências que sustentam o cuidado, além da extensão do fenômeno inicial <span class="citation" data-cites="who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
+<p>Essas situações podem coexistir, mas exigem análises distintas. Nos eventos compostos, interessa identificar quais condições se combinam e por quanto tempo. Nos efeitos em cascata, é necessário reconhecer as interdependências entre sistemas e os caminhos de propagação das interrupções. Essa distinção orienta a seleção de dados sobre clima, mobilidade, abastecimento, equipes e serviços.</p>
+<p>A <a href="#fig-eventos-compostos-cascatas" class="quarto-xref">Figura&nbsp;<span>2.2</span></a> distingue a combinação de perigos da propagação de interrupções pelas redes que sustentam o cuidado.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-eventos-compostos-cascatas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="À esquerda, calor e fumaça atingem simultaneamente um bairro urbano hipotético com edifícios, casas e comércio. À direita, uma via inundada entre prédios se ramifica em interrupção de acesso e falha de energia, comprometendo chegada de equipes e insumos, equipamentos e comunicação. Os caminhos convergem na redução da capacidade operacional de uma unidade de saúde com prédio intacto." data-print-src="arte-cap2-02-cascatas-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-eventos-compostos-cascatas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap2-02-cascatas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="À esquerda, calor e fumaça atingem simultaneamente um bairro urbano hipotético com edifícios, casas e comércio. À direita, uma via inundada entre prédios se ramifica em interrupção de acesso e falha de energia, comprometendo chegada de equipes e insumos, equipamentos e comunicação. Os caminhos convergem na redução da capacidade operacional de uma unidade de saúde com prédio intacto.">
@@ -714,33 +732,57 @@ Figura&nbsp;2.2: Eventos combinados e efeitos em cascata: caminhos possíveis de
 </figcaption>
 </figure>
 </div>
+</div>
 <!--
+
 ARTE CAP2-02 — Revisão urbana v2
+
 Finalidade e leitura: À esquerda, calor e fumaça atingem simultaneamente um bairro urbano hipotético com edifícios, casas e comércio. À direita, uma via inundada entre prédios se ramifica em interrupção de acesso e falha de energia, comprometendo chegada de equipes e insumos, equipamentos e comunicação. Os caminhos convergem na redução da capacidade operacional de uma unidade de saúde com prédio intacto.
+
 Identificador preservado: fig-eventos-compostos-cascatas.
+
 Arte incorporada: assets/figures/arte-cap2-02-cascatas.svg.
+
 Versão de impressão: assets/figures/arte-cap2-02-cascatas-print.png, em escala de cinza.
+
 Aquarela utilizada: assets/figures/arte-cap2-02-v2.png.
+
 Original anterior preservado: assets/figures/arte-cap2-02-v1.png.
+
 Prompt anterior preservado: assets/figures/arte-cap2-02-v1.prompt.txt.
+
 Prompt efetivamente utilizado: assets/figures/arte-cap2-02-v2.prompt.txt.
+
 Referência visual: assets/references/aquarela-grafite-nanquim.png; original v1 como referência de composição.
+
 Produção: edição com a ferramenta integrada image_gen; versão da ferramenta não informada.
+
 Composição reproduzível: scripts/build_cap2_art.py 02; exportação por scripts/render_figure.py.
+
 Rótulos e relações conceituais editáveis; fontes e aquarela incorporadas verificadas antes da exportação.
+
 Montagem e revisão: Intitular os painéis “Eventos combinados” e “Efeitos em cascata”. No primeiro, usar “Calor e fumaça podem coincidir” e a ressalva “Combinações também podem ocorrer em sequência”, sem soma ou estimativa de risco. No segundo, compor os caminhos “Inundação → Acesso interrompido → Chegada de trabalhadores e insumos dificultada” e “Inundação → Falha de energia → Equipamentos e comunicação comprometidos”, convergindo em “Capacidade operacional reduzida”. Junto à unidade, escrever “Prédio intacto não garante serviço funcionando”. Identificar caminhos possíveis, sem atribuição a um desastre real. Não confundir combinação de perigos com etapas obrigatórias de uma cascata. Permitir montagem vertical em tela estreita.
+
 Prompt completo:
+
 Use case: precise-object-edit.
+
 Asset type: ilustração científica editorial para livro brasileiro sobre clima, ambiente e saúde.
+
 Input images: Imagem 1 é o original a EDITAR, referência obrigatória de composição, personagens e função; Imagem 2 é SOMENTE referência de ESTILO (aquarela-grafite-nanquim.png), não copiar sua cena.
+
 Style/medium: Ilustração editorial em aquarela tradicional translúcida, combinada com traços finos e espontâneos de lápis grafite e nanquim. Contornos parcialmente abertos, hachuras leves e marcas discretas de rascunho. Textura sutil de papel aquarela, pigmentação irregular e transições suaves. Paleta de verdes naturais, azuis acinzentados, ocres e terracota, com saturação moderada. Preservar áreas de papel branco e bordas irregulares que se dissolvem no fundo. Pessoas com proporções naturais e diversidade de tons de pele. Linguagem visual madura, acolhedora e adequada à divulgação científica para adultos.
+
 Primary request: Revisar esta imagem para trazer uma cidade brasileira contemporânea, inteiramente hipotética, para o plano principal. Prédios e infraestrutura urbana precisam ser claramente reconhecíveis, não apenas uma silhueta distante no horizonte. Preservar a linguagem de aquarela e a ideia científica do original.
+
 Constraints: Manter ordem, quantidade e separação das vinhetas; preservar identidade, roupas e gestos dos personagens existentes, perspectiva e margens de papel branco, salvo as mudanças explicitamente solicitadas abaixo. Pessoas e mãos anatomicamente coerentes. Densidade urbana legível, sem excesso de detalhes. Mostrar diferentes condições de proteção em ambientes urbanos sem caricaturas ou equivalência automática entre cidade e dano. Não desenhar palavras, letras, números, logotipos, marcas d'água, setas, grades analíticas, legendas ou novos gráficos. Textos e conexões serão acrescentados como vetores. Contraste deve funcionar em escala de cinza. Não inventar dados quantitativos nem representar uma cidade real.
 
 Composition/framing: Horizontal 3:2, resolução 1536 × 1024 pixels ou maior. Preservar exatamente o painel grande à esquerda e à direita a cena superior de inundação e três pequenas cenas inferiores (acesso bloqueado, transformador elétrico, unidade de saúde), mantendo os corredores brancos.
+
 Scene/backdrop: À esquerda, manter família e cachorro protegendo-se do calor e fumaça, agora à entrada sombreada de uma moradia em rua urbana, com fachadas próximas de edifícios residenciais de 5 a 10 andares, pequeno comércio térreo sem inscrições e asfalto; preservar presença simultânea de sol/calor e fumaça. À direita no alto, mostrar inundação em via de bairro denso com edifícios e lojas no térreo, casas misturadas e carro parcialmente submerso. Nas três cenas inferiores preservar, respectivamente, via com queda de árvore bloqueando acesso, poste com transformador e unidade de saúde intacta com profissionais; contextualizar com calçada, asfalto e prédios próximos. Não acrescentar novas setas ou elementos de desastre. O prédio da unidade deve permanecer íntegro para explicar que interrupções no acesso e na energia prejudicam o funcionamento.
+
 -->
-<div class="callout callout-style-default callout-warning no-icon callout-titled" title="Atenção: atribuição de eventos e de efeitos em saúde">
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -750,32 +792,38 @@ Scene/backdrop: À esquerda, manter família e cachorro protegendo-se do calor e
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Observar uma inundação, uma seca ou uma onda de calor durante um período de aquecimento global não permite atribuir isoladamente o evento à mudança climática. Estudos de atribuição climática investigam em que medida a influência humana alterou sua probabilidade ou intensidade <span class="citation" data-cites="ipcc2022glossario">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>)</span>.</p>
-<p>A atribuição de um desfecho de saúde a uma exposição é outra pergunta. Estimar quantos agravos poderiam ter sido evitados sob uma exposição diferente exige dados, hipóteses e métodos próprios. A coincidência temporal entre evento e adoecimento pode orientar uma investigação, mas não equivale a uma estimativa de efeito atribuível <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
+<p>A ocorrência de uma inundação, seca ou onda de calor durante um período de aquecimento global não permite, por si só, atribuir o evento à mudança climática. Estudos de atribuição climática investigam em que medida a influência humana alterou sua probabilidade ou intensidade <span class="citation" data-cites="ipcc2022glossario">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>)</span>.</p>
+<p>A atribuição de um desfecho de saúde a uma exposição exige outra análise. Estimar quantos agravos poderiam ter sido evitados sob uma exposição diferente requer dados, hipóteses e métodos próprios. A coincidência temporal entre evento e adoecimento pode orientar a investigação, mas não constitui uma estimativa de efeito atribuível <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
 </div>
 </div>
 </section>
 <section id="previsões-projeções-e-decisões" class="level3" data-number="2.2.2">
 <h3 data-number="2.2.2" class="anchored" data-anchor-id="previsões-projeções-e-decisões"><span class="header-section-number">2.2.2</span> Previsões, projeções e decisões</h3>
-<p>Uma previsão meteorológica descreve condições atmosféricas esperadas para um período futuro, a partir do conhecimento do estado atual e de modelos estatísticos. No horizonte de dias, pode apoiar preparação e resposta imediata. Uma projeção climática explora condições futuras sob hipóteses, como trajetórias de emissões e mudanças no uso da terra. Ela permite examinar consequências de cenários; não determina o estado exato da atmosfera em uma data distante <span class="citation" data-cites="ipcc2022glossario">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>)</span>.</p>
-<p>Na gestão do SUS, isso significa formular perguntas compatíveis com cada produto. Para os próximos dias, pode interessar onde há previsão de calor persistente e quais unidades devem se preparar. Para uma reforma com longa vida útil, interessa avaliar se ventilação, abastecimento e energia continuarão adequados sob condições climáticas diferentes. A incerteza não precisa desaparecer para que essa comparação seja útil: ela deve orientar alternativas, acompanhamento e revisão do plano <span class="citation" data-cites="brasil2026adaptasus">(<a href="../../backmatter/referencias.html#ref-brasil2026adaptasus" role="doc-biblioref">Brasil. Ministério da Saúde, 2026</a>)</span>.</p>
-<p>A utilidade operacional também depende da avaliação do produto no contexto em que será empregado. Estudos com previsões de poluição no Brasil mostram a importância de examinar diferenças regionais, mudanças nos modelos e critérios de alerta antes de incorporar os resultados à vigilância. A disponibilidade de uma previsão, por si só, não comprova que seus valores e limiares sejam adequados a qualquer território <span class="citation" data-cites="roux2020alerta">(<a href="../../backmatter/referencias.html#ref-roux2020alerta" role="doc-biblioref">Roux et al., 2020</a>)</span>.</p>
+<p>Uma previsão meteorológica estima condições atmosféricas futuras com base no estado inicial da atmosfera e em métodos de modelagem, incluindo modelos numéricos e estatísticos. No horizonte de dias, pode subsidiar a preparação e a resposta imediata. Uma projeção climática explora condições futuras sob determinadas hipóteses, como trajetórias de emissões e mudanças no uso da terra, sem determinar o estado exato da atmosfera em uma data distante <span class="citation" data-cites="ipcc2022glossario">(<a href="../../backmatter/referencias.html#ref-ipcc2022glossario" role="doc-biblioref">Matthews et al., 2022</a>)</span>.</p>
+<p>No SUS, as perguntas devem corresponder à finalidade de cada produto. Para os próximos dias, interessa identificar áreas com previsão de calor persistente e unidades de saúde que precisam se preparar, por exemplo. Para uma reforma de um prédio com longa vida útil como um hospital, é necessário avaliar a adequação da ventilação, do abastecimento e da energia sob diferentes condições climáticas. A incerteza deve orientar a escolha de alternativas, o acompanhamento e a revisão do plano <span class="citation" data-cites="brasil2026adaptasus">(<a href="../../backmatter/referencias.html#ref-brasil2026adaptasus" role="doc-biblioref">Brasil. Ministério da Saúde, 2026</a>)</span>.</p>
+<p>A avaliação das previsões no contexto de aplicação fundamenta sua incorporação à vigilância. Estudos de previsão da poluição no Brasil destacam a importância de examinar diferenças regionais, mudanças nos modelos e critérios de alerta para selecionar valores e limiares adequados a cada território <span class="citation" data-cites="roux2020alerta">(<a href="../../backmatter/referencias.html#ref-roux2020alerta" role="doc-biblioref">Roux et al., 2020</a>)</span>.</p>
+</section>
+<section id="serviços-climáticos-para-a-saúde" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="serviços-climáticos-para-a-saúde"><span class="header-section-number">2.2.3</span> Serviços climáticos para a saúde</h3>
+<p>Serviços climáticos para a saúde articulam a produção de informações meteorológicas e climáticas às necessidades dos serviços de saúde. Seu desenvolvimento envolve identificar conjuntamente as decisões a apoiar, selecionar produtos, avaliar seu desempenho no território e estabelecer responsabilidades de comunicação e revisão. Um produto útil para pesquisa retrospectiva pode não oferecer a antecedência necessária a uma ação de vigilância <span class="citation" data-cites="wmoWho2015heat who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
+<p>A mudança persistente das distribuições climáticas — a não estacionariedade — pode modificar a frequência dos extremos e o desempenho de regras calibradas em períodos anteriores. O planejamento deve testar referências e cenários plausíveis, conservar séries comparáveis e revisar os gatilhos operacionais à luz da exposição, dos efeitos e da capacidade atual. O <a href="06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> desenvolve a vinculação entre informação e ação.</p>
+<p>Um uso desses serviços são os sistemas de alerta precoce (<em>early warning systems</em>, EWS). Antes do período quente, vigilância, meteorologia e equipes locais identificam os territórios mais expostos e combinam quem receberá o aviso e quais ações poderá desencadear. Diante de uma previsão de calor persistente, por exemplo, a vigilância pode avisar as unidades com antecedência para que organizem a busca de pessoas que vivem sozinhas. Depois do episódio, as equipes verificam se o aviso chegou a tempo e a quem a ação alcançou <span class="citation" data-cites="wmoWho2015heat wmoEarlyWarnings">(<a href="../../backmatter/referencias.html#ref-wmoEarlyWarnings" role="doc-biblioref">World Meteorological Organization, 2023b</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
 </section>
 </section>
 <section id="os-efeitos-chegam-às-pessoas-e-também-ao-sus" class="level2 page-columns page-full" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="os-efeitos-chegam-às-pessoas-e-também-ao-sus"><span class="header-section-number">2.3</span> Os efeitos chegam às pessoas — e também ao SUS</h2>
-<p>O risco climático pode produzir duas pressões simultâneas: ampliar necessidades de saúde e comprometer as condições de atender a essas necessidades. A primeira envolve agravos, sofrimento e cuidados requeridos pela população. A segunda envolve funcionamento dos estabelecimentos, disponibilidade de trabalhadores e insumos e possibilidade de acesso. Distingui-las evita tratar registros assistenciais como uma medida completa do impacto.</p>
-<p>Considere o calor como exemplo. Uma temperatura elevada caracteriza uma condição ambiental; ela não informa diretamente quantas pessoas adoecerão ou precisarão de atendimento. Sua interpretação depende de duração, condições de exposição e possibilidades de proteção. Ao mesmo tempo, o episódio pode aumentar a dependência de energia e dificultar o trabalho nas unidades. Assim, uma mesma situação pode elevar a necessidade de cuidado e reduzir a capacidade de ofertá-lo <span class="citation" data-cites="ipcc2022saude who2023framework">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
-<p>É preciso ainda explicitar qual tipo de de temperatura e fonte do dado sustenta essa análise. Uma estação meteorológica mede a temperatura do ar em seu local de instalação. Um produto em grade pode estimar essa mesma grandeza para posições em um mapa, cuja organização e limites de interpretação serão apresentados na <a href="03-dados-variaveis-indices-indicadores.html#sec-grades-planejamento-sus" class="quarto-xref"><span>Seção 3.2.5</span></a>. Já a temperatura da superfície obtida por sensoriamento remoto caracteriza superfícies como telhados, solo e vegetação, a partir da radiação observada. Temperatura do ar e da superfície são grandezas distintas, mesmo quando expressas na mesma unidade <span class="citation" data-cites="nasaTemperaturaSuperficie">(<a href="../../backmatter/referencias.html#ref-nasaTemperaturaSuperficie" role="doc-biblioref">National Aeronautics and Space Administration, <em>[S.d.]</em></a>)</span>. Identificar o que cada medida representa ajuda, portanto, a delimitar o que ela informa sobre o perigo e o que ainda precisa ser conhecido sobre suas consequências para as pessoas e os serviços.</p>
-<p>Esse cuidado com a interpretação dos dados também orienta a análise de outros perigos. Nas inundações, por exemplo, é preciso considerar tanto as lesões e os deslocamentos da população quanto as interrupções de transporte, energia e abastecimento de medicamentos, que podem ocorrer simultaneamente. Nas análises das inundações de 2024 no Rio Grande do Sul, a combinação de áreas inundadas, dados populacionais e localização de estabelecimentos permitiu examinar diferentes dimensões da população e da infraestrutura afetadas <span class="citation" data-cites="xavier2025inundacoes">(<a href="../../backmatter/referencias.html#ref-xavier2025inundacoes" role="doc-biblioref">Xavier et al., 2025</a>)</span>. Na aplicação gerencial, localizar uma unidade em área afetada, constatar dano físico e registrar interrupção de um serviço continuam sendo verificações distintas.</p>
+<h2 data-number="2.3" class="anchored" data-anchor-id="os-efeitos-chegam-às-pessoas-e-também-ao-sus"><span class="header-section-number">2.3</span> Os efeitos chegam às pessoas e também ao SUS</h2>
+<p>Os riscos climáticos podem aumentar as necessidades de saúde e, simultaneamente, comprometer a capacidade de atendê-las. A primeira dimensão envolve agravos, sofrimento e cuidados requeridos; a segunda, o funcionamento dos estabelecimentos, a disponibilidade de trabalhadores e insumos e o acesso aos serviços. Distingui-las evita interpretar os registros assistenciais como medida completa do impacto.</p>
+<p>A temperatura elevada caracteriza o perigo e orienta a investigação das necessidades de saúde, considerando duração, exposição e possibilidades de proteção. O calor também pode aumentar a dependência de energia e dificultar o trabalho nas unidades, ampliando a necessidade de cuidado enquanto reduz a capacidade de oferecê-lo <span class="citation" data-cites="ipcc2022saude who2023framework">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
+<p>A análise exige identificar a variável térmica e sua fonte. Uma estação meteorológica mede a temperatura do ar no local de instalação; um produto em grade pode estimar essa grandeza para diferentes posições no território, conforme discutido em <a href="03-dados-variaveis-indices-indicadores.html#sec-grades-planejamento-sus" class="quarto-xref"><span>Seção 3.2.5</span></a>. Já o sensoriamento remoto permite estimar a temperatura de superfícies, como telhados, solo e vegetação, a partir da radiação observada. Temperatura do ar e da superfície são grandezas distintas, mesmo quando expressas na mesma unidade <span class="citation" data-cites="nasaTemperaturaSuperficie">(<a href="../../backmatter/referencias.html#ref-nasaTemperaturaSuperficie" role="doc-biblioref">National Aeronautics and Space Administration, <em>[S.d.]</em></a>)</span>. Essa distinção delimita o que cada medida informa sobre o perigo e suas possíveis consequências.</p>
+<p>Nas inundações, devem-se considerar tanto lesões e deslocamentos quanto interrupções de transporte, energia e abastecimento de medicamentos. Nas análises das inundações de 2024 no Rio Grande do Sul, a combinação de áreas inundadas, dados populacionais e localização de estabelecimentos permitiu examinar diferentes dimensões da população e da infraestrutura afetadas <span class="citation" data-cites="xavier2025inundacoes">(<a href="../../backmatter/referencias.html#ref-xavier2025inundacoes" role="doc-biblioref">Xavier et al., 2025</a>)</span>. Localizar uma unidade em área afetada, constatar danos físicos e registrar interrupções assistenciais são, contudo, verificações distintas.</p>
 <p>Três formas de pressão ajudam a organizar o acompanhamento:</p>
 <ol type="1">
 <li>Aumento da necessidade e da procura por cuidado: mais pessoas podem precisar de atendimento, embora nem todas consigam procurá-lo ou recebê-lo;</li>
 <li>Redução da oferta e do acesso: instalações, equipes, energia, transporte, comunicação ou insumos podem ficar indisponíveis;</li>
 <li>Mudança do perfil de necessidade: deslocamentos, interrupção de tratamentos e sofrimento mental podem exigir outras modalidades e duração de acompanhamento.</li>
 </ol>
-<p>Retomando o exemplo do calor, contar dias de temperatura elevada informa uma característica do perigo; contar consultas informa uma produção assistencial. Entre as duas medidas estão a exposição, o adoecimento, a procura, o acesso e a oferta. Por isso, uma queda nas consultas não comprova, sozinha, redução dos efeitos do calor. É necessário verificar se a população conseguiu chegar e se os serviços mantiveram seu funcionamento.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: necessidade, demanda e atendimento observado">
+<p>A contagem de dias quentes caracteriza o perigo; a de consultas descreve a produção assistencial. Entre essas medidas estão exposição, adoecimento, procura, acesso e oferta. Ao investigar uma redução das consultas, examine a ocorrência de agravos, as condições de acesso da população e o funcionamento dos serviços.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -785,13 +833,14 @@ Scene/backdrop: À esquerda, manter família e cachorro protegendo-se do calor e
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Necessidade de saúde</strong> corresponde ao cuidado requerido para prevenir, tratar ou acompanhar problemas. <strong>Demanda expressa</strong> é a procura que chega aos serviços. <strong>Atendimento observado</strong> é o cuidado efetivamente realizado e registrado. Essas dimensões se relacionam, mas podem divergir quando há barreiras de acesso, capacidade insuficiente ou falhas de registro.</p>
-<p>Em um exemplo didático, consultas diminuem após uma inundação enquanto unidades permanecem fechadas e ruas estão bloqueadas. Antes de interpretar a redução como menor adoecimento, é preciso investigar interrupções e necessidades não atendidas. O exemplo não descreve resultados de um levantamento empírico.</p>
+<p><strong>Necessidade de saúde</strong> corresponde ao cuidado requerido para prevenir, tratar ou acompanhar problemas de saúde. <strong>Demanda expressa</strong> é a procura que chega aos serviços. <strong>Atendimento observado</strong> é o cuidado realizado e registrado. Essas dimensões podem divergir devido a barreiras de acesso, capacidade insuficiente ou falhas de registro.</p>
+<p>Em um exemplo hipotético, o número de consultas realizadas diminui após uma inundação, enquanto unidades permanecem fechadas e vias estão bloqueadas. Antes de interpretar essa redução como menor adoecimento, é necessário investigar interrupções e necessidades não atendidas.</p>
 </div>
 </div>
-<p>Uma rede de assistência a saúde resiliente ao clima precisa antecipar ameaças, sustentar funções essenciais, recuperar serviços e aprender com as dificuldades. Isso depende de infraestrutura e também de organização, trabalhadores, informação, financiamento e articulação territorial. Ter recursos cadastrados ou um plano de ação aprovado não demonstra que estarão disponíveis e operantes durante um evento <span class="citation" data-cites="who2023framework brasil2026adaptasus">(<a href="../../backmatter/referencias.html#ref-brasil2026adaptasus" role="doc-biblioref">Brasil. Ministério da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
-<p>A <a href="#fig-necessidade-oferta-atendimento" class="quarto-xref">Figura&nbsp;<span>2.3</span></a> reúne essas pressões e torna visíveis as diferenças entre precisar de cuidado, conseguir procurá-lo e ter um atendimento registrado.</p>
-<div id="fig-necessidade-oferta-atendimento" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-03-atendimento-print.png" alt="Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários.">
+<p>Uma rede de atenção à saúde resiliente ao clima precisa antecipar ameaças, manter funções essenciais, recuperar serviços e aprender com as dificuldades. Isso exige infraestrutura, organização, trabalhadores, informação, financiamento e articulação territorial. Cadastros e planos oferecem uma base para verificar a disponibilidade e o funcionamento efetivo desses recursos durante eventos <span class="citation" data-cites="who2023framework brasil2026adaptasus">(<a href="../../backmatter/referencias.html#ref-brasil2026adaptasus" role="doc-biblioref">Brasil. Ministério da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
+<p>A <a href="#fig-necessidade-oferta-atendimento" class="quarto-xref">Figura&nbsp;<span>2.3</span></a> sintetiza as diferenças entre necessitar de cuidado, conseguir procurá-lo e receber atendimento registrado.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-necessidade-oferta-atendimento" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários." data-print-src="arte-cap2-03-atendimento-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-necessidade-oferta-atendimento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap2-03-atendimento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários.">
@@ -801,38 +850,59 @@ Figura&nbsp;2.3: Necessidade, acesso e oferta condicionam o atendimento observad
 </figcaption>
 </figure>
 </div>
+</div>
 <!--
+
 ARTE CAP2-03 — Revisão urbana v2
+
 Finalidade e descrição acessível: Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários.
+
 Arte incorporada: assets/figures/arte-cap2-03-atendimento.svg.
+
 Impressão: assets/figures/arte-cap2-03-atendimento-print.png.
+
 Original da edição: assets/figures/arte-cap2-03-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap2-03-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap2-03-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap2_art.py 03; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Conserve os três grupos superiores e a faixa inferior da prancheta. À esquerda, preserve profissional, usuários e pessoa em cadeira de rodas diante da unidade, tornando a fachada uma unidade em rua urbana com prédios vizinhos. No centro, mantenha inundação, via bloqueada e unidade fechada, acrescentando edifícios residenciais e comércio de bairro próximos; nenhuma pessoa dentro da água. À direita, preserve as conversas com família deslocada e pessoa idosa sobre cuidado e medicamentos, com edifícios ao fundo. Preserve exatamente a prancheta e as áreas vazias inferiores, todos os gestos e separações brancas.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
+
 -->
 <section id="acompanhar-trajetórias-e-sustentar-a-adaptação-contínua" class="level3 page-columns page-full" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="acompanhar-trajetórias-e-sustentar-a-adaptação-contínua"><span class="header-section-number">2.3.1</span> Acompanhar trajetórias e sustentar a adaptação contínua</h3>
-<p>A leitura de trajetórias acompanha como efeitos, condições de vida e necessidades de cuidado se encadeiam ao longo do tempo. Ela amplia a observação de um evento isolado para os caminhos que favorecem agravamento, persistência ou recuperação. Como discutido no <a href="01-clima-ambiente-saude.html#sec-trajetorias-impacto" class="quarto-xref"><span>Seção 1.2.1</span></a>, uma trajetória pode ter ramificações, reunir consequências diferentes e ser alcançada por novos eventos; não corresponde a uma sequência obrigatória de etapas.</p>
-<p>Continuidade do cuidado é a manutenção articulada do acompanhamento de que a pessoa necessita, inclusive quando muda de residência, equipe ou serviço. Recuperação envolve restabelecer funções e acesso após uma interrupção, com atenção a necessidades que permanecem. Adaptação é o ajuste de práticas, recursos e organização às condições climáticas atuais ou esperadas. Ela é contínua quando esses ajustes são acompanhados, avaliados e revistos à medida que riscos, capacidades e conhecimento se modificam <span class="citation" data-cites="who2023framework brasil2026adaptasus">(<a href="../../backmatter/referencias.html#ref-brasil2026adaptasus" role="doc-biblioref">Brasil. Ministério da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
-<p>Esses conceitos ajudam a interpretar os exemplos. Uma pessoa atendida por trauma durante uma inundação pode precisar de reabilitação: a lesão inicial passa a exigir acompanhamento prolongado. Uma pessoa deslocada que perde o acesso aos medicamentos necessita de continuidade do tratamento, mesmo que não tenha sofrido trauma. Uma família que retorna à moradia pode continuar encontrando barreiras de transporte e abastecimento. Recuperar o prédio da unidade não basta para considerar recuperado o acesso ao cuidado.</p>
-<p>A vigilância dessas trajetórias combina registros de saúde com condições que antecedem ou prolongam os agravos: abastecimento, medicamentos, transporte, funcionamento de unidades e condições dos abrigos. O acompanhamento pode ajudar a localizar uma interrupção e orientar a investigação de seus efeitos. A coexistência dos registros no tempo, contudo, não demonstra por si só que um evento causou determinado desfecho. A definição da população, do mecanismo e da janela de observação continua necessária.</p>
-<p>Na adaptação, acompanhar deve produzir revisão das práticas. Se uma rota interrompida impediu a chegada de equipes, a preparação precisa considerar alternativas de deslocamento e referência assistencial. Se pessoas perderam tratamentos durante deslocamentos, a resposta precisa articular localização, comunicação e continuidade do cuidado. A atenção primária contribui por seu vínculo territorial, enquanto necessidades de moradia, saneamento, trabalho e proteção social exigem atuação intersetorial da gestão pública.</p>
-<p>O mesmo raciocínio se aplica a mudanças graduais. Temporadas de calor mais persistente podem exigir adaptações nas unidades e nas condições de trabalho ao longo de vários anos. Para avaliar essas medidas, interessa observar se o cuidado permaneceu acessível, se necessidades persistentes foram acompanhadas e se a proteção alcançou os grupos que enfrentavam maiores barreiras. A recuperação pode reproduzir vulnerabilidades quando apenas restabelece condições anteriores de desproteção; por isso, participação e distribuição dos benefícios integram a avaliação <span class="citation" data-cites="lacerdaFreitas2024justica">(<a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>.</p>
-<p>A <a href="#fig-adaptacao-continua-sus" class="quarto-xref">Figura&nbsp;<span>2.4</span></a> organiza ações que podem coexistir e ser revistas. As conexões de retorno mostram como a avaliação deve modificar a preparação e a continuidade do cuidado.</p>
-<div id="fig-adaptacao-continua-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-04-adaptacao-print.png" alt="Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial.">
+<p>O <a href="01-clima-ambiente-saude.html#sec-trajetorias-impacto" class="quarto-xref"><span>Seção 1.2.1</span></a> apresenta os mecanismos e as temporalidades dos efeitos. Para o SUS, essa perspectiva orienta a organização do acompanhamento, a recuperação do acesso e a adaptação das rotinas assistenciais.</p>
+<p>A continuidade do cuidado consiste em manter o acompanhamento necessário, inclusive quando a pessoa muda de residência, equipe ou serviço. A recuperação envolve restabelecer funções e acesso após uma interrupção, considerando necessidades persistentes. A adaptação consiste em ajustar práticas, recursos e organização às condições climáticas atuais ou esperadas. É contínua quando esses ajustes são avaliados e revistos diante de mudanças nos riscos, nas capacidades e no conhecimento <span class="citation" data-cites="who2023framework brasil2026adaptasus">(<a href="../../backmatter/referencias.html#ref-brasil2026adaptasus" role="doc-biblioref">Brasil. Ministério da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
+<p>A vigilância deve acompanhar interrupções de transporte, abastecimento, medicamentos e serviços, inclusive após o restabelecimento das instalações. A organização territorial da atenção primária e da regulação deve permitir localizar pessoas deslocadas e manter o vínculo com suas equipes. O <a href="../part-2/12-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 12</span></a> aprofunda as consequências e necessidades de recuperação.</p>
+<p>A recuperação do acesso também requer decisões fora do setor saúde. Se uma ponte é interditada, a Defesa Civil informa quais áreas estão isoladas, a secretaria de transportes verifica rotas alternativas e a assistência social ajuda a localizar famílias acolhidas. A gestão municipal de saúde pode pactuar com o estado o transporte de pacientes e a referência para atendimento em outro município. Associações de moradores e lideranças locais ajudam a identificar trajetos praticáveis e pessoas que perderam contato com a equipe. Registrar quem fará cada contato permite acompanhar o atendimento até que o vínculo seja restabelecido <span class="citation" data-cites="brasil2026adaptasus who2023framework">(<a href="../../backmatter/referencias.html#ref-brasil2026adaptasus" role="doc-biblioref">Brasil. Ministério da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
+<p>Mudanças graduais também exigem adaptação. Temporadas de calor mais persistente podem demandar intervenções nas unidades e nas condições de trabalho ao longo de vários anos. A avaliação deve verificar a continuidade do acesso, o acompanhamento de necessidades persistentes e a proteção dos grupos com maiores barreiras. Restabelecer condições anteriores de desproteção pode reproduzir vulnerabilidades; por isso, participação social e distribuição dos benefícios integram a avaliação <span class="citation" data-cites="lacerdaFreitas2024justica">(<a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>.</p>
+<p>Uma adaptação inadequada pode transferir riscos entre grupos, territórios ou sistemas. A climatização de unidades, por exemplo, exige considerar a segurança energética e a possibilidade de funcionamento durante interrupções; obras de drenagem devem examinar efeitos a jusante. A avaliação deve considerar benefícios, custos e riscos residuais, com atenção às desigualdades <span class="citation" data-cites="who2023framework ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
+<p>A <a href="#fig-adaptacao-continua-sus" class="quarto-xref">Figura&nbsp;<span>2.4</span></a> reúne ações que podem coexistir e mostra como a avaliação orienta a revisão da preparação e da continuidade do cuidado.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-adaptacao-continua-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial." data-print-src="arte-cap2-04-adaptacao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-adaptacao-continua-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap2-04-adaptacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial.">
@@ -842,36 +912,56 @@ Figura&nbsp;2.4: Acompanhamento, continuidade do cuidado e adaptação contínua
 </figcaption>
 </figure>
 </div>
+</div>
 <!--
+
 ARTE CAP2-04 — Revisão urbana v2
+
 Finalidade e descrição acessível: Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial.
+
 Arte incorporada: assets/figures/arte-cap2-04-adaptacao.svg.
+
 Impressão: assets/figures/arte-cap2-04-adaptacao-print.png.
+
 Original da edição: assets/figures/arte-cap2-04-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap2-04-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap2-04-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap2_art.py 04; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Preserve as quatro vinhetas em torno do centro branco e a faixa estreita à esquerda com sol, calor, reservatório e torneira. Inclua prédios próximos e ruas urbanas na preparação da unidade superior esquerda; na resposta superior direita, mantenha família, equipe e via bloqueada, agora em rua urbana com prédios e casas. Na avaliação inferior esquerda, conserve as cinco pessoas e materiais de reunião, colocando fachadas urbanas ao fundo. Na reabilitação inferior direita, preserve idoso, bengala e profissional, representando a entrada térrea de um pequeno prédio residencial com vizinhos de vários pavimentos. Não acrescente pessoas ou conexões e não ocupe o centro branco.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
+
 -->
 </section>
 </section>
 <section id="da-informação-à-decisão-no-sus" class="level2 page-columns page-full" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="da-informação-à-decisão-no-sus"><span class="header-section-number">2.4</span> Da informação à decisão no SUS</h2>
-<p>O livro <em>Curso análise de situação de saúde ambiental: ASISA-Queimadas</em> apresenta a análise de situação de saúde como um método de apoio à identificação de necessidades e à mobilização de recursos para a ação territorial <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–13</a>)</span>.</p>
-<p>Uma decisão precisa definir a ação, quem é responsável por ela, quando deve ocorrer e quais condições permitem executá-la. As informações selecionadas devem esclarecer esses elementos. Na resposta climática, isso envolve articular vigilância, atenção primária, urgência e emergência, assistência farmacêutica, regulação, planejamento e participação social, conforme as responsabilidades de cada área.</p>
-<p>O horizonte da decisão orienta o tipo de informação necessário. Uma previsão para os próximos dias pode apoiar comunicação e preparação imediata. A análise de várias temporadas ajuda a reconhecer sazonalidade, necessidades recorrentes e territórios prioritários. Cenários de longo prazo podem apoiar reforma, localização e dimensionamento de serviços. Essas tarefas se complementam, mas não exigem o mesmo produto nem o mesmo nível de detalhe.</p>
-<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Boa prática: retomar o exemplo da temperatura antes de agir">
+<p>O livro <em>Curso análise de situação de saúde ambiental: ASISA-Queimadas</em> apresenta a análise de situação de saúde como método de apoio à identificação de necessidades e à mobilização de recursos para a ação territorial <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–13</a>)</span>.</p>
+<p>Uma decisão deve especificar a ação, os responsáveis, o prazo e as condições de execução. Na resposta aos riscos climáticos, isso exige articular vigilância, atenção primária, urgência e emergência, assistência farmacêutica, regulação, planejamento e participação social, respeitando as atribuições de cada área.</p>
+<p>O horizonte da decisão determina a informação necessária. Previsões de curto prazo subsidiam comunicação e preparação imediata; a análise de várias temporadas identifica sazonalidade, necessidades recorrentes e territórios prioritários; cenários de longo prazo orientam reformas, localização e dimensionamento de serviços. Essas tarefas são complementares, mas requerem produtos e níveis de detalhe distintos.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -881,12 +971,12 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Considere uma secretaria de saúde que recebe previsões de temperatura do ar elevada e persistente para diferentes bairros. Essas previsões ajudam a localizar o perigo previsto. Para organizar a resposta, a equipe precisa relacioná-lo à distribuição da população, às condições de moradia e trabalho e ao funcionamento das unidades.</p>
-<p>Retomando a distinção anterior, um mapa de temperatura da superfície pode ajudar a examinar o ambiente construído, mas não substitui diretamente a previsão da temperatura do ar. Comparar os dois exige conhecer grandeza, horário, método e representação espacial; ter a mesma unidade ou apresentar cores semelhantes não os torna equivalentes. Tampouco o valor atribuído à célula descreve a temperatura de cada residência.</p>
-<p>Para planejar uma busca ativa, a equipe precisa acrescentar informações sobre pessoas e barreiras de proteção. Para preparar unidades, precisa verificar equipes, água, energia, comunicação e fluxos de atendimento. Para avaliar a resposta, precisa acompanhar acesso e necessidades não atendidas, além das consultas registradas. O exemplo é didático: uma informação sobre temperatura inicia a análise, mas não contém todas as respostas.</p>
+<p>Considere uma secretaria de saúde que recebe previsões de temperatura do ar elevada e persistente em diferentes bairros. Para planejar a resposta, a equipe deve relacionar o perigo previsto à distribuição da população, às condições de moradia e trabalho e ao funcionamento das unidades.</p>
+<p>Mapas de temperatura da superfície ajudam a caracterizar o ambiente construído; previsões da temperatura do ar subsidiam a preparação para condições atmosféricas adversas. A comparação entre os produtos exige conhecer a grandeza, o horário, o método e o suporte espacial. Para avaliar condições domiciliares, complemente as estimativas em grade com informações sobre as moradias.</p>
+<p>Para planejar a busca ativa, são necessárias informações sobre a população e as barreiras de proteção. A preparação das unidades exige verificar equipes, água, energia, comunicação e fluxos assistenciais. A avaliação deve acompanhar acesso e necessidades não atendidas, além das consultas registradas. A previsão de temperatura constitui, portanto, apenas uma das entradas da análise.</p>
 </div>
 </div>
-<p>O <a href="#qua-horizontes-sus" class="quarto-xref">Quadro&nbsp;<span>2.1</span></a> relaciona perguntas, informações e ações. A avaliação contínua atravessa todos os horizontes: não constitui uma etapa reservada ao encerramento do evento.</p>
+<p>O <a href="#qua-horizontes-sus" class="quarto-xref">Quadro&nbsp;<span>2.1</span></a> relaciona perguntas, informações e ações de gestão. A avaliação acompanha todos os horizontes, não apenas o encerramento do evento.</p>
 <div id="qua-horizontes-sus" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-horizontes-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -938,7 +1028,7 @@ Quadro&nbsp;2.1: Horizontes de informação para decisões no SUS
 </div>
 </figure>
 </div>
-<p>Organizar esse processo a partir da decisão evita reunir indicadores sem saber como serão usados, preocupação também presente no guia de construção de indicadores de saúde ambiental <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 81–83</a>)</span>. Uma sequência de trabalho pode incluir:</p>
+<p>Partir da decisão evita reunir indicadores sem finalidade definida, conforme orienta o guia de construção de indicadores de saúde ambiental <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 81–83</a>)</span>. Uma sequência de trabalho pode incluir:</p>
 <ol type="1">
 <li>Definir a decisão, o prazo e as responsabilidades;</li>
 <li>Descrever o mecanismo de risco e as consequências que se pretende evitar;</li>
@@ -948,9 +1038,10 @@ Quadro&nbsp;2.1: Horizontes de informação para decisões no SUS
 <li>Pactuar ações, recursos e canais de comunicação;</li>
 <li>Registrar a execução, acompanhar seus resultados e rever o plano.</li>
 </ol>
-<p>O indicador apoia o protocolo, mas não o substitui. Um limiar só se torna um gatilho de ação quando está associado a responsabilidades e condições de execução. Um alerta pode chegar a muitas pessoas e ainda ter pouco alcance prático se elas não dispõem de água, abrigo, transporte ou possibilidade de interromper o trabalho. Avaliar a resposta exige observar quem recebeu a informação e quem conseguiu se proteger <span class="citation" data-cites="lacerdaFreitas2024justica">(<a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>.</p>
-<p>A <a href="#fig-horizontes-informacao-sus" class="quarto-xref">Figura&nbsp;<span>2.5</span></a> sintetiza os horizontes de decisão. A faixa transversal de avaliação liga o acompanhamento às ações imediatas, sazonais e de longo prazo.</p>
-<div id="fig-horizontes-informacao-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-05-horizontes-print.png" alt="Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde.">
+<p>O indicador subsidia o protocolo, mas não o substitui. Um limiar de valor torna-se gatilho de ação quando está associado a responsabilidades e condições de execução. Um alerta amplamente divulgado pode ter efeito limitado se as pessoas não dispõem de água, abrigo, transporte ou possibilidade de interromper o trabalho. A avaliação deve verificar quem recebeu a informação e quem conseguiu se proteger <span class="citation" data-cites="lacerdaFreitas2024justica">(<a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>.</p>
+<p>A <a href="#fig-horizontes-informacao-sus" class="quarto-xref">Figura&nbsp;<span>2.5</span></a> sintetiza os horizontes de decisão e vincula a avaliação contínua às ações imediatas, sazonais e de longo prazo.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-horizontes-informacao-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde." data-print-src="arte-cap2-05-horizontes-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-horizontes-informacao-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap2-05-horizontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde.">
@@ -960,32 +1051,53 @@ Figura&nbsp;2.5: Informação e ação em diferentes horizontes, com avaliação
 </figcaption>
 </figure>
 </div>
+</div>
 <!--
+
 ARTE CAP2-05 — Revisão urbana v2
+
 Finalidade e descrição acessível: Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde.
+
 Arte incorporada: assets/figures/arte-cap2-05-horizontes.svg.
+
 Impressão: assets/figures/arte-cap2-05-horizontes-print.png.
+
 Original da edição: assets/figures/arte-cap2-05-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap2-05-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap2-05-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap2_art.py 05; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Conserve os três painéis, suas equipes, equipamentos, calendário vazio e duas pranchas vazias. Nas duas janelas dos painéis de informação meteorológica e preparação sazonal, substitua a paisagem de casinhas por quarteirões próximos com edifícios de apartamentos, árvores e pequenas casas. No painel direito, preserve a unidade, reservatório, sombra e ventilação, situando a unidade em quadra urbana com calçada acessível e prédios vizinhos claramente visíveis acima e atrás do telhado. Não acrescente textos, marcas, datas ou gráficos às superfícies vazias.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
+
 -->
 <section id="ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota" class="level3 page-columns page-full" data-number="2.4.1">
-<h3 data-number="2.4.1" class="anchored" data-anchor-id="ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota"><span class="header-section-number">2.4.1</span> Ler indicadores em conjunto sem transformá-los em uma única nota</h3>
-<p>Um indicador representa uma dimensão definida do problema. Lê-lo em conjunto com outros permite formular perguntas sobre as relações entre perigo, exposição, vulnerabilidade, efeitos e resposta. Essa articulação não exige somar medidas de significados diferentes. É necessário preservar o que cada indicador permite interpretar e explicitar as relações que se pretende investigar <span class="citation" data-cites="corvalan1999links">(<a href="../../backmatter/referencias.html#ref-corvalan1999links" role="doc-biblioref">Corvalán; Kjellström; Smith, 1999</a>)</span>.</p>
-<p>No <a href="#qua-familias-indicadores" class="quarto-xref">Quadro&nbsp;<span>2.2</span></a>, PM2,5 designa o material particulado com diâmetro aerodinâmico igual ou inferior a 2,5 micrômetros. SPI é o Índice Padronizado de Precipitação, e SPEI, o Índice Padronizado de Precipitação-Evapotranspiração, siglas de suas denominações em inglês. As definições e os métodos desses índices serão apresentados nos capítulos temáticos; aqui, interessa localizar sua função na análise.</p>
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="ler-indicadores-em-conjunto-sem-transformá-los-em-uma-única-nota"><span class="header-section-number">2.4.1</span> Ler indicadores em conjunto, sem transformá-los em uma única nota</h3>
+<p>Durante uma onda de calor, uma queda no número de atendimentos admite explicações diferentes. Houve menos agravos? As pessoas tiveram dificuldade para chegar à unidade? A equipe precisou reduzir o horário? A resposta orienta decisões distintas, como manter a vigilância, reorganizar o transporte ou reforçar a equipe.</p>
+<p>O <a href="#qua-familias-indicadores" class="quarto-xref">Quadro&nbsp;<span>2.2</span></a> organiza a investigação em cinco dimensões. Para cada uma, indica o que observar e até onde a medida permite interpretar o problema. A proteção atravessa a leitura da exposição, da vulnerabilidade e da resposta. Nos desastres, um mesmo registro pode interessar a mais de uma dimensão, como ocorre quando a perda de uma ponte afeta o acesso ao cuidado <span class="citation" data-cites="corvalan1999links">(<a href="../../backmatter/referencias.html#ref-corvalan1999links" role="doc-biblioref">Corvalán; Kjellström; Smith, 1999</a>)</span>.</p>
+<p>Entre os exemplos do quadro, PM2,5 designa partículas com diâmetro aerodinâmico nominal de corte de 2,5 micrômetros. SPI e SPEI são as siglas em inglês dos índices padronizados de precipitação e de precipitação e evapotranspiração, respectivamente.</p>
 <div id="qua-familias-indicadores" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-familias-indicadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1015,16 +1127,16 @@ Quadro&nbsp;2.2: Dimensões complementares para a leitura dos indicadores
 <td>Quem esteve exposto e quem sofreu dano</td>
 </tr>
 <tr class="even">
-<td>Exposição e condições de proteção</td>
-<td>População em área potencialmente afetada; PM2,5 ponderado pela população; cobertura de água segura</td>
-<td>Onde pode ocorrer contato e que proteção está disponível?</td>
-<td>Dose individual, exposição efetiva e suscetibilidade de cada pessoa</td>
+<td>Exposição</td>
+<td>População em área potencialmente afetada; concentração ambiental de PM2,5 ponderada pela população</td>
+<td>Onde e quando pode ocorrer contato?</td>
+<td>Dose individual ou exposição efetiva</td>
 </tr>
 <tr class="odd">
-<td>Vulnerabilidade</td>
-<td>Condições de moradia, trabalho e acesso ao cuidado, relacionadas ao perigo analisado</td>
-<td>Que condições podem ampliar danos ou limitar proteção?</td>
-<td>O risco individual ou uma hierarquia universal entre grupos</td>
+<td>Vulnerabilidade e proteção</td>
+<td>Moradia, trabalho, água segura e acesso ao cuidado, em relação ao perigo</td>
+<td>Que condições ampliam danos ou favorecem proteção?</td>
+<td>Risco individual ou hierarquia universal entre grupos</td>
 </tr>
 <tr class="even">
 <td>Efeito em saúde</td>
@@ -1033,66 +1145,87 @@ Quadro&nbsp;2.2: Dimensões complementares para a leitura dos indicadores
 <td>Toda a necessidade de saúde ou atribuição causal sem análise específica</td>
 </tr>
 <tr class="odd">
-<td>Impacto em desastres</td>
-<td>Pessoas afetadas, deslocamentos e interrupções de serviços</td>
-<td>Que consequências foram registradas no evento?</td>
-<td>A extensão de todos os efeitos persistentes ou a frequência do perigo sem registro de desastre</td>
-</tr>
-<tr class="even">
 <td>Resposta e capacidade</td>
 <td>Alcance de alertas; execução de planos; continuidade e recuperação do acesso</td>
 <td>Que recursos existiam, funcionaram e chegaram à população?</td>
 <td>Efetividade apenas pela existência formal da medida</td>
+</tr>
+<tr class="even">
+<td>Impacto em desastres (domínio transversal)</td>
+<td>Pessoas afetadas, deslocamentos e interrupções de serviços</td>
+<td>Que consequências foram registradas no evento?</td>
+<td>A extensão de todos os efeitos persistentes ou a frequência do perigo sem registro de desastre</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>As dimensões do quadro podem se sobrepor. Uma interrupção de serviço é uma consequência do desastre e pode tornar-se uma condição que amplia danos posteriores. O enquadramento depende da pergunta, não apenas do nome da variável. Da mesma forma, cobertura de água segura informa uma condição de proteção, mas não comprova a qualidade de toda água efetivamente consumida por cada pessoa.</p>
-<p>Considere novamente o calor. A contagem de dias acima de uma referência descreve frequência; a localização da população aproxima exposição; informações sobre moradia e trabalho ajudam a avaliar proteção; registros de agravos e atendimentos mostram consequências distintas; dados de funcionamento das unidades permitem interpretar a resposta. Se os atendimentos diminuírem, esse conjunto ajuda a investigar se houve menor adoecimento, dificuldade de acesso ou redução da oferta. Nenhuma dessas hipóteses deve ser escolhida apenas pela direção de uma série.</p>
-<p>Na análise de poluição e saúde, a delimitação da área de exposição e o modo de resumir os valores também podem ocultar diferenças internas. Aplicações brasileiras mostram por que a agregação territorial e temporal precisa ser examinada antes de usar uma média para orientar alertas <span class="citation" data-cites="roux2020alerta">(<a href="../../backmatter/referencias.html#ref-roux2020alerta" role="doc-biblioref">Roux et al., 2020</a>)</span>. Em vez de apagar essas diferenças em uma nota única, a leitura conjunta deve torná-las discutíveis e permitir verificar se os dados sustentam a decisão pretendida.</p>
-<p>As fichas retomam essa exigência: registrar conceito, fonte, método, interpretação e limitações permite que outra equipe compreenda a medida e reconheça mudanças de definição. A documentação apresentada no início do capítulo acompanha, portanto, todo o percurso entre referência climática, avaliação de necessidades e decisão.</p>
-<p>A <a href="#fig-leitura-conjunta-indicadores" class="quarto-xref">Figura&nbsp;<span>2.6</span></a> sintetiza as seis dimensões do quadro. Sua disposição lado a lado permite comparar perguntas e limites sem impor uma sequência causal ou uma nota única.</p>
-<div id="fig-leitura-conjunta-indicadores" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-06-indicadores-print.png" alt="Seis cenas com o mesmo destaque representam perigo, exposição e proteção, vulnerabilidade, efeito em saúde, impacto em desastres e resposta e capacidade. Cada dimensão possui uma pergunta própria. A disposição não define uma sequência causal nem soma as medidas em uma nota. Ausência de registro não comprova ausência de dano, e recursos disponíveis não comprovam desempenho. As cenas incluem prédios, casas, ruas e serviços urbanos; a estação permanece em terreno aberto.">
+<p>Para interpretar os atendimentos durante o calor, a equipe pode reunir as temperaturas registradas, a distribuição dos moradores e as condições de trabalho e moradia. Convém ler os registros de agravos ao lado dos horários de funcionamento e dos relatos de quem tentou chegar à unidade. Se uma média municipal ocultar diferenças entre bairros, desagregar os dados pode revelar onde investigar primeiro. A escolha do recorte também importa nos alertas de poluição atmosférica <span class="citation" data-cites="roux2020alerta">(<a href="../../backmatter/referencias.html#ref-roux2020alerta" role="doc-biblioref">Roux et al., 2020</a>)</span>.</p>
+<p>A <a href="#fig-leitura-conjunta-indicadores" class="quarto-xref">Figura&nbsp;<span>2.6</span></a> retoma as perguntas que cada dimensão permite fazer. Ao documentar a decisão, registre quais medidas a sustentaram e quais dúvidas ainda exigem investigação.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-leitura-conjunta-indicadores" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Cinco módulos ilustram perigo, exposição, vulnerabilidade e proteção, efeitos em saúde e resposta e capacidade. Uma faixa transversal associa os registros de desastres a danos humanos, materiais e institucionais. A proteção pode modificar o contato, a vulnerabilidade e a resposta. Cenas conceituais." data-print-src="arte-cap2-06-indicadores-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-leitura-conjunta-indicadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap2-06-indicadores.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Seis cenas com o mesmo destaque representam perigo, exposição e proteção, vulnerabilidade, efeito em saúde, impacto em desastres e resposta e capacidade. Cada dimensão possui uma pergunta própria. A disposição não define uma sequência causal nem soma as medidas em uma nota. Ausência de registro não comprova ausência de dano, e recursos disponíveis não comprovam desempenho. As cenas incluem prédios, casas, ruas e serviços urbanos; a estação permanece em terreno aberto.">
+<img src="../../assets/figures/arte-cap2-06-indicadores.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco módulos ilustram perigo, exposição, vulnerabilidade e proteção, efeitos em saúde e resposta e capacidade. Uma faixa transversal associa os registros de desastres a danos humanos, materiais e institucionais. A proteção pode modificar o contato, a vulnerabilidade e a resposta. Cenas conceituais.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-leitura-conjunta-indicadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.6: Seis dimensões complementares para interpretar o risco e a resposta
+Figura&nbsp;2.6: Cinco dimensões de análise e os impactos em desastres como domínio transversal
 </figcaption>
 </figure>
 </div>
+<p><span class="figure-source">Fontes conceituais: <span class="citation" data-cites="corvalan1999links">(<a href="../../backmatter/referencias.html#ref-corvalan1999links" role="doc-biblioref">Corvalán; Kjellström; Smith, 1999</a>)</span>.</span></p>
+</div>
 <!--
-ARTE CAP2-06 — Revisão urbana v2
+
+ARTE CAP2-06 — Composição revista: cinco módulos e faixa transversal. Original preservado em arte-cap2-06-v2.png.
+
+Histórico da primeira composição com a aquarela v2 (descrição anterior à remontagem)
+
 Finalidade e descrição acessível: Seis cenas com o mesmo destaque representam perigo, exposição e proteção, vulnerabilidade, efeito em saúde, impacto em desastres e resposta e capacidade. Cada dimensão possui uma pergunta própria. A disposição não define uma sequência causal nem soma as medidas em uma nota. Ausência de registro não comprova ausência de dano, e recursos disponíveis não comprovam desempenho. As cenas incluem prédios, casas, ruas e serviços urbanos; a estação permanece em terreno aberto.
+
 Arte incorporada: assets/figures/arte-cap2-06-indicadores.svg.
+
 Impressão: assets/figures/arte-cap2-06-indicadores-print.png.
+
 Original da edição: assets/figures/arte-cap2-06-v1.png; preservado junto das versões anteriores.
+
 Aquarela revisada: assets/figures/arte-cap2-06-v2.png.
+
 Prompt completo utilizado: assets/figures/arte-cap2-06-v2.prompt.txt.
+
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
+
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
+
 Montagem: scripts/build_cap2_art.py 06; rótulos, setas e identificadores editáveis preservados.
+
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
+
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
+
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 
 Use case: precise-object-edit. Arte didática em aquarela para livro brasileiro sobre clima, ambiente e saúde.
+
 Entradas: imagem 1 é o ORIGINAL a editar, referência obrigatória de composição; imagem 2 é APENAS referência do estilo da série.
+
 Pedido: aumentar a presença urbana, preservando a aquarela naturalista, paleta suave de azuis, verdes, ocres e terracota, textura de papel, contornos delicados de grafite/nanquim e contraste adequado também em cinza. A cidade é brasileira e hipotética, sem marcos reconhecíveis.
+
 Revisão específica: Preserve as seis cenas em duas colunas e três linhas. Superior esquerda: estação em área aberta, com bairro denso de prédios e casas ao fundo. Superior direita: mantenha pessoas, recipientes e acesso à água, incluindo prédios de habitação coletiva e casas na rua. Meio esquerdo: conserve trabalhador ao sol e pessoas esperando na unidade, agora junto a obra de calçada em rua urbana com edifícios. Meio direito: preserve profissional e registros, mostre prédios na janela. Inferior esquerda: mesma família e via interrompida, com ponte/via urbana e edifícios ao fundo. Inferior direita: mantenha equipe, moradores e reservatórios, com unidade urbana e prédios vizinhos. Preserve quantidade de pessoas, recortes e separações brancas.
+
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
+
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
+
 -->
 </section>
 </section>
 <section id="síntese" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="síntese"><span class="header-section-number">2.5</span> Síntese</h2>
-<p>As mudanças climáticas exigem preparar o SUS para condições que variam no espaço e no tempo e podem se afastar das referências históricas. Escolher referências, interpretar previsões e selecionar indicadores são decisões que delimitam o que a informação representa e como pode apoiar o planejamento. Elas precisam ser documentadas e relacionadas à pergunta de gestão.</p>
-<p>Os impactos alcançam pessoas e serviços ao mesmo tempo. Necessidade de saúde, procura e atendimento registrado não são equivalentes; temperatura do ar, temperatura da superfície e exposição pessoal também não. Acompanhar trajetórias e avaliar funcionamento e acesso ajuda a evitar que uma medida parcial seja tomada como descrição de todo o problema.</p>
-<p>Planejar a resposta requer combinar informações de perigo, exposição, vulnerabilidade, efeitos e capacidade, preservando seus significados. O acompanhamento deve orientar revisão das ações e verificar quem foi efetivamente protegido. O <a href="03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a> desenvolve a próxima etapa: como transformar registros e medidas em indicadores com definição, método e interpretação explícitos.</p>
+<p>As mudanças climáticas exigem preparar o SUS para condições que variam no espaço e no tempo e podem se afastar das referências históricas. A escolha das referências, previsões e indicadores deve corresponder à pergunta de gestão, com documentação dos métodos e das limitações.</p>
+<p>Os impactos atingem simultaneamente a população e os serviços. Necessidade de saúde, procura e atendimento registrado são dimensões distintas, assim como temperatura do ar, temperatura da superfície e exposição pessoal. A análise das trajetórias, do funcionamento dos serviços e do acesso ao cuidado evita interpretar uma medida parcial como descrição de todo o problema.</p>
+<p>O planejamento requer integrar informações sobre perigo, exposição, vulnerabilidade, efeitos e capacidade de resposta, preservando seus significados. O acompanhamento orienta a revisão das ações e permite avaliar quem foi efetivamente protegido. O <a href="03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a> apresenta a etapa seguinte: a construção de indicadores com definição, método e interpretação explícitos.</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
@@ -1126,9 +1259,6 @@ MATTHEWS, J. B. Robin <em>et al.</em> <a href="https://doi.org/10.1017/978100932
 <div id="ref-nasaTemperaturaSuperficie" class="csl-entry" role="listitem">
 NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. <strong>Land Surface Temperature</strong>. <em>[S.d.]</em>. Disponível em: &lt;<a href="https://science.nasa.gov/earth/earth-observatory/global-maps/land-surface-temperature/">https://science.nasa.gov/earth/earth-observatory/global-maps/land-surface-temperature/</a>&gt;. Acesso em: 12 nov. 2026.
 </div>
-<div id="ref-ripsa2026" class="csl-entry" role="listitem">
-ORGANIZAÇÃO PAN-AMERICANA DA SAÚDE. <strong><a href="https://doi.org/10.37774/9789275731659">Indicadores Básicos para a Saúde no Brasil: conceitos e aplicações</a></strong>. 3. ed. Brasília, DF: Organização Pan-Americana da Saúde, 2026.
-</div>
 <div id="ref-roux2020alerta" class="csl-entry" role="listitem">
 ROUX, Emmanuel <em>et al.</em> Toward an Early Warning System for Health Issues Related to Particulate Matter Exposure in Brazil: The Feasibility of Using Global PM2.5 Concentration Forecast Products. <strong>Remote Sensing</strong>, v. 12, n. 24, p. 4074, 2020. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.3390/rs12244074">10.3390/rs12244074</a>&gt;.
 </div>
@@ -1139,7 +1269,13 @@ WORLD HEALTH ORGANIZATION. <strong><a href="https://www.who.int/publications/i/i
 WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://wmo.int/wmo-climatological-normals">WMO guidelines on the calculation of climate normals</a></strong>. Geneva: World Meteorological Organization, 2017.
 </div>
 <div id="ref-wmo2023climatological" class="csl-entry" role="listitem">
-WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/climate-data">Guide to climatological practices</a></strong>. Geneva: World Meteorological Organization, 2023.
+WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/climate-data">Guide to climatological practices</a></strong>. Geneva: World Meteorological Organization, 2023a.
+</div>
+<div id="ref-wmoEarlyWarnings" class="csl-entry" role="listitem">
+WORLD METEOROLOGICAL ORGANIZATION. <strong>Overview of the Early Warnings for All Executive Action Plan 2023–2027</strong>. 2023b. Disponível em: &lt;<a href="https://wmo.int/resources/wmo-bulletin/wmo-bulletin-vol-72-1-2023/overview-of-early-warnings-all-executive-action-plan-2023-2027">https://wmo.int/resources/wmo-bulletin/wmo-bulletin-vol-72-1-2023/overview-of-early-warnings-all-executive-action-plan-2023-2027</a>&gt;. Acesso em: 26 nov. 2026.
+</div>
+<div id="ref-wmoWho2015heat" class="csl-entry" role="listitem">
+WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="https://www.who.int/publications/m/item/heatwaves-and-health--guidance-on-warning-system-development">Heatwaves and health: guidance on warning-system development</a></strong>. Geneva: World Meteorological Organization, 2015.
 </div>
 <div id="ref-xavier2025inundacoes" class="csl-entry" role="listitem">
 XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities: the case of 2024 floods in <span>Rio Grande do Sul, Brazil</span>. <strong>Trends in Health Sciences</strong>, v. 67, n. 1, p. 1–10, 2025. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.47626/ths-2025-0008">10.47626/ths-2025-0008</a>&gt;.
@@ -1152,15 +1288,50 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1235,11 +1406,30 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1253,8 +1443,70 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1268,6 +1520,7 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1430,44 +1683,54 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1566,7 +1829,10 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-1/01-clima-ambiente-saude.html" class="pagination-link" aria-label="Clima, ambiente e saúde pública">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Clima, ambiente e saúde pública</span></span>

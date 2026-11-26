@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-2/08-precipitacao-secas-eventos-hidrologicos.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -134,7 +135,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -157,6 +158,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -186,13 +188,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -286,6 +294,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -300,13 +309,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/09-qualidade-ar-queimadas-fumaca.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Qualidade do ar, queimadas e fumaça</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/09-qualidade-ar-queimadas-fumaca.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Qualidade do ar, queimadas e fumaça</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -317,13 +326,13 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -360,13 +369,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-saude.html" class="sidebar-item-text sidebar-link">
@@ -407,13 +413,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -454,13 +457,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/13-exposicao-vulnerabilidade.html" class="sidebar-item-text sidebar-link">
@@ -489,13 +489,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -584,13 +581,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -611,7 +605,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -627,14 +621,16 @@ window.Quarto = {
   <li><a href="#fontes-seleção-e-principais-indicadores" id="toc-fontes-seleção-e-principais-indicadores" class="nav-link" data-scroll-target="#fontes-seleção-e-principais-indicadores"><span class="header-section-number">9.6</span> Fontes, seleção e principais indicadores</a></li>
   <li><a href="#protocolo-de-cálculo-e-disponibilidade" id="toc-protocolo-de-cálculo-e-disponibilidade" class="nav-link" data-scroll-target="#protocolo-de-cálculo-e-disponibilidade"><span class="header-section-number">9.7</span> Protocolo de cálculo e disponibilidade</a></li>
   <li><a href="#alertas-e-aplicação-na-gestão" id="toc-alertas-e-aplicação-na-gestão" class="nav-link" data-scroll-target="#alertas-e-aplicação-na-gestão"><span class="header-section-number">9.8</span> Alertas e aplicação na gestão</a></li>
+  <li><a href="#síntese" id="toc-síntese" class="nav-link" data-scroll-target="#síntese"><span class="header-section-number">9.9</span> Síntese</a></li>
+  <li><a href="#localização-das-fichas-operacionais" id="toc-localização-das-fichas-operacionais" class="nav-link" data-scroll-target="#localização-das-fichas-operacionais"><span class="header-section-number">9.10</span> Localização das fichas operacionais</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-2/09-qualidade-ar-queimadas-fumaca.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/09-qualidade-ar-queimadas-fumaca.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Qualidade do ar, queimadas e fumaça</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/09-qualidade-ar-queimadas-fumaca.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Qualidade do ar, queimadas e fumaça</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap9-qualidade-ar-queimadas-fumaca-web.webp" alt="Aquarela de transição rural e urbana brasileira hipotética sem pessoas. Uma queimada distante em vegetação baixa emite fumaça que se dispersa sobre o vale em direção a um bairro, mantendo relevo e construções visíveis." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -656,11 +652,11 @@ window.Quarto = {
 </header>
 
 
-<p>A qualidade do ar participa das condições em que as pessoas vivem, trabalham e recebem cuidado. Respirar ar com partículas e gases poluentes pode desencadear sintomas, agravar doenças existentes e contribuir para adoecimento e morte. Os efeitos alcançam o sistema respiratório e o cardiovascular; exposições prolongadas também se relacionam ao câncer de pulmão. A Organização Mundial da Saúde (OMS) considera a poluição atmosférica um fator de risco relevante para a saúde, inclusive em concentrações inferiores às que motivavam preocupação em avaliações anteriores. A avaliação integrada da Agência de Proteção Ambiental dos Estados Unidos (EPA) complementa essa base de evidências <span class="citation" data-cites="who2021air epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>; <a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
-<p>Queimadas e incêndios acrescentam uma dimensão episódica e territorial a esse problema. A fumaça pode atingir localidades afastadas do fogo, elevar a demanda por atendimento e encontrar populações já expostas a emissões do tráfego, da indústria ou de outras fontes. No Brasil, estudo de séries temporais com internações do Sistema Único de Saúde (SUS), entre 2000 e 2015, identificou associações entre material particulado fino (PM2,5) proveniente de incêndios e hospitalizações, com diferenças por causa e idade. A exposição foi estimada por modelo atmosférico; o estudo não equiparou a contagem de focos à concentração respirada <span class="citation" data-cites="ye2021wildfirebrasil">(<a href="../../backmatter/referencias.html#ref-ye2021wildfirebrasil" role="doc-biblioref">Ye et al., 2021</a>)</span>.</p>
-<p>Os incêndios também podem produzir queimaduras, traumas, deslocamento, perdas materiais e interrupção dos cuidados. Esses caminhos se somam à inalação de fumaça e exigem respostas distintas. A discussão se conecta aos fundamentos de clima, ambiente e saúde (<a href="../part-1/01-clima-ambiente-saude.html" class="quarto-xref"><span>Capítulo 1</span></a>), aos eventos severos e desastres (<a href="12-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 12</span></a>) e à capacidade de resposta dos serviços (<a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>) <span class="citation" data-cites="who2026wildfires brasil2024fumaca217">(<a href="../../backmatter/referencias.html#ref-brasil2024fumaca217" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2026wildfires" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>)</span>.</p>
-<p>A distribuição do risco depende de onde estão as fontes, de como os poluentes se deslocam e de quem pode reduzir o contato. Crianças, pessoas idosas, pessoas com doenças preexistentes e trabalhadores expostos merecem atenção, mas suscetibilidade biológica e vulnerabilidade social não são sinônimos. Moradia, renda, ocupação e acesso ao cuidado modificam as possibilidades de proteção, como desenvolvido nos capítulos sobre exposição e vulnerabilidade (<a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>) e efeitos sobre a saúde (<a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>).</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: da fonte ao efeito">
+<p>A qualidade do ar influencia as condições de vida, trabalho e saúde das populações. A inalação de partículas e gases poluentes pode desencadear sintomas agudos, agravar doenças preexistentes e contribuir para o adoecimento e a mortalidade. Os efeitos atingem sobretudo os sistemas respiratório e cardiovascular, e exposições prolongadas estão associadas ao risco de câncer de pulmão. A Organização Mundial da Saúde (OMS) reconhece a poluição atmosférica como importante fator de risco à saúde <span class="citation" data-cites="who2021air epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>; <a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
+<p>Queimadas e incêndios acrescentam uma dimensão episódica e territorial à poluição atmosférica. A fumaça pode atingir áreas distantes de sua origem e aumentar a demanda por serviços de saúde em populações já expostas às emissões do tráfego e da indústria. No Brasil, estudos de séries temporais identificaram associações entre o material particulado fino (PM2,5) proveniente de incêndios e o aumento de internações hospitalares, com variações por causa de internação e faixa etária <span class="citation" data-cites="ye2021wildfirebrasil">(<a href="../../backmatter/referencias.html#ref-ye2021wildfirebrasil" role="doc-biblioref">Ye et al., 2021</a>)</span>.</p>
+<p>Além dos efeitos respiratórios da inalação de fumaça, os incêndios podem provocar queimaduras, traumas, deslocamentos populacionais e interrupções de serviços essenciais. Esses impactos exigem respostas distintas, que articulam os fundamentos das relações entre clima, ambiente e saúde (<a href="../part-1/01-clima-ambiente-saude.html" class="quarto-xref"><span>Capítulo 1</span></a>), a gestão de eventos severos e desastres (<a href="12-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 12</span></a>) e a capacidade de resposta dos sistemas de saúde (<a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>) <span class="citation" data-cites="who2026wildfires brasil2024fumaca217">(<a href="../../backmatter/referencias.html#ref-brasil2024fumaca217" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2026wildfires" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>)</span>.</p>
+<p>A distribuição do risco depende da localização das fontes, da dispersão dos poluentes e das possibilidades de reduzir a exposição. Crianças, pessoas idosas, pessoas com doenças preexistentes e trabalhadores expostos demandam atenção especial. Condições de moradia, renda, ocupação e acesso ao cuidado influenciam as possibilidades de proteção, conforme discutido nos capítulos sobre exposição e vulnerabilidade (<a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>) e efeitos sobre a saúde (<a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>).</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -670,12 +666,17 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Emissão é a liberação de poluentes por uma fonte. Concentração é a quantidade presente em determinado volume de ar. Exposição descreve o contato ao longo do tempo; dose incorpora a quantidade inalada, depositada ou absorvida, conforme a definição adotada. Efeito é uma alteração de saúde observada ou estimada. Um indicador de uma dessas etapas não mede automaticamente as demais <span class="citation" data-cites="who2003environmentalindicators epa2019exposure">(<a href="../../backmatter/referencias.html#ref-epa2019exposure" role="doc-biblioref">United States Environmental Protection Agency, 2019a</a>; <a href="../../backmatter/referencias.html#ref-who2003environmentalindicators" role="doc-biblioref">World Health Organization, 2003</a>)</span>.</p>
+<ul>
+<li>Emissão é a liberação de poluentes por uma fonte.</li>
+<li>Concentração é a quantidade presente de poluente em determinado volume de ar.</li>
+<li>Exposição é o contato com o poluente ao longo do tempo. Dose é a quantidade inalada, depositada ou absorvida, conforme a definição adotada. Efeito é uma alteração na saúde, observada ou estimada.</li>
+<li>Um indicador de uma dessas etapas não mede automaticamente as demais <span class="citation" data-cites="who2003environmentalindicators epa2019exposure">(<a href="../../backmatter/referencias.html#ref-epa2019exposure" role="doc-biblioref">United States Environmental Protection Agency, 2019a</a>; <a href="../../backmatter/referencias.html#ref-who2003environmentalindicators" role="doc-biblioref">World Health Organization, 2003</a>)</span>.</li>
+</ul>
 </div>
 </div>
-<p>A <a href="#fig-cadeia-ar-saude" class="quarto-xref">Figura&nbsp;<span>9.1</span></a> organiza essas relações. As fichas do <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a> operacionalizam medidas de concentração, comunicação e extensão do fogo. O <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a> complementa o percurso com instrumentos, redes e exemplos de observação.</p>
+<p>A <a href="#fig-cadeia-ar-saude" class="quarto-xref">Figura&nbsp;<span>9.1</span></a> sintetiza essas relações. O <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a> apresenta fichas de indicadores de concentração, comunicação da qualidade do ar e extensão do fogo. O <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a> descreve instrumentos, redes e exemplos de observação.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-cadeia-ar-saude" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Bairro hipotético com fogo distante, fumaça, moradias e visita de saúde. O esquema distingue emissão, concentração ambiente, exposição, dose e efeito, com transporte e transformação entre fonte e concentração. Meteorologia, microambientes e suscetibilidade modificam as relações; as setas não atribuem causalidade a casos individuais." data-print-src="arte-cap9-00-conceitos-print.png">
+<div id="fig-cadeia-ar-saude" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-00-conceitos-print.png" alt="Bairro hipotético com fogo distante, fumaça, moradias e visita de saúde. O esquema distingue emissão, concentração ambiente, exposição, dose e efeito, com transporte e transformação entre fonte e concentração. Meteorologia, microambientes e suscetibilidade modificam as relações; as setas não atribuem causalidade a casos individuais.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-cadeia-ar-saude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-00-conceitos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Bairro hipotético com fogo distante, fumaça, moradias e visita de saúde. O esquema distingue emissão, concentração ambiente, exposição, dose e efeito, com transporte e transformação entre fonte e concentração. Meteorologia, microambientes e suscetibilidade modificam as relações; as setas não atribuem causalidade a casos individuais.">
@@ -685,17 +686,30 @@ Figura&nbsp;9.1: Da emissão ao efeito sobre a saúde
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em OMS (2021); EPA (2019), avaliação de exposição; fundamentos discutidos no capítulo. Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
 <section id="poluição-atmosférica-e-fontes-de-emissão" class="level2 page-columns page-full" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="poluição-atmosférica-e-fontes-de-emissão"><span class="header-section-number">9.1</span> Poluição atmosférica e fontes de emissão</h2>
-<p>Poluição atmosférica resulta da presença de partículas e gases em concentração, duração e combinação capazes de afetar a saúde e o ambiente. O ar de um território reúne contribuições locais e transportadas. Por isso, identificar uma fonte próxima ajuda a formular hipóteses, mas não determina sozinho o que uma estação medirá ou o que uma pessoa inalará <span class="citation" data-cites="who2021air epa2022sensores">(<a href="../../backmatter/referencias.html#ref-epa2022sensores" role="doc-biblioref">United States Environmental Protection Agency, 2022</a>; <a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
-<p>As fontes fixas incluem instalações industriais e de geração de energia; fontes móveis incluem veículos e máquinas em deslocamento. Fontes difusas distribuem emissões por áreas ou atividades, como poeira ressuspensa, movimentação de solo e certas práticas agrícolas. Há também contribuições naturais, como aerossol marinho e poeira mineral. Essas categorias descrevem características das fontes; não estabelecem uma ordem universal de importância sanitária. A contribuição efetiva depende da atividade, do combustível, dos controles e das condições atmosféricas.</p>
-<p>Um inventário organiza estimativas de emissão por substância, fonte, lugar e período, frequentemente em massa por unidade de tempo. Ele pode combinar informações de atividade com fatores de emissão. Já uma rede de monitoramento registra concentrações em pontos e intervalos definidos. Comparar os dois requer um modelo de dispersão ou de transporte e química; toneladas emitidas não podem ser lidas diretamente como microgramas por metro cúbico no bairro <span class="citation" data-cites="epa2022sensores">(<a href="../../backmatter/referencias.html#ref-epa2022sensores" role="doc-biblioref">United States Environmental Protection Agency, 2022</a>)</span>.</p>
-<p>Poluentes primários são lançados diretamente; poluentes secundários se formam por transformação de precursores. Partículas podem ter ambas as origens. Vento e mistura vertical redistribuem a massa emitida; deposição seca e remoção pela precipitação retiram parte dela da atmosfera. Estabilidade e inversões podem dificultar a dispersão junto à superfície. Essas relações articulam os capítulos de temperatura (<a href="07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>) e precipitação e secas (<a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>) com a interpretação da qualidade do ar.</p>
-<p>A <a href="#fig-ar-fontes" class="quarto-xref">Figura&nbsp;<span>9.2</span></a> apresenta fontes em uma paisagem conceitual, sem atribuir participação numérica a cada uma. A organização do transporte, das atividades produtivas e da ocupação territorial também aproxima o tema do <a href="11-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 11</span></a>. A escolha entre concentração anual, episódios e comunicação deve seguir as fichas de qualidade do ar (<a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a>), e não apenas a disponibilidade de um inventário.</p>
+<p>A qualidade do ar é determinada pela presença de partículas e gases, cujas concentrações, combinações e duração da exposição podem afetar a saúde e o meio ambiente. Em um território, as concentrações resultam tanto de emissões locais quanto do transporte de poluentes de outras regiões. Identificar uma fonte próxima ajuda a formular hipóteses, mas não permite determinar, isoladamente, a concentração registrada por uma estação ou a exposição de uma pessoa <span class="citation" data-cites="who2021air epa2022sensores">(<a href="../../backmatter/referencias.html#ref-epa2022sensores" role="doc-biblioref">United States Environmental Protection Agency, 2022</a>; <a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
+<p>As fontes de emissão podem ser fixas (indústrias e usinas de geração de energia), móveis (veículos e máquinas) ou difusas (poeira, movimentação do solo e atividades agrícolas). Há também fontes naturais, como o aerossol marinho e a poeira mineral. Essa classificação descreve as características das fontes, mas não estabelece sua importância relativa para a saúde. A contribuição de cada fonte depende da atividade, do combustível utilizado, dos sistemas de controle de emissões e das condições atmosféricas.</p>
+<p>O inventário de emissões reúne estimativas por substância, fonte, local e período, geralmente expressas em massa por unidade de tempo. Já o monitoramento registra concentrações em locais e intervalos específicos. Relacionar essas informações exige modelos de dispersão e transporte químico: toneladas emitidas não podem ser convertidas diretamente em concentrações locais expressas em microgramas por metro cúbico (<span class="math inline">\(\mu g/m^3\)</span>) <span class="citation" data-cites="epa2022sensores">(<a href="../../backmatter/referencias.html#ref-epa2022sensores" role="doc-biblioref">United States Environmental Protection Agency, 2022</a>)</span>.</p>
+<p>Os poluentes primários são emitidos diretamente. Os secundários se formam por reações químicas na atmosfera. O material particulado pode ter ambas as origens. O vento e a mistura vertical redistribuem os poluentes, enquanto a deposição seca e a precipitação contribuem para sua remoção (<a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>).</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como a inversão térmica afeta a dispersão
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Em uma noite de céu limpo e vento fraco, o solo pode esfriar rapidamente e resfriar o ar junto à superfície. Quando a temperatura aumenta com a altura em uma camada, ocorre uma inversão térmica. O ar frio e mais denso perto do solo tende a se misturar menos com o ar acima. Se o tráfego e outras fontes continuam emitindo poluentes nessa camada, as concentrações junto ao solo podem subir.</p>
+<p>A inversão descreve uma condição de dispersão. Para interpretar um episódio, a equipe pode comparar o perfil vertical de temperatura, o vento e as concentrações medidas nas mesmas horas. A intensidade das emissões e o transporte de poluentes de outras áreas também influenciam o que chega às estações <span class="citation" data-cites="cetesb2022ar">(<a href="../../backmatter/referencias.html#ref-cetesb2022ar" role="doc-biblioref">Companhia Ambiental do Estado de São Paulo, 2022</a>)</span>.</p>
+</div>
+</div>
+<p>A <a href="#fig-ar-fontes" class="quarto-xref">Figura&nbsp;<span>9.2</span></a> ilustra as fontes de emissão sem quantificar suas contribuições relativas. A distribuição do tráfego, das atividades produtivas e da ocupação territorial relaciona essas fontes ao uso da terra (<a href="11-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 11</span></a>). A escolha de indicadores de concentração anual, de concentrações de pico ou de comunicação de risco deve seguir as fichas do <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a>, considerando que um inventário de emissões, isoladamente, não fornece essas medidas.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-fontes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Paisagem hipotética reúne tráfego, indústria, solo exposto e fogo em vegetação. Rótulos distinguem fontes móveis, fixas e difusas. Poluentes primários são emitidos; secundários se formam na atmosfera. A dimensão ou cor da fumaça não representa participação nas emissões." data-print-src="arte-cap9-01-fontes-print.png">
+<div id="fig-ar-fontes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-01-fontes-print.png" alt="Paisagem hipotética reúne tráfego, indústria, solo exposto e fogo em vegetação. Rótulos distinguem fontes móveis, fixas e difusas. Poluentes primários são emitidos; secundários se formam na atmosfera. A dimensão ou cor da fumaça não representa participação nas emissões.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-fontes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-01-fontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética reúne tráfego, indústria, solo exposto e fogo em vegetação. Rótulos distinguem fontes móveis, fixas e difusas. Poluentes primários são emitidos; secundários se formam na atmosfera. A dimensão ou cor da fumaça não representa participação nas emissões.">
@@ -705,16 +719,15 @@ Figura&nbsp;9.2: Fontes, emissões e formação de poluentes
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em OMS (2021); EPA, Enhanced Air Sensor Guidebook (2022). Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
 <section id="material-particulado" class="level3 page-columns page-full" data-number="9.1.1">
 <h3 data-number="9.1.1" class="anchored" data-anchor-id="material-particulado"><span class="header-section-number">9.1.1</span> Material particulado</h3>
-<p>Material particulado é uma mistura de partículas sólidas e gotículas suspensas no ar. O diâmetro aerodinâmico descreve o comportamento da partícula no ar por comparação com uma esfera de densidade de referência; não corresponde necessariamente à sua dimensão geométrica. Tamanho, forma e densidade afetam esse comportamento. As frações PM10 e PM2,5 são definidas por convenções de seleção por tamanho, com diâmetros de corte de 10 µm e 2,5 µm. Em documentos brasileiros, também aparecem como MP10 e MP2,5; este capítulo usa PM para manter correspondência com as fichas <span class="citation" data-cites="epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>)</span>.</p>
-<p>PM2,5 integra a fração PM10, de modo que as duas concentrações não devem ser somadas como componentes independentes. A fração mais grossa entre esses cortes pode ser obtida por diferença apenas quando as medições forem compatíveis. Os dispositivos de seleção possuem curvas de eficiência: os valores de corte não representam peneiras perfeitas nem fronteiras rígidas de deposição no organismo.</p>
-<p>Partículas finas podem alcançar regiões profundas do sistema respiratório. A deposição depende também da respiração e das características da pessoa; não existe correspondência exclusiva entre uma classe de tamanho e um órgão. A massa medida pode reunir carbono, compostos orgânicos, sais e componentes minerais. Duas amostras com a mesma concentração em massa podem ter composição e propriedades diferentes. Carbono negro é um componente ou marcador associado a processos de combustão, não um sinônimo de toda a massa de PM2,5 <span class="citation" data-cites="epa2019pm reid2016fumaca">(<a href="../../backmatter/referencias.html#ref-reid2016fumaca" role="doc-biblioref">Reid et al., 2016</a>; <a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>)</span>.</p>
-<p>A <a href="#fig-ar-particulas" class="quarto-xref">Figura&nbsp;<span>9.3</span></a> separa classificação por tamanho, composição e interpretação sanitária. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">ficha AMB-AR-01</a> descreve PM2,5 anual ponderado pela população urbana; a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">AMB-AR-02</a>, o percentil 99 das médias de 24 horas; e a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">AMB-FUM-01</a>, a parcela atribuível ao fogo. Seus resultados respondem a perguntas diferentes. A relação com internações e mortalidade requer os desfechos e métodos discutidos no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
+<p>O material particulado é constituído por partículas sólidas e gotículas suspensas no ar, cujo comportamento depende do tamanho, da forma e da densidade. Além da sigla MP, em português, utiliza-se frequentemente a sigla PM (do inglês <strong>particulate matter</strong>), seguida do valor de corte do diâmetro aerodinâmico, em micrômetros, como em PM10 e PM2,5 <span class="citation" data-cites="epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>)</span>.</p>
+<p>A fração PM2,5 está contida na PM10; suas concentrações, portanto, não devem ser somadas como componentes independentes. A concentração da fração grossa, situada entre os dois cortes, pode ser obtida por diferença apenas quando as medições são compatíveis. Os dispositivos de seleção de partículas apresentam curvas de eficiência próprias, de modo que os valores de corte não correspondem a filtros perfeitos nem a limites absolutos de deposição no organismo.</p>
+<p>As partículas finas podem alcançar regiões profundas do sistema respiratório. Sua deposição, entretanto, depende também do padrão respiratório e das características fisiológicas individuais, não havendo correspondência exclusiva entre uma classe de tamanho e um órgão-alvo. A concentração em massa tampouco informa a composição química: amostras com concentrações idênticas podem apresentar propriedades distintas. O carbono negro, por exemplo, é um componente ou marcador de processos de combustão, mas não equivale à massa total de PM2,5 <span class="citation" data-cites="epa2019pm reid2016fumaca">(<a href="../../backmatter/referencias.html#ref-reid2016fumaca" role="doc-biblioref">Reid et al., 2016</a>; <a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>)</span>.</p>
+<p>A <a href="#fig-ar-particulas" class="quarto-xref">Figura&nbsp;<span>9.3</span></a> distingue tamanho, composição e interpretação sanitária do material particulado. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">ficha AMB-AR-01</a> apresenta a concentração anual de PM2,5 ponderada pela população urbana; a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">AMB-AR-02</a>, o percentil 99 das médias de 24 horas; e a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">AMB-FUM-01</a>, a concentração atribuível ao fogo. Cada indicador responde a uma questão distinta. A investigação das relações com internações e mortalidade requer os desfechos e métodos discutidos no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-particulas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Esquema vetorial mostra PM2,5 dentro da fração PM10, cujos cortes aerodinâmicos são 2,5 e 10 micrômetros. Composição, forma e densidade aparecem como propriedades adicionais. A deposição depende de partículas e respiração; os cortes não são fronteiras anatômicas. O desenho não está em escala." data-print-src="arte-cap9-02-particulas-print.png">
+<div id="fig-ar-particulas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-02-particulas-print.png" alt="Esquema vetorial mostra PM2,5 dentro da fração PM10, cujos cortes aerodinâmicos são 2,5 e 10 micrômetros. Composição, forma e densidade aparecem como propriedades adicionais. A deposição depende de partículas e respiração; os cortes não são fronteiras anatômicas. O desenho não está em escala.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-particulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-02-particulas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Esquema vetorial mostra PM2,5 dentro da fração PM10, cujos cortes aerodinâmicos são 2,5 e 10 micrômetros. Composição, forma e densidade aparecem como propriedades adicionais. A deposição depende de partículas e respiração; os cortes não são fronteiras anatômicas. O desenho não está em escala.">
@@ -724,16 +737,15 @@ Figura&nbsp;9.3: Tamanho, composição e interpretação do material particulado
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em EPA, Integrated Science Assessment for Particulate Matter (2019); OMS (2021). Autoria: composição e rótulos próprios; esquema vetorial autoral. Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
 </section>
 <section id="gases-poluentes" class="level3 page-columns page-full" data-number="9.1.2">
 <h3 data-number="9.1.2" class="anchored" data-anchor-id="gases-poluentes"><span class="header-section-number">9.1.2</span> Gases poluentes</h3>
-<p>O ozônio troposférico (O₃) se forma por reações fotoquímicas envolvendo óxidos de nitrogênio e compostos orgânicos voláteis, sob influência da radiação solar. Ele pode apresentar concentrações elevadas a distância das fontes de seus precursores. O ozônio na estratosfera contribui para a proteção contra radiação ultravioleta; o ozônio próximo à superfície é um poluente relevante para a saúde. Calor e insolação favorecem certas condições de formação, mas não substituem a análise dos precursores e do transporte <span class="citation" data-cites="epa2026ozonio">(<a href="../../backmatter/referencias.html#ref-epa2026ozonio" role="doc-biblioref">United States Environmental Protection Agency, 2026</a>)</span>.</p>
-<p>O dióxido de nitrogênio (NO₂) está relacionado à combustão e participa da química que forma ozônio e partículas secundárias. O dióxido de enxofre (SO₂) tem entre suas fontes a queima de combustíveis contendo enxofre e processos industriais, além de fontes naturais. O monóxido de carbono (CO), produzido por combustão incompleta, interfere no transporte de oxigênio pelo sangue. Ozônio e gases irritantes podem afetar as vias respiratórias, com relevância particular para pessoas com doenças preexistentes <span class="citation" data-cites="who2021air">(<a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
-<p>A orientação técnica do Ministério do Meio Ambiente e Mudança do Clima (MMA) estabelece a tabela brasileira de comunicação adotada neste livro <span class="citation" data-cites="brasil2025iqar">(<a href="../../backmatter/referencias.html#ref-brasil2025iqar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, 2025</a>)</span>. A <a href="#fig-ar-gases" class="quarto-xref">Figura&nbsp;<span>9.4</span></a> diferencia emissão direta e formação secundária. Monitorar PM2,5 não informa, por si, a concentração desses gases. No <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">Índice de Qualidade do Ar (IQAr) — ficha AMB-AR-03</a>, cada poluente entra com sua unidade e janela temporal; a análise dos efeitos mantém a definição do desfecho apresentada no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
+<p>Diversos gases presentes na atmosfera podem afetar a saúde. O ozônio troposférico (O₃) é um poluente secundário, formado por reações fotoquímicas entre óxidos de nitrogênio e compostos orgânicos voláteis sob a ação da radiação solar. Os óxidos de nitrogênio (NOₓ) são emitidos principalmente em processos de combustão, como os de veículos automotores, usinas termelétricas e instalações industriais. Os compostos orgânicos voláteis (COVs) provêm de emissões veiculares, atividades industriais, evaporação de combustíveis, uso de solventes e fontes naturais, como a vegetação. Queimadas e incêndios também emitem esses precursores e podem favorecer a formação de ozônio em áreas situadas a sotavento, dependendo das condições atmosféricas <span class="citation" data-cites="epa2020ozonioisa">(<a href="../../backmatter/referencias.html#ref-epa2020ozonioisa" role="doc-biblioref">U.S. Environmental Protection Agency, 2020</a>)</span>. Ao contrário do ozônio estratosférico, que protege a superfície terrestre da radiação ultravioleta, o ozônio próximo à superfície constitui um importante poluente atmosférico. Embora o calor e a insolação possam favorecer sua formação, o monitoramento deve considerar também os precursores e o transporte atmosférico <span class="citation" data-cites="epa2026ozonio">(<a href="../../backmatter/referencias.html#ref-epa2026ozonio" role="doc-biblioref">United States Environmental Protection Agency, 2026b</a>)</span>.</p>
+<p>Outros gases relevantes para a saúde são o dióxido de nitrogênio (NO₂), associado à combustão e à formação de ozônio e partículas secundárias; o dióxido de enxofre (SO₂), proveniente de atividades industriais e da queima de combustíveis; e o monóxido de carbono (CO), produzido pela combustão incompleta, que interfere no transporte de oxigênio pelo sangue. A exposição a esses poluentes pode produzir diferentes efeitos à saúde, incluindo efeitos respiratórios, especialmente em pessoas com doenças preexistentes e outros grupos vulneráveis <span class="citation" data-cites="who2021air">(<a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
+<p>A <a href="#fig-ar-gases" class="quarto-xref">Figura&nbsp;<span>9.4</span></a> distingue a emissão direta de poluentes e sua formação na atmosfera. O monitoramento de PM2,5 não informa, por si só, a concentração desses gases. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">Índice de Qualidade do Ar (IQAr) — ficha AMB-AR-03</a> utiliza a tabela de comunicação do Ministério do Meio Ambiente e Mudança do Clima (MMA), respeitando a unidade e o tempo de média de cada poluente <span class="citation" data-cites="brasil2025iqar">(<a href="../../backmatter/referencias.html#ref-brasil2025iqar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, 2025</a>)</span>. A análise dos efeitos deve seguir as definições de desfecho do <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-gases" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Dois percursos distinguem emissões diretas de CO, SO₂ e óxidos de nitrogênio e formação fotoquímica de ozônio a partir de precursores. Transformações também contribuem para partículas secundárias. Concentração, unidade e tempo de média permanecem específicos de cada poluente." data-print-src="arte-cap9-03-gases-print.png">
+<div id="fig-ar-gases" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-03-gases-print.png" alt="Dois percursos distinguem emissões diretas de CO, SO₂ e óxidos de nitrogênio e formação fotoquímica de ozônio a partir de precursores. Transformações também contribuem para partículas secundárias. Concentração, unidade e tempo de média permanecem específicos de cada poluente.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-gases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-03-gases.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Dois percursos distinguem emissões diretas de CO, SO₂ e óxidos de nitrogênio e formação fotoquímica de ozônio a partir de precursores. Transformações também contribuem para partículas secundárias. Concentração, unidade e tempo de média permanecem específicos de cada poluente.">
@@ -743,9 +755,8 @@ Figura&nbsp;9.4: Gases emitidos e poluentes formados na atmosfera
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em OMS (2021); EPA, Ground-level Ozone Basics; MMA (2025). Autoria: composição e rótulos próprios; esquema vetorial autoral. Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
-<p>A <a href="#tbl-guias-oms-ar" class="quarto-xref">Tabela&nbsp;<span>9.1</span></a> reúne os níveis-guia da OMS de 2021. A média anual descreve um horizonte diferente da concentração de curto prazo. Para os valores de 24 horas indicados, o percentil 99 admite aproximadamente três ou quatro dias de excedência ao ano; não equivale ao maior valor diário nem a um teto sem exceções. Para o ozônio, a estação de pico corresponde aos seis meses consecutivos com a maior média das máximas médias diárias de oito horas <span class="citation" data-cites="who2021air">(<a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
+<p>A <a href="#tbl-guias-oms-ar" class="quarto-xref">Tabela&nbsp;<span>9.1</span></a> apresenta os níveis-guia de qualidade do ar da OMS de 2021, que distinguem exposições de curto e longo prazo. Para as concentrações de 24 horas indicadas, o percentil 99 admite aproximadamente três ou quatro dias de excedência ao ano, não correspondendo ao valor máximo diário nem a um limite sem exceções. Para o ozônio, a estação de pico corresponde aos seis meses consecutivos com a maior média das máximas médias diárias de oito horas <span class="citation" data-cites="who2021air">(<a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>.</p>
 <div id="tbl-guias-oms-ar" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-guias-oms-ar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -816,20 +827,19 @@ Tabela&nbsp;9.1: Níveis-guia de qualidade do ar da OMS de 2021
 </div>
 </figure>
 </div>
-<p>Os níveis-guia orientam redução de risco e não certificam ausência de efeitos abaixo deles. No Brasil, a Resolução do Conselho Nacional do Meio Ambiente (CONAMA) nº 506/2024 estabelece padrões intermediários e finais, com calendário de implantação. Uma comparação regulatória deve identificar a etapa aplicável ao período; uma comparação com a diretriz sanitária deve ser nomeada como tal <span class="citation" data-cites="brasil2024conama506">(<a href="../../backmatter/referencias.html#ref-brasil2024conama506" role="doc-biblioref">Brasil. Conselho Nacional do Meio Ambiente, 2024</a>)</span>.</p>
-<p>A unidade também precisa acompanhar a interpretação: na tabela da OMS, CO aparece em mg/m³, enquanto a tabela brasileira do IQAr adotada na ficha usa partes por milhão (ppm) e janela de oito horas. A conversão entre concentração em massa e fração volumétrica exige condições de temperatura e pressão. Alterar somente o símbolo da unidade ou comparar médias com durações diferentes produz um resultado inválido <span class="citation" data-cites="brasil2025iqar">(<a href="../../backmatter/referencias.html#ref-brasil2025iqar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, 2025</a>)</span>.</p>
+<p>Os níveis-guia orientam a redução do risco à saúde, mas não garantem a ausência de efeitos adversos em concentrações inferiores. No Brasil, a Resolução do Conselho Nacional do Meio Ambiente (CONAMA) nº 506/2024 estabelece padrões intermediários e finais, com calendário de implantação. A avaliação da conformidade regulatória deve considerar o padrão vigente no período analisado, distinguindo-o das diretrizes sanitárias da OMS <span class="citation" data-cites="brasil2024conama506">(<a href="../../backmatter/referencias.html#ref-brasil2024conama506" role="doc-biblioref">Brasil. Conselho Nacional do Meio Ambiente, 2024</a>)</span>.</p>
+<p>A comparação exige atenção às unidades e aos tempos de média. A OMS expressa a concentração de CO em mg/m³, enquanto a tabela brasileira do IQAr adotada na ficha utiliza partes por milhão (ppm) e médias de oito horas. A conversão entre concentração em massa e fração volumétrica depende da temperatura e da pressão. A simples substituição da unidade ou a comparação de médias com durações distintas produz resultados inválidos <span class="citation" data-cites="brasil2025iqar">(<a href="../../backmatter/referencias.html#ref-brasil2025iqar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, 2025</a>)</span>.</p>
 </section>
 </section>
 <section id="medição-modelagem-e-representatividade" class="level2 page-columns page-full" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="medição-modelagem-e-representatividade"><span class="header-section-number">9.2</span> Medição, modelagem e representatividade</h2>
-<p>Medir, estimar e prever são operações distintas. Estações de referência fornecem observações em um ponto, com métodos e procedimentos de qualidade definidos. Sua implantação pode privilegiar tráfego, área industrial, fundo urbano ou fundo regional. A localização da estação integra o significado da série: uma medida junto a uma via movimentada não representa automaticamente todos os bairros, e uma média entre estações não se torna uma média populacional apenas por receber o nome do município.</p>
-<p>O controle de qualidade começa nos metadados: método, identificação do equipamento, posição e altura da entrada de ar, entorno, fuso, intervalo de integração, unidade e histórico operacional. Calibração, manutenção, validação dos registros e critérios de completude precisam acompanhar os dados. Mudança de instrumento ou local pode produzir uma ruptura de comparabilidade. Essas decisões retomam o <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>; os equipamentos são descritos no <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a>.</p>
-<p>Sensores de menor custo podem ampliar a cobertura, mas seu desempenho varia com ambiente, umidade, temperatura e composição das partículas. Co-localização significa operar o sensor próximo a um instrumento de referência, no mesmo período, para avaliar a concordância. Uma correção ajustada em determinada condição deve ser examinada antes de ser transferida a outra. Acompanhamento de deriva e manutenção continuam necessários depois da implantação <span class="citation" data-cites="epa2022sensores epa2026colocalizacao">(<a href="../../backmatter/referencias.html#ref-epa2022sensores" role="doc-biblioref">United States Environmental Protection Agency, 2022</a>, <a href="../../backmatter/referencias.html#ref-epa2026colocalizacao" role="doc-biblioref"><em>[S.d.]</em></a>)</span>.</p>
-<p>Satélites observam a interação da radiação com a atmosfera e a superfície. A profundidade óptica de aerossóis (<em>aerosol optical depth</em>, AOD) descreve a atenuação da radiação pela coluna de aerossóis e é adimensional; não é uma concentração superficial em µg/m³. A relação entre coluna e superfície depende da distribuição vertical, da umidade e das propriedades das partículas. Nuvens, passagem orbital e recuperação do sinal limitam a disponibilidade. Produtos de PM2,5 derivados de satélite acrescentam modelos e outras informações a essa observação <span class="citation" data-cites="epa2019pm who2026pm25">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>; <a href="../../backmatter/referencias.html#ref-who2026pm25" role="doc-biblioref">World Health Organization, 2026</a>)</span>.</p>
-<p>Modelos de transporte químico representam emissões, meteorologia e transformações. Assimilação incorpora observações ao estado modelado; reanálises procuram produzir campos retrospectivos consistentes; previsões avançam para períodos futuros. Produtos híbridos combinam fontes, mas continuam dependentes dos dados de treinamento e validação. Uma grade mais fina não garante, sozinha, maior acurácia em cada bairro <span class="citation" data-cites="hu2025firepm">(<a href="../../backmatter/referencias.html#ref-hu2025firepm" role="doc-biblioref">Hu et al., 2025</a>)</span>.</p>
-<p>A <a href="#fig-ar-observacao" class="quarto-xref">Figura&nbsp;<span>9.5</span></a> compara esses suportes. Na publicação, devem permanecer identificados observação, estimativa e previsão, assim como dados ausentes e valores provisórios. Ausência de monitoramento não significa ar limpo. A seleção documentada no <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a> fundamenta a escolha entre o produto modelado da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">AMB-AR-01</a> e as séries de estação da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">AMB-AR-02</a> e da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">AMB-AR-03</a>.</p>
+<p>Estações de referência fornecem observações pontuais, cuja representatividade depende de sua localização. Uma estação instalada em uma via movimentada não representa necessariamente todo um bairro, assim como a média de várias estações não equivale a uma média ponderada pela população. A qualidade dos registros depende da documentação dos equipamentos, da localização, da altura da entrada de ar, do fuso horário e do histórico operacional, além dos procedimentos de calibração, manutenção e validação. Mudanças nos instrumentos ou nos locais de instalação podem comprometer a comparabilidade das séries. Esses aspectos são discutidos no <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e no <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a>.</p>
+<p>Sensores de baixo custo podem ampliar a cobertura espacial do monitoramento, mas seu desempenho varia conforme a umidade, a temperatura e a composição das partículas. Recomenda-se avaliar sua concordância com instrumentos de referência por meio da colocalização, isto é, da operação simultânea dos equipamentos no mesmo local, antes de utilizá-los em larga escala. O acompanhamento da deriva instrumental e a manutenção periódica também são necessários para preservar a qualidade dos registros <span class="citation" data-cites="epa2022sensores epa2026colocalizacao">(<a href="../../backmatter/referencias.html#ref-epa2022sensores" role="doc-biblioref">United States Environmental Protection Agency, 2022</a>, <a href="../../backmatter/referencias.html#ref-epa2026colocalizacao" role="doc-biblioref"><em>[S.d.]</em></a>)</span>.</p>
+<p>O sensoriamento remoto por satélite oferece outra perspectiva da qualidade do ar, baseada na interação da radiação com a atmosfera. A profundidade óptica de aerossóis (<strong>Aerosol Optical Depth</strong> — AOD) é uma medida adimensional da atenuação da radiação pela coluna de aerossóis, e não da concentração à superfície em <span class="math inline">\(\mu g/m^3\)</span>. A relação entre essas medidas depende da distribuição vertical, da umidade e das propriedades das partículas. A disponibilidade das observações orbitais também depende da cobertura de nuvens e das condições de recuperação do sinal <span class="citation" data-cites="epa2019pm who2026pm25">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>; <a href="../../backmatter/referencias.html#ref-who2026pm25" role="doc-biblioref">World Health Organization, 2026</a>)</span>.</p>
+<p>Modelos de transporte químico e dispersão representam as emissões, as condições meteorológicas e as transformações dos poluentes na atmosfera. Podem subsidiar reanálises, que reconstituem estados passados, previsões de condições futuras e produtos híbridos. Uma resolução espacial mais fina, entretanto, não garante maior acurácia local: a qualidade das estimativas depende dos dados de entrada, da representação das fontes, dos procedimentos de validação e, quando aplicável, dos dados de treinamento <span class="citation" data-cites="hu2025firepm">(<a href="../../backmatter/referencias.html#ref-hu2025firepm" role="doc-biblioref">Hu et al., 2025</a>)</span>.</p>
+<p>A <a href="#fig-ar-observacao" class="quarto-xref">Figura&nbsp;<span>9.5</span></a> compara essas formas de obtenção de dados. Na divulgação dos resultados, devem ser distinguidas observações, estimativas e previsões, com indicação de dados ausentes e valores provisórios. A ausência de monitoramento não significa ausência de poluição. Os critérios de seleção de fontes do <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a> orientam a escolha entre o produto modelado da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">AMB-AR-01</a> e as séries de estações da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">AMB-AR-02</a> e da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">AMB-AR-03</a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-observacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Estação de referência e sensor compacto estão em terreno aberto, com técnica e cidade ao fundo. Um satélite fora de escala representa observação da coluna. Quatro campos diferenciam estação, sensor avaliado por co-localização, satélite e modelo. AOD é adimensional e não equivale a PM2,5 superficial." data-print-src="arte-cap9-04-observacao-print.png">
+<div id="fig-ar-observacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-04-observacao-print.png" alt="Estação de referência e sensor compacto estão em terreno aberto, com técnica e cidade ao fundo. Um satélite fora de escala representa observação da coluna. Quatro campos diferenciam estação, sensor avaliado por co-localização, satélite e modelo. AOD é adimensional e não equivale a PM2,5 superficial.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-observacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-04-observacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Estação de referência e sensor compacto estão em terreno aberto, com técnica e cidade ao fundo. Um satélite fora de escala representa observação da coluna. Quatro campos diferenciam estação, sensor avaliado por co-localização, satélite e modelo. AOD é adimensional e não equivale a PM2,5 superficial.">
@@ -839,17 +849,16 @@ Figura&nbsp;9.5: Observação pontual, coluna atmosférica e campo modelado
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em EPA, Enhanced Air Sensor Guidebook (2022) e guia de co-localização; Hu et al.&nbsp;(2025). Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
 </section>
 <section id="queimadas-e-incêndios" class="level2 page-columns page-full" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="queimadas-e-incêndios"><span class="header-section-number">9.3</span> Queimadas e incêndios</h2>
-<p>O fogo pode integrar práticas de manejo ou ocorrer de forma indesejada e sem controle. Sua propagação depende de ignição, combustível disponível, umidade, vento e relevo. O termo queimada é usado em diferentes contextos; incêndio florestal se refere ao fogo que se propaga pela vegetação sem controle. O registro de uma ocorrência, a detecção orbital e a delimitação de sua superfície atingida são objetos distintos. A classificação legal de uma prática não pode ser deduzida somente de uma imagem. As definições e limitações de monitoramento do Programa Queimadas do Instituto Nacional de Pesquisas Espaciais (INPE) ajudam a delimitar esses objetos <span class="citation" data-cites="inpe2026faq">(<a href="../../backmatter/referencias.html#ref-inpe2026faq" role="doc-biblioref">Instituto Nacional de Pesquisas Espaciais, <em>[S.d.]</em></a>)</span>.</p>
-<p>Seca e períodos sem chuva podem reduzir a umidade de parte dos combustíveis, enquanto ocupação e manejo modificam sua quantidade e continuidade. A <a href="../../chapters/part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html#sec-cli-prc-04">duração de períodos secos — CLI-PRC-04</a> e o <a href="../../chapters/part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html#sec-cli-sec-01">índice de seca meteorológica — CLI-SEC-01</a>, no <a href="../part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 18</span></a>, ajudam a contextualizar condições antecedentes. Nenhum deles mede a ignição nem substitui um produto de risco de fogo. A leitura conjunta exige os capítulos sobre precipitação e secas (<a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>) e uso e cobertura da terra (<a href="11-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 11</span></a>).</p>
-<p>Um foco ativo é uma detecção realizada por sensor e algoritmo em determinado momento. Um mesmo incêndio pode gerar várias detecções; fogo pequeno, breve ou encoberto pode não ser detectado. Satélite, resolução, horário, nuvens e características da combustão alteram a observação. Para comparar contagens, é necessário manter o sistema de referência e seus critérios, em vez de reunir indiscriminadamente todos os satélites disponíveis <span class="citation" data-cites="inpe2026faq">(<a href="../../backmatter/referencias.html#ref-inpe2026faq" role="doc-biblioref">Instituto Nacional de Pesquisas Espaciais, <em>[S.d.]</em></a>)</span>.</p>
-<p>Área queimada descreve a extensão mapeada da superfície atingida, geralmente por cicatrizes observadas após o fogo. Não se obtém essa área multiplicando o número de focos pela área nominal de um pixel. Tampouco uma cicatriz informa diretamente intensidade da combustão, quantidade de combustível consumido ou emissão atmosférica. A <a href="#fig-ar-fogo" class="quarto-xref">Figura&nbsp;<span>9.6</span></a> apresenta as três leituras em um território hipotético; as posições gráficas não são resultados de detecção.</p>
+<p>O fogo pode ser utilizado intencionalmente em práticas de manejo ou ocorrer de forma indesejada e descontrolada. Sua propagação depende da ignição, da disponibilidade e umidade do material combustível, do vento e do relevo. O termo <em>queimada</em> é empregado em diferentes contextos, enquanto <em>incêndio florestal</em> designa o fogo que se propaga de forma descontrolada pela vegetação. Para fins de monitoramento, é necessário distinguir a ocorrência de fogo, sua detecção por sensoriamento remoto e a delimitação da área atingida. Cada medida tem finalidades e limitações próprias. Imagens de satélite, isoladamente, tampouco permitem determinar a legalidade de uma ocorrência. O Programa Queimadas do Instituto Nacional de Pesquisas Espaciais (INPE) documenta essas distinções e as limitações dos dados de monitoramento <span class="citation" data-cites="inpe2026faq">(<a href="../../backmatter/referencias.html#ref-inpe2026faq" role="doc-biblioref">Instituto Nacional de Pesquisas Espaciais, <em>[S.d.]</em></a>)</span>.</p>
+<p>Secas e períodos prolongados sem precipitação podem reduzir a umidade do material combustível e favorecer a propagação do fogo. As formas de ocupação e manejo da terra influenciam a quantidade, a distribuição e a continuidade espacial desse material. Os indicadores de <a href="../../chapters/part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html#sec-cli-prc-04">duração de períodos secos — CLI-PRC-04</a> e de <a href="../../chapters/part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html#sec-cli-sec-01">seca meteorológica — CLI-SEC-01</a>, apresentados no <a href="../part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 18</span></a>, caracterizam as condições meteorológicas antecedentes que podem favorecer o fogo. Não permitem, contudo, identificar a ignição nem substituem produtos específicos de avaliação do risco de fogo. Sua interpretação deve considerar os aspectos discutidos nos capítulos sobre precipitação e secas (<a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>) e uso e cobertura da terra (<a href="11-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 11</span></a>).</p>
+<p>Um foco ativo de fogo é o registro de atividade térmica associada à combustão, detectada por um sensor remoto e identificada por um algoritmo em determinado momento. Um mesmo incêndio pode gerar várias detecções, enquanto ocorrências de pequena extensão, curta duração ou encobertas por nuvens podem não ser registradas. A capacidade de detecção depende do sensor, da resolução espacial, do horário de passagem do satélite, das condições atmosféricas e das características da combustão. Para comparar contagens de focos no espaço e no tempo, recomenda-se utilizar um sistema de referência com critérios de detecção consistentes, evitando agregar indiscriminadamente registros de diferentes satélites <span class="citation" data-cites="inpe2026faq">(<a href="../../backmatter/referencias.html#ref-inpe2026faq" role="doc-biblioref">Instituto Nacional de Pesquisas Espaciais, <em>[S.d.]</em></a>)</span>.</p>
+<p>A área queimada corresponde à extensão da superfície atingida pelo fogo, geralmente mapeada pela identificação das cicatrizes deixadas pela combustão na vegetação. Não pode ser estimada pela simples multiplicação do número de focos ativos pela área nominal dos pixels do sensor. A identificação de uma cicatriz tampouco informa diretamente a intensidade da combustão, a quantidade de material consumido ou as emissões de poluentes. A <a href="#fig-ar-fogo" class="quarto-xref">Figura&nbsp;<span>9.6</span></a> ilustra essas três formas de representar o fogo em um território hipotético, sem utilizar detecções reais.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-fogo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três painéis mostram fogo em vegetação, grade esquemática de detecção sobre a mesma cena e cicatriz após o fogo. Os dois primeiros reutilizam exatamente o mesmo recorte; a terceira vinheta representa outro momento. Células destacadas não são detecções reais e a grade não tem resolução geográfica. Focos não são contagem de incêndios nem área queimada." data-print-src="arte-cap9-05-fogo-print.png">
+<div id="fig-ar-fogo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-05-fogo-print.png" alt="Três painéis mostram fogo em vegetação, grade esquemática de detecção sobre a mesma cena e cicatriz após o fogo. Os dois primeiros reutilizam exatamente o mesmo recorte; a terceira vinheta representa outro momento. Células destacadas não são detecções reais e a grade não tem resolução geográfica. Focos não são contagem de incêndios nem área queimada.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-fogo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-05-fogo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três painéis mostram fogo em vegetação, grade esquemática de detecção sobre a mesma cena e cicatriz após o fogo. Os dois primeiros reutilizam exatamente o mesmo recorte; a terceira vinheta representa outro momento. Células destacadas não são detecções reais e a grade não tem resolução geográfica. Focos não são contagem de incêndios nem área queimada.">
@@ -859,18 +868,17 @@ Figura&nbsp;9.6: Ocorrência de fogo, foco detectado e área queimada
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em INPE, perguntas frequentes do Programa Queimadas; protocolo da ficha de área queimada. Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
-<p>A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fog-01">ficha AMB-FOG-01</a> usa o percentual da área municipal queimada no ano, com produto e versão definidos. A união anual de cicatrizes evita contar repetidamente a mesma superfície, mas não informa quantas vezes ela queimou. O zero significa ausência de cicatriz mapeada no produto disponível, não comprovação de ausência de fogo. A avaliação das perdas, das pessoas atingidas e da interrupção de serviços pertence à leitura dos desastres (<a href="12-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 12</span></a>), complementada pela análise atmosférica da fumaça.</p>
+<p>A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fog-01">ficha AMB-FOG-01</a> apresenta o percentual da área municipal atingida pelo fogo ao longo de um ano, calculado com um produto de sensoriamento remoto de versão definida. A união espacial das cicatrizes anuais evita contabilizar repetidamente a mesma superfície, mas não informa quantas vezes ela foi atingida. Um valor igual a zero indica ausência de cicatrizes mapeadas pelo produto, não necessariamente ausência de fogo. A avaliação das consequências desses eventos exige informações sobre os impactos na população, as perdas materiais e a interrupção de serviços (<a href="12-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 12</span></a>), além dos processos de emissão e dispersão atmosférica da fumaça.</p>
 </section>
 <section id="fumaça-e-transporte-atmosférico" class="level2 page-columns page-full" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="fumaça-e-transporte-atmosférico"><span class="header-section-number">9.4</span> Fumaça e transporte atmosférico</h2>
-<p>Fumaça é uma mistura variável de partículas e gases resultante da combustão. Inclui PM2,5, componentes carbonáceos, monóxido de carbono, compostos orgânicos e precursores de poluentes secundários. Combustível, umidade e fase de combustão influenciam sua composição; a mistura muda durante o transporte. Uma pluma envelhecida pode diferir daquela observada junto às chamas <span class="citation" data-cites="reid2016fumaca hu2025firepm">(<a href="../../backmatter/referencias.html#ref-hu2025firepm" role="doc-biblioref">Hu et al., 2025</a>; <a href="../../backmatter/referencias.html#ref-reid2016fumaca" role="doc-biblioref">Reid et al., 2016</a>)</span>.</p>
-<p>A altura de injeção determina em que camadas parte da emissão entra na atmosfera. Vento, turbulência e estabilidade influenciam a trajetória e a mistura vertical. A deposição e a precipitação removem poluentes, enquanto reações químicas transformam a mistura. Uma pluma elevada observada sobre um município não demonstra, por si, concentração elevada junto ao solo; a descida e a mistura com o ar da superfície precisam ser representadas. Distância ao fogo é insuficiente para caracterizar esse percurso.</p>
-<p>Esses processos aproximam a análise das condições de temperatura e estabilidade (<a href="07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>) e de chuva e seca (<a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>). Para a vigilância, interessam o local da população e o momento em que a fumaça pode alcançá-la. O município que registra o fogo e aquele que recebe a pluma podem ser diferentes. Fronteiras administrativas organizam a gestão, mas não delimitam o transporte atmosférico.</p>
-<p>A <a href="#fig-fumaca-exposicao" class="quarto-xref">Figura&nbsp;<span>9.7</span></a> relaciona detecção de fogo, observação de aerossóis, concentração e exposição. Medidas orbitais e estações oferecem evidências complementares. Uma imagem da pluma pode apoiar a interpretação de um episódio; ela não autoriza converter a tonalidade desenhada ou observada em dose individual.</p>
+<p>A fumaça é uma mistura complexa de partículas e gases, que inclui material particulado fino (PM2,5), componentes carbonáceos, monóxido de carbono, compostos orgânicos e precursores de poluentes secundários. Sua composição depende das características e da umidade do material combustível, bem como das condições e fases da combustão. Durante o transporte atmosférico, processos físicos e químicos modificam as propriedades da mistura. Assim, uma pluma de fumaça pode apresentar, longe de sua origem, características diferentes das observadas próximo à fonte de emissão <span class="citation" data-cites="reid2016fumaca hu2025firepm">(<a href="../../backmatter/referencias.html#ref-hu2025firepm" role="doc-biblioref">Hu et al., 2025</a>; <a href="../../backmatter/referencias.html#ref-reid2016fumaca" role="doc-biblioref">Reid et al., 2016</a>)</span>.</p>
+<p>O transporte e a dispersão da fumaça dependem das características da emissão e das condições meteorológicas. A altura de injeção determina as camadas atmosféricas em que os poluentes são inicialmente introduzidos; o vento, a turbulência e a estabilidade atmosférica influenciam sua trajetória e mistura vertical. Durante o percurso, os poluentes podem sofrer transformações químicas ou ser removidos por deposição seca e úmida. Para interpretar a presença de plumas sobre um município e estimar a exposição potencial, combine informações sobre a localização das fontes, a distribuição vertical da fumaça, a dispersão e as concentrações próximas à superfície.</p>
+<p>A interpretação do transporte e da dispersão da fumaça deve considerar as condições de temperatura e estabilidade atmosférica (<a href="07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>), a precipitação e os períodos de seca (<a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>). Para a vigilância em saúde, também é necessário identificar onde e quando a população pode estar exposta. Poluentes podem percorrer longas distâncias e atingir municípios distintos daqueles em que ocorreram os incêndios. Embora os limites administrativos orientem a gestão e a vigilância em saúde, o transporte atmosférico exige uma abordagem que ultrapasse essas delimitações territoriais.</p>
+<p>A <a href="#fig-fumaca-exposicao" class="quarto-xref">Figura&nbsp;<span>9.7</span></a> relaciona detecção de fogo, observação de aerossóis, concentração e exposição. Observações orbitais e medições de estações fornecem informações complementares. Imagens de plumas ajudam a interpretar episódios de fumaça; estimativas de dose individual requerem informações sobre concentração, duração do contato e quantidade inalada ou absorvida, conforme a definição adotada.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-fumaca-exposicao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Pluma liga fogo em vegetação a uma cidade distante em paisagem hipotética. O esquema distingue fogo e emissões, transporte e transformação, observação orbital, concentração medida ou modelada, exposição em microambientes e dose. Pluma elevada não determina sozinha concentração no solo; PM2,5 total não é a parcela de fogo." data-print-src="arte-cap9-06-transporte-print.png">
+<div id="fig-fumaca-exposicao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-06-transporte-print.png" alt="Pluma liga fogo em vegetação a uma cidade distante em paisagem hipotética. O esquema distingue fogo e emissões, transporte e transformação, observação orbital, concentração medida ou modelada, exposição em microambientes e dose. Pluma elevada não determina sozinha concentração no solo; PM2,5 total não é a parcela de fogo.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-fumaca-exposicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-06-transporte.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Pluma liga fogo em vegetação a uma cidade distante em paisagem hipotética. O esquema distingue fogo e emissões, transporte e transformação, observação orbital, concentração medida ou modelada, exposição em microambientes e dose. Pluma elevada não determina sozinha concentração no solo; PM2,5 total não é a parcela de fogo.">
@@ -880,9 +888,8 @@ Figura&nbsp;9.7: Do foco de fogo à dose: medidas que não devem ser confundidas
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em INPE; Reid et al.&nbsp;(2016); Hu et al.&nbsp;(2025); EPA (2019), avaliação de exposição. Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
-<div class="callout callout-style-default callout-important no-icon callout-titled" title="Conceito-chave: PM2,5 total e parcela atribuível ao fogo">
+<div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -892,20 +899,21 @@ Figura&nbsp;9.7: Do foco de fogo à dose: medidas que não devem ser confundidas
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>PM2,5 total reúne contribuições de várias fontes. PM2,5 atribuível ao fogo é uma estimativa que procura separar essa contribuição por método explícito. Medir PM2,5 durante uma queimada não transforma toda a concentração em fumaça de incêndio. A atribuição da fonte e a atribuição de efeitos à exposição são duas etapas analíticas diferentes.</p>
+<p>A concentração total de material particulado fino (PM2,5) resulta de diferentes fontes de emissão e processos de formação de partículas na atmosfera. Estimar a parcela atribuível ao fogo requer métodos capazes de distinguir sua contribuição das demais fontes. As concentrações observadas durante queimadas ou incêndios florestais, portanto, não podem ser integralmente atribuídas à fumaça. É necessário distinguir duas etapas analíticas: atribuir parte da concentração atmosférica a uma fonte de emissão e atribuir efeitos sobre a saúde à exposição aos poluentes dessa fonte.</p>
 </div>
 </div>
-<p>Entre as abordagens de atribuição estão simulações com e sem emissões de fogo, traçadores e métodos que combinam inventários, sensoriamento e modelagem. Hu et al.&nbsp;publicaram campos diários para 2000–2023, com variantes baseadas em inventários distintos. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">ficha AMB-FUM-01</a> fixa a variante GFED4.1s, ligada à base global de emissões de fogo, e o processamento populacional correspondente. Trocar de inventário exige uma nova identificação da série; não é uma simples atualização de arquivo <span class="citation" data-cites="hu2025firepm">(<a href="../../backmatter/referencias.html#ref-hu2025firepm" role="doc-biblioref">Hu et al., 2025</a>)</span>.</p>
-<p>A interpretação sanitária combina esse produto com o <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>. Para examinar internações, a <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mob-01">ficha EFE-MOB-01</a> fornece uma definição operacional do desfecho, sem classificar automaticamente cada internação como causada pela fumaça.</p>
+<p>A contribuição do fogo para as concentrações de PM2,5 pode ser estimada por simulações atmosféricas com e sem emissões de fogo, pelo uso de traçadores ou pela integração de inventários de emissões, sensoriamento remoto e modelagem atmosférica. Hu et al.&nbsp;disponibilizaram estimativas diárias para o período de 2000 a 2023, com diferentes inventários de emissões. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">ficha AMB-FUM-01</a> adota a variante baseada no inventário GFED4.1s (<em>Global Fire Emissions Database</em>) e os procedimentos correspondentes de agregação e ponderação populacional. Como a escolha do inventário influencia as estimativas, sua substituição constitui uma mudança metodológica que exige identificar uma nova série de dados, e não apenas atualizar os arquivos <span class="citation" data-cites="hu2025firepm">(<a href="../../backmatter/referencias.html#ref-hu2025firepm" role="doc-biblioref">Hu et al., 2025</a>)</span>.</p>
+<p>A interpretação dessas estimativas para a saúde deve considerar a exposição e a vulnerabilidade da população (<a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>). Na investigação dos efeitos da fumaça sobre a morbidade hospitalar, a <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mob-01">ficha EFE-MOB-01</a> fornece uma definição operacional do desfecho. A combinação dos registros hospitalares com estimativas de exposição e métodos epidemiológicos específicos permite investigar a associação e, sob hipóteses adequadas, estimar internações atribuíveis à fumaça.</p>
 </section>
 <section id="exposição-e-efeitos-agudos-e-crônicos" class="level2 page-columns page-full" data-number="9.5">
 <h2 data-number="9.5" class="anchored" data-anchor-id="exposição-e-efeitos-agudos-e-crônicos"><span class="header-section-number">9.5</span> Exposição e efeitos agudos e crônicos</h2>
-<p>Exposição acrescenta duração e presença à concentração ambiental. Uma pessoa percorre microambientes: casa, rua, transporte, trabalho, escola e serviço de saúde. Infiltração do ar externo, fontes internas, ventilação e filtração modificam as concentrações encontradas. A dose inalada depende também do volume de ar respirado; atividade física pode aumentar esse volume. Dose depositada e absorvida são definições adicionais, não resultados fornecidos diretamente por uma estação <span class="citation" data-cites="epa2019exposure">(<a href="../../backmatter/referencias.html#ref-epa2019exposure" role="doc-biblioref">United States Environmental Protection Agency, 2019a</a>)</span>.</p>
-<p>Uma superfície de concentração ambiente é uma aproximação útil para estudos populacionais, desde que essa aproximação seja nomeada. Ponderar pela população desloca a pergunta de “qual a média do território?” para “qual a concentração média nos locais ponderados pela população representada?”. Isso não reconstrói deslocamentos nem condições individuais. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">AMB-AR-01</a> usa um recorte urbano fixado; a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">AMB-FUM-01</a> utiliza seu próprio domínio populacional. Os resultados não devem ser comparados como se os denominadores fossem idênticos.</p>
-<p>Exposições de curto prazo são estudadas com concentrações horárias ou diárias e janelas de defasagem; exposições prolongadas, com médias de meses ou anos, conforme o desenho. A resposta aguda pode ocorrer sobre uma doença crônica. Assim, “agudo” e “crônico” podem qualificar tanto o horizonte de exposição quanto o processo de adoecimento, e essa distinção deve ser explicitada <span class="citation" data-cites="epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>)</span>.</p>
-<p>Duas localidades podem ter médias anuais semelhantes e distribuições diárias muito diferentes. Por isso, a média de longo prazo deve ser lida junto a séries diárias, percentis, duração de episódios e cobertura dos dados. O percentil 99 (P99) da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">AMB-AR-02</a> caracteriza a parte superior da distribuição anual, mas não conserva a sequência dos dias; sozinho, não permite reconhecer a duração de uma pluma. A <a href="#fig-ar-exposicao" class="quarto-xref">Figura&nbsp;<span>9.8</span></a> organiza esses horizontes sem simular séries ou riscos.</p>
+<p>A exposição depende das concentrações nos ambientes que a pessoa frequenta e do tempo que passa em cada um. O trajeto de ônibus, o trabalho e as horas em casa compõem parcelas diferentes da exposição diária. A dose inalada depende também do volume de ar respirado, que aumenta com o esforço físico <span class="citation" data-cites="epa2019exposure">(<a href="../../backmatter/referencias.html#ref-epa2019exposure" role="doc-biblioref">United States Environmental Protection Agency, 2019a</a>)</span>.</p>
+<p>A poluição do ar em ambientes internos tem fontes próprias. Em uma cozinha, a queima de lenha ou carvão em fogão pouco eficiente pode liberar partículas finas. Durante uma queimada, a fumaça de fora também pode entrar por portas, janelas e frestas. Duas casas na área de uma mesma estação podem ter concentrações internas diferentes, conforme o uso de combustíveis, a entrada de ar e a filtração. Para investigar essa exposição, convém combinar as medições externas com informações sobre a moradia, os horários de uso e, quando disponíveis, medições internas <span class="citation" data-cites="whoHouseholdAir epaWildfireIndoor">(<a href="../../backmatter/referencias.html#ref-epaWildfireIndoor" role="doc-biblioref">United States Environmental Protection Agency, 2026a</a>; <a href="../../backmatter/referencias.html#ref-whoHouseholdAir" role="doc-biblioref">World Health Organization, 2025</a>)</span>.</p>
+<p>Em estudos populacionais, as concentrações ambientais podem servir como aproximação da exposição, desde que sejam explicitados os pressupostos e as limitações dessa abordagem. A ponderação pela população atribui maior peso às áreas mais populosas, estimando a concentração ambiental média nos locais onde se encontra a população representada, em vez da média territorial. Essa medida não representa os deslocamentos cotidianos nem as condições de exposição nos diferentes microambientes. A comparabilidade dos indicadores depende também da delimitação da população considerada. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">AMB-AR-01</a> utiliza um recorte urbano previamente definido, enquanto a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">AMB-FUM-01</a> adota um domínio populacional próprio. A comparação de seus resultados deve considerar essas diferenças.</p>
+<p>Estudos sobre exposições de curto prazo geralmente utilizam concentrações horárias ou diárias e consideram possíveis defasagens entre a exposição e a manifestação dos efeitos. Estudos sobre exposições prolongadas utilizam médias de meses ou anos, conforme o delineamento epidemiológico. A duração da exposição não determina necessariamente a natureza do efeito: uma exposição breve pode desencadear a exacerbação aguda de uma doença crônica. O emprego dos termos <em>agudo</em> e <em>crônico</em> deve, portanto, explicitar se a referência é à exposição ou ao efeito sobre a saúde <span class="citation" data-cites="epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>)</span>.</p>
+<p>Localidades com concentrações médias anuais semelhantes podem apresentar diferenças na magnitude, frequência e duração dos episódios de poluição. O percentil 99 (P99), adotado na <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">AMB-AR-02</a>, caracteriza as concentrações mais elevadas da distribuição anual. Para examinar a duração dos episódios de fumaça, preserve a sequência temporal das concentrações diárias e avalie a cobertura dos registros. A <a href="#fig-ar-exposicao" class="quarto-xref">Figura&nbsp;<span>9.8</span></a> ilustra essas dimensões temporais da exposição, sem representar séries de concentração ou estimativas de risco.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-exposicao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas conceituais apresentam trabalho na rua, mãe e criança em casa e pessoa idosa em consulta. Os quadros distinguem concentrações de curto prazo e médias prolongadas, com atividade, proteção, suscetibilidade e acesso ao cuidado. Não há séries, frequências ou riscos simulados." data-print-src="arte-cap9-07-exposicao-print.png">
+<div id="fig-ar-exposicao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-07-exposicao-print.png" alt="Três cenas conceituais apresentam trabalho na rua, mãe e criança em casa e pessoa idosa em consulta. Os quadros distinguem concentrações de curto prazo e médias prolongadas, com atividade, proteção, suscetibilidade e acesso ao cuidado. Não há séries, frequências ou riscos simulados.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-exposicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-07-exposicao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas conceituais apresentam trabalho na rua, mãe e criança em casa e pessoa idosa em consulta. Os quadros distinguem concentrações de curto prazo e médias prolongadas, com atividade, proteção, suscetibilidade e acesso ao cuidado. Não há séries, frequências ou riscos simulados.">
@@ -915,25 +923,24 @@ Figura&nbsp;9.8: Microambientes, duração da exposição e efeitos na saúde
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em EPA (2019); Reid et al.&nbsp;(2016); Ye et al.&nbsp;(2021). Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
-<p>Nas vias respiratórias, partículas e gases podem provocar irritação e respostas inflamatórias, agravar asma e doença pulmonar obstrutiva crônica e aumentar a procura por atendimento. A revisão de Reid et al.&nbsp;encontrou evidência mais consistente para morbidade respiratória por fumaça, com maior heterogeneidade para outros desfechos. Essa diferença deve acompanhar a comunicação: a força da evidência não é uniforme para toda doença e toda fonte <span class="citation" data-cites="reid2016fumaca">(<a href="../../backmatter/referencias.html#ref-reid2016fumaca" role="doc-biblioref">Reid et al., 2016</a>)</span>.</p>
-<p>Inflamação sistêmica, estresse oxidativo, alterações autonômicas e disfunção vascular ajudam a explicar efeitos cardiovasculares associados ao material particulado. A avaliação integrada da Agência de Proteção Ambiental dos Estados Unidos (EPA) reúne evidências epidemiológicas, experimentais e mecanísticas. A base de conhecimento sobre PM2,5 ambiente é mais ampla que a de algumas exposições específicas à fumaça; não se deve transferir automaticamente toda estimativa de risco entre misturas <span class="citation" data-cites="epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>)</span>.</p>
-<p>O estudo brasileiro de Ye et al.&nbsp;analisou 1.814 municípios e encontrou associações de curto prazo com internações por todas as causas, respiratórias e cardiovasculares, com variação entre regiões e idades. A resolução do modelo de exposição e a cobertura das internações integram seus limites. O resultado oferece evidência populacional, sem permitir identificar a causa de um atendimento individual ou aplicar o mesmo coeficiente a qualquer município <span class="citation" data-cites="ye2021wildfirebrasil">(<a href="../../backmatter/referencias.html#ref-ye2021wildfirebrasil" role="doc-biblioref">Ye et al., 2021</a>)</span>.</p>
-<p>Crianças têm organismos em desenvolvimento; pessoas idosas e pessoas com doenças preexistentes podem apresentar menor reserva funcional. Trabalho externo, moradia com infiltração de fumaça e dificuldades de acesso ao cuidado podem prolongar a exposição ou limitar a proteção. O <a href="../../chapters/part-4/23-fichas-exposicao-vulnerabilidade.html#sec-exp-vul-01">Índice de Vulnerabilidade Social — EXP-VUL-01</a> ajuda a contextualizar desigualdades, mas não é uma medida específica de suscetibilidade à fumaça. Sua leitura deve acompanhar o <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>.</p>
-<p>Para efeitos de longo prazo, a literatura sobre poluição ambiente sustenta relações com mortalidade e câncer de pulmão; a avaliação de efeitos materno-infantis e de episódios repetidos de fumaça deve identificar o desfecho e a evidência correspondente <span class="citation" data-cites="who2021air epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>; <a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>. Além da inalação, perdas, deslocamento e interrupção do cuidado podem afetar saúde mental e condições crônicas durante incêndios <span class="citation" data-cites="who2026wildfires">(<a href="../../backmatter/referencias.html#ref-who2026wildfires" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>)</span>.</p>
-<p>A escolha do desenho determina quais relações podem ser investigadas. Séries temporais examinam variações da exposição e dos eventos ao longo dos dias; estudos de acompanhamento podem avaliar diferenças de exposição prolongada entre pessoas ou grupos. Uma comparação entre municípios precisa considerar composição etária, condições sociais e diferenças no registro dos desfechos. Agregar uma associação territorial para descrevê-la como risco individual ultrapassa o suporte da análise. A definição da população sob observação, do período e do conjunto de ajustes deve preceder a estimativa <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
-<p>Uma função concentração–resposta relaciona níveis de exposição à frequência ou ao risco do desfecho no contexto estudado. Risco relativo descreve uma comparação; número de eventos depende também do tamanho da população e da frequência de base. Estimar carga atribuível acrescenta a escolha de um cenário de referência e hipóteses sobre o que ocorreria sob outra exposição. O valor-guia da OMS não se converte automaticamente em um ponto abaixo do qual o efeito é zero. As escolhas de referência e de função precisam ser justificadas, como discutido no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
-<p>Episódios repetidos acrescentam uma questão de trajetória: uma média anual pode ocultar intervalos concentrados em uma estação, enquanto a contagem de dias elevados não conserva sua intensidade. A concentração acumulada em uma janela expressa concentração multiplicada por tempo e, portanto, muda de unidade; ela ainda não é dose absorvida. Antes de comparar territórios, declare a janela, o critério de episódio e o tratamento das lacunas. Esses resumos complementam as fichas, mas não ganham automaticamente validação como novos indicadores de efeito. Para o serviço de saúde, documentar recorrência e intervalos entre episódios pode orientar planejamento; estimar a consequência sanitária exige exposição, desfecho e método compatíveis.</p>
-<p>A análise epidemiológica precisa considerar tendência, sazonalidade, calendário, temperatura e fatores definidos pelo modelo causal. Defasagem biológica, tempo até o atendimento e atraso de registro não são a mesma coisa. A redução de internações durante um evento pode refletir barreiras de acesso, e a coincidência entre focos e óbitos não demonstra causalidade <span class="citation" data-cites="hernan2020causal gasparrini2010dlnm">(<a href="../../backmatter/referencias.html#ref-gasparrini2010dlnm" role="doc-biblioref">Gasparrini; Armstrong; Kenward, 2010</a>; <a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>. O <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> desenvolve essas escolhas; as fichas <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mor-01">EFE-MOR-01</a>, <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mor-02">EFE-MOR-02</a> e <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mob-01">EFE-MOB-01</a>, no <a href="../part-4/24-fichas-efeitos-saude.html" class="quarto-xref"><span>Capítulo 24</span></a>, documentam mortalidade e internações sem convertê-las em carga atribuível à poluição.</p>
+<p>Partículas e gases da fumaça podem provocar irritação e inflamação das vias respiratórias, agravar doenças como a asma e a doença pulmonar obstrutiva crônica (DPOC) e aumentar a demanda por serviços de saúde. A revisão de Reid et al.&nbsp;identificou evidências mais consistentes de associação entre a exposição à fumaça de incêndios e a morbidade respiratória, enquanto os resultados para outros desfechos foram mais heterogêneos. A comunicação de risco deve considerar que a magnitude dos efeitos e a força das evidências variam conforme o desfecho e a fonte de emissão <span class="citation" data-cites="reid2016fumaca">(<a href="../../backmatter/referencias.html#ref-reid2016fumaca" role="doc-biblioref">Reid et al., 2016</a>)</span>.</p>
+<p>Os efeitos da poluição atmosférica não se restringem ao sistema respiratório. A inflamação sistêmica, o estresse oxidativo, as alterações na regulação do sistema nervoso autônomo e a disfunção vascular ajudam a explicar as associações entre a exposição ao material particulado e os desfechos cardiovasculares. A avaliação integrada da Agência de Proteção Ambiental dos Estados Unidos (EPA) reúne evidências epidemiológicas, experimentais e mecanísticas dessas relações. O conhecimento sobre os efeitos do PM2,5 no ar ambiente, contudo, é mais abrangente que o disponível para fontes específicas, como a fumaça de incêndios. Isso limita a aplicação direta de estimativas de risco a exposições a misturas de composição distinta <span class="citation" data-cites="epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>)</span>.</p>
+<p>No Brasil, Ye et al.&nbsp;investigaram 1.814 municípios e identificaram associações de curto prazo entre a exposição ao material particulado de incêndios e as internações por todas as causas, doenças respiratórias e cardiovasculares, com variações entre regiões e faixas etárias. Esses resultados oferecem evidências populacionais úteis à vigilância. Para aplicá-los em outros municípios, considere a resolução espacial das estimativas, a cobertura dos registros e a adequação ao contexto local. A atribuição de uma internação individual permanece fora do alcance dessas associações <span class="citation" data-cites="ye2021wildfirebrasil">(<a href="../../backmatter/referencias.html#ref-ye2021wildfirebrasil" role="doc-biblioref">Ye et al., 2021</a>)</span>.</p>
+<p>Características biológicas, sociais e territoriais influenciam os efeitos da fumaça sobre a saúde. Crianças apresentam particularidades fisiológicas relacionadas ao desenvolvimento, enquanto pessoas idosas e com doenças preexistentes podem apresentar menor reserva funcional. O trabalho ao ar livre, as moradias precárias, que podem favorecer a infiltração da fumaça, e as dificuldades de acesso aos serviços de saúde podem intensificar ou prolongar a exposição ou limitar a proteção e o cuidado. O <a href="../../chapters/part-4/23-fichas-exposicao-vulnerabilidade.html#sec-exp-vul-01">Índice de Vulnerabilidade Social — EXP-VUL-01</a> ajuda a contextualizar essas desigualdades, mas não constitui uma medida específica da suscetibilidade à fumaça. Sua interpretação deve considerar as dimensões discutidas no <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>.</p>
+<p>A exposição prolongada à poluição atmosférica está associada ao aumento da mortalidade e à ocorrência de câncer de pulmão. A investigação dos efeitos materno-infantis e das consequências da exposição recorrente à fumaça exige a definição dos desfechos e a avaliação da força das evidências para cada relação <span class="citation" data-cites="who2021air epa2019pm">(<a href="../../backmatter/referencias.html#ref-epa2019pm" role="doc-biblioref">United States Environmental Protection Agency, 2019b</a>; <a href="../../backmatter/referencias.html#ref-who2021air" role="doc-biblioref">World Health Organization, 2021</a>)</span>. Os incêndios também afetam a saúde por outras vias: perdas materiais, deslocamentos populacionais e interrupções da assistência podem comprometer a saúde mental e a continuidade do cuidado de pessoas com doenças crônicas <span class="citation" data-cites="who2026wildfires">(<a href="../../backmatter/referencias.html#ref-who2026wildfires" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>)</span>.</p>
+<p>Estudos de séries temporais ajudam a investigar efeitos de curto prazo, enquanto estudos longitudinais podem avaliar exposições prolongadas. A escolha da unidade espacial, população, período e ajuste deve seguir os princípios do <a href="../part-1/04-espaco-tempo-qualidade.html#sec-correlacao-causalidade-atribuicao" class="quarto-xref"><span>Seção 4.8</span></a> e do <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
+<p>Funções concentração–resposta podem apoiar estimativas de carga atribuível quando associadas à população, à frequência dos desfechos e a uma exposição contrafactual justificada. Os níveis-guia da OMS orientam a redução de risco, mas a referência contrafactual e a função de risco devem ser escolhidas conforme o objetivo epidemiológico <span class="citation" data-cites="gasparrini2014attributable">(<a href="../../backmatter/referencias.html#ref-gasparrini2014attributable" role="doc-biblioref">Gasparrini; Leone, 2014</a>)</span>. O <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> detalha essa estimação.</p>
+<p>A recorrência de episódios de fumaça acrescenta outra dimensão à exposição. A média anual pode ocultar episódios intensos concentrados em determinadas épocas, enquanto a contagem de dias com concentrações elevadas não distingue sua magnitude. Uma medida complementar é a integral das concentrações em uma janela temporal definida, expressa em unidades de concentração multiplicadas pelo tempo. Essa medida não equivale à dose absorvida pelo organismo. Comparações entre territórios exigem janelas temporais, critérios de identificação de episódios e procedimentos de tratamento de dados ausentes bem definidos. Informações sobre a recorrência e os intervalos entre episódios podem subsidiar o planejamento dos serviços de saúde. Seu uso para estimar efeitos, entretanto, requer validação e métodos epidemiológicos compatíveis com a exposição e os desfechos.</p>
+<p>Em episódios de fumaça, considere a sazonalidade, a temperatura, a defasagem biológica e os atrasos de atendimento e registro. Reduções de internações podem refletir barreiras de acesso. A investigação deve distinguir essas hipóteses e utilizar os desfechos definidos nas fichas de mortalidade e internações hospitalares; os métodos de inferência são discutidos no <a href="../part-1/04-espaco-tempo-qualidade.html#sec-correlacao-causalidade-atribuicao" class="quarto-xref"><span>Seção 4.8</span></a> e no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
 </section>
 <section id="fontes-seleção-e-principais-indicadores" class="level2 page-columns page-full" data-number="9.6">
 <h2 data-number="9.6" class="anchored" data-anchor-id="fontes-seleção-e-principais-indicadores"><span class="header-section-number">9.6</span> Fontes, seleção e principais indicadores</h2>
-<p>A fonte deve ser escolhida a partir da pergunta sanitária. As <a href="../../backmatter/indice-fontes.html#redes-qualidade-ar">redes de qualidade do ar</a> fornecem medições onde existem estações; o <a href="../../backmatter/indice-fontes.html#monitorar-mma">MonitorAr</a> centraliza arquivos, sem eliminar diferenças de cobertura e validação entre redes. O <a href="../../backmatter/indice-fontes.html#cams">CAMS — Copernicus Atmosphere Monitoring Service</a> oferece produtos atmosféricos cuja variável, camada, resolução e edição precisam ser identificadas. O <a href="../../backmatter/indice-fontes.html#queimadas-inpe">Programa Queimadas do INPE</a>, do Instituto Nacional de Pesquisas Espaciais, organiza informações de fogo <span class="citation" data-cites="inpe2026queimadas">(<a href="../../backmatter/referencias.html#ref-inpe2026queimadas" role="doc-biblioref">Instituto Nacional de Pesquisas Espaciais, 2026</a>)</span>.</p>
-<p>Bases globais e produtos modelados são úteis para exposição de longo prazo e comparação territorial. A <a href="../../backmatter/indice-fontes.html#who-air">base da OMS</a> e os produtos operacionais das fichas têm finalidades e entradas próprias. Informar apenas “dados da OMS”, “do CAMS” ou “do INPE” não identifica um conjunto reproduzível. O <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a> orienta a passagem entre instituição, produto e variável.</p>
-<p>A <a href="#fig-ar-selecao" class="quarto-xref">Figura&nbsp;<span>9.9</span></a> e o <a href="#qua-indicadores-ar" class="quarto-xref">Quadro&nbsp;<span>9.1</span></a> relacionam pergunta, medida e limite de interpretação. O indicador anual da primeira linha adapta ao município o conceito do Objetivo de Desenvolvimento Sustentável (ODS) 11.6.2; essa adaptação e seu recorte urbano estão documentados na <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">AMB-AR-01</a>. As cinco fichas estão reunidas no <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a>.</p>
+<p>A escolha das fontes de dados deve partir da questão de saúde investigada e considerar a abrangência e as limitações dos sistemas de monitoramento. As <a href="../../backmatter/indice-fontes.html#redes-qualidade-ar">redes de qualidade do ar</a> fornecem medições de concentrações nos locais com estações. O <a href="../../backmatter/indice-fontes.html#monitorar-mma">MonitorAr</a> centraliza dados dessas redes, sem eliminar diferenças na cobertura espacial e temporal ou nos procedimentos de validação. O <a href="../../backmatter/indice-fontes.html#cams">CAMS — Copernicus Atmosphere Monitoring Service</a> disponibiliza produtos de monitoramento e modelagem atmosférica, cuja utilização exige identificar variáveis, camadas atmosféricas, resoluções e versões. O <a href="../../backmatter/indice-fontes.html#queimadas-inpe">Programa Queimadas do INPE</a> complementa essas informações com dados sobre a ocorrência de fogo <span class="citation" data-cites="inpe2026queimadas">(<a href="../../backmatter/referencias.html#ref-inpe2026queimadas" role="doc-biblioref">Instituto Nacional de Pesquisas Espaciais, 2026</a>)</span>.</p>
+<p>Bases de abrangência global e produtos de modelagem atmosférica são úteis para caracterizar a exposição de longo prazo e comparar territórios, sobretudo em regiões com poucas estações de monitoramento. A <a href="../../backmatter/indice-fontes.html#who-air">base da OMS</a> e os produtos utilizados nas fichas possuem finalidades, fontes de dados e métodos próprios. Para assegurar a reprodutibilidade das análises, não basta identificar a instituição responsável, como a OMS, o CAMS ou o INPE. É necessário documentar os produtos, suas versões e as variáveis selecionadas, conforme o <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
+<p>A <a href="#fig-ar-selecao" class="quarto-xref">Figura&nbsp;<span>9.9</span></a> e o <a href="#qua-indicadores-ar" class="quarto-xref">Quadro&nbsp;<span>9.1</span></a> relacionam questões de interesse para a saúde, indicadores e limites de interpretação. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">AMB-AR-01</a> adapta à escala municipal o conceito do indicador 11.6.2 dos Objetivos de Desenvolvimento Sustentável (ODS), referente às concentrações médias anuais de material particulado em áreas urbanas, ponderadas pela população. A ficha documenta os procedimentos dessa adaptação, incluindo a delimitação do recorte urbano. As cinco fichas de qualidade do ar, queimadas e fumaça estão reunidas no <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-selecao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Cinco linhas associam exposição prolongada a PM2,5 anual ponderado; concentrações diárias elevadas a P99; comunicação a IQAr; parcela de fumaça a PM2,5 de fogo; extensão territorial a área queimada. As medidas mantêm diferentes suportes e não formam uma escala única de risco." data-print-src="arte-cap9-08-selecao-print.png">
+<div id="fig-ar-selecao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-08-selecao-print.png" alt="Cinco linhas associam exposição prolongada a PM2,5 anual ponderado; concentrações diárias elevadas a P99; comunicação a IQAr; parcela de fumaça a PM2,5 de fogo; extensão territorial a área queimada. As medidas mantêm diferentes suportes e não formam uma escala única de risco.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-selecao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-08-selecao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco linhas associam exposição prolongada a PM2,5 anual ponderado; concentrações diárias elevadas a P99; comunicação a IQAr; parcela de fumaça a PM2,5 de fogo; extensão territorial a área queimada. As medidas mantêm diferentes suportes e não formam uma escala única de risco.">
@@ -943,7 +950,6 @@ Figura&nbsp;9.9: Escolher a medida conforme a pergunta
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em Protocolos das cinco fichas do <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a>. Autoria: composição e rótulos próprios; esquema vetorial autoral. Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
 <div id="qua-indicadores-ar" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
@@ -962,7 +968,7 @@ Quadro&nbsp;9.1: Indicadores de qualidade do ar, fogo e fumaça usados em saúde
 <tbody>
 <tr class="odd">
 <td><a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">PM2,5 anual ponderado — AMB-AR-01</a></td>
-<td>Como se distribui a exposição ambiente de longo prazo no recorte urbano?</td>
+<td>Qual é a concentração ambiental anual ponderada pela população urbana?</td>
 <td>É estimativa modelada; a média não descreve episódios.</td>
 </tr>
 <tr class="even">
@@ -977,7 +983,7 @@ Quadro&nbsp;9.1: Indicadores de qualidade do ar, fogo e fumaça usados em saúde
 </tr>
 <tr class="even">
 <td><a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">PM2,5 de fogo ponderado — AMB-FUM-01</a></td>
-<td>Qual a exposição ambiente à parcela modelada de fogo?</td>
+<td>Qual é a concentração ambiental atribuível ao fogo, ponderada pela população?</td>
 <td>A atribuição depende de inventário e modelagem.</td>
 </tr>
 <tr class="odd">
@@ -995,15 +1001,15 @@ Quadro&nbsp;9.1: Indicadores de qualidade do ar, fogo e fumaça usados em saúde
 </div>
 </figure>
 </div>
-<p>O quadro não esgota a vigilância por poluente. PM10, O₃, NO₂, SO₂ e CO precisam conservar suas séries e tempos de média, inclusive quando usados no IQAr. Quando a pergunta envolve um evento, a média anual deve ser complementada por dados temporais apropriados; quando envolve desigualdade, a cobertura e o suporte da população precisam ser comparáveis.</p>
-<p>A comparação de fontes deve incluir a finalidade para a qual foram produzidas. Uma previsão serve ao planejamento imediato, mas seu desempenho precisa ser avaliado frente a observações; uma reanálise ou produto histórico pode apoiar estudos retrospectivos, sem oferecer a mesma atualização. Resultados de estação, grade e município devem conservar o suporte original e a operação usada para a agregação. A existência de arquivos para todo o país não implica qualidade homogênea em todos os lugares.</p>
-<p>Para documentar a escolha, registre produtor, produto, edição, variável, nível vertical, resolução, período e regras de qualidade. Acrescente o ano e o domínio da população quando houver ponderação. Comparações entre versões devem usar períodos comuns e examinar se a diferença resulta de atualização do método, das entradas ou do fenômeno. Esse registro permite que outra equipe reconstrua a seleção e reconheça o que precisa ser reprocessado, seguindo os critérios do <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e do <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
-<p>Um painel pode reunir essas camadas, mas cada uma deve manter unidade, fonte, horário e natureza do dado. Focos, concentração e utilização de serviços não devem receber uma escala comum que sugira equivalência. A leitura conjunta com as fichas de vulnerabilidade (<a href="../part-4/23-fichas-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 23</span></a>) e de mortalidade e internações hospitalares (<a href="../part-4/24-fichas-efeitos-saude.html" class="quarto-xref"><span>Capítulo 24</span></a>) acrescenta contexto e desfechos, sem formar automaticamente um índice de risco validado.</p>
+<p>Os indicadores do quadro não abrangem todas as dimensões da vigilância da qualidade do ar. O monitoramento de PM10, O₃, NO₂, SO₂ e CO deve preservar as séries de concentração e os respectivos tempos de média, inclusive quando utilizados no Índice de Qualidade do Ar (IQAr). A caracterização de episódios de poluição exige dados com resolução temporal adequada, que complementem as médias anuais. A análise das desigualdades na exposição requer cobertura dos dados e recortes populacionais comparáveis.</p>
+<p>A seleção dos produtos deve considerar suas finalidades. Previsões de qualidade do ar subsidiam ações de curto prazo, e seu desempenho deve ser avaliado em relação a observações. Reanálises e outros produtos históricos são úteis em estudos retrospectivos, embora possam ter menor frequência de atualização que as previsões operacionais. Para comparar regiões, examine a qualidade local dos dados, o suporte espacial — estações, grades regulares ou agregados municipais — e os procedimentos de agregação espacial e temporal.</p>
+<p>Para assegurar transparência e reprodutibilidade, recomenda-se documentar a instituição produtora, o produto, a versão, as variáveis, o nível vertical de referência, as resoluções espacial e temporal, o período de abrangência e os critérios de controle de qualidade. Quando houver ponderação populacional, devem ser registrados também o ano de referência e o domínio espacial da população. A comparação entre versões de um produto deve utilizar, preferencialmente, períodos coincidentes, para distinguir alterações metodológicas e atualizações dos dados de entrada da variabilidade do fenômeno. Essa documentação permite reproduzir as análises e identificar a necessidade de revisar as séries e os indicadores, conforme o <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e o <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
+<p>A integração de informações em painéis de monitoramento ajuda a compreender as relações entre fogo, qualidade do ar, exposição e saúde. Cada informação deve manter sua unidade, fonte, referência temporal e natureza observacional ou modelada. Representar focos de fogo, concentrações e utilização dos serviços de saúde em uma escala comum pode sugerir equivalência indevida entre fenômenos distintos. Os indicadores de exposição e vulnerabilidade (<a href="../part-4/23-fichas-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 23</span></a>), mortalidade e internações (<a href="../part-4/24-fichas-efeitos-saude.html" class="quarto-xref"><span>Capítulo 24</span></a>) ajudam a contextualizar as condições de exposição e os desfechos nos territórios. Sua combinação, contudo, não constitui por si só um índice de risco à saúde, cuja elaboração exige fundamentação conceitual, critérios metodológicos e validação.</p>
 </section>
 <section id="protocolo-de-cálculo-e-disponibilidade" class="level2 page-columns page-full" data-number="9.7">
 <h2 data-number="9.7" class="anchored" data-anchor-id="protocolo-de-cálculo-e-disponibilidade"><span class="header-section-number">9.7</span> Protocolo de cálculo e disponibilidade</h2>
-<p>O protocolo transforma uma pergunta em operações reproduzíveis. Antes de calcular, fixe produto, edição, variável, unidade, calendário, suporte espacial e regras para registros inválidos. Preserve os arquivos de entrada e a data de obtenção. A distinção entre dado provisório e validado é especialmente importante em episódios: rapidez de divulgação e consolidação posterior têm funções diferentes.</p>
-<p>SatPM identifica o produto de PM2,5 derivado da integração de informações orbitais e modelagem; GHS-POP é a grade populacional do <em>Global Human Settlement Layer</em>. GEOS-Chem é o modelo de transporte químico empregado no produto de fogo, e GFED4.1s identifica o inventário selecionado. Essas designações preservam a rastreabilidade; não autorizam substituir as entradas por outra concentração ou outra grade sem revisar o método.</p>
+<p>O protocolo distingue séries de estação, grades ambientais e mapeamento da área queimada. Os critérios gerais de qualidade e proveniência são desenvolvidos no <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e no <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>. Registros provisórios apoiam a vigilância oportuna; séries validadas subsidiam análises retrospectivas.</p>
+<p>O SatPM reúne estimativas de concentração de PM2,5 obtidas pela integração de observações orbitais e modelagem atmosférica. O GHS-POP é a grade populacional produzida no âmbito do <strong>Global Human Settlement Layer</strong> (GHSL). Para estimar as concentrações de material particulado atribuíveis ao fogo, utiliza-se o modelo de transporte químico GEOS-Chem e a versão GFED4.1s do inventário de emissões de fogo. A identificação desses produtos, modelos e inventários assegura a rastreabilidade dos indicadores. Sua substituição pode alterar os resultados, comprometer a comparabilidade das séries e exigir revisão dos procedimentos de cálculo.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1040,13 +1046,13 @@ Quadro&nbsp;9.1: Indicadores de qualidade do ar, fogo e fumaça usados em saúde
 </tr>
 </tbody>
 </table>
-<p>Nas séries de estação, confira duplicações, fuso, unidades, flags de validação e lacunas antes de calcular as médias. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">AMB-AR-02</a> exige ao menos 16 horas distintas válidas por dia, 90% dos dias no ano e metade dos dias de cada quadrimestre, calculando P99 pelo quantil tipo 7. As exigências anuais e a escolha do estimador são decisões operacionais da ficha, não uma certificação automática de conformidade regulatória.</p>
-<p>Na <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">AMB-AR-03</a>, cada poluente mantém seu tempo de média. O₃ e CO exigem janelas móveis de oito horas, incluindo as horas anteriores ao início do dia conforme o protocolo. A tabela de 2025 é fixada para comparação retrospectiva; o boletim originalmente publicado pela rede permanece separado. A falta de qualquer um dos seis poluentes recebe indicação de IQAr parcial, mesmo quando é possível calcular o máximo dos subíndices disponíveis.</p>
-<p>Nas médias ponderadas, a operação conceitual é <span class="math inline">\(\overline{C}_{P}=\sum_i C_i P_i/\sum_i P_i\)</span>, em que <span class="math inline">\(C_i\)</span> é a concentração na unidade espacial válida e <span class="math inline">\(P_i\)</span> a população representada nessa unidade. O numerador soma concentração multiplicada pela população; o denominador soma a população incluída, mantendo a unidade da concentração no resultado. A operação deve seguir o recorte, a cobertura mínima e a ordem temporal de cada ficha. Repartir contagens populacionais por interseções exige conservar seus totais; interpolação bilinear de contagens não substitui esse procedimento.</p>
-<p>A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">AMB-AR-01</a> usa concentração anual e recorte urbano definido. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">AMB-FUM-01</a> calcula a média populacional diária antes da agregação anual, com regras próprias de cobertura. População excluída por falta de concentração não pode desaparecer do relatório: cobertura válida e denominadores acompanham a estimativa. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fog-01">AMB-FOG-01</a>, por sua vez, calcula uma proporção territorial, sem ponderação populacional.</p>
-<p>A <a href="#fig-ar-protocolo" class="quarto-xref">Figura&nbsp;<span>9.10</span></a> organiza esse percurso. As regras espaciais e temporais dialogam com o <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>; as fórmulas completas e exceções permanecem nas fichas do <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a>. “Calculável” descreve disponibilidade e condições de processamento, não afirma que uma série municipal já foi calculada ou validada.</p>
+<p>Nas séries de estação, verifique duplicações, fuso, unidades, sinalizadores de validação e lacunas. A AMB-AR-02 fixa a cobertura mínima diária e anual e o estimador de quantil; essas escolhas operacionais não certificam conformidade regulatória.</p>
+<p>Na <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">AMB-AR-03</a>, o cálculo do IQAr respeita os tempos de média de cada poluente. Para O₃ e CO, utilizam-se médias móveis de oito horas, incluindo, quando necessário, observações das horas anteriores ao início do dia, conforme o protocolo. A aplicação da tabela de 2025 a todo o período permite comparações retrospectivas sob critérios uniformes, mantendo separados os resultados dos boletins originalmente divulgados pelas redes. Se faltar informação válida de qualquer um dos seis poluentes, o resultado deve ser identificado como IQAr parcial, mesmo quando calculado pelo maior subíndice disponível.</p>
+<p>A concentração ambiental ponderada pela população segue o princípio de mudança de suporte apresentado no <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>. A compatibilização das grades deve conservar totais populacionais e identificar a população efetivamente incluída.</p>
+<p>Embora utilizem ponderação populacional, as fichas adotam diferentes procedimentos de agregação espacial e temporal. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">AMB-AR-01</a> utiliza concentrações médias anuais de PM2,5 em áreas urbanas previamente delimitadas. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">AMB-FUM-01</a> calcula médias diárias ponderadas pela população e depois as agrega anualmente, com critérios próprios de cobertura. Em ambos os casos, a exclusão de parcelas da população por falta de estimativas válidas deve ser documentada, informando-se a cobertura populacional válida e os denominadores utilizados. A <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fog-01">AMB-FOG-01</a>, por sua vez, mede a proporção da superfície territorial atingida pelo fogo, sem ponderação populacional.</p>
+<p>A <a href="#fig-ar-protocolo" class="quarto-xref">Figura&nbsp;<span>9.10</span></a> sintetiza o processamento dos indicadores, da preparação dos dados à obtenção dos resultados. Os procedimentos de compatibilização espacial e temporal seguem os princípios do <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>. As fórmulas, os critérios de validade e o tratamento de situações excepcionais são detalhados nas fichas do <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a>. A classificação de um indicador como <em>calculável</em> significa que existem dados e condições metodológicas para produzi-lo, não que suas séries municipais já tenham sido calculadas, submetidas ao controle de qualidade ou validadas.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-protocolo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Fluxo liga escolha de produto e versão, controle de qualidade, cálculo e publicação. Três ramificações distinguem séries de estação, grades com população e cicatrizes territoriais. Cada uma mantém regras próprias; cobertura, unidade e incerteza acompanham o resultado." data-print-src="arte-cap9-09-protocolo-print.png">
+<div id="fig-ar-protocolo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-09-protocolo-print.png" alt="Fluxo liga escolha de produto e versão, controle de qualidade, cálculo e publicação. Três ramificações distinguem séries de estação, grades com população e cicatrizes territoriais. Cada uma mantém regras próprias; cobertura, unidade e incerteza acompanham o resultado.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-protocolo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-09-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Fluxo liga escolha de produto e versão, controle de qualidade, cálculo e publicação. Três ramificações distinguem séries de estação, grades com população e cicatrizes territoriais. Cada uma mantém regras próprias; cobertura, unidade e incerteza acompanham o resultado.">
@@ -1056,21 +1062,15 @@ Figura&nbsp;9.10: Da entrada documentada ao resultado com cobertura
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em Protocolos das cinco fichas do <a href="../part-4/19-fichas-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 19</span></a> e princípios do <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>. Autoria: composição e rótulos próprios; esquema vetorial autoral. Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
 </div>
-<p><span id="sec-amb-ar-01"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">ficha AMB-AR-01 — PM2,5 anual ponderado</a>, na Parte IV.</p>
-<p><span id="sec-amb-ar-02"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">ficha AMB-AR-02 — PM2,5 de curto prazo — P99 24h</a>, na Parte IV.</p>
-<p><span id="sec-amb-ar-03"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">ficha AMB-AR-03 — Índice de Qualidade do Ar</a>, na Parte IV.</p>
-<p><span id="sec-amb-fum-01"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">ficha AMB-FUM-01 — PM2,5 de fumaça ponderado pela população</a>, na Parte IV.</p>
-<p><span id="sec-amb-fog-01"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fog-01">ficha AMB-FOG-01 — Área municipal queimada</a>, na Parte IV.</p>
 </section>
 <section id="alertas-e-aplicação-na-gestão" class="level2 page-columns page-full" data-number="9.8">
 <h2 data-number="9.8" class="anchored" data-anchor-id="alertas-e-aplicação-na-gestão"><span class="header-section-number">9.8</span> Alertas e aplicação na gestão</h2>
-<p>Um alerta conecta evidência a uma decisão com responsáveis, prazo e meios de execução. O Índice de Qualidade do Ar (IQAr) facilita a comunicação ao transformar concentrações em subíndices e adotar o maior deles. A classe deve vir acompanhada do poluente determinante, concentração, tempo de média, estação ou área representada, horário e cobertura. O índice é adimensional; não deve substituir as concentrações em análises epidemiológicas <span class="citation" data-cites="brasil2025iqar">(<a href="../../backmatter/referencias.html#ref-brasil2025iqar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, 2025</a>)</span>.</p>
-<p>Durante fumaça, a equipe pode reunir observações e previsões de PM2,5, informação sobre fogo e trajetória da pluma, população potencialmente exposta e funcionamento dos serviços. Essas camadas conservam identificação e incerteza. O produto histórico da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">AMB-FUM-01</a> não é uma previsão operacional; a série retrospectiva do <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">IQAr — AMB-AR-03</a> também não substitui o boletim atual da rede responsável.</p>
-<p>A <a href="#fig-ar-gestao" class="quarto-xref">Figura&nbsp;<span>9.11</span></a> organiza monitoramento, decisão, comunicação e avaliação. As ações retomam o <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>, que vincula indicadores a decisões, e o <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>, que trata de preparação e continuidade.</p>
+<p>Um alerta deve associar as evidências disponíveis a decisões com responsáveis, prazos e meios de execução. O Índice de Qualidade do Ar (IQAr) facilita a comunicação ao converter concentrações em subíndices e adotar o maior deles. A classe de qualidade do ar deve ser acompanhada da identificação do poluente determinante, da concentração, do tempo de média, da estação ou área representada, do horário e da cobertura dos dados. O IQAr é adimensional e não deve substituir as concentrações em análises epidemiológicas <span class="citation" data-cites="brasil2025iqar">(<a href="../../backmatter/referencias.html#ref-brasil2025iqar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, 2025</a>)</span>.</p>
+<p>Durante episódios de fumaça, a equipe de vigilância pode reunir observações e previsões de PM2,5, informações sobre o fogo e a trajetória da pluma, a população potencialmente exposta e o funcionamento dos serviços. Identifique fontes e incertezas. O produto histórico da <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">AMB-FUM-01</a> e a série retrospectiva do <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">IQAr — AMB-AR-03</a> subsidiam a caracterização de episódios anteriores e a preparação sazonal; a resposta imediata requer previsões operacionais e boletins atualizados da rede responsável.</p>
+<p>A <a href="#fig-ar-gestao" class="quarto-xref">Figura&nbsp;<span>9.11</span></a> apresenta o ciclo de monitoramento, decisão, comunicação e avaliação, articulando a utilização dos indicadores na tomada de decisão (<a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>) à preparação e à continuidade dos serviços de saúde (<a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>).</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ar-gestao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas de aquarela mostram equipe intersetorial, orientação no trabalho e unidade de saúde em funcionamento. O ciclo vetorial liga monitorar, decidir, comunicar e avaliar, retornando ao planejamento. Responsabilidades e recursos sustentam as ações; as cenas não medem eficácia." data-print-src="arte-cap9-10-gestao-print.png">
+<div id="fig-ar-gestao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap9-10-gestao-print.png" alt="Três cenas de aquarela mostram equipe intersetorial, orientação no trabalho e unidade de saúde em funcionamento. O ciclo vetorial liga monitorar, decidir, comunicar e avaliar, retornando ao planejamento. Responsabilidades e recursos sustentam as ações; as cenas não medem eficácia.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ar-gestao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap9-10-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas de aquarela mostram equipe intersetorial, orientação no trabalho e unidade de saúde em funcionamento. O ciclo vetorial liga monitorar, decidir, comunicar e avaliar, retornando ao planejamento. Responsabilidades e recursos sustentam as ações; as cenas não medem eficácia.">
@@ -1080,22 +1080,35 @@ Figura&nbsp;9.11: Monitoramento, decisão, comunicação e avaliação
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em MMA (2025); Ministério da Saúde, Nota Técnica Conjunta 217/2024; <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> e <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>. Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em MMA (2025); Ministério da Saúde, Nota Técnica Conjunta 217/2024; <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> e <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>.</span></p>
 </div>
 <p>Uma rotina de gestão pode ser organizada em sete passos:</p>
 <ol type="1">
-<li>Verificar dado, horário, validação, representatividade e lacunas.</li>
-<li>Identificar poluente determinante e evidências da fonte, explicitando quando a atribuição é apenas uma hipótese.</li>
-<li>Avaliar evolução prevista, duração e áreas potencialmente alcançadas, com meteorologia e órgãos ambientais.</li>
-<li>Localizar grupos com maiores barreiras de proteção e serviços expostos, incluindo escolas, abrigos e instituições de longa permanência.</li>
-<li>Acionar medidas previstas no protocolo local e comunicar a informação em formatos acessíveis.</li>
-<li>Acompanhar sintomas, procura por cuidado, internações e continuidade assistencial, respeitando os atrasos dos registros.</li>
-<li>Registrar decisões, alcance das mensagens e dificuldades de execução para revisar a resposta.</li>
+<li>Verificar os dados, o horário, a validação, a representatividade e as lacunas.</li>
+<li>Identificar o poluente determinante e as evidências sobre sua fonte, explicitando quando a atribuição é apenas uma hipótese.</li>
+<li>Avaliar a evolução prevista, a duração e as áreas potencialmente atingidas, em articulação com os serviços de meteorologia e os órgãos ambientais.</li>
+<li>Identificar grupos com maiores barreiras à proteção e serviços potencialmente expostos, incluindo escolas, abrigos e instituições de longa permanência.</li>
+<li>Acionar as medidas previstas no protocolo local e divulgar as orientações em formatos acessíveis.</li>
+<li>Acompanhar sintomas, procura por atendimento, internações e continuidade da assistência, considerando os atrasos dos registros.</li>
+<li>Registrar decisões, alcance das mensagens e dificuldades de execução para aperfeiçoar a resposta.</li>
 </ol>
-<p>O Ministério da Saúde orienta a articulação da atenção primária com urgência, hospitais e saúde indígena nas emergências por seca, estiagem e incêndios. Conhecimento do território, fluxos de encaminhamento e preparação da rede ajudam a organizar o atendimento. Estoques, transporte e condições de funcionamento precisam acompanhar a previsão de demanda, em coordenação com ambiente, defesa civil e responsáveis pelo combate ao fogo <span class="citation" data-cites="brasil2024fumaca217">(<a href="../../backmatter/referencias.html#ref-brasil2024fumaca217" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>)</span>.</p>
-<p>Recomendações individuais dependem de meios concretos. Reduzir atividades externas pode ser inviável sem reorganização do trabalho; permanecer em casa pode não reduzir a exposição quando a fumaça infiltra e existem fontes internas. Ambientes com ar mais limpo exigem avaliação de ventilação, filtração, ocupação e conforto térmico. A comunicação deve explicar o que pode ser feito, por quem e com qual apoio, evitando transferir toda a responsabilidade às pessoas expostas <span class="citation" data-cites="epa2019exposure who2024sdhequity">(<a href="../../backmatter/referencias.html#ref-epa2019exposure" role="doc-biblioref">United States Environmental Protection Agency, 2019a</a>; <a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024</a>)</span>.</p>
-<p>As fichas de <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-gov-01">ponto focal — RES-GOV-01</a>, <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-ris-01">perfil de riscos — RES-RIS-01</a> e <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-pla-01">plano de continuidade — RES-PLA-01</a>, no <a href="../part-4/25-fichas-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 25</span></a>, permitem verificar componentes da preparação dos estabelecimentos. A <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-alr-01">RES-ALR-01</a> descreve capacidade nacional de alerta e resposta; sua escala não deve ser confundida com desempenho de um alerta municipal de fumaça.</p>
-<p>A avaliação posterior combina alcance e compreensão das mensagens, execução das medidas, barreiras encontradas e manutenção do cuidado. As séries da <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mob-01">EFE-MOB-01</a> ajudam a acompanhar utilização dos serviços, mas mudanças nas internações exigem examinar acesso e cobertura do registro. A gestão transforma esse retorno em ajustes do protocolo, responsabilidades e recursos para o episódio seguinte.</p>
+<p>O Ministério da Saúde orienta a articulação entre atenção primária, serviços de urgência, hospitais e saúde indígena em emergências decorrentes de secas, estiagens e incêndios. O conhecimento do território, a definição dos fluxos de encaminhamento e a preparação da rede contribuem para organizar o atendimento. Estoques, transporte e condições de funcionamento devem ser adequados à demanda prevista, em coordenação com os órgãos ambientais, a defesa civil e as equipes de combate ao fogo <span class="citation" data-cites="brasil2024fumaca217">(<a href="../../backmatter/referencias.html#ref-brasil2024fumaca217" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>)</span>.</p>
+<p>A adoção de recomendações individuais depende das condições concretas de proteção. Reduzir atividades ao ar livre pode exigir a reorganização do trabalho. Permanecer em casa pode não reduzir a exposição quando há infiltração de fumaça ou fontes internas de poluição. A criação de ambientes com ar mais limpo exige considerar ventilação, filtração, ocupação e conforto térmico. A comunicação deve explicar quais medidas são possíveis, quem deve adotá-las e com que apoio, evitando transferir toda a responsabilidade às pessoas expostas <span class="citation" data-cites="epa2019exposure who2024sdhequity">(<a href="../../backmatter/referencias.html#ref-epa2019exposure" role="doc-biblioref">United States Environmental Protection Agency, 2019a</a>; <a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024</a>)</span>.</p>
+<p>As fichas de <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-gov-01">ponto focal — RES-GOV-01</a>, <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-ris-01">perfil de riscos — RES-RIS-01</a> e <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-pla-01">plano de continuidade — RES-PLA-01</a>, reunidas no <a href="../part-4/25-fichas-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 25</span></a>, permitem avaliar componentes da preparação dos estabelecimentos. A <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-alr-01">RES-ALR-01</a> caracteriza a capacidade nacional de alerta e resposta, não o desempenho de alertas municipais de fumaça.</p>
+<p>A avaliação posterior deve considerar o alcance e a compreensão das mensagens, a execução das medidas, as barreiras encontradas e a continuidade do cuidado. As séries da <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mob-01">EFE-MOB-01</a> permitem acompanhar a utilização dos serviços, mas a interpretação de mudanças nas internações exige avaliar o acesso e a cobertura dos registros. Os resultados da avaliação devem orientar ajustes nos protocolos, nas responsabilidades e nos recursos para episódios futuros.</p>
+</section>
+<section id="síntese" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="síntese"><span class="header-section-number">9.9</span> Síntese</h2>
+<p>Emissões, concentração ambiental, exposição e efeitos constituem etapas distintas. A identificação da contribuição do fogo requer métodos próprios, e a vigilância de episódios depende de informação recente. Médias ponderadas, percentis, IQAr e área queimada respondem a perguntas complementares.</p>
+</section>
+<section id="localização-das-fichas-operacionais" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="localização-das-fichas-operacionais"><span class="header-section-number">9.10</span> Localização das fichas operacionais</h2>
+<p>As fichas a seguir apresentam as especificações completas dos indicadores.</p>
+<p><span id="sec-amb-ar-01"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-01">ficha AMB-AR-01 — PM2,5 anual ponderado</a>, na Parte IV.</p>
+<p><span id="sec-amb-ar-02"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-02">ficha AMB-AR-02 — PM2,5 de curto prazo — P99 24h</a>, na Parte IV.</p>
+<p><span id="sec-amb-ar-03"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-ar-03">ficha AMB-AR-03 — Índice de Qualidade do Ar</a>, na Parte IV.</p>
+<p><span id="sec-amb-fum-01"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">ficha AMB-FUM-01 — PM2,5 de fumaça ponderado pela população</a>, na Parte IV.</p>
+<p><span id="sec-amb-fog-01"></span> Consulte a <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fog-01">ficha AMB-FOG-01 — Área municipal queimada</a>, na Parte IV.</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
@@ -1108,11 +1121,11 @@ BRASIL. MINISTÉRIO DA SAÚDE. <strong><a href="https://www.gov.br/saude/pt-br/a
 <div id="ref-brasil2025iqar" class="csl-entry" role="listitem">
 BRASIL. MINISTÉRIO DO MEIO AMBIENTE E MUDANÇA DO CLIMA. <strong><a href="https://www.gov.br/mma/pt-br/assuntos/meio-ambiente-urbano-recursos-hidricos-qualidade-ambiental/qualidade-do-ar/indice-de-qualidade-do-ar-iqar/orientacao-tecnica-indice-de-qualidade-do-ar-jan-25.pdf">Índice de Qualidade do Ar (IQAr): orientação técnica</a></strong>. Brasília, DF: Ministério do Meio Ambiente e Mudança do Clima, 2025.
 </div>
-<div id="ref-gasparrini2010dlnm" class="csl-entry" role="listitem">
-GASPARRINI, Antonio; ARMSTRONG, Ben; KENWARD, Michael G. Distributed lag non-linear models. <strong>Statistics in Medicine</strong>, v. 29, n. 21, p. 2224–2234, 2010. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.1002/sim.3940">10.1002/sim.3940</a>&gt;.
+<div id="ref-cetesb2022ar" class="csl-entry" role="listitem">
+COMPANHIA AMBIENTAL DO ESTADO DE SÃO PAULO. <strong><a href="https://repositorio.cetesb.sp.gov.br/handle/123456789/2490">Qualidade do ar no estado de São Paulo 2021</a></strong>. São Paulo: CETESB, 2022.
 </div>
-<div id="ref-hernan2020causal" class="csl-entry" role="listitem">
-HERNÁN, Miguel A.; ROBINS, James M. <strong><a href="https://miguelhernan.org/whatifbook">Causal inference: what if</a></strong>. Boca Raton: Chapman &amp; Hall/CRC, 2020.
+<div id="ref-gasparrini2014attributable" class="csl-entry" role="listitem">
+GASPARRINI, Antonio; LEONE, Michela. Attributable risk from distributed lag models. <strong>BMC Medical Research Methodology</strong>, v. 14, p. 55, 2014. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.1186/1471-2288-14-55">10.1186/1471-2288-14-55</a>&gt;.
 </div>
 <div id="ref-hu2025firepm" class="csl-entry" role="listitem">
 HU, Yonghang <em>et al.</em> <strong>Global high-resolution fire-sourced PM2.5 concentrations for 2000–2023</strong>. 2025. Disponível em: &lt;<a href="https://essd.copernicus.org/articles/17/3741/2025/">https://essd.copernicus.org/articles/17/3741/2025/</a>&gt;. Acesso em: 3 out. 2026.
@@ -1135,11 +1148,17 @@ UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. <strong>Integrated Science Assess
 <div id="ref-epa2022sensores" class="csl-entry" role="listitem">
 UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. <strong><a href="https://www.epa.gov/air-sensor-toolbox/how-use-air-sensors-air-sensor-guidebook">Enhanced Air Sensor Guidebook</a></strong>. <em>[S.l.]</em>: U.S. Environmental Protection Agency, 2022.
 </div>
+<div id="ref-epaWildfireIndoor" class="csl-entry" role="listitem">
+UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. <strong>Wildfires and Indoor Air Quality (<span>IAQ</span>)</strong>. 2026a. Disponível em: &lt;<a href="https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq">https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq</a>&gt;. Acesso em: 26 nov. 2026.
+</div>
 <div id="ref-epa2026ozonio" class="csl-entry" role="listitem">
-UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. <strong>Ground-level Ozone Basics</strong>. 18 fev. 2026. Disponível em: &lt;<a href="https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics">https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics</a>&gt;. Acesso em: 8 out. 2026.
+UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. <strong>Ground-level Ozone Basics</strong>. 18 fev. 2026b. Disponível em: &lt;<a href="https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics">https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics</a>&gt;. Acesso em: 8 out. 2026.
 </div>
 <div id="ref-epa2026colocalizacao" class="csl-entry" role="listitem">
 UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. <strong>Air Sensor Collocation Instruction Guide</strong>. <em>[S.d.]</em>. Disponível em: &lt;<a href="https://www.epa.gov/air-sensor-toolbox/air-sensor-collocation-instruction-guide">https://www.epa.gov/air-sensor-toolbox/air-sensor-collocation-instruction-guide</a>&gt;. Acesso em: 8 out. 2026.
+</div>
+<div id="ref-epa2020ozonioisa" class="csl-entry" role="listitem">
+U.S. ENVIRONMENTAL PROTECTION AGENCY. <strong>Integrated Science Assessment (ISA) for Ozone and Related Photochemical Oxidants (Final Report)</strong>. Washington, DC: U.S. Environmental Protection Agency, 2020. Disponível em: &lt;<a href="https://www.epa.gov/isa/integrated-science-assessment-isa-ozone-and-related-photochemical-oxidants">https://www.epa.gov/isa/integrated-science-assessment-isa-ozone-and-related-photochemical-oxidants</a>&gt;.
 </div>
 <div id="ref-who2003environmentalindicators" class="csl-entry" role="listitem">
 WORLD HEALTH ORGANIZATION. <strong><a href="https://iris.who.int/handle/10665/42673">Making a difference: indicators to improve children’s environmental health</a></strong>. Geneva: World Health Organization, 2003.
@@ -1149,6 +1168,9 @@ WORLD HEALTH ORGANIZATION. <strong><a href="https://www.who.int/publications/i/i
 </div>
 <div id="ref-who2024sdhequity" class="csl-entry" role="listitem">
 WORLD HEALTH ORGANIZATION. <strong><a href="https://www.who.int/publications/b/67490">Operational framework for monitoring social determinants of health equity</a></strong>. Geneva: World Health Organization, 2024.
+</div>
+<div id="ref-whoHouseholdAir" class="csl-entry" role="listitem">
+WORLD HEALTH ORGANIZATION. <strong>Household air pollution</strong>. 2025. Disponível em: &lt;<a href="https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health">https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health</a>&gt;. Acesso em: 26 nov. 2026.
 </div>
 <div id="ref-who2026pm25" class="csl-entry" role="listitem">
 WORLD HEALTH ORGANIZATION. <strong>WHO Ambient Air Quality Database: update 2026</strong>. 2026. Disponível em: &lt;<a href="https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database">https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database</a>&gt;. Acesso em: 28 jul. 2026.
@@ -1167,15 +1189,50 @@ YE, Tingting <em>et al.</em> Risk and burden of hospital admissions associated w
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1250,11 +1307,30 @@ YE, Tingting <em>et al.</em> Risk and burden of hospital admissions associated w
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1268,8 +1344,70 @@ YE, Tingting <em>et al.</em> Risk and burden of hospital admissions associated w
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1283,6 +1421,7 @@ YE, Tingting <em>et al.</em> Risk and burden of hospital admissions associated w
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1445,44 +1584,54 @@ YE, Tingting <em>et al.</em> Risk and burden of hospital admissions associated w
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1581,7 +1730,10 @@ YE, Tingting <em>et al.</em> Risk and burden of hospital admissions associated w
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-2/08-precipitacao-secas-eventos-hidrologicos.html" class="pagination-link" aria-label="Precipitação, secas, inundações e deslizamentos">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Precipitação, secas, inundações e deslizamentos</span></span>

@@ -381,9 +381,9 @@ for (i in seq_along(chapter_one_ids)) {
 }
 # A figura consolidada segue o parágrafo inicial e substitui o quadro separado.
 section <- strsplit(chapter_one_source, "### Efeitos diretos, indiretos e trajetórias no tempo", fixed = TRUE)[[1L]][[2L]]
-section <- sub("(?s)<!--.*?-->", "", section, perl = TRUE)
-paragraphs <- strsplit(trimws(section), "\n\n", fixed = TRUE)[[1L]]
-if (!grepl("fig-quadrantes-impacto", paragraphs[[3L]], fixed = TRUE) ||
+section <- strsplit(section, "\n### ", fixed = TRUE)[[1L]][[1L]]
+first_figure <- regmatches(section, regexpr("(?m)^!\\[.*?\\]\\([^\n]+\\)\\{#fig-[[:alnum:]-]+", section, perl = TRUE))
+if (!identical(sub(".*#", "", first_figure), "fig-quadrantes-impacto") ||
     grepl("qua-trajetorias-impacto", chapter_one_source, fixed = TRUE) ||
     grepl("qua-trajetorias-impacto", chapter_one_html, fixed = TRUE) ||
     any(grepl("qua-trajetorias-impacto",
@@ -459,7 +459,7 @@ chapter_four_html <- paste(readLines(
   warn = FALSE, encoding = "UTF-8"
 ), collapse = "\n")
 # As composições têm códigos de produção; a numeração segue a ordem no texto.
-chapter_four_numbers <- c(1L, 5L, 6L, 7L, 10L, 11L, 12L, 2L, 4L, 8L, 9L)
+chapter_four_numbers <- c(1L, 5L, 6L, 7L, 11L, 12L, 13L, 2L, 4L, 8L, 9L)
 for (i in seq_along(chapter_four_art)) {
   art <- paste0("arte-cap4-", chapter_four_art[[i]], ".svg")
   id <- chapter_four_ids[[i]]
@@ -486,7 +486,9 @@ for (a in chapter_four_manifest) {
 }
 figure_count <- lengths(regmatches(chapter_four_source,
   gregexpr("(?m)^!\\[.*?\\]\\([^\n]+\\)\\{#fig-", chapter_four_source, perl = TRUE)))
-if (figure_count != 12L) fail("O capítulo 4 deve incorporar doze figuras.")
+if (figure_count != 13L || !grepl('id="fig-limiar-percentil-anomalia"', chapter_four_html, fixed = TRUE)) {
+  fail("O capítulo 4 deve incorporar treze figuras, incluindo a comparação de limiar, percentil e anomalia.")
+}
 if (!grepl('id="tbl-conversoes-utc"', chapter_four_html, fixed = TRUE) ||
     !grepl("@tbl-conversoes-utc", paste(readLines("backmatter/lista-tabelas.qmd"), collapse="\n"), fixed=TRUE)) {
   fail("Tabela de UTC ausente do capítulo ou da lista.")
@@ -656,6 +658,10 @@ if (system2("python3", c("scripts/check_cap10.py", "--rendered")) != 0L) {
   fail("Integração editorial do capítulo 10 inválida.")
 }
 
+if (system2("python3", c("scripts/check_cap11.py", "--rendered")) != 0L) {
+  fail("Falha na integração das ilustrações do capítulo 11.")
+}
+
 if (system2("python3", c("scripts/check_cap12.py", "--rendered")) != 0L) {
   fail("Falha na integração editorial do capítulo 12.")
 }
@@ -669,7 +675,3 @@ message(
   "Projeto validado: quatro partes; 25 capítulos; ", indicator_count, " fichas; HTML com ",
   length(html_files), " páginas; links e âncoras íntegros; PDF presente."
 )
-
-if (system2("python3", c("scripts/check_cap11.py", "--rendered")) != 0L) {
-  fail("Falha na integração editorial do capítulo 11.")
-}

@@ -7,7 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from book_refs import chapter_remission, section_ids
+from book_refs import chapter_remission, section_ids, illustrated_sections
 from urllib.parse import unquote, urlsplit
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -32,18 +32,19 @@ def expanded(path):
 def check(rendered=False):
     text=CHAPTER.read_text()
     records=json.loads((ROOT/'assets/figures/arte-cap8-manifest.json').read_text())
-    parts=re.split(r'(?m)^#{2,3} ',text)
-    assert len(re.findall(r'(?m)^## ',text))==9,'Esperadas nove seções.'
+    parts=illustrated_sections(text, r'(?m)^#{2,3} ')
+    assert len(re.findall(r'(?m)^## ',text))==10,'Esperadas dez seções.'
     assert len(re.findall(r'(?m)^### ',text))==10,'Esperadas dez subseções.'
     assert len(parts)==len(records)==20,'Esperadas 20 figuras, uma por trecho.'
-    assert not re.search(r'(?m)^## Síntese',text)
+    assert '## Síntese' in text
     assert '<!-- CAP8:' not in text,'Marcador de produção ainda presente.'
     ids={r['id'] for r in records}
     assert len(ids)==20 and {'fig-cadeia-hidrometeorologica','fig-processos-hidrologicos'}<=ids
     bib=re.findall(r'(?m)^@\w+\{([^,]+)',(ROOT/'references.bib').read_text())
     assert len(bib)==len(set(bib)),'Chave BibTeX duplicada.'
     cited=set(re.findall(r'@([A-Za-z][\w-]+)',text))
-    assert not cited-set(bib)-ids-section_ids(),cited-set(bib)-ids-section_ids()
+    crossrefs = ids | section_ids() | set(re.findall(r'\{#(qua-[\w-]+)', text))
+    assert not cited - set(bib) - crossrefs, cited - set(bib) - crossrefs
     figure_list=(ROOT/'backmatter/lista-figuras.qmd').read_text()
     for part,r in zip(parts,records):
         assert len(re.findall(r'\{#fig-',part))==1,'Trecho sem figura própria ou com duplicação.'
@@ -61,6 +62,10 @@ def check(rendered=False):
             assert hashlib.sha256(raster.read_bytes()).hexdigest()==r['sha256_original']
             assert r['min_effective_raster_ppi']>=300
             assert (ROOT/'assets/figures'/r['prompt']).is_file()
+        if 'additional_raster' in r:
+            extra = ROOT/'assets/figures'/r['additional_raster']
+            assert hashlib.sha256(extra.read_bytes()).hexdigest() == r['sha256_additional']
+            assert (extra.parent / r['additional_prompt']).is_file()
     expected={'sec-cli-prc-'+str(n).zfill(2) for n in range(1,7)}|{'sec-cli-sec-01'}
     anchors=re.findall(r'<span id="(sec-[^"]+)"></span>',text)
     assert len(anchors)==7 and set(anchors)==expected
@@ -100,7 +105,7 @@ def check(rendered=False):
         assert 'sec-precipitacao' in page.ids
         alias=(web/'chapters/part-2/06-precipitacao-secas-eventos-hidrologicos.html').read_text()
         assert '08-precipitacao-secas-eventos-hidrologicos.html' in alias
-    print('Capítulo 8: 9 seções, 10 subseções, 20 figuras e 7 âncoras; citações e links válidos.'
+    print('Capítulo 8: 10 seções, 10 subseções, 20 figuras e 7 âncoras; citações e links válidos.'
           + (' HTML e retornos conferidos.' if rendered else ''))
 
 if __name__=='__main__':

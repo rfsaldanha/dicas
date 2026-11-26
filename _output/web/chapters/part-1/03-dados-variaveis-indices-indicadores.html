@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-1/02-mudanca-climatica-resposta-sus.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -137,7 +138,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -160,6 +161,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -189,13 +191,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -289,6 +297,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -303,13 +312,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/03-dados-variaveis-indices-indicadores.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dados, variáveis, índices e indicadores</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/03-dados-variaveis-indices-indicadores.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dados, variáveis, índices e indicadores</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -320,13 +329,13 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -363,13 +372,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-saude.html" class="sidebar-item-text sidebar-link">
@@ -410,13 +416,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -457,13 +460,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/13-exposicao-vulnerabilidade.html" class="sidebar-item-text sidebar-link">
@@ -492,13 +492,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -587,13 +584,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -614,7 +608,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -647,10 +641,10 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-1/03-dados-variaveis-indices-indicadores.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/03-dados-variaveis-indices-indicadores.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dados, variáveis, índices e indicadores</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-saude.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/03-dados-variaveis-indices-indicadores.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dados, variáveis, índices e indicadores</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap3-dados-indicadores-web.webp" alt="Paisagem hipotética sem pessoas: estação meteorológica em amplo terreno de grama baixa, com abrigo ventilado de sensores, pluviômetro e mastro com anemômetro. Ao fundo, curso d’água, vegetação e cidade, com edifícios e árvores afastados dos instrumentos." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -672,11 +666,12 @@ window.Quarto = {
 </header>
 
 
-<p>Os capítulos anteriores (<a href="01-clima-ambiente-saude.html" class="quarto-xref"><span>Capítulo 1</span></a> e <a href="02-mudanca-climatica-resposta-sus.html" class="quarto-xref"><span>Capítulo 2</span></a>) apresentaram clima e ambiente como condições que participam da produção da saúde nos territórios. Para que essas relações possam ser acompanhadas pela vigilância, analisadas pela pesquisa ou incorporadas à gestão, é necessário representá-las por meio de dados e medidas. Essa passagem da realidade para o número, porém, não é automática. Todo dado resulta de escolhas sobre o que observar, onde, quando e como observar; todo indicador acrescenta outras escolhas: o que aquele valor pretende representar, como deve ser interpretado e para qual finalidade será utilizado.</p>
-<p>Essa distinção é importante porque os fenômenos de interesse para a saúde pública são, em geral, mais complexos do que as variáveis disponíveis para descrevê-los. A temperatura registrada por uma estação é um dado meteorológico. Uma sequência de dias muito quentes pode caracterizar um episódio de calor. A distribuição das pessoas no território acrescenta uma dimensão de exposição. Condições de moradia, idade, trabalho e acesso a serviços ajudam a compreender por que uma mesma condição térmica pode produzir consequências diferentes. Em cada etapa, o número muda de significado porque muda a pergunta que ele procura responder.</p>
-<p>Este capítulo acompanha essa cadeia de representação, do fenômeno à informação usada na decisão, e oferece critérios práticos para reconhecer o que um valor representa, como foi produzido, a que espaço, período e população se refere e até onde sua interpretação pode chegar. Esses critérios serão retomados nas fichas e fontes de dados apresentadas ao longo do livro <span class="citation" data-cites="ripsa2026 who2023dqa">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
-<p>A <a href="#fig-cadeia-representacao" class="quarto-xref">Figura&nbsp;<span>3.1</span></a> resume esse percurso. Leia as etapas de cima para baixo: a pergunta delimita um conceito, orienta a escolha da variável e dá sentido aos registros e às operações. A documentação acompanha todo o percurso, enquanto o retorno à pergunta mostra que a utilidade do resultado pode exigir rever a definição ou o método. As setas organizam um trabalho de representação; não quantificam perda de informação nem garantem que a decisão decorra automaticamente do número <span class="citation" data-cites="jannuzzi2005indicadores">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
-<div id="fig-cadeia-representacao" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" data-print-src="arte-cap3-01-cadeia-print.png" alt="Sete etapas ligam fenômeno, conceito, variável, dado, medida derivada, indicador e informação para decisão. Uma cena de observação acompanha o fluxo. A documentação atravessa as etapas e uma seta retorna à pergunta inicial. A cena combina estação em terreno aberto, profissionais, rio e bairro com prédios, casas, ruas e vegetação.">
+<p>Os capítulos anteriores (<a href="01-clima-ambiente-saude.html" class="quarto-xref"><span>Capítulo 1</span></a> e <a href="02-mudanca-climatica-resposta-sus.html" class="quarto-xref"><span>Capítulo 2</span></a>) apresentaram o clima e o ambiente como fatores que influenciam as condições de saúde nos territórios. Para acompanhar essas relações na vigilância, investigá-las em pesquisas ou incorporá-las à gestão, é necessário representá-las por meio de dados e medidas. Todo dado resulta de escolhas sobre o que observar, onde, quando e como. A construção de um indicador exige ainda definir o que a medida representa, como interpretá-la e para que utilizá-la.</p>
+<p>Os fenômenos de interesse para a saúde pública são, em geral, mais complexos do que as variáveis disponíveis para descrevê-los. A temperatura registrada por uma estação é um dado meteorológico isolado enquanto uma sequência de dias muito quentes pode caracterizar um episódio de calor. A distribuição da população no território ajuda a caracterizar a exposição, enquanto as condições de moradia, a idade, o trabalho e o acesso a serviços ajudam a explicar por que uma mesma condição térmica pode produzir consequências distintas. Cada etapa responde a uma pergunta diferente.</p>
+<p>Este capítulo apresenta o percurso de estudo de um fenômeno climático de interesse a saúde até a informação utilizada na decisão na forma de um indicador, oferecendo critérios para reconhecer o significado dos valores, seu método de produção, suas referências espaciais, temporais e populacionais e seus limites de interpretação. Esses critérios orientam as fichas de indicadores e as fontes de dados apresentadas ao longo do livro <span class="citation" data-cites="ripsa2026 who2023dqa">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
+<p>A <a href="#fig-cadeia-representacao" class="quarto-xref">Figura&nbsp;<span>3.1</span></a> sintetiza esse percurso. A pergunta delimita o conceito, orienta a escolha da variável e fundamenta a seleção dos registros e das operações. A documentação acompanha todas as etapas, e a avaliação da utilidade do resultado pode levar à revisão da definição ou do método. As setas representam etapas do trabalho, sem quantificar perdas de informação ou pressupor que a decisão decorra automaticamente do indicador <span class="citation" data-cites="jannuzzi2005indicadores">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-cadeia-representacao" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Sete etapas ligam fenômeno, conceito, variável, dado, medida derivada, indicador e informação para decisão. Uma cena de observação acompanha o fluxo. A documentação atravessa as etapas e uma seta retorna à pergunta inicial. A cena combina estação em terreno aberto, profissionais, rio e bairro com prédios, casas, ruas e vegetação." data-print-width="120mm" data-print-src="arte-cap3-01-cadeia-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-cadeia-representacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap3-01-cadeia.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;3.1: Do fenômeno à informação para decisão"><img src="../../assets/figures/arte-cap3-01-cadeia.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Sete etapas ligam fenômeno, conceito, variável, dado, medida derivada, indicador e informação para decisão. Uma cena de observação acompanha o fluxo. A documentação atravessa as etapas e uma seta retorna à pergunta inicial. A cena combina estação em terreno aberto, profissionais, rio e bairro com prédios, casas, ruas e vegetação."></a>
@@ -685,6 +680,7 @@ window.Quarto = {
 Figura&nbsp;3.1: Do fenômeno à informação para decisão
 </figcaption>
 </figure>
+</div>
 </div>
 <!--
 ARTE CAP3-01 — Revisão urbana v2
@@ -710,11 +706,11 @@ Formato: mesma proporção do original 1086 × 1448; resolução igual ou superi
 -->
 <section id="do-fenômeno-ao-indicador" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="do-fenômeno-ao-indicador"><span class="header-section-number">3.1</span> Do fenômeno ao indicador</h2>
-<p>O guia brasileiro de construção de indicadores de saúde ambiental sistematiza as distinções entre dado, indicador e índice, relacionando-as à produção de informação para a decisão <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 25–42</a>)</span>.</p>
-<p>Antes de definir os termos utilizados neste capítulo, é importante reconhecer que medida, índice e indicador não possuem fronteiras universais. Na climatologia, muitas medidas derivadas são tradicionalmente chamadas de <em>índices climáticos</em>; em saúde pública, taxas, proporções e contagens podem ser chamadas de indicadores; em outros campos, o termo <em>índice</em> é reservado principalmente a medidas compostas <span class="citation" data-cites="wmo2023climatological ripsa2026 oecd2008composite">(<a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>; <a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
-<p>Neste livro, adotamos uma convenção operacional. Variável é uma característica capaz de assumir diferentes valores; dado é um registro produzido sobre essa característica em determinado espaço e tempo; medida é o resultado de uma operação aplicada a um ou mais dados; índice é uma medida derivada cuja construção envolve transformação, síntese ou combinação e que costuma receber uma denominação própria; e indicador é uma medida ou índice utilizado deliberadamente para representar uma dimensão relevante e apoiar interpretação, comparação, monitoramento ou decisão. Informação surge quando esses elementos são interpretados em contexto. Mais importante do que o rótulo é conseguir reconstruir como o valor foi produzido e o que ele pode representar.</p>
-<p>Essa convenção privilegia as medidas quantitativas usadas neste livro, mas não esgota o campo dos indicadores. Minayo destaca que indicadores qualitativos também podem ser construídos a partir de categorias fundamentadas no contexto e na experiência dos participantes. Sua interpretação exige explicitar como essas categorias foram produzidas e validadas; atribuir um código numérico a uma categoria não basta para transformá-la em quantidade <span class="citation" data-cites="minayo2009indicadores">(<a href="../../backmatter/referencias.html#ref-minayo2009indicadores" role="doc-biblioref">Minayo, 2009</a>)</span>.</p>
-<p>Se uma estação registra a temperatura do ar em determinado local e horário, a temperatura é a variável e o valor registrado, acompanhado dessas referências, é o dado. O registro pode gerar uma máxima diária, uma média ou a identificação de um dia acima de um valor previamente definido. Quando uma dessas medidas é associada a uma definição, uma interpretação e uma finalidade — por exemplo, acompanhar condições térmicas relevantes para a vigilância — ela pode funcionar como indicador <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>. Já a informação surge quando o valor é colocado em contexto: duração esperada do episódio, população exposta, grupos mais suscetíveis e capacidade de resposta dos serviços.</p>
+<p>O guia brasileiro de construção de indicadores de saúde ambiental sistematiza as distinções entre dado, indicador e índice e sua relação com a produção de informações para a tomada de decisão <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 25–42</a>)</span>.</p>
+<p>Os termos medida, índice e indicador não possuem definições universalmente delimitadas. Na climatologia, muitas medidas derivadas são denominadas <em>índices climáticos</em>. Na saúde pública, taxas, proporções e contagens podem constituir indicadores. Em outras áreas, o termo <em>índice</em> designa principalmente medidas compostas <span class="citation" data-cites="wmo2023climatological ripsa2026 oecd2008composite">(<a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>; <a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
+<p>Neste livro, adota-se uma convenção operacional. Variável é uma característica que pode assumir diferentes valores. Dado é o registro dessa característica em determinado espaço e tempo. Medida é o resultado de uma operação aplicada a um ou mais dados. Índice é uma medida derivada por transformação, síntese ou combinação, geralmente com denominação própria. Indicador é uma medida ou índice utilizado para representar uma dimensão relevante e apoiar a interpretação, a comparação, o monitoramento ou a decisão. A informação resulta da interpretação desses elementos em contexto. Mais importante do que a denominação é compreender como o valor foi produzido e o que representa.</p>
+<p>Essa convenção privilegia as medidas quantitativas, mas não exclui os indicadores qualitativos. Minayo destaca que estes podem ser construídos com categorias fundamentadas no contexto e na experiência dos participantes. Sua interpretação exige explicitar como as categorias foram produzidas e validadas. Atribuir-lhes códigos numéricos não as transforma em grandezas quantitativas <span class="citation" data-cites="minayo2009indicadores">(<a href="../../backmatter/referencias.html#ref-minayo2009indicadores" role="doc-biblioref">Minayo, 2009</a>)</span>.</p>
+<p>Quando uma estação meteorológica registra a temperatura do ar em determinado local e horário, a temperatura é a variável, e o valor registrado com suas referências é o dado. A partir de uma série de registros, podem-se calcular máximas e médias diárias ou identificar dias acima de um limiar. Associada a uma definição, uma interpretação e uma finalidade, como acompanhar condições térmicas relevantes para a vigilância, uma dessas medidas pode constituir um indicador <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>. A informação resulta da interpretação do valor em relação à duração esperada do episódio, à população exposta, aos grupos suscetíveis e à capacidade de resposta dos serviços.</p>
 <div id="qua-cadeia-medicao" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-cadeia-medicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -784,8 +780,8 @@ Quadro&nbsp;3.1: Da realidade observada à informação para decisão
 </div>
 </figure>
 </div>
-<p>A cadeia pode ser simples ou integrar várias bases; o essencial é que seja reconstruível. Em sistemas públicos, transparência metodológica e prevenção do uso incorreto fazem parte da qualidade da informação <span class="citation" data-cites="un2014statistics">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>)</span>. A Rede Interagencial de Informações para a Saúde (RIPSA) desenvolveu uma ficha de qualificação que reúne definição, interpretação, cálculo, fontes e limites de uso <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>. Essa contribuição inspirou a organização das fichas deste livro, apresentada no <a href="05-fontes-fichas.html#sec-ficha-ripsa" class="quarto-xref"><span>Seção 5.6</span></a>, no <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: metadados">
+<p>Esse processo pode envolver uma ou várias bases de dados e deve ser documentado de modo que possa ser reconstruído. Nos sistemas públicos, a transparência metodológica e a prevenção do uso inadequado integram a qualidade da informação <span class="citation" data-cites="un2014statistics">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>)</span>. A Rede Interagencial de Informações para a Saúde (RIPSA) desenvolveu uma ficha de qualificação que reúne definição, interpretação, cálculo, fontes e limites de uso <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>. Essa estrutura inspirou as fichas deste livro, apresentadas no <a href="05-fontes-fichas.html#sec-ficha-ripsa" class="quarto-xref"><span>Seção 5.6</span></a>, no <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -795,20 +791,20 @@ Quadro&nbsp;3.1: Da realidade observada à informação para decisão
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Metadados são as informações necessárias para compreender, localizar, comparar e utilizar corretamente um conjunto de dados ou indicador. Incluem, por exemplo, definição da variável, unidade, fonte, método de produção, cobertura espacial e temporal, frequência de atualização, códigos de ausência, procedimentos de qualidade e versão. Sem metadados, um arquivo pode conter muitos valores e ainda assim ser difícil — ou perigoso — de interpretar. Documentar metadados é parte da qualidade e da rastreabilidade da informação <span class="citation" data-cites="w3c2013prov wilkinson2016fair who2023dqa">(<a href="../../backmatter/referencias.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span>, 2016</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023</a>; <a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>.</p>
+<p>Metadados são informações necessárias para compreender, localizar, comparar e utilizar um conjunto de dados ou indicador. Incluem definição da variável, unidade, fonte, método de produção, cobertura espacial e temporal, frequência de atualização, códigos de ausência, procedimentos de qualidade e versão. Sua documentação é essencial à interpretação e à rastreabilidade da informação <span class="citation" data-cites="w3c2013prov wilkinson2016fair who2023dqa">(<a href="../../backmatter/referencias.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span>, 2016</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023</a>; <a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>.</p>
 </div>
 </div>
 </section>
 <section id="o-que-um-dado-ambiental-realmente-representa" class="level2 page-columns page-full" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="o-que-um-dado-ambiental-realmente-representa"><span class="header-section-number">3.2</span> O que um dado ambiental realmente representa</h2>
-<p>O significado de um valor depende da grandeza que ele representa, do método usado para produzi-lo e de sua organização no espaço e no tempo. Distinguir essas dimensões ajuda a interpretar bases climáticas, ambientais e de saúde antes de combiná-las.</p>
-<p>Considere novamente a temperatura. Uma estação meteorológica mede a temperatura do ar em um ponto específico e sob determinadas condições de instalação. Um produto em grade organiza valores que, conforme o método e os metadados, podem representar estimativas em pontos da malha ou valores referidos a células. Um sensor em satélite pode, por sua vez, observar radiação e permitir estimar características da superfície. Todos esses produtos podem ser tecnicamente válidos e úteis, mas não representam necessariamente a mesma grandeza nem respondem à mesma pergunta <span class="citation" data-cites="iso2023geoquality wmo2023climatological">(<a href="../../backmatter/referencias.html#ref-iso2023geoquality" role="doc-biblioref">International Organization for Standardization, 2023</a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
-<p>Neste capítulo, interessa reconhecer essas diferenças conceituais, compreender as operações aplicadas aos valores e examinar sua organização em grade. As implicações de localização, resolução, agregação espacial e compatibilidade temporal serão aprofundadas no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
+<p>O significado de um valor depende da grandeza representada, do método de produção e de sua referência espacial e temporal. Essas dimensões devem ser examinadas antes de combinar bases climáticas, ambientais e de saúde.</p>
+<p>Uma estação meteorológica mede a temperatura do ar em um ponto e sob condições específicas de instalação. Produtos em grade oferecem estimativas em pontos da malha ou valores associados a células, conforme o método e os metadados. Sensores orbitais observam radiação, a partir da qual se podem estimar características da superfície. A escolha do produto deve corresponder à grandeza e à pergunta de interesse <span class="citation" data-cites="iso2023geoquality wmo2023climatological">(<a href="../../backmatter/referencias.html#ref-iso2023geoquality" role="doc-biblioref">International Organization for Standardization, 2023</a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
+<p>Esta seção aborda a natureza dos dados, as operações aplicáveis aos valores e sua organização em grade. Localização, resolução, agregação espacial e compatibilidade temporal serão aprofundadas no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
 <section id="forma-da-variável-e-unidade" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="forma-da-variável-e-unidade"><span class="header-section-number">3.2.1</span> Forma da variável e unidade</h3>
-<p>A forma da variável limita as operações que fazem sentido. Temperatura e concentração são grandezas quantitativas; número de atendimentos é uma contagem; cobertura da terra pode ser categórica; classes como “baixo”, “moderado” e “alto” possuem ordem, mas não uma distância numérica conhecida. Atribuir códigos numéricos às categorias facilita o armazenamento, mas não cria distâncias mensuráveis entre elas.</p>
-<p>A unidade também faz parte do significado. Graus Celsius, milímetros de chuva, porcentagens e taxas por 100 mil habitantes não são apenas números acompanhados de rótulos: informam como a quantidade foi construída e o que pode ser comparado.</p>
-<p>Grande parte das medidas usadas em saúde pública, climatologia e ambiente é construída a partir de um conjunto relativamente pequeno de operações. Reconhecê-las ajuda a entender o que cada número está dizendo.</p>
+<p>A natureza da variável determina as operações aplicáveis. Temperatura e concentração são grandezas quantitativas; o número de atendimentos é uma contagem; a cobertura da terra pode ser categórica. Classes ordinais, como “baixo”, “moderado” e “alto”, possuem ordem, mas não necessariamente distâncias mensuráveis entre si. Atribuir códigos numéricos às categorias facilita o armazenamento, mas não modifica essa propriedade.</p>
+<p>A unidade integra o significado da medida. Graus Celsius, milímetros de chuva, porcentagens e taxas por 100 mil habitantes expressam grandezas distintas e condicionam as comparações possíveis.</p>
+<p>Muitas medidas empregadas na saúde pública, na climatologia e nas ciências ambientais resultam das operações apresentadas a seguir.</p>
 <div id="qua-gramatica-medidas" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-gramatica-medidas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -905,8 +901,9 @@ Quadro&nbsp;3.2: Formas frequentes de transformar dados em medidas e indicadores
 </section>
 <section id="das-observações-aos-episódios-regras-de-transformação-temporal" class="level3 page-columns page-full" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="das-observações-aos-episódios-regras-de-transformação-temporal"><span class="header-section-number">3.2.2</span> Das observações aos episódios: regras de transformação temporal</h3>
-<p>A <a href="#fig-escala-temporal" class="quarto-xref">Figura&nbsp;<span>3.2</span></a> mostra como observações de temperatura podem dar origem a medidas sobre episódios persistentes de calor. Cada passagem exige uma regra e muda a pergunta respondida pelo resultado. O esquema descreve uma possibilidade de construção; as definições padronizadas e suas exigências serão apresentadas no <a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>.</p>
-<div id="fig-escala-temporal" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" data-print-src="arte-cap3-02-tempo-print.png" alt="Seis linhas alinhadas ligam observações horárias, máximo entre observações válidas do dia, critério térmico, identificação de sequências, delimitação de episódios e medidas de frequência e duração. Na etapa 4, um calendário ilustrativo usa círculos preenchidos para dias que atendem ao critério, círculos vazios para os que não atendem e interrogação para dado ausente. Um grupo de dias observados consecutivos é destacado, sem incluir a lacuna nem estabelecer duração mínima de episódio. Aquarelas e calendário não representam dados observados.">
+<p>A <a href="#fig-escala-temporal" class="quarto-xref">Figura&nbsp;<span>3.2</span></a> ilustra como observações de temperatura podem gerar medidas de episódios persistentes de calor. Cada transformação exige uma regra e responde a uma pergunta distinta. As definições padronizadas serão apresentadas no <a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-escala-temporal" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Seis linhas alinhadas ligam observações horárias, máximo entre observações válidas do dia, critério térmico, identificação de sequências, delimitação de episódios e medidas de frequência e duração. Na etapa 4, um calendário ilustrativo usa círculos preenchidos para dias que atendem ao critério, círculos vazios para os que não atendem e interrogação para dado ausente. Um grupo de dias observados consecutivos é destacado, sem incluir a lacuna nem estabelecer duração mínima de episódio. Aquarelas e calendário não representam dados observados." data-print-width="120mm" data-print-src="arte-cap3-02-tempo-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-escala-temporal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap3-02-tempo.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;3.2: Da observação horária às medidas de episódios"><img src="../../assets/figures/arte-cap3-02-tempo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Seis linhas alinhadas ligam observações horárias, máximo entre observações válidas do dia, critério térmico, identificação de sequências, delimitação de episódios e medidas de frequência e duração. Na etapa 4, um calendário ilustrativo usa círculos preenchidos para dias que atendem ao critério, círculos vazios para os que não atendem e interrogação para dado ausente. Um grupo de dias observados consecutivos é destacado, sem incluir a lacuna nem estabelecer duração mínima de episódio. Aquarelas e calendário não representam dados observados."></a>
@@ -915,6 +912,7 @@ Quadro&nbsp;3.2: Formas frequentes de transformar dados em medidas e indicadores
 Figura&nbsp;3.2: Da observação horária às medidas de episódios
 </figcaption>
 </figure>
+</div>
 </div>
 <!--
 ARTE CAP3-02 — Revisão editorial de 2026-10-03
@@ -932,17 +930,18 @@ Revisão: Revisão editorial: recortes individuais de cinco vinhetas de v2, seis
 Histórico: originais e prompts anteriores preservados; proveniência em assets/figures/arte-cap3-manifest.json.
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 -->
-<p>O número de episódios responde quantas ocorrências distintas foram delimitadas; o total de dias participantes informa por quanto tempo, ao todo, as condições definidas estiveram presentes; a duração máxima descreve a maior sequência. Duas séries podem coincidir em uma dessas medidas e diferir nas demais. Por isso, o nome do indicador deve explicitar qual operação foi realizada, sem tomar qualquer uma delas como medida completa da intensidade do calor ou de seus efeitos sobre a saúde.</p>
-<p>O calendário da etapa 4 é um exemplo ilustrativo: círculos preenchidos indicam dias que atendem ao critério, círculos vazios indicam dias que não atendem e o ponto de interrogação indica ausência de registro. O agrupamento destaca dias observados consecutivos; a lacuna não confirma uma interrupção nem autoriza prolongar a sequência. A quantidade de dias desenhada não estabelece a duração mínima de um episódio, definida na etapa 5. Para aplicar o fluxo, a equipe deve documentar também o fuso horário, a completude e o tratamento de episódios que atravessam os limites do período de análise. O <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> aprofunda essas decisões <span class="citation" data-cites="wmo2023climatological">(<a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
+<p>O número de episódios indica quantas ocorrências distintas foram identificadas; o total de dias em episódios informa sua duração acumulada; a duração máxima corresponde ao episódio mais longo. Duas séries podem apresentar o mesmo valor para uma dessas medidas e valores distintos para as demais. O nome do indicador deve explicitar a operação realizada, pois nenhuma dessas medidas descreve, isoladamente, a intensidade do calor ou seus efeitos sobre a saúde.</p>
+<p>O calendário da etapa 4 distingue dias que atendem ao critério, dias que não atendem e registros ausentes. A duração mínima é definida na etapa 5. Regras de completude, fuso, continuidade e atribuição de episódios a períodos são discutidas no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
 </section>
 <section id="quando-precisamos-de-um-substituto" class="level3 page-columns page-full" data-number="3.2.3">
 <h3 data-number="3.2.3" class="anchored" data-anchor-id="quando-precisamos-de-um-substituto"><span class="header-section-number">3.2.3</span> Quando precisamos de um substituto</h3>
-<p>Nem tudo que gostaríamos de conhecer está diretamente disponível nos dados. Nesses casos, uma variável pode ser usada como aproximação, ou <em>proxy</em>, de outra informação.</p>
-<p>O endereço de residência, por exemplo, pode ser usado para aproximar onde uma pessoa passa parte do tempo, embora não represente seus deslocamentos. A cobertura de vegetação em um mapa pode aproximar uma característica do ambiente urbano, mas não garante que todas as pessoas tenham acesso a sombra no horário de maior calor. Uma variável de renda pode informar parte das condições materiais de uma população, sem resumir todas as possibilidades de proteção e acesso a serviços.</p>
-<p>O problema não é utilizar <em>proxies</em>; muitas análises dependem deles. O problema é esquecer que são aproximações. Uma <em>proxy</em> é defensável quando existe uma relação conceitual clara com aquilo que se pretende representar e quando suas limitações permanecem explícitas. Disponibilidade não é sinônimo de validade. A seleção exige uma justificativa substantiva, verificação de sua adequação no contexto e exame de quem pode ser mal representado <span class="citation" data-cites="jannuzzi2005indicadores barcellos2006vigilancia">(<a href="../../backmatter/referencias.html#ref-barcellos2006vigilancia" role="doc-biblioref">Barcellos; Quitério, 2006</a>; <a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
-<p>A <a href="#fig-proxy-limites" class="quarto-xref">Figura&nbsp;<span>3.3</span></a> apresenta um parque arborizado que pertence a um condomínio particular, cercado por um bairro com muitos prédios, superfícies de concreto e asfalto e quase nenhuma arborização nas ruas. As duas vistas mostram o mesmo lugar: de cima, a vegetação do parque é reconhecível; na rua, a cerca e o portão fechado impedem que os moradores vizinhos acessem essa área de sombra. Um indicador de cobertura vegetal que contabilize áreas públicas e privadas inclui a vegetação do parque no cálculo do bairro, independentemente de quem possa entrar nele.</p>
-<p>Esse indicador descreve uma condição ambiental, mas não mede o acesso dos vizinhos à sombra. Interpretá-lo como se representasse uma área verde disponível a todos ampliaria seu significado além do que o método sustenta. Para avaliar acesso, seriam necessárias informações sobre entradas, restrições, percursos, horários e condições de permanência. A restrição de entrada não elimina possíveis benefícios ambientais da vegetação no entorno, mas mostra que cobertura vegetal e acesso ao parque são dimensões diferentes.</p>
-<div id="fig-proxy-limites" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" data-print-src="arte-cap3-03-proxy-print.png" alt="Duas vistas correspondentes do mesmo bairro hipotético mostram um parque densamente arborizado dentro de um condomínio particular, delimitado por cerca e portão fechado. Fora do parque, prédios, fachadas de concreto, asfalto e calçadas predominantemente cinza compõem um entorno quase sem arborização. Na vista da rua, dois moradores vizinhos estão do lado de fora do portão. A indicação de acesso exclusivo aos moradores do condomínio contrasta com a inclusão da vegetação privada no indicador de cobertura do bairro. A cena não estima cobertura nem exposição individual.">
+<p>Quando a informação de interesse não é possivel ser medida ou não está diretamente disponível, pode-se utilizar uma outra variável como aproximação, ou <em>proxy</em>.</p>
+<p>O endereço de residência aproxima o local onde uma pessoa permanece parte do tempo; dados de mobilidade permitem examinar seus deslocamentos. A cobertura vegetal caracteriza o ambiente urbano, enquanto informações sobre acesso e horários ajudam a avaliar a disponibilidade de sombra. A renda contextualiza as condições materiais da população e deve ser interpretada em conjunto com outros recursos de proteção e acesso a serviços.</p>
+<p>A seleção de <em>proxies</em> deve partir de uma relação conceitual clara com a informação de interesse. Fundamente a escolha, avalie sua adequação ao contexto e identifique os grupos que podem estar mal representados, considerando tanto a disponibilidade quanto a validade da variável <span class="citation" data-cites="jannuzzi2005indicadores barcellos2006vigilancia">(<a href="../../backmatter/referencias.html#ref-barcellos2006vigilancia" role="doc-biblioref">Barcellos; Quitério, 2006</a>; <a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
+<p>A <a href="#fig-proxy-limites" class="quarto-xref">Figura&nbsp;<span>3.3</span></a> apresenta um parque arborizado em um condomínio particular, cercado por um bairro com pouca vegetação nas ruas. As duas vistas representam o mesmo local: na vista superior, observa-se a vegetação do parque; na vista da rua, a cerca e o portão fechado restringem o acesso dos moradores vizinhos. Um indicador de cobertura vegetal que inclua áreas públicas e privadas contabiliza a vegetação do parque independentemente das condições de acesso.</p>
+<p>O indicador de cobertura vegetal permite caracterizar a vegetação do bairro e investigar seus benefícios ambientais. Para avaliar o acesso dos vizinhos à sombra, acrescente informações sobre entradas, restrições, percursos, horários e condições de permanência.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-proxy-limites" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas vistas correspondentes do mesmo bairro hipotético mostram um parque densamente arborizado dentro de um condomínio particular, delimitado por cerca e portão fechado. Fora do parque, prédios, fachadas de concreto, asfalto e calçadas predominantemente cinza compõem um entorno quase sem arborização. Na vista da rua, dois moradores vizinhos estão do lado de fora do portão. A indicação de acesso exclusivo aos moradores do condomínio contrasta com a inclusão da vegetação privada no indicador de cobertura do bairro. A cena não estima cobertura nem exposição individual." data-print-width="120mm" data-print-src="arte-cap3-03-proxy-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-proxy-limites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap3-03-proxy.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3.3: Vegetação contabilizada não garante acesso à sombra"><img src="../../assets/figures/arte-cap3-03-proxy.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas vistas correspondentes do mesmo bairro hipotético mostram um parque densamente arborizado dentro de um condomínio particular, delimitado por cerca e portão fechado. Fora do parque, prédios, fachadas de concreto, asfalto e calçadas predominantemente cinza compõem um entorno quase sem arborização. Na vista da rua, dois moradores vizinhos estão do lado de fora do portão. A indicação de acesso exclusivo aos moradores do condomínio contrasta com a inclusão da vegetação privada no indicador de cobertura do bairro. A cena não estima cobertura nem exposição individual."></a>
@@ -951,6 +950,7 @@ Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições
 Figura&nbsp;3.3: Vegetação contabilizada não garante acesso à sombra
 </figcaption>
 </figure>
+</div>
 </div>
 <!--
 ARTE CAP3-03 — Revisão editorial de 2026-10-03
@@ -968,11 +968,11 @@ Revisão: Revisão editorial em duas etapas: v3 reconstrói o parque privado e a
 Histórico: originais e prompts anteriores preservados; proveniência em assets/figures/arte-cap3-manifest.json.
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 -->
-<p>Uma verificação útil é comparar a <em>proxy</em> com observações mais próximas do conceito, quando disponíveis, e examinar se a relação se mantém entre territórios e grupos. Se isso não puder ser feito, a justificativa e a limitação devem acompanhar o indicador. A aproximação não deve ganhar, no título ou na conclusão, um significado mais amplo do que aquele sustentado pelo método.</p>
+<p>Quando possível, compare a <em>proxy</em> com observações mais próximas do conceito e verifique se a relação se mantém entre territórios e grupos. Na ausência dessas informações, explicite a justificativa e as limitações da aproximação. O título e a interpretação do indicador devem respeitar o alcance do método.</p>
 </section>
 <section id="como-o-valor-foi-produzido-e-a-que-tempo-ele-se-refere" class="level3" data-number="3.2.4">
 <h3 data-number="3.2.4" class="anchored" data-anchor-id="como-o-valor-foi-produzido-e-a-que-tempo-ele-se-refere"><span class="header-section-number">3.2.4</span> Como o valor foi produzido e a que tempo ele se refere</h3>
-<p>Expressões como observado, estimado, modelado, previsto e projetado aparecem com frequência em bases climáticas, ambientais e de saúde, mas não formam categorias mutuamente exclusivas. Uma previsão geralmente é produzida por um modelo estatístico; uma projeção também. Para interpretar esses produtos, é mais útil separar duas perguntas: como o valor foi produzido? E a que referência temporal ou finalidade ele se destina?</p>
+<p>Os termos observado, estimado, modelado, previsto e projetado não designam categorias mutuamente exclusivas. Previsões e projeções, por exemplo, podem ser produzidas por modelos. A interpretação desses produtos requer distinguir o método de produção do valor de sua referência ou finalidade temporal.</p>
 <div id="qua-producao-valor" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-producao-valor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1063,8 +1063,8 @@ Quadro&nbsp;3.4: Referência temporal e finalidade do produto
 </div>
 </figure>
 </div>
-<p>Os dois eixos se combinam: um valor histórico pode ser observado ou reconstruído; um valor futuro pode ser previsto por um modelo operacional ou projetado sob cenários. Essas categorias também não formam uma escala de “melhor” para “pior”. Uma observação pontual pode representar mal um território, enquanto uma estimativa modelada pode ser mais adequada para outra finalidade.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Atenção">
+<p>Esses dois eixos se combinam: valores históricos podem ser observados ou reconstruídos; valores futuros podem ser previstos operacionalmente ou projetados sob cenários. Essas categorias não constituem uma hierarquia de qualidade. Uma observação pontual pode representar mal um território para o qual uma estimativa modelada seja mais adequada.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1074,20 +1074,19 @@ Quadro&nbsp;3.4: Referência temporal e finalidade do produto
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Uma série visualmente contínua pode reunir valores produzidos de maneiras diferentes. Não substitua silenciosamente observações ausentes por estimativas, previsões ou projeções sem registrar a mudança e avaliar suas consequências para a interpretação.</p>
+<p>Uma série aparentemente contínua pode reunir valores produzidos por métodos distintos. A substituição de observações ausentes por estimativas, previsões ou projeções deve ser documentada, e seus efeitos sobre a interpretação, avaliados.</p>
 </div>
 </div>
-<p>Incerteza, completude e qualidade também acompanham essas escolhas e serão aprofundadas no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>. Aqui basta reter uma regra: a quantidade de casas decimais de um resultado não informa, por si só, quanto sabemos sobre ele. O <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a> retomará a documentação das fontes, versões e métodos.</p>
-<p>Além de conhecer o método de produção e a referência temporal, é preciso compreender como os valores estão organizados no espaço. A organização em grade, comum a produtos obtidos por diferentes métodos, permite examinar essa dimensão.</p>
+<p>A incerteza, a completude e a qualidade decorrentes dessas escolhas serão aprofundadas no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>. O número de casas decimais de um resultado não indica, por si só, sua precisão ou incerteza. O <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a> aborda a documentação de fontes, versões e métodos.</p>
+<p>Além do método de produção e da referência temporal, a interpretação exige compreender a organização espacial dos valores, como nos produtos em grade.</p>
 </section>
 <section id="sec-grades-planejamento-sus" class="level3 page-columns page-full" data-number="3.2.5">
 <h3 data-number="3.2.5" class="anchored" data-anchor-id="sec-grades-planejamento-sus"><span class="header-section-number">3.2.5</span> O que são dados em grade e o que permitem enxergar</h3>
-<p>Dados em grade organizam valores em posições de uma malha espacial. Em uma grade regular, essa organização pode ser imaginada como linhas e colunas sobre um território: cada posição tem coordenadas, e os valores estão associados a uma variável e a um instante ou intervalo. Uma sequência dessas camadas permite acompanhar mudanças no tempo. Em imagens digitais, o termo pixel designa o elemento da imagem associado a essa representação espacial.</p>
-<p>A grade descreve uma forma de organização, não um método único de produção. Seus valores podem resultar de interpolação entre estações, de observações por sensores, de modelos ou de combinações dessas informações. Um produto de reanálise climática, por exemplo, combina observações e um sistema de modelagem e assimilação para reconstruir condições passadas. Ter um valor disponível em cada posição da grade não significa que exista ali um instrumento de medição <span class="citation" data-cites="hersbach2020era5">(<a href="../../backmatter/referencias.html#ref-hersbach2020era5" role="doc-biblioref"><span class="nocase">Hersbach et al.</span>, 2020</a>)</span>.</p>
-<p>O significado espacial do valor precisa ser consultado nos metadados. Conforme o produto, ele pode representar uma estimativa em um ponto da malha, uma média em uma célula ou outra operação sobre uma área. Não se deve supor que todo valor em grade seja uma média, nem que descreva igualmente cada lugar ou pessoa dentro da célula. Coordenadas, limites das células e operações espaciais e temporais fazem parte dessa interpretação <span class="citation" data-cites="eaton2024cf">(<a href="../../backmatter/referencias.html#ref-eaton2024cf" role="doc-biblioref"><span class="nocase">Eaton et al.</span>, 2024</a>)</span>.</p>
-<p>Para planejar uma resposta ao calor, a gestão pode relacionar uma grade de temperatura a moradias, unidades de saúde e trajetos. Isso ajuda a localizar condições ambientais relevantes, mas não observa diretamente a temperatura de cada casa nem a exposição de cada morador. A resolução nominal informa o espaçamento ou tamanho declarado da malha; não garante igual capacidade de distinguir diferenças entre ruas. Ampliar a imagem na tela ou subdividir células não acrescenta observações ao produto original. A compatibilização entre grades, municípios e população será aprofundada no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
-<p>A <a href="#fig-dados-grade-sus" class="quarto-xref">Figura&nbsp;<span>3.4</span></a> distingue o ponto de observação, a organização em grade e a diversidade de ambientes dentro de uma célula. A ampliação do desenho não acrescenta observações ao produto.</p>
-<div id="fig-dados-grade-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="110mm" data-print-src="arte-cap2-07-grades-print.png" alt="Três cenas distinguem uma estação meteorológica em área aberta, uma malha sobre um território hipotético com prédios, casas, quadras, rio e áreas verdes e ambientes diversos dentro de uma célula, vistos em uma rua urbana. A malha não pressupõe instrumento em cada célula nem valor idêntico em cada residência. Camadas ilustram momentos distintos, sem temperaturas ou escala quantitativa.">
+<p>Dados em grade organizam valores em posições de uma malha espacial. Uma grade regular pode ser representada por linhas e colunas, com coordenadas e valores associados a uma variável e a um instante ou intervalo. Camadas sucessivas permitem acompanhar mudanças temporais. Em imagens digitais, o pixel é o elemento da imagem associado a essa representação.</p>
+<p>Os valores de uma grade podem resultar de observações, interpolação, modelagem ou combinações dessas abordagens. Conforme os metadados, representam pontos da malha, médias em células ou outras operações espaciais <span class="citation" data-cites="hersbach2020era5 eaton2024cf">(<a href="../../backmatter/referencias.html#ref-eaton2024cf" role="doc-biblioref"><span class="nocase">Eaton et al.</span>, 2024</a>; <a href="../../backmatter/referencias.html#ref-hersbach2020era5" role="doc-biblioref"><span class="nocase">Hersbach et al.</span>, 2020</a>)</span>. Para planejar a resposta ao calor, uma grade de temperatura pode ser relacionada à população e aos serviços; o <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> desenvolve resolução, suporte, representatividade e métodos de agregação.</p>
+<p>A <a href="#fig-dados-grade-sus" class="quarto-xref">Figura&nbsp;<span>3.4</span></a> distingue observações pontuais, valores em grade e a diversidade de ambientes dentro de uma célula.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-dados-grade-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas distinguem uma estação meteorológica em área aberta, uma malha sobre um território hipotético com prédios, casas, quadras, rio e áreas verdes e ambientes diversos dentro de uma célula, vistos em uma rua urbana. A malha não pressupõe instrumento em cada célula nem valor idêntico em cada residência. Camadas ilustram momentos distintos, sem temperaturas ou escala quantitativa." data-print-width="110mm" data-print-src="arte-cap2-07-grades-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-dados-grade-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="../../assets/figures/arte-cap2-07-grades.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas distinguem uma estação meteorológica em área aberta, uma malha sobre um território hipotético com prédios, casas, quadras, rio e áreas verdes e ambientes diversos dentro de uma célula, vistos em uma rua urbana. A malha não pressupõe instrumento em cada célula nem valor idêntico em cada residência. Camadas ilustram momentos distintos, sem temperaturas ou escala quantitativa.">
@@ -1096,6 +1095,7 @@ Quadro&nbsp;3.4: Referência temporal e finalidade do produto
 Figura&nbsp;3.4: Dados em grade: organização espacial, temporal e limites de interpretação
 </figcaption>
 </figure>
+</div>
 </div>
 <!--
 ARTE CAP2-07 — Revisão urbana v2
@@ -1123,15 +1123,15 @@ Constraints: Manter ordem, quantidade e separação das vinhetas; preservar iden
 Composition/framing: Horizontal 3:2, resolução 1536 × 1024 pixels ou maior. Preservar três vinhetas na faixa superior, de x=0 a um terço, um terço a dois terços, dois terços a largura total; a paisagem termina até y=700/1024. Preservar os três planos coloridos abstratos separados na faixa inferior entre y=715/1024 e y=945/1024, sem dados, texto ou grades.
 Scene/backdrop: Vinheta esquerda mantém profissional e estação meteorológica em terreno aberto junto a unidade de saúde. Vinheta central: vista elevada de território misto com quarteirões densos, edifícios residenciais e comerciais de alturas variadas, casas, praças arborizadas e rio; prédios devem ocupar parte substancial do território, com ruas e quadras reconhecíveis. Vinheta direita: cena ao nível da rua com pessoas, calçadas, árvores e edifícios próximos de 4 a 8 andares junto de casas e comércio sem placas; mostrar sombra e trechos expostos ao sol na mesma área. O detalhe da direita deve compartilhar o tipo de prédios e vegetação do panorama central. A grade será acrescentada editorialmente, não desenhá-la na aquarela.
 -->
-<p>Reconhecer a grandeza, o método de produção e o espaço e o tempo representados pelos dados orienta as operações que podem ser feitas com eles. A partir dessa compreensão, é possível examinar transformações e combinações de medidas para responder a perguntas que uma única variável não consegue representar. Essa é a passagem para a construção de índices.</p>
+<p>O conhecimento da grandeza, do método de produção e das referências espaciais e temporais orienta as operações aplicáveis aos dados, incluindo a construção de índices para representar dimensões que uma única variável não descreve.</p>
 </section>
 </section>
 <section id="quando-uma-variável-não-basta-índices" class="level2 page-columns page-full" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="quando-uma-variável-não-basta-índices"><span class="header-section-number">3.3</span> Quando uma variável não basta: índices</h2>
-<p>Às vezes, uma única variável ou uma operação simples não é suficiente para representar a pergunta de interesse. Pode ser necessário transformar uma variável segundo uma regra, combinar duas ou mais medidas ou resumir várias dimensões em um único valor. Em muitas áreas, resultados desse tipo recebem o nome de índice.</p>
-<p>Os índices podem ter construções muito diferentes. Um deles pode apenas transformar uma série para uma escala comum; outro pode combinar um valor de referência com uma regra de duração; outro pode reunir vários componentes em uma medida composta. Os capítulos temáticos mostrarão exemplos concretos para condições térmicas, chuva e seca, qualidade do ar e vulnerabilidade. Neste ponto, o importante é compreender que o nome “índice” não revela sozinho como o valor foi construído.</p>
-<p>Para índices compostos, a construção deve começar por um modelo conceitual, e não pela disponibilidade das colunas em uma base de dados. Primeiro se define o que se pretende representar; depois se escolhem componentes e regras de transformação e combinação <span class="citation" data-cites="jannuzzi2005indicadores oecd2008composite">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>; <a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Boa prática: examinar a construção do índice">
+<p>Quando uma variável ou operação simples não representa adequadamente a dimensão de interesse, pode ser necessário transformar uma variável, combinar medidas ou sintetizar diferentes dimensões. Essas medidas derivadas são frequentemente denominadas índices.</p>
+<p>Os índices podem padronizar uma série, combinar um limiar com uma regra de duração ou reunir componentes em uma medida composta. Os capítulos temáticos apresentam exemplos relacionados às condições térmicas, à precipitação, à seca, à qualidade do ar e à vulnerabilidade.</p>
+<p>A construção de índices compostos deve partir de um modelo conceitual: define-se a dimensão de interesse e, então, selecionam-se os componentes e as regras de transformação e combinação <span class="citation" data-cites="jannuzzi2005indicadores oecd2008composite">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>; <a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>)</span>.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1141,12 +1141,13 @@ Scene/backdrop: Vinheta esquerda mantém profissional e estação meteorológica
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Verifique pelo menos seis decisões: direção dos componentes — se valores altos significam situação favorável ou desfavorável; normalização — como escalas diferentes foram tornadas comparáveis; ponderação — quanto cada componente contribui; agregação — se um resultado favorável pode compensar outro desfavorável; redundância — se variáveis muito semelhantes acabam dando peso excessivo à mesma dimensão; e dados ausentes — como componentes faltantes foram tratados. Classificações e rankings acrescentam ainda outra escolha e não devem sugerir uma precisão maior do que aquela sustentada pelos dados <span class="citation" data-cites="oecd2008composite">(<a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>)</span>.</p>
+<p>A construção de um índice composto exige examinar pelo menos seis aspectos: direção dos componentes (se valores altos representam condições favoráveis ou desfavoráveis); normalização (compatibilização de escalas); ponderação (contribuição de cada componente); agregação (possibilidade de compensação entre componentes); redundância (peso excessivo de dimensões representadas por variáveis semelhantes); e tratamento de dados ausentes. Classificações e ordenações também devem respeitar a precisão sustentada pelos dados <span class="citation" data-cites="oecd2008composite">(<a href="../../backmatter/referencias.html#ref-oecd2008composite" role="doc-biblioref">Organisation for Economic Co-operation and Development; European Union; European Commission. Joint Research Centre, 2008</a>)</span>.</p>
 </div>
 </div>
-<p>Considere um índice hipotético para resumir condições de funcionamento de serviços durante uma emergência. Se ele combinar disponibilidade de água, energia, acesso e pessoal em uma única média, um serviço com muitos profissionais pode obter uma pontuação final razoável mesmo sem fonte alternativa de energia. Se a eletricidade for indispensável para manter equipamentos críticos, essa compensação pode ser inadequada. O problema não está na matemática em si, mas no significado que ela atribui aos componentes.</p>
-<p>A <a href="#fig-indice-componentes" class="quarto-xref">Figura&nbsp;<span>3.5</span></a> apresenta essa questão sem atribuir notas aos serviços. Leia primeiro os quatro componentes e, depois, a ligação com a síntese: ao combinar dimensões, é necessário decidir se uma pode compensar outra. O retorno aos componentes permite identificar uma interrupção de energia que uma média poderia diluir. A escolha entre média, regras não compensatórias ou apresentação separada deve decorrer da finalidade e do modelo conceitual, e não da preferência por um ranking.</p>
-<div id="fig-indice-componentes" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" data-print-src="arte-cap3-04-indice-print.png" alt="Quatro cenas conceituais representam água, energia, acesso e pessoal. Os componentes podem alimentar uma síntese, mas devem permanecer consultáveis. Um equipamento sem energia ilustra que uma condição indispensável não é compensada automaticamente por outra favorável. As quatro cenas mostram a mesma unidade de saúde de dois pavimentos em contexto urbano, com prédios vizinhos.">
+<p>Considere um índice hipotético que resuma as condições de funcionamento dos serviços de saúde durante uma emergência. Se disponibilidade de água, energia, acesso e pessoal forem combinados em uma média, um serviço com muitos profissionais poderá obter uma pontuação relativamente favorável mesmo sem uma fonte alternativa de energia. Quando a eletricidade é indispensável ao funcionamento de equipamentos críticos, essa compensação pode ser inadequada à finalidade do índice.</p>
+<p>A <a href="#fig-indice-componentes" class="quarto-xref">Figura&nbsp;<span>3.5</span></a> ilustra esse problema sem atribuir pontuações aos serviços. A consulta aos componentes permite identificar uma interrupção de energia que poderia ser ocultada pela média. A escolha entre médias, regras não compensatórias ou apresentação separada das dimensões deve ser fundamentada no modelo conceitual e na finalidade da medida.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-indice-componentes" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro cenas conceituais representam água, energia, acesso e pessoal. Os componentes podem alimentar uma síntese, mas devem permanecer consultáveis. Um equipamento sem energia ilustra que uma condição indispensável não é compensada automaticamente por outra favorável. As quatro cenas mostram a mesma unidade de saúde de dois pavimentos em contexto urbano, com prédios vizinhos." data-print-width="120mm" data-print-src="arte-cap3-04-indice-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-indice-componentes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap3-04-indice.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;3.5: Uma síntese deve permitir o retorno aos componentes"><img src="../../assets/figures/arte-cap3-04-indice.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro cenas conceituais representam água, energia, acesso e pessoal. Os componentes podem alimentar uma síntese, mas devem permanecer consultáveis. Um equipamento sem energia ilustra que uma condição indispensável não é compensada automaticamente por outra favorável. As quatro cenas mostram a mesma unidade de saúde de dois pavimentos em contexto urbano, com prédios vizinhos."></a>
@@ -1155,6 +1156,7 @@ Scene/backdrop: Vinheta esquerda mantém profissional e estação meteorológica
 Figura&nbsp;3.5: Uma síntese deve permitir o retorno aos componentes
 </figcaption>
 </figure>
+</div>
 </div>
 <!--
 ARTE CAP3-04 — Revisão urbana v2
@@ -1178,14 +1180,14 @@ Revisão específica: Conserve as quatro vinhetas quadradas 2×2 e as pessoas. N
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
 Formato: mesma proporção do original 1254 × 1254; resolução igual ou superior. Uma única imagem final editada.
 -->
-<p>Por isso, índices compostos devem ser acompanhados, sempre que possível, de seus componentes e de comparações que mostrem se o resultado muda sob escolhas metodológicas plausíveis — as chamadas análises de sensibilidade. Um índice não é automaticamente melhor do que um conjunto de medidas simples; às vezes, manter as dimensões separadas preserva melhor as diferenças que interessam à decisão.</p>
+<p>Sempre que possível, índices compostos devem ser acompanhados de seus componentes e de análises estatísticas de sensibilidade, que examinam a influência de escolhas metodológicas plausíveis sobre o resultado. Apresentar as dimensões separadamente pode preservar diferenças relevantes para a decisão que seriam ocultadas por uma síntese.</p>
 </section>
 <section id="o-que-torna-uma-medida-um-indicador" class="level2 page-columns page-full" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="o-que-torna-uma-medida-um-indicador"><span class="header-section-number">3.4</span> O que torna uma medida um indicador</h2>
-<p>Um indicador existe para responder a uma pergunta. Antes de calculá-lo, portanto, é útil explicitar quatro elementos: o que se pretende representar, como a medida será obtida, como deverá ser interpretada e para que será utilizada <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>.</p>
+<p>Antes de calcular um indicador, é necessário definir o que se pretende representar, como a medida será obtida e interpretada e qual será sua finalidade <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>.</p>
 <section id="a-anatomia-de-um-indicador" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="a-anatomia-de-um-indicador"><span class="header-section-number">3.4.1</span> A anatomia de um indicador</h3>
-<p>Uma forma prática de avaliar um indicador é “desmontá-lo” em seus componentes. Para não depender de conceitos que serão apresentados nos capítulos temáticos, o exemplo a seguir usa uma definição simbólica: número anual de dias em que a temperatura máxima diária do ar ultrapassa um limiar <span class="math inline">\(L\)</span>. O símbolo representa um critério que precisaria ser escolhido e justificado para a aplicação; não estabelece um limite universal de risco à saúde.</p>
+<p>Para examinar os componentes de um indicador, considere um exemplo didático: o número anual de dias em que a temperatura máxima diária do ar ultrapassa um limiar <span class="math inline">\(L\)</span>. Esse limiar deve ser escolhido e justificado conforme a aplicação, sem pressupor um limite universal de risco à saúde.</p>
 <div id="qua-anatomia-indicador" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-anatomia-indicador-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1276,11 +1278,11 @@ Quadro&nbsp;3.5: Anatomia de um indicador: um exemplo deliberadamente simples
 </div>
 </figure>
 </div>
-<p>O exemplo mostra que até uma contagem aparentemente trivial depende de uma variável, um critério, um período, uma fonte e uma regra de interpretação. Indicadores térmicos padronizados e definições específicas para episódios persistentes de calor serão apresentados no <a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>; aqui, o objetivo é apenas aprender a reconhecer os elementos que precisam acompanhar qualquer indicador. Essa explicitação é a base da ficha de qualificação <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>. A estrutura da RIPSA e sua adaptação às fichas deste livro são apresentadas no <a href="05-fontes-fichas.html#sec-ficha-ripsa" class="quarto-xref"><span>Seção 5.6</span></a>, no capítulo dedicado a fontes e documentação. Aqui, seguimos com as propriedades necessárias para avaliar a adequação de um indicador ao uso.</p>
+<p>Mesmo uma contagem simples exige definir a variável, o critério, o período, a fonte e a interpretação. Essas informações fundamentam a ficha de qualificação <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>. Os indicadores térmicos padronizados serão apresentados no <a href="../part-2/07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>, enquanto a estrutura da RIPSA e sua adaptação às fichas do livro são discutidas no <a href="05-fontes-fichas.html#sec-ficha-ripsa" class="quarto-xref"><span>Seção 5.6</span></a>. A seguir, examinam-se as propriedades que permitem avaliar a adequação de um indicador à sua finalidade.</p>
 </section>
 <section id="propriedades-em-função-da-finalidade" class="level3" data-number="3.4.2">
 <h3 data-number="3.4.2" class="anchored" data-anchor-id="propriedades-em-função-da-finalidade"><span class="header-section-number">3.4.2</span> Propriedades em função da finalidade</h3>
-<p>A adequação de um indicador depende de sua finalidade. O guia de saúde ambiental discute propriedades como validade, cobertura, comunicabilidade e periodicidade de atualização <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 49–52</a>)</span>. Para facilitar a avaliação, algumas propriedades podem ser agrupadas em perguntas práticas:</p>
+<p>A adequação de um indicador depende de sua finalidade. O guia de saúde ambiental discute propriedades como validade, cobertura, comunicabilidade e periodicidade de atualização <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 49–52</a>)</span>. O quadro a seguir organiza essas e outras propriedades em perguntas práticas.</p>
 <div id="qua-propriedades-indicadores" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-qua figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-qua" id="qua-propriedades-indicadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1344,15 +1346,17 @@ Quadro&nbsp;3.6: Propriedades de um indicador em função do uso, em diálogo co
 </div>
 </figure>
 </div>
-<p>Nenhum indicador maximiza todas essas propriedades ao mesmo tempo. Uma medida muito oportuna pode ser preliminar; uma estimativa mais precisa pode chegar tarde para uma resposta imediata; uma definição padronizada facilita comparações, mas pode perder sensibilidade a particularidades locais. Em sistemas públicos de informação, a qualidade deve ser entendida como adequação ao uso, com os compromissos metodológicos explicitados <span class="citation" data-cites="un2014statistics who2023dqa">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
+<p>Nenhum indicador maximiza simultaneamente todas essas propriedades. Uma medida oportuna pode ser preliminar; uma estimativa mais precisa pode chegar tarde para uma resposta imediata; uma definição padronizada favorece comparações, mas pode reduzir a sensibilidade a particularidades locais. Nos sistemas públicos de informação, a qualidade deve ser avaliada conforme o uso, explicitando essas escolhas e limitações <span class="citation" data-cites="un2014statistics who2023dqa">(<a href="../../backmatter/referencias.html#ref-un2014statistics" role="doc-biblioref">United Nations General Assembly, 2014</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
 </section>
 <section id="numerador-denominador-e-população-de-referência" class="level3 page-columns page-full" data-number="3.4.3">
 <h3 data-number="3.4.3" class="anchored" data-anchor-id="numerador-denominador-e-população-de-referência"><span class="header-section-number">3.4.3</span> Numerador, denominador e população de referência</h3>
-<p>Muitos indicadores de saúde parecem simples até que se examina o denominador. Contagens respondem “quantos?” e não têm denominador explícito. Em uma proporção, o numerador é parte do conjunto do denominador; o percentual é essa fração multiplicada por cem. Uma razão relaciona quantidades sem exigir inclusão de uma na outra, como habitantes por estabelecimento. Taxas descrevem a ocorrência de eventos em relação à população e ao tempo de referência. Em epidemiologia, uma taxa de incidência pode usar pessoa-tempo; em estatísticas de rotina, muitas taxas usam a população de referência como aproximação do tempo sob risco no período. Multiplicar uma medida por cem ou por cem mil apenas muda a escala de apresentação: não define, por si só, seu tipo <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>.</p>
-<p>Na proporção de estabelecimentos com plano de contingência, por exemplo, numerador e denominador precisam usar a mesma lista de unidades, território e data de referência. O mesmo vale para indicadores populacionais: residentes, pessoas presentes, trabalhadores expostos, leitos cadastrados e leitos em funcionamento representam universos diferentes. Quando o denominador é estimado, sua versão e limitações acompanham a taxa <span class="citation" data-cites="ripsa2026 who2001standard">(<a href="../../backmatter/referencias.html#ref-who2001standard" role="doc-biblioref">Ahmad et al., 2001</a>; <a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>.</p>
-<p>A prática do módulo 1 do ASISA-Queimadas exemplifica essa compatibilização ao calcular taxas municipais de internação respiratória com população e internações da mesma faixa etária e ano <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 149</a>)</span>.</p>
-<p>A <a href="#fig-numerador-denominador" class="quarto-xref">Figura&nbsp;<span>3.6</span></a> mostra a relação de inclusão necessária para uma proporção. O conjunto externo é a lista de estabelecimentos elegíveis; o interno contém aqueles que atendem ao critério de possuir plano de contingência. A fórmula só tem sentido se ambos usarem a mesma definição de estabelecimento, o mesmo território e a mesma data. O ícone não representa quantidade, e a área dos conjuntos não codifica um percentual.</p>
-<div id="fig-numerador-denominador" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" data-print-src="arte-cap3-06-denominador-print.png" alt="Um conjunto externo representa os estabelecimentos elegíveis e um subconjunto interno aqueles com plano de contingência. A fórmula usa o subconjunto no numerador e o total elegível no denominador, com território, data e critérios comuns. O desenho não representa quantidades. Uma única unidade de saúde urbana de dois pavimentos, com entrada acessível, acompanha uma pasta em branco.">
+<p>A contagem responde à pergunta “quantos?”. Dez internações representam a mesma quantidade de atendimentos em dois municípios, mas têm significados diferentes se um deles possui dez vezes mais habitantes. O denominador fornece essa referência. Em uma proporção, o numerador faz parte do denominador, como o número de unidades com plano de contingência entre todas as unidades avaliadas. Multiplicar a proporção por cem a expressa em percentual.</p>
+<p>Uma razão relaciona duas quantidades, como habitantes por estabelecimento. A taxa incorpora o tempo de observação. Uma taxa de incidência pode relacionar casos novos ao tempo total que as pessoas passaram sob risco. Nas estatísticas de rotina, a população do período costuma servir de aproximação para esse cálculo. Apresentar uma taxa por mil ou por cem mil habitantes apenas muda a escala de leitura <span class="citation" data-cites="ripsa2026">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>.</p>
+<p>Na proporção de estabelecimentos com plano de contingência, numerador e denominador devem se referir ao mesmo universo de unidades, território e data. Residentes, pessoas presentes, trabalhadores expostos, leitos cadastrados e leitos em funcionamento constituem universos distintos. Quando o denominador for estimado, sua versão e limitações devem acompanhar o indicador <span class="citation" data-cites="ripsa2026 who2001standard">(<a href="../../backmatter/referencias.html#ref-who2001standard" role="doc-biblioref">Ahmad et al., 2001</a>; <a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>)</span>.</p>
+<p>O módulo 1 do ASISA-Queimadas exemplifica essa compatibilização no cálculo de taxas municipais de internação respiratória, utilizando internações e população da mesma faixa etária e ano <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 149</a>)</span>.</p>
+<p>A <a href="#fig-numerador-denominador" class="quarto-xref">Figura&nbsp;<span>3.6</span></a> ilustra a relação de inclusão necessária ao cálculo de uma proporção. O conjunto externo representa os estabelecimentos elegíveis; o interno, aqueles que possuem plano de contingência. Ambos devem compartilhar os critérios de elegibilidade, o território e a data de referência. A área dos conjuntos e os elementos gráficos não representam quantidades ou percentuais.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-numerador-denominador" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Um conjunto externo representa os estabelecimentos elegíveis e um subconjunto interno aqueles com plano de contingência. A fórmula usa o subconjunto no numerador e o total elegível no denominador, com território, data e critérios comuns. O desenho não representa quantidades. Uma única unidade de saúde urbana de dois pavimentos, com entrada acessível, acompanha uma pasta em branco." data-print-width="120mm" data-print-src="arte-cap3-06-denominador-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-numerador-denominador-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap3-06-denominador.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;3.6: Uma proporção exige numerador e denominador compatíveis"><img src="../../assets/figures/arte-cap3-06-denominador.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Um conjunto externo representa os estabelecimentos elegíveis e um subconjunto interno aqueles com plano de contingência. A fórmula usa o subconjunto no numerador e o total elegível no denominador, com território, data e critérios comuns. O desenho não representa quantidades. Uma única unidade de saúde urbana de dois pavimentos, com entrada acessível, acompanha uma pasta em branco."></a>
@@ -1361,6 +1365,7 @@ Quadro&nbsp;3.6: Propriedades de um indicador em função do uso, em diálogo co
 Figura&nbsp;3.6: Uma proporção exige numerador e denominador compatíveis
 </figcaption>
 </figure>
+</div>
 </div>
 <!--
 ARTE CAP3-06 — Revisão urbana v2
@@ -1384,16 +1389,16 @@ Revisão específica: Conserve o MESMO único edifício de saúde, o jardim aces
 Invariantes: conserve enquadramento, proporção, escala das figuras humanas, anatomia natural, quantidade e posição das vinhetas, objetos conceituais e espaços brancos. Alterar cenários e arquitetura somente conforme o pedido. Não adicionar texto, títulos, legendas, setas, números, marcas ou molduras; serão aplicados como vetores editáveis. Não fundir cenas e não recortar personagens. Manter boa nitidez na impressão.
 Formato: mesma proporção do original 1536 × 1024; resolução igual ou superior. Uma única imagem final editada.
 -->
-<p>Ausência de informação sobre o plano não equivale à confirmação de que ele inexiste. A ficha deve distinguir a situação desconhecida e informar como ela afeta o cálculo e a cobertura. Se a opção metodológica for calcular a proporção apenas entre unidades com situação conhecida, esse universo precisa aparecer no denominador e no título ou na interpretação. Se não houver unidades elegíveis, a proporção é indefinida; não deve ser publicada como zero.</p>
-<p>Em populações pequenas, a inclusão de poucos eventos pode alterar muito uma taxa. É necessário examinar contagem, denominador e estabilidade em conjunto. Quando os registros são de atendimentos ou internações, a repetição de eventos para uma mesma pessoa também impede interpretar diretamente a contagem como número de indivíduos doentes.</p>
+<p>A ausência de informação sobre o plano não comprova sua inexistência. A ficha deve identificar situações desconhecidas e seus efeitos sobre o cálculo e a cobertura. Se a proporção for calculada apenas entre unidades com situação conhecida, esse universo deve constar do denominador e do título ou da interpretação do indicador. Na ausência de unidades elegíveis para o cálculo, a proporção é indefinida, e não igual a zero.</p>
+<p>Em populações pequenas, poucos eventos podem alterar substancialmente uma taxa. Examine contagem, denominador e estabilidade em conjunto. Registros de atendimentos ou internações permitem quantificar eventos assistenciais; para contar indivíduos doentes, é preciso identificar ocorrências repetidas de uma mesma pessoa.</p>
 </section>
 <section id="quantidade-absoluta-e-medida-relativa-contam-histórias-diferentes" class="level3" data-number="3.4.4">
 <h3 data-number="3.4.4" class="anchored" data-anchor-id="quantidade-absoluta-e-medida-relativa-contam-histórias-diferentes"><span class="header-section-number">3.4.4</span> Quantidade absoluta e medida relativa contam histórias diferentes</h3>
-<p>Um território pode concentrar uma parcela maior de seus moradores em áreas sujeitas a inundação, enquanto outro reúne um contingente absoluto maior nessas áreas. A proporção ajuda a caracterizar o peso relativo da exposição; a contagem ajuda a dimensionar necessidades de abrigo, transporte e assistência. As prioridades dependem da pergunta e de outras condições do território. Quando a decisão envolve magnitude e participação relativa, apresentar ambas evita que uma ordenação seja tomada como resposta para finalidades diferentes.</p>
+<p>Um território pode apresentar maior proporção de moradores em áreas sujeitas a inundação, enquanto outro concentra maior número absoluto de pessoas nessas áreas. A proporção caracteriza a magnitude relativa da exposição; a contagem dimensiona necessidades de abrigo, transporte e assistência. Quando ambas as dimensões são relevantes à decisão, devem ser apresentadas conjuntamente.</p>
 </section>
 <section id="unidade-de-observação-não-é-necessariamente-unidade-de-análise" class="level3 page-columns page-full" data-number="3.4.5">
 <h3 data-number="3.4.5" class="anchored" data-anchor-id="unidade-de-observação-não-é-necessariamente-unidade-de-análise"><span class="header-section-number">3.4.5</span> Unidade de observação não é necessariamente unidade de análise</h3>
-<div class="callout callout-style-default callout-important no-icon callout-titled" title="Conceito-chave: observação, análise e população-alvo">
+<div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1403,14 +1408,15 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Unidade de observação</strong> é aquilo que gera o registro: uma estação, uma célula de grade, uma amostra de água, um atendimento, um estabelecimento ou uma pessoa.</p>
-<p><strong>Unidade de análise</strong> é aquilo que recebe a medida final: dia, município, região, serviço ou grupo populacional.</p>
-<p><strong>População-alvo</strong> é o conjunto ao qual se pretende aplicar a interpretação. Essas unidades podem coincidir, mas frequentemente não coincidem.</p>
+<p><strong>Unidade de observação</strong> é a entidade à qual se refere o registro: uma estação, uma célula de grade, uma amostra de água, um atendimento, um estabelecimento ou uma pessoa.</p>
+<p><strong>Unidade de análise</strong> é a entidade para a qual se produz a medida ou se realiza a análise: dia, município, região, serviço ou grupo populacional.</p>
+<p><strong>População-alvo</strong> é o conjunto ao qual se pretende aplicar a interpretação. Essas unidades podem coincidir ou ser distintas.</p>
 </div>
 </div>
-<p>Uma estação produz observações pontuais, mas uma “temperatura média municipal” resulta de uma regra espacial aplicada a um conjunto de observações ou células. Um registro de internação é um evento administrativo, enquanto uma taxa municipal pode pretender descrever a ocorrência desses eventos entre residentes. Uma amostra de água representa um ponto e um momento, enquanto a proporção de conformidade procura resumir o desempenho de um sistema durante um período.</p>
-<p>A <a href="#fig-observacao-analise-populacao" class="quarto-xref">Figura&nbsp;<span>3.7</span></a> separa essas três perguntas por meio de vistas do mesmo bairro. A estação, instalada em um lote aberto, produz registros pontuais e reaparece na vista elevada do território; as ruas, casas e edifícios correspondentes situam os moradores nesse mesmo lugar. O bairro é a unidade à qual se pretende atribuir uma medida construída por um método espacial, e seus moradores constituem a população-alvo da interpretação. A conexão visual não garante representatividade: passar do registro da estação para a medida territorial exige procedimentos e hipóteses explícitos. Um valor atribuído ao bairro não é uma medição em cada domicílio e não reproduz automaticamente os trajetos e ambientes internos das pessoas.</p>
-<div id="fig-observacao-analise-populacao" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" data-print-src="arte-cap3-07-unidades-print.png" alt="Três vistas do mesmo bairro urbano hipotético distinguem unidade de observação, unidade de análise e população-alvo. A estação meteorológica aparece em um lote aberto na primeira cena e reaparece nesse lote na vista elevada central. Os mesmos prédios terracota e creme, casas de portas azuis e ruas situam os moradores da terceira cena no território analisado. A proximidade espacial não garante representatividade; atribuir uma medida ao bairro exige método, e o valor territorial não mede a exposição de cada pessoa.">
+<p>Uma estação meteorológica produz observações pontuais, enquanto a temperatura média municipal resulta de uma regra de agregação espacial de observações ou células. Um registro de internação descreve um evento administrativo; uma taxa municipal pode representar a ocorrência desses eventos entre residentes. Uma amostra de água se refere a um ponto e momento específicos, enquanto a proporção de conformidade pode sintetizar o desempenho de um sistema ao longo de um período.</p>
+<p>A <a href="#fig-observacao-analise-populacao" class="quarto-xref">Figura&nbsp;<span>3.7</span></a> distingue essas unidades em três vistas do mesmo bairro. A estação meteorológica produz registros pontuais; o bairro é a unidade à qual se pretende atribuir uma medida espacial; seus moradores constituem a população-alvo. Atribuir uma medida ao território exige métodos e hipóteses explícitos de representatividade. Para caracterizar a exposição dos moradores, complemente a síntese territorial com informações sobre domicílios, deslocamentos e microambientes.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-observacao-analise-populacao" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três vistas do mesmo bairro urbano hipotético distinguem unidade de observação, unidade de análise e população-alvo. A estação meteorológica aparece em um lote aberto na primeira cena e reaparece nesse lote na vista elevada central. Os mesmos prédios terracota e creme, casas de portas azuis e ruas situam os moradores da terceira cena no território analisado. A proximidade espacial não garante representatividade; atribuir uma medida ao bairro exige método, e o valor territorial não mede a exposição de cada pessoa." data-print-width="120mm" data-print-src="arte-cap3-07-unidades-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-observacao-analise-populacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap3-07-unidades.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;3.7: Observar, analisar e definir a população-alvo"><img src="../../assets/figures/arte-cap3-07-unidades.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três vistas do mesmo bairro urbano hipotético distinguem unidade de observação, unidade de análise e população-alvo. A estação meteorológica aparece em um lote aberto na primeira cena e reaparece nesse lote na vista elevada central. Os mesmos prédios terracota e creme, casas de portas azuis e ruas situam os moradores da terceira cena no território analisado. A proximidade espacial não garante representatividade; atribuir uma medida ao bairro exige método, e o valor territorial não mede a exposição de cada pessoa."></a>
@@ -1419,6 +1425,7 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 Figura&nbsp;3.7: Observar, analisar e definir a população-alvo
 </figcaption>
 </figure>
+</div>
 </div>
 <!--
 ARTE CAP3-07 — Revisão editorial de 2026-10-03
@@ -1436,7 +1443,7 @@ Revisão: Revisão editorial: estação em lote aberto dentro do bairro, visíve
 Histórico: originais e prompts anteriores preservados; proveniência em assets/figures/arte-cap3-manifest.json.
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 -->
-<div class="callout callout-style-default callout-warning no-icon callout-titled" title="O valor do território não é o valor de cada pessoa">
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1446,22 +1453,21 @@ Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Falácia ecológica</strong> é a inferência indevida sobre indivíduos a partir de relações observadas entre grupos ou territórios. Considere um exemplo hipotético: municípios com temperaturas mais altas apresentam maior mortalidade. Essa associação municipal não demonstra que as pessoas mais expostas ao calor foram aquelas que morreram, nem permite transferir diretamente a relação observada entre municípios para seus habitantes <span class="citation" data-cites="piantadosi1988ecological">(<a href="../../backmatter/referencias.html#ref-piantadosi1988ecological" role="doc-biblioref">Piantadosi; Byar; Green, 1988</a>)</span>.</p>
-<p>Uma concentração média municipal de um poluente não significa que todos os habitantes entraram em contato com aquele valor. Uma temperatura média do bairro não reproduz a exposição térmica de cada morador: pessoas trabalham, estudam e se deslocam, e os ambientes internos podem diferir dos externos. Além disso, médias semelhantes podem ocultar distribuições muito diferentes do perigo e da proteção entre bairros e grupos sociais.</p>
-<p>Indicadores territoriais são fundamentais para vigilância e planejamento, mas sua interpretação deve respeitar o nível para o qual foram construídos. Conclusões individuais exigem dados, hipóteses e métodos adicionais <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>. Para localizar desigualdades, também é necessário verificar se a desagregação espacial e populacional disponível é suficiente. O <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> aprofunda a falácia ecológica e as implicações da agregação territorial.</p>
+<p><strong>Falácia ecológica</strong> é a inferência indevida sobre indivíduos a partir de associações entre grupos ou territórios. Indicadores territoriais são úteis para planejamento; inferências individuais exigem informações e hipóteses adicionais. O <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> desenvolve esse problema e seus efeitos na análise de desigualdades <span class="citation" data-cites="piantadosi1988ecological hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>; <a href="../../backmatter/referencias.html#ref-piantadosi1988ecological" role="doc-biblioref">Piantadosi; Byar; Green, 1988</a>)</span>.</p>
 </div>
 </div>
 </section>
 <section id="comparar-não-é-o-mesmo-que-classificar" class="level3" data-number="3.4.6">
 <h3 data-number="3.4.6" class="anchored" data-anchor-id="comparar-não-é-o-mesmo-que-classificar"><span class="header-section-number">3.4.6</span> Comparar não é o mesmo que classificar</h3>
-<p>Classificar uma medida contínua em faixas como “baixo”, “moderado” e “alto” introduz pontos de corte. Eles podem vir de uma norma, de evidência sanitária, da distribuição estatística ou de uma decisão operacional — origens com significados diferentes. Um percentil indica posição relativa; um padrão legal, conformidade; um limiar sanitário, uma referência de risco; e um gatilho operacional, o momento de iniciar uma ação. A origem e a finalidade do corte devem estar explícitas.</p>
+<p>Classificar medidas contínuas em faixas como “baixo”, “moderado” e “alto” exige pontos de corte, que podem ter origem normativa, epidemiológica, estatística ou operacional. Um percentil indica posição relativa; um padrão legal orienta a avaliação de conformidade; um limiar sanitário estabelece uma referência de risco; e um gatilho operacional define uma condição para iniciar uma ação. A origem e a finalidade de cada corte devem ser explicitadas.</p>
 </section>
 </section>
 <section id="onde-o-indicador-está-na-cadeia-entre-ambiente-e-saúde" class="level2 page-columns page-full" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="onde-o-indicador-está-na-cadeia-entre-ambiente-e-saúde"><span class="header-section-number">3.5</span> Onde o indicador está na cadeia entre ambiente e saúde</h2>
-<p>Nos capítulos anteriores, perigo, exposição, vulnerabilidade, efeitos e capacidade de resposta foram apresentados como dimensões que ajudam a organizar as relações entre ambiente e saúde. Ao construir um indicador, é útil perguntar qual parte dessa cadeia está sendo representada. Essa pergunta impede que uma medida de uma etapa seja interpretada como se descrevesse o problema inteiro.</p>
-<p>Na <a href="#fig-indicadores-cadeia-risco" class="quarto-xref">Figura&nbsp;<span>3.8</span></a>, o calor intenso organiza todas as cenas. A rua sob calor representa o perigo; as pessoas esperando ônibus sob sol direto, sem cobertura, representam a exposição naquele lugar e momento. A moradia com proteção térmica limitada ilustra uma condição de vulnerabilidade, enquanto o serviço com poucos recursos exemplifica baixa capacidade de resposta. Essas quatro entradas convergem para uma leitura do risco, ligada a possíveis efeitos sobre a saúde. O atendimento por mal-estar aparece como uma possibilidade: estar exposto não significa adoecer inevitavelmente. As setas organizam conceitos; não expressam uma soma ou probabilidade calculada e não substituem análise empírica da relação entre exposição e saúde.</p>
-<div id="fig-indicadores-cadeia-risco" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="120mm" data-print-src="arte-cap3-08-risco-print.png" alt="Cinco cenas hipotéticas usam calor intenso como exemplo comum. Uma rua sob sol forte representa perigo; três pessoas esperando ônibus sem cobertura, sob sol direto, representam exposição; uma moradia com proteção térmica limitada representa vulnerabilidade; um serviço com poucos recursos representa baixa capacidade de resposta. Quatro setas convergem para risco à saúde, ligado ao possível atendimento de uma pessoa com mal-estar. As setas organizam conceitos, sem equação ou causalidade comprovada; exposição não implica adoecimento inevitável.">
+<p>Perigo, exposição, vulnerabilidade, efeitos e capacidade de resposta são dimensões utilizadas neste livro para organizar as relações entre ambiente e saúde. Identificar a dimensão representada pelo indicador evita atribuir a uma medida isolada o significado de todo o processo.</p>
+<p>Na <a href="#fig-indicadores-cadeia-risco" class="quarto-xref">Figura&nbsp;<span>3.8</span></a>, o calor intenso representa o perigo; pessoas aguardando o ônibus sob sol direto, a exposição; moradias com proteção térmica limitada, a vulnerabilidade; e serviços com poucos recursos, a baixa capacidade de resposta. Essas dimensões orientam a avaliação do risco e de possíveis efeitos sobre a saúde. O atendimento por mal-estar ilustra um desfecho possível, não inevitável. As setas representam relações conceituais, sem expressar uma soma, probabilidade calculada ou associação empiricamente demonstrada.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-indicadores-cadeia-risco" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Cinco cenas hipotéticas usam calor intenso como exemplo comum. Uma rua sob sol forte representa perigo; três pessoas esperando ônibus sem cobertura, sob sol direto, representam exposição; uma moradia com proteção térmica limitada representa vulnerabilidade; um serviço com poucos recursos representa baixa capacidade de resposta. Quatro setas convergem para risco à saúde, ligado ao possível atendimento de uma pessoa com mal-estar. As setas organizam conceitos, sem equação ou causalidade comprovada; exposição não implica adoecimento inevitável." data-print-width="120mm" data-print-src="arte-cap3-08-risco-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-indicadores-cadeia-risco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap3-08-risco.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;3.8: Dimensões dos indicadores na leitura do risco à saúde"><img src="../../assets/figures/arte-cap3-08-risco.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco cenas hipotéticas usam calor intenso como exemplo comum. Uma rua sob sol forte representa perigo; três pessoas esperando ônibus sem cobertura, sob sol direto, representam exposição; uma moradia com proteção térmica limitada representa vulnerabilidade; um serviço com poucos recursos representa baixa capacidade de resposta. Quatro setas convergem para risco à saúde, ligado ao possível atendimento de uma pessoa com mal-estar. As setas organizam conceitos, sem equação ou causalidade comprovada; exposição não implica adoecimento inevitável."></a>
@@ -1470,6 +1476,7 @@ Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições
 Figura&nbsp;3.8: Dimensões dos indicadores na leitura do risco à saúde
 </figcaption>
 </figure>
+</div>
 </div>
 <!--
 ARTE CAP3-08 — Revisão editorial de 2026-10-03
@@ -1487,26 +1494,26 @@ Revisão: Revisão editorial: cinco vinhetas reconstruídas para calor intenso, 
 Histórico: originais e prompts anteriores preservados; proveniência em assets/figures/arte-cap3-manifest.json.
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
 -->
-<p>Um indicador de perigo pode descrever intensidade, frequência ou duração de uma condição ambiental. Um indicador de exposição acrescenta quem ou o que se encontra no lugar e no tempo do perigo. Indicadores de vulnerabilidade descrevem condições que aumentam suscetibilidade ou reduzem proteção. Indicadores de efeito registram alterações de saúde, e indicadores de capacidade descrevem recursos e funcionamento necessários para responder. Os conceitos de exposição e vulnerabilidade serão aprofundados no <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>; os efeitos, no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>; e a capacidade de resposta, no <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>.</p>
-<p>Um indicador pode combinar dimensões, mas isso deve ser explícito. Uma temperatura elevada descreve principalmente uma condição ambiental; cruzada com a distribuição da população, pode aproximar exposição. Acrescentar condições sociais e de infraestrutura muda novamente o significado da medida.</p>
-<p>Sobral e Freitas mostram a importância de organizar indicadores em um modelo que articule determinantes socioambientais, exposição, efeitos e ação. Seu trabalho discute a abordagem Força Motriz–Pressão–Situação–Exposição–Efeito–Ação; a figura deste capítulo é uma síntese didática distinta, voltada às dimensões usadas no livro. A contribuição comum é exigir clareza sobre a posição e o alcance de cada indicador, evitando que uma medida isolada represente todo o processo <span class="citation" data-cites="sobral2010modelo">(<a href="../../backmatter/referencias.html#ref-sobral2010modelo" role="doc-biblioref">Sobral; Freitas, 2010</a>)</span>.</p>
+<p>Indicadores de perigo descrevem intensidade, frequência ou duração de uma condição ambiental. Os de exposição identificam pessoas ou elementos presentes no espaço e no tempo do perigo. Os de vulnerabilidade caracterizam condições que aumentam a suscetibilidade ou reduzem a proteção. Indicadores de efeito descrevem desfechos de saúde, e os de capacidade de resposta, os recursos e as condições de funcionamento dos serviços. Essas dimensões são aprofundadas no <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>, no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> e no <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>.</p>
+<p>Um indicador pode combinar dimensões, desde que essa construção seja explícita. Relacionar a temperatura à distribuição da população aproxima a exposição; incorporar condições sociais e de infraestrutura acrescenta outras dimensões à medida.</p>
+<p>Sobral e Freitas destacam a importância de organizar indicadores em modelos que articulem determinantes socioambientais, exposição, efeitos e ação. Os autores discutem a abordagem Força Motriz–Pressão–Situação–Exposição–Efeito–Ação, distinta da síntese didática adotada neste capítulo. Ambas enfatizam a necessidade de explicitar a posição e o alcance dos indicadores nas relações entre ambiente e saúde <span class="citation" data-cites="sobral2010modelo">(<a href="../../backmatter/referencias.html#ref-sobral2010modelo" role="doc-biblioref">Sobral; Freitas, 2010</a>)</span>.</p>
 <section id="indicador-ambiental-e-indicador-de-saúde-ambiental" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="indicador-ambiental-e-indicador-de-saúde-ambiental"><span class="header-section-number">3.5.1</span> Indicador ambiental e indicador de saúde ambiental</h3>
-<p>Um indicador ambiental caracteriza uma condição ou mudança no ambiente. Um indicador de saúde ambiental aproxima explicitamente ambiente e saúde ao representar, por exemplo, exposição populacional, condições de vulnerabilidade, efeitos sanitários ou capacidade de resposta <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 75–78</a>)</span>. Barcellos e Quitério destacam que a exposição envolve relações entre sociedade e ambiente; essa perspectiva orienta a escolha de indicadores e a organização da vigilância, além da simples disponibilidade de medições ambientais <span class="citation" data-cites="barcellos2006vigilancia">(<a href="../../backmatter/referencias.html#ref-barcellos2006vigilancia" role="doc-biblioref">Barcellos; Quitério, 2006</a>)</span>.</p>
-<p>Considere a poluição do ar apenas como exemplo conceitual. Uma concentração média no território descreve uma condição ambiental. Dar maior peso às áreas mais povoadas produz uma medida mais próxima da exposição residencial da população. O número de atendimentos respiratórios descreve um evento de saúde. Colocar essas medidas lado a lado não demonstra, por si só, que uma causou a outra; essa ligação exige uma pergunta analítica e métodos apropriados, assunto do <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
+<p>Um indicador ambiental caracteriza uma condição ou mudança no ambiente. Um indicador de saúde ambiental articula ambiente e saúde ao representar, por exemplo, exposição populacional, vulnerabilidade, efeitos sanitários ou capacidade de resposta <span class="citation" data-cites="brasil2011saudeambiental">(<a href="../../backmatter/referencias.html#ref-brasil2011saudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2011, p. 75–78</a>)</span>. Barcellos e Quitério destacam a natureza social e ambiental da exposição, perspectiva que orienta a seleção de indicadores e a organização da vigilância para além das medições ambientais <span class="citation" data-cites="barcellos2006vigilancia">(<a href="../../backmatter/referencias.html#ref-barcellos2006vigilancia" role="doc-biblioref">Barcellos; Quitério, 2006</a>)</span>.</p>
+<p>Na poluição do ar, a concentração média territorial caracteriza uma condição ambiental. Ponderá-la pela população aproxima as condições nos locais de residência. Os atendimentos respiratórios descrevem eventos assistenciais. A leitura conjunta dessas medidas permite formular hipóteses epidemiológicas, cuja investigação causal exige perguntas e métodos apropriados, discutidos no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
 </section>
 </section>
 <section id="do-indicador-ao-uso" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="do-indicador-ao-uso"><span class="header-section-number">3.6</span> Do indicador ao uso</h2>
-<p>A finalidade influencia a escolha de um indicador, mas o indicador não determina sozinho a decisão. Uma medida simples, atualizada e compreendida pode ser mais útil para uma necessidade imediata do que um índice complexo que chega tarde para ser usado; para planejamento de longo prazo, outras medidas e períodos podem ser necessários.</p>
-<p>Neste capítulo, o ponto essencial é: a intenção do uso deve ser conhecida antes da escolha do indicador. Isto ajuda a definir que fenômeno representar, que população e período interessam e que nível de detalhe é necessário. Espaço, tempo e qualidade serão aprofundados no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>; fontes e fichas, no <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
-<p>A ligação entre indicadores, linhas de base, critérios de ação, responsabilidades, protocolos e avaliação será desenvolvida no <a href="06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>. A seleção das medidas deve acompanhar as necessidades de diagnóstico, monitoramento e avaliação, que exigem informações diferentes <span class="citation" data-cites="jannuzzi2005indicadores">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
+<p>A finalidade orienta a seleção do indicador e a forma de utilizá-lo na decisão. Uma medida simples, oportuna e compreensível pode ser mais útil à resposta imediata do que um índice complexo disponibilizado com atraso. O planejamento de longo prazo pode exigir outras medidas e períodos de referência.</p>
+<p>Definir a finalidade antes da seleção permite delimitar o fenômeno, a população, o período e o nível de detalhe necessário. Espaço, tempo e qualidade serão aprofundados no <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>; fontes e fichas, no <a href="05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
+<p>O <a href="06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> abordará a articulação entre indicadores, linhas de base, critérios de ação, responsabilidades, protocolos e avaliação. A seleção das medidas deve considerar as diferentes necessidades de informação do diagnóstico, do monitoramento e da avaliação <span class="citation" data-cites="jannuzzi2005indicadores">(<a href="../../backmatter/referencias.html#ref-jannuzzi2005indicadores" role="doc-biblioref">Jannuzzi, 2005</a>)</span>.</p>
 </section>
 <section id="síntese" class="level2" data-number="3.7">
 <h2 data-number="3.7" class="anchored" data-anchor-id="síntese"><span class="header-section-number">3.7</span> Síntese</h2>
-<p>Entre um fenômeno e sua representação numérica existe uma cadeia: variáveis definem características; dados registram valores; medidas transformam registros; índices realizam transformações ou sínteses; indicadores associam medidas a conceitos e finalidades; informação surge quando esses elementos são interpretados em contexto. Os nomes variam entre áreas, mas a necessidade de reconstruir o caminho permanece.</p>
-<p>Antes de utilizar um indicador, convém saber o que ele pretende representar; como os dados foram produzidos; que operações geraram a medida; qual população ou denominador está envolvido; quais limitações permanecem; e para que uso ele foi construído.</p>
-<p>As fichas inspiradas na RIPSA tornam essas perguntas consultáveis ao longo do livro. Sua leitura ajuda a verificar a correspondência entre conceito, método e uso antes de comparar medidas de temperatura, chuva, poluição, exposição, efeitos ou capacidade de resposta. O próximo passo é compreender como espaço, tempo e qualidade condicionam a possibilidade de combinar essas medidas, tema do <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>.</p>
+<p>A representação de um fenômeno envolve variáveis que descrevem características, dados que registram valores, medidas e índices que transformam ou sintetizam esses registros e indicadores que associam medidas a conceitos e finalidades. A informação resulta de sua interpretação em contexto. Embora a terminologia varie entre áreas, a documentação desse percurso é indispensável.</p>
+<p>Antes de utilizar um indicador, é necessário conhecer seu significado, a produção dos dados, as operações de cálculo, a população de referência, as limitações e a finalidade.</p>
+<p>As fichas inspiradas na RIPSA sistematizam essas informações e permitem verificar a correspondência entre conceito, método e uso. O <a href="04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> examinará como as referências espaciais e temporais e a qualidade dos dados condicionam a integração de medidas de clima, ambiente e saúde.</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
@@ -1575,15 +1582,50 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1658,11 +1700,30 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1676,8 +1737,70 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1691,6 +1814,7 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1853,44 +1977,54 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1989,7 +2123,10 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-1/02-mudanca-climatica-resposta-sus.html" class="pagination-link" aria-label="Mudança climática, planejamento e resposta do SUS">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></span>

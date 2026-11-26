@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-2/10-agua-saneamento-qualidade-ambiental.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -105,7 +106,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -128,6 +129,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -157,13 +159,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -257,6 +265,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -271,13 +280,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/11-uso-cobertura-terra-ambiente-urbano.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Uso e cobertura da terra, vegetação e ambiente urbano</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/11-uso-cobertura-terra-ambiente-urbano.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Uso e cobertura da terra, vegetação e ambiente urbano</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -288,13 +297,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -331,13 +340,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-saude.html" class="sidebar-item-text sidebar-link">
@@ -378,13 +384,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -425,13 +428,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/13-exposicao-vulnerabilidade.html" class="sidebar-item-text sidebar-link">
@@ -460,13 +460,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -555,13 +552,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -582,7 +576,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -594,14 +588,16 @@ div.csl-indent {
   <li><a href="#fontes-seleção-e-principais-indicadores" id="toc-fontes-seleção-e-principais-indicadores" class="nav-link" data-scroll-target="#fontes-seleção-e-principais-indicadores"><span class="header-section-number">11.6</span> Fontes, seleção e principais indicadores</a></li>
   <li><a href="#protocolo-de-cálculo-e-disponibilidade" id="toc-protocolo-de-cálculo-e-disponibilidade" class="nav-link" data-scroll-target="#protocolo-de-cálculo-e-disponibilidade"><span class="header-section-number">11.7</span> Protocolo de cálculo e disponibilidade</a></li>
   <li><a href="#aplicação-na-gestão" id="toc-aplicação-na-gestão" class="nav-link" data-scroll-target="#aplicação-na-gestão"><span class="header-section-number">11.8</span> Aplicação na gestão</a></li>
+  <li><a href="#síntese" id="toc-síntese" class="nav-link" data-scroll-target="#síntese"><span class="header-section-number">11.9</span> Síntese</a></li>
+  <li><a href="#localização-das-fichas-operacionais" id="toc-localização-das-fichas-operacionais" class="nav-link" data-scroll-target="#localização-das-fichas-operacionais"><span class="header-section-number">11.10</span> Localização das fichas operacionais</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-2/11-uso-cobertura-terra-ambiente-urbano.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/11-uso-cobertura-terra-ambiente-urbano.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Uso e cobertura da terra, vegetação e ambiente urbano</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/07-temperatura-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/11-uso-cobertura-terra-ambiente-urbano.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Uso e cobertura da terra, vegetação e ambiente urbano</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap11-uso-cobertura-terra-ambiente-urbano-web.webp" alt="Aquarela em vista elevada de território brasileiro hipotético sem pessoas: mata, cultivos, curso d’água com vegetação ciliar, bairros de diferentes densidades, parque e áreas pavimentadas formam um mosaico contínuo." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -625,7 +621,7 @@ div.csl-indent {
 
 <p>A organização do território participa da produção da saúde. Onde se conservam florestas, se cultivam alimentos, se constroem moradias e se implantam vias e serviços, modificam-se os processos ambientais e as condições de vida. Uso, ocupação e cobertura do solo ajudam a compreender essas relações: influenciam o calor vivido, a circulação da água, as emissões, os deslocamentos, o trabalho e os encontros entre pessoas, animais e agentes infecciosos. Seus efeitos dependem da infraestrutura, da distribuição da população e das possibilidades de proteção <span class="citation" data-cites="ibge2013usoterra ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-ibge2013usoterra" role="doc-biblioref">IBGE, 2013</a>)</span>.</p>
 <p>A expressão “terra” acompanha a terminologia dos sistemas de mapeamento e inclui a superfície e suas formas de utilização. “Solo”, em uso e ocupação do solo, refere-se aqui ao espaço territorial, sem restringir a discussão às propriedades pedológicas. Um mapa de vegetação, um cadastro de atividades e uma descrição da ocupação respondem a perguntas diferentes.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: cobertura, uso e ocupação">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -650,7 +646,7 @@ Figura&nbsp;11.1: Cobertura, uso e ocupação: caminhos entre território e saú
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em IBGE (2013); IPCC (2022); OMS Europa (2016). Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em IBGE (2013); IPCC (2022); OMS Europa (2016).</span></p>
 </div>
 <p>Na dimensão ambiental, alterações de vegetação e materiais modificam trocas de energia, infiltração, escoamento, emissões e habitats. Na dimensão social, usos e formas de ocupação organizam acesso a alimento, trabalho, espaços de convivência, transporte e serviços. Esses caminhos se combinam: uma rota arborizada oferece sombra, mas sua contribuição à mobilidade depende de continuidade da calçada, segurança e destino. Benefícios e danos não decorrem de uma classe cartográfica isolada <span class="citation" data-cites="who2016greenspace ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-who2016greenspace" role="doc-biblioref">World Health Organization Regional Office for Europe, 2016</a>)</span>.</p>
 <p>Para estudar saúde, é preciso percorrer a cadeia entre característica territorial, processo ambiental ou social, contato humano e desfecho. A presença de uma fonte potencial de exposição não demonstra contato, e uma associação espacial não estabelece causalidade. O <a href="../part-1/03-dados-variaveis-indices-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a> distingue medida e representação; os capítulos de exposição e vulnerabilidade (<a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>) e efeitos na saúde (<a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>) orientam a ligação com população e resultados.</p>
@@ -673,9 +669,9 @@ Figura&nbsp;11.2: Transformações da paisagem e vias de exposição
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em IBGE (2013); IPCC (2022); INPE e MapBiomas. Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em IBGE (2013); IPCC (2022); INPE e MapBiomas.</span></p>
 </div>
-<p>A expansão agropecuária pode modificar circulação de trabalhadores, disponibilidade de água, produção de alimentos e interfaces entre pessoas e animais. Monoculturas, pastagens, irrigação e mosaicos de produção familiar envolvem práticas diversas. A classe “agropecuária” não mede dose de agrotóxico, regime de trabalho, qualidade do alimento ou contaminação: cada hipótese exige dados sobre atividade, agente, contato e tempo de exposição <span class="citation" data-cites="ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>)</span>.</p>
+<p>A expansão agropecuária pode modificar circulação de trabalhadores, disponibilidade de água, produção de alimentos e interfaces entre pessoas e animais. Monoculturas, pastagens, irrigação e mosaicos de produção familiar envolvem práticas diversas. A classe “agropecuária” permite localizar áreas de interesse; investigar exposição a agrotóxicos, condições de trabalho, qualidade dos alimentos ou contaminação requer dados específicos sobre atividade, agente, contato e duração <span class="citation" data-cites="ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>)</span>.</p>
 <p>Na urbanização, convém separar área construída, população, densidade de edificações e impermeabilização. A superfície impermeável dificulta a infiltração, mas o escoamento também depende de chuva, solo, declividade, drenagem e conexão entre superfícies e cursos d’água. Ocupação de uma área suscetível acrescenta pessoas e bens a um processo físico; o dano depende ainda de moradia, alerta, mobilidade e resposta. Cobertura territorial não substitui observação hidrológica ou registro de impactos.</p>
 <p>Localização e tempo da mudança devem corresponder ao mecanismo estudado. Conversão distante da população residente pode afetar trabalhadores móveis ou água que circula até outras áreas. O limite municipal tampouco contém necessariamente a bacia, o transporte de fumaça ou os deslocamentos cotidianos. Na epidemiologia, explicitar essas relações evita atribuir a todos os moradores a mesma exposição <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
 <p>Consultar os capítulos de precipitação e eventos hidrológicos (<a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>), ar e fumaça (<a href="09-qualidade-ar-queimadas-fumaca.html" class="quarto-xref"><span>Capítulo 9</span></a>), água e saneamento (<a href="10-agua-saneamento-qualidade-ambiental.html" class="quarto-xref"><span>Capítulo 10</span></a>) e desastres (<a href="12-eventos-severos-desastres.html" class="quarto-xref"><span>Capítulo 12</span></a>). As fichas de <a href="../../chapters/part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html#sec-cli-prc-02">chuva máxima em cinco dias — CLI-PRC-02</a>, <a href="../../chapters/part-4/19-fichas-qualidade-ar-queimadas-fumaca.html#sec-amb-fum-01">PM2,5 de fumaça — AMB-FUM-01</a>, <a href="../../chapters/part-4/20-fichas-agua-saneamento-qualidade-ambiental.html#sec-san-agu-01">água gerida de forma segura — SAN-AGU-01</a> e <a href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-02">pessoas afetadas por desastres — DES-HUM-02</a> acrescentam dimensões próprias, sem demonstrar isoladamente que a mudança territorial causou o resultado.</p>
@@ -683,7 +679,7 @@ Figura&nbsp;11.2: Transformações da paisagem e vias de exposição
 <section id="áreas-verdes-e-arborização" class="level2 page-columns page-full" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="áreas-verdes-e-arborização"><span class="header-section-number">11.2</span> Áreas verdes e arborização</h2>
 <p>Áreas verdes incluem espaços com características e funções variadas. Arborização se refere ao componente arbóreo, que pode ocorrer em ruas, praças, parques e quintais. Cobertura vegetal inclui também estratos herbáceos e arbustivos; cobertura de copa descreve a projeção das copas. Um gramado e uma rua arborizada podem oferecer condições diferentes de sombra, permanência e circulação <span class="citation" data-cites="who2016greenspace">(<a href="../../backmatter/referencias.html#ref-who2016greenspace" role="doc-biblioref">World Health Organization Regional Office for Europe, 2016</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: disponibilidade, acessibilidade e uso">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -708,14 +704,14 @@ Figura&nbsp;11.3: Vegetação, acesso e uso no mesmo bairro
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em OMS Europa (2016); ODS 11.7.1; fichas do <a href="../part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>. Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em OMS Europa (2016); ODS 11.7.1; fichas do <a href="../part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>.</span></p>
 </div>
-<p>O Índice de Vegetação por Diferença Normalizada (NDVI) relaciona a reflectância no infravermelho próximo e no vermelho: a diferença entre as bandas é dividida por sua soma. A resposta espectral representa o verdor, mas sofre influência de solo, água, fenologia, mistura de coberturas e condições de observação. Em vegetação densa, aumentos de biomassa podem produzir pouca variação adicional do índice. NDVI alto não identifica espécie, biodiversidade, acesso público ou conforto no nível da rua.</p>
+<p>O Índice de Vegetação por Diferença Normalizada (NDVI) relaciona a reflectância no infravermelho próximo e no vermelho: a diferença entre as bandas é dividida por sua soma. A resposta espectral representa o verdor, mas sofre influência de solo, água, fenologia, mistura de coberturas e condições de observação. Em vegetação densa, aumentos de biomassa podem produzir pouca variação adicional do índice. O NDVI auxilia a caracterização da vegetação; para investigar espécies, biodiversidade, acesso público ou conforto no nível da rua, utilize medidas complementares.</p>
 <p>A revisão de coortes de Rojas-Rueda e colaboradores usa NDVI para examinar relações entre verdor residencial e mortalidade. Essas associações não definem um limiar universal saudável nem garantem o efeito de uma intervenção em qualquer bairro <span class="citation" data-cites="rojasrueda2019greenspace">(<a href="../../backmatter/referencias.html#ref-rojasrueda2019greenspace" role="doc-biblioref">Rojas-Rueda et al., 2019</a>)</span>. A <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-veg-01">ficha AMB-VEG-01</a> adota uma especificação do entorno estimado em grade, cujo centro não é um endereço residencial observado.</p>
-<p>A definição da vizinhança deve anteceder a análise. Entornos circulares, redes caminháveis, setores censitários e campos visuais representam relações distintas. O raio deve decorrer do mecanismo e da população; publicar apenas o raio com maior associação, entre muitos testados, favorece seleção analítica. Residência também não descreve toda a exposição de quem trabalha, estuda ou se desloca em outros lugares <span class="citation" data-cites="markevych2017pathways hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>; <a href="../../backmatter/referencias.html#ref-markevych2017pathways" role="doc-biblioref">Markevych et al., 2017</a>)</span>.</p>
+<p>A definição da vizinhança deve anteceder a análise. Entornos circulares, redes caminháveis, setores censitários e campos visuais representam relações distintas. O raio deve decorrer do mecanismo e da população; publicar apenas o raio com maior associação, entre muitos testados, favorece seleção analítica. A avaliação da exposição cotidiana pode complementar o entorno residencial com informações sobre trabalho, estudo e deslocamentos <span class="citation" data-cites="markevych2017pathways hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>; <a href="../../backmatter/referencias.html#ref-markevych2017pathways" role="doc-biblioref">Markevych et al., 2017</a>)</span>.</p>
 <p>O Objetivo de Desenvolvimento Sustentável (ODS) 11.7.1 apresenta duas séries: parcela territorial destinada a espaços abertos e ruas de uso público; e parcela populacional com acesso a espaços públicos abertos por percurso caminhável de até 400 m. Espaço aberto público pode incluir superfícies sem vegetação. As séries têm denominadores diferentes e devem ser publicadas separadamente <span class="citation" data-cites="un2026sdg1171">(<a href="../../backmatter/referencias.html#ref-un2026sdg1171" role="doc-biblioref">United Nations Statistics Division, 2025</a>)</span>.</p>
 <p>A <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-01">ficha AMB-URB-01</a> documenta a adaptação municipal dessas medidas. A <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-02">ficha AMB-URB-02</a> mede outra dimensão: população a até 300 m lineares do limite de verde público contínuo com pelo menos 1 ha. Esse critério de planejamento não garante trajeto viável, entrada próxima ou benefício individual. Não converter distância linear em caminhável na interpretação.</p>
-<p>Cobertura de copa, visibilidade da vegetação no nível da rua, percentual de verde e avaliações de qualidade podem complementar essas medidas. Cada uma exige definição e método próprios. Copa representa sombra potencial, cuja posição varia com horário e geometria; visibilidade não comprova acesso; parque cadastrado pode ter pouca vegetação. A escolha deve identificar qual dimensão orientará a intervenção.</p>
+<p>Cobertura de copa, visibilidade da vegetação no nível da rua, percentual de verde e avaliações de qualidade podem complementar essas medidas. Cada uma exige definição e método próprios. A copa representa sombra potencial, cuja posição varia com horário e geometria; a visibilidade caracteriza o contato visual; e os cadastros localizam parques cuja vegetação e acessibilidade podem ser avaliadas em campo. Escolha a dimensão que orientará a intervenção.</p>
 <p>As três fichas estão no <a href="../part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>. Para investigar quem recebe os benefícios, combinar sua distribuição com o <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a> e a <a href="../../chapters/part-4/23-fichas-exposicao-vulnerabilidade.html#sec-exp-vul-01">ficha do IVS — EXP-VUL-01</a>, respeitando ano e unidade territorial. A relação entre copa, sombra e ambiente térmico requer também a leitura do <a href="07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>.</p>
 </section>
 <section id="ilhas-de-calor-urbanas" class="level2 page-columns page-full" data-number="11.3">
@@ -735,9 +731,22 @@ Figura&nbsp;11.4: Superfície, ar e ambiente interno na leitura do calor urbano
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em Oke (1982); Voogt e Oke (2003); Jin (2012). Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em Oke (1982); Voogt e Oke (2003); Jin (2012).</span></p>
 </div>
-<p>A temperatura da superfície terrestre, ou LST, é estimada a partir da radiação emitida pelas superfícies visíveis ao sensor. Telhados, pavimentos e copas podem predominar na observação, enquanto interiores e áreas sob copas permanecem fora desse alvo. Emissividade, atmosfera, horário, nuvens e resolução influenciam a estimativa. Composições de imagens válidas representam a amostragem disponível, frequentemente sob céu aberto, e não todos os momentos da exposição <span class="citation" data-cites="voogt2003thermal">(<a href="../../backmatter/referencias.html#ref-voogt2003thermal" role="doc-biblioref">Voogt; Oke, 2003</a>)</span>.</p>
+<p>As zonas climáticas locais (LCZ) descrevem estrutura urbana, cobertura, materiais e atividade humana, permitindo comparar entornos distintos sem tratar cidade e campo como categorias homogêneas <span class="citation" data-cites="stewart2012lcz oke1982energy">(<a href="../../backmatter/referencias.html#ref-oke1982energy" role="doc-biblioref">Oke, 1982</a>; <a href="../../backmatter/referencias.html#ref-stewart2012lcz" role="doc-biblioref">Stewart; Oke, 2012</a>)</span>. A <a href="#fig-ilhas-calor-contexto" class="quarto-xref">Figura&nbsp;<span>11.5</span></a> complementa a leitura da <a href="#fig-terra-calor" class="quarto-xref">Figura&nbsp;<span>11.4</span></a> ao mostrar os mecanismos físicos e a necessidade de uma referência comparável.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-ilhas-calor-contexto" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-06-ilhas-print.png" alt="Dois ambientes urbanos hipotéticos com materiais e cobertura vegetal diferentes. O esquema relaciona geometria e materiais, sombra e evapotranspiração à interpretação do contraste térmico. Comparar exige a mesma variável, período e referência. As cenas não quantificam temperaturas ou benefícios.">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-ilhas-calor-contexto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="../../assets/figures/arte-cap7-06-ilhas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Dois ambientes urbanos hipotéticos com materiais e cobertura vegetal diferentes. O esquema relaciona geometria e materiais, sombra e evapotranspiração à interpretação do contraste térmico. Comparar exige a mesma variável, período e referência. As cenas não quantificam temperaturas ou benefícios.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ilhas-calor-contexto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;11.5: Estrutura urbana, balanço de energia e referência de comparação
+</figcaption>
+</figure>
+</div>
+</div>
+<p>A temperatura de superfície, apresentada no <a href="07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a>, caracteriza as superfícies visíveis ao sensor. Na análise urbana, a escolha do horário e da referência espacial é particularmente importante: telhados, pavimentos e copas podem apresentar contrastes diferentes daqueles observados no ar ou no interior das moradias.</p>
 <p>A Intensidade da Ilha de Calor Urbana de Superfície (SUHII) expressa uma diferença térmica, não uma temperatura absoluta. A referência adotada pelos produtores participa do significado do resultado. Valor positivo indica superfície urbana mais quente que a referência naquele produto; zero não corresponde a ausência de calor perigoso. Um episódio regional de calor pode afetar áreas urbanas e não urbanas com contraste pequeno <span class="citation" data-cites="jin2012uhi">(<a href="../../backmatter/referencias.html#ref-jin2012uhi" role="doc-biblioref">Jin, 2012</a>)</span>.</p>
 <p>A <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-03">ficha AMB-URB-03</a> utiliza a versão histórica YCEO v4, de 2003 a 2018, conservando a referência original e separando dia e noite. A escala nominal de 300 m do produto distribuído não significa observações térmicas independentes nessa resolução. A série contextualiza heterogeneidade de superfície; não descreve as condições atuais de uma onda de calor <span class="citation" data-cites="yceo2026uhi">(<a href="../../backmatter/referencias.html#ref-yceo2026uhi" role="doc-biblioref">Yale Center for Earth Observation, 2026</a>)</span>.</p>
 <p>A interpretação sanitária deve acrescentar duração do calor, temperatura do ar, umidade, radiação, atividades, moradia e possibilidades de proteção. O <a href="07-temperatura-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 7</span></a> e as fichas de <a href="../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.html#sec-cli-cal-11">noites quentes — CLI-CAL-11</a> e <a href="../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.html#sec-cli-tem-02">máxima anual — CLI-TEM-02</a> fornecem outras medidas térmicas. O <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a> e a <a href="../../chapters/part-4/23-fichas-exposicao-vulnerabilidade.html#sec-exp-hab-02">ficha de adensamento domiciliar — EXP-HAB-02</a> ajudam a discutir condições de proteção, sem transformar o adensamento em medição de temperatura interna.</p>
@@ -745,7 +754,7 @@ Figura&nbsp;11.4: Superfície, ar e ambiente interno na leitura do calor urbano
 <section id="fragmentação-vetores-e-zoonoses" class="level2 page-columns page-full" data-number="11.4">
 <h2 data-number="11.4" class="anchored" data-anchor-id="fragmentação-vetores-e-zoonoses"><span class="header-section-number">11.4</span> Fragmentação, vetores e zoonoses</h2>
 <p>Na ecologia da paisagem, fragmentação descreve a divisão de um habitat em porções espacialmente separadas. Perda de habitat informa redução de quantidade; fragmentação informa também configuração. Processos que removem habitat frequentemente produzem os dois efeitos, mas suas contribuições precisam ser distinguidas na análise. Uma mesma proporção de cobertura pode corresponder a uma mancha contínua ou a diversas manchas isoladas <span class="citation" data-cites="fahrig2003fragmentation">(<a href="../../backmatter/referencias.html#ref-fahrig2003fragmentation" role="doc-biblioref">Fahrig, 2003</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: elementos da paisagem">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -755,11 +764,11 @@ Figura&nbsp;11.4: Superfície, ar e ambiente interno na leitura do calor urbano
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Mancha é uma porção relativamente homogênea da classe considerada. Borda é a interface com outra cobertura; matriz é o mosaico circundante no qual as manchas se inserem. Conectividade descreve a ligação entre áreas: sua expressão estrutural depende da disposição espacial, enquanto a funcional considera a possibilidade de deslocamento do organismo ou processo estudado. Um corredor visível não garante conectividade para todas as espécies.</p>
+<p>Mancha é uma porção relativamente homogênea da classe considerada. Borda é a interface com outra cobertura; matriz é o mosaico circundante no qual as manchas se inserem. Conectividade descreve a ligação entre áreas: sua expressão estrutural depende da disposição espacial, enquanto a funcional considera a possibilidade de deslocamento do organismo ou processo estudado. A identificação de corredores orienta a investigação da conectividade funcional para as espécies de interesse.</p>
 </div>
 </div>
 <p>Número e área das manchas, densidade de borda e medidas de conectividade dependem da classe de interesse, do tamanho do pixel e da extensão analisada. Reamostrar o mapa pode unir manchas antes separadas ou eliminar pequenos fragmentos. Antes de calcular uma métrica, declarar qual habitat está sendo representado, para qual organismo e em qual escala; comparar métricas de mapas incompatíveis pode atribuir significado ecológico a uma diferença técnica.</p>
-<p>A <a href="#fig-terra-fragmentacao" class="quarto-xref">Figura&nbsp;<span>11.5</span></a> apresenta manchas, matriz e interfaces de contato numa paisagem hipotética. As relações relevantes para a saúde não terminam na geometria: incluem presença de agentes, competência dos hospedeiros, abundância de vetores e atividades humanas. Não há um sentido universal de risco sanitário associado a “mais verde” ou “mais fragmentado”.</p>
+<p>A <a href="#fig-terra-fragmentacao" class="quarto-xref">Figura&nbsp;<span>11.6</span></a> apresenta manchas, matriz e interfaces de contato numa paisagem hipotética. As relações relevantes para a saúde não terminam na geometria: incluem presença de agentes, competência dos hospedeiros, abundância de vetores e atividades humanas. Não há um sentido universal de risco sanitário associado a “mais verde” ou “mais fragmentado”.</p>
 <div class="figure-with-source page-columns page-full">
 <div id="fig-terra-fragmentacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap11-04-fragmentacao-print.png" alt="Manchas de mata em matriz de pastagem e cultivo, com corredor e moradias. Configuração, circulação de agentes e contato humano são etapas diferentes; não há risco sanitário universal associado à vegetação.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -767,16 +776,16 @@ Figura&nbsp;11.4: Superfície, ar e ambiente interno na leitura do calor urbano
 <img src="../../assets/figures/arte-cap11-04-fragmentacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Manchas de mata em matriz de pastagem e cultivo, com corredor e moradias. Configuração, circulação de agentes e contato humano são etapas diferentes; não há risco sanitário universal associado à vegetação.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terra-fragmentacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;11.5: Configuração da paisagem e interfaces de contato
+Figura&nbsp;11.6: Configuração da paisagem e interfaces de contato
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em Fahrig (2003); Gibb et al.&nbsp;(2020); IPCC (2022). Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em Fahrig (2003); Gibb et al.&nbsp;(2020); IPCC (2022).</span></p>
 </div>
-<p>Gibb e colaboradores encontraram diferenças na composição de comunidades de hospedeiros conhecidos de patógenos compartilhados com humanos conforme o uso da terra, em uma análise global. O estudo sustenta a importância das interfaces produzidas pela transformação dos habitats, mas seu resultado não equivale a uma medida de incidência humana em cada local. Presença de hospedeiros, circulação do agente e transmissão para pessoas são etapas diferentes <span class="citation" data-cites="gibb2020zoonotic">(<a href="../../backmatter/referencias.html#ref-gibb2020zoonotic" role="doc-biblioref">Gibb et al., 2020</a>)</span>.</p>
+<p>Gibb e colaboradores encontraram diferenças na composição de comunidades de hospedeiros conhecidos de patógenos compartilhados com humanos conforme o uso da terra, em uma análise global. O estudo sustenta a importância das interfaces produzidas pela transformação dos habitats e orienta investigações locais que relacionem presença de hospedeiros, circulação do agente, transmissão e incidência humana <span class="citation" data-cites="gibb2020zoonotic">(<a href="../../backmatter/referencias.html#ref-gibb2020zoonotic" role="doc-biblioref">Gibb et al., 2020</a>)</span>.</p>
 <p>Uma hipótese epidemiológica precisa identificar agente, vetor quando houver, reservatório, modo de contato e população. A fragmentação pode modificar bordas e deslocamentos sem produzir a mesma resposta em todos os sistemas. Comparar doenças distintas apenas pelo percentual de vegetação pode agregar processos com direções, escalas e tempos diferentes. Da mesma forma, diversidade de espécies não é sinônimo de diversidade de hospedeiros competentes.</p>
 <p>Em áreas urbanas, recipientes com água, abastecimento irregular, resíduos, temperatura, mobilidade e ações de controle podem participar de ciclos vetoriais. No trabalho rural, circulação e permanência em certas interfaces podem ser mais informativas do que cobertura ao redor do domicílio. A leitura deve articular ambiente, comportamento e vigilância específica, conforme os mecanismos discutidos no <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p>
-<p>Casos notificados também refletem acesso ao diagnóstico, busca de atendimento e cobertura de registro. Um mapa com maior número de casos perto de uma borda não prova que a infecção ocorreu ali. É necessário considerar local provável de exposição, denominador populacional, período, defasagens e possíveis fatores de confusão. Associação entre bairros não descreve automaticamente o risco de cada morador <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
+<p>Casos notificados também refletem acesso ao diagnóstico, busca de atendimento e cobertura de registro. Mapas de casos próximos a bordas ajudam a selecionar áreas para investigar o local provável de exposição, considerando denominador populacional, período, defasagens e possíveis fatores de confusão. Para inferências individuais, empregue dados e métodos adequados a esse nível de análise <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
 <p>Os capítulos de precipitação (<a href="08-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 8</span></a>) e água e saneamento (<a href="10-agua-saneamento-qualidade-ambiental.html" class="quarto-xref"><span>Capítulo 10</span></a>), com suas fichas de precipitação e seca meteorológica (<a href="../part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html" class="quarto-xref"><span>Capítulo 18</span></a>) e de serviços e qualidade da água (<a href="../part-4/20-fichas-agua-saneamento-qualidade-ambiental.html" class="quarto-xref"><span>Capítulo 20</span></a>), acrescentam contexto. A <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mob-01">ficha EFE-MOB-01</a> mede internações por causa no SUS e pode apoiar uma investigação delimitada, mas não substitui vigilância de casos nem mede toda a incidência. As fichas urbanas (<a href="../part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>) também não constituem índices genéricos de risco vetorial.</p>
 </section>
 <section id="benefícios-riscos-e-desigualdades-na-saúde" class="level2 page-columns page-full" data-number="11.5">
@@ -784,7 +793,7 @@ Figura&nbsp;11.5: Configuração da paisagem e interfaces de contato
 <p>As relações entre ambiente territorial e saúde envolvem exposições simultâneas e oportunidades de proteção. Calor, poluição, ruído, condições de moradia, mobilidade e verde podem se concentrar de forma desigual. Uma associação com vegetação deve ser interpretada nesse conjunto: o indicador pode representar parte do mecanismo, acompanhar condições sociais ou cumprir as duas funções. O desenho do estudo precisa tornar explícita a relação que se pretende estimar <span class="citation" data-cites="hernan2020causal who2024sdhequity">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>; <a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024</a>)</span>.</p>
 <p>Markevych e colaboradores organizam os caminhos entre espaços verdes e saúde em três domínios: reduzir exposições nocivas, restaurar capacidades e desenvolver capacidades. O primeiro inclui atenuação de calor e outros estressores; o segundo, recuperação do estresse e da atenção; o terceiro, oportunidades de atividade física e interação social. Essa organização ajuda a selecionar medidas e desfechos coerentes, sem supor que qualquer espaço verde ofereça todos os benefícios <span class="citation" data-cites="markevych2017pathways">(<a href="../../backmatter/referencias.html#ref-markevych2017pathways" role="doc-biblioref">Markevych et al., 2017</a>)</span>.</p>
 <p>Na dimensão física, sombra e evapotranspiração participam da modificação do ambiente térmico. A relação com poluição depende também de espécies, posição das árvores, emissões e circulação do ar. Uma barreira vegetal e uma rua estreita com copas densas não têm necessariamente o mesmo efeito sobre dispersão. Para avaliar uma intervenção, importa medir a exposição pertinente nos locais de permanência e circulação, e não apenas a variação do verde detectado por satélite <span class="citation" data-cites="who2016greenspace">(<a href="../../backmatter/referencias.html#ref-who2016greenspace" role="doc-biblioref">World Health Organization Regional Office for Europe, 2016</a>)</span>.</p>
-<p>Na dimensão psicológica e social, um espaço pode favorecer descanso, convivência e pertencimento quando suas condições permitem permanência e apropriação. Segurança percebida, iluminação, conforto, equipamentos e práticas de uso modificam essa relação. A <a href="#fig-terra-equidade" class="quarto-xref">Figura&nbsp;<span>11.6</span></a> contrasta barreiras e condições favoráveis de usufruto em dois espaços ilustrativos com vegetação. Não representa um experimento nem demonstra que uma obra produziu mudança de saúde.</p>
+<p>Na dimensão psicológica e social, um espaço pode favorecer descanso, convivência e pertencimento quando suas condições permitem permanência e apropriação. Segurança percebida, iluminação, conforto, equipamentos e práticas de uso modificam essa relação. A <a href="#fig-terra-equidade" class="quarto-xref">Figura&nbsp;<span>11.7</span></a> contrasta barreiras e condições favoráveis de usufruto em dois espaços ilustrativos com vegetação. Não representa um experimento nem demonstra que uma obra produziu mudança de saúde.</p>
 <div class="figure-with-source page-columns page-full">
 <div id="fig-terra-equidade" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap11-05-equidade-print.png" alt="Duas cenas com vegetação: degraus e passeio danificado dificultam entrada à esquerda; acesso nivelado e sombra favorecem circulação e convivência à direita. São condições ilustrativas, sem resultados antes e depois.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -792,23 +801,23 @@ Figura&nbsp;11.5: Configuração da paisagem e interfaces de contato
 <img src="../../assets/figures/arte-cap11-05-equidade.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas com vegetação: degraus e passeio danificado dificultam entrada à esquerda; acesso nivelado e sombra favorecem circulação e convivência à direita. São condições ilustrativas, sem resultados antes e depois.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terra-equidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;11.6: Condições de acesso e distribuição dos benefícios do verde
+Figura&nbsp;11.7: Condições de acesso e distribuição dos benefícios do verde
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em OMS Europa (2016); Markevych et al.&nbsp;(2017); Anguelovski et al.&nbsp;(2022). Autoria: composição e rótulos próprios; aquarela produzida com IA (image_gen). Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em OMS Europa (2016); Markevych et al.&nbsp;(2017); Anguelovski et al.&nbsp;(2022).</span></p>
 </div>
 <p>Qualidade e acesso não se reduzem à presença de uma entrada. Uma rota pode ser curta e ter travessias difíceis; um parque pode ser próximo e funcionar em horários incompatíveis com o trabalho; equipamentos podem não atender pessoas com deficiência ou responsáveis por crianças. A investigação local deve considerar necessidades diversas e ouvir usuários e pessoas que não frequentam o espaço. A ausência de uso não permite concluir, sozinha, que não há demanda.</p>
 <p>Benefícios potenciais coexistem com riscos e necessidades de manejo. Espécies alergênicas, uso de pesticidas, queda de galhos, raízes que danificam passeios e manutenção inadequada precisam entrar no planejamento. A avaliação deve especificar o problema, a população e a medida de prevenção correspondente. Maximizar NDVI sem examinar espécie, localização e manutenção não responde a essas questões e pode esconder uma intervenção mal ajustada ao território.</p>
 <p>A distribuição dos benefícios constitui uma dimensão do resultado. Uma média municipal crescente pode coexistir com perda de vegetação em bairros com menor capacidade de proteção. Estratificar por território e grupos sociais, quando os dados permitirem, ajuda a identificar essas diferenças. Entretanto, cruzar uma medida ambiental detalhada com um indicador social agregado não cria informação individual: o suporte e o denominador de cada camada precisam permanecer reconhecíveis.</p>
 <p>Gentrificação verde descreve processos em que melhorias ambientais se articulam à valorização urbana e à transformação social, podendo restringir a permanência ou o usufruto por grupos historicamente desfavorecidos. Anguelovski e colaboradores examinam essa relação em cidades europeias e norte-americanas. A evidência justifica investigar efeitos distributivos, mas não autoriza transferir automaticamente seus resultados para cidades brasileiras ou afirmar que toda implantação de parque deslocará moradores <span class="citation" data-cites="anguelovski2022green">(<a href="../../backmatter/referencias.html#ref-anguelovski2022green" role="doc-biblioref"><span class="nocase">Anguelovski et al.</span>, 2022</a>)</span>.</p>
-<p>A avaliação de uma intervenção verde deve explicitar sua teoria de mudança: qual ação modifica qual condição, para qual população e por qual caminho se espera alcançar saúde. Plantio é uma etapa; formação e sobrevivência das copas são outras. Entrega de um parque não demonstra uso; redução de temperatura de superfície não demonstra redução do calor interno. Indicadores de execução, manutenção, exposição e saúde precisam ocupar posições distintas no acompanhamento <span class="citation" data-cites="cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>.</p>
-<p>Uma comparação antes e depois exige considerar sazonalidade, mudança populacional, outras obras e transformações do sistema de saúde. Se moradores forem substituídos, a melhora do indicador médio pode refletir composição da população. Se atendimentos diminuírem após dificuldade de acesso, o registro não comprova proteção. Definir população acompanhada, período, comparação e possíveis confundidores permite avaliar o alcance da conclusão <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
+<p>A avaliação de uma intervenção verde deve explicitar sua teoria de mudança: qual ação modifica qual condição, para qual população e por qual caminho se espera alcançar saúde. Acompanhe o plantio, a formação e a sobrevivência das copas, a entrega e o uso dos parques e as mudanças na temperatura de superfície e nos ambientes internos. Indicadores de execução, manutenção, exposição e saúde ocupam posições distintas nessa avaliação <span class="citation" data-cites="cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>.</p>
+<p>Uma comparação antes e depois exige considerar sazonalidade, mudança populacional, outras obras e transformações do sistema de saúde. A substituição de moradores pode modificar a composição da população e o indicador médio; dificuldades de acesso podem reduzir os atendimentos registrados. Defina população acompanhada, período, comparação e possíveis confundidores para avaliar o alcance da conclusão <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
 <p>Os capítulos de exposição e vulnerabilidade (<a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>), efeitos na saúde (<a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a>) e resposta e resiliência (<a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>) complementam essa avaliação. A <a href="../../chapters/part-4/23-fichas-exposicao-vulnerabilidade.html#sec-exp-vul-01">ficha EXP-VUL-01</a> descreve vulnerabilidade social agregada; a <a href="../../chapters/part-4/24-fichas-efeitos-saude.html#sec-efe-mor-02">ficha EFE-MOR-02</a> permite comparar mortalidade com padronização etária; a <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-ris-01">ficha RES-RIS-01</a> trata do perfil de riscos do estabelecimento. Nenhuma substitui a avaliação distributiva da intervenção, mas cada uma pode contribuir com uma dimensão pertinente.</p>
 </section>
 <section id="fontes-seleção-e-principais-indicadores" class="level2 page-columns page-full" data-number="11.6">
 <h2 data-number="11.6" class="anchored" data-anchor-id="fontes-seleção-e-principais-indicadores"><span class="header-section-number">11.6</span> Fontes, seleção e principais indicadores</h2>
-<p>A escolha da fonte começa pela pergunta. Presença de vegetação, atividade exercida, população residente, acesso público e temperatura de superfície requerem informações diferentes. Um produto de imagem pode caracterizar cobertura; verificar o uso, a entrada e o funcionamento de um espaço exige outras evidências. A <a href="#fig-terra-fontes" class="quarto-xref">Figura&nbsp;<span>11.7</span></a> organiza essa passagem da pergunta à medida, articulada ao <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
+<p>A escolha da fonte começa pela pergunta. Presença de vegetação, atividade exercida, população residente, acesso público e temperatura de superfície requerem informações diferentes. Um produto de imagem pode caracterizar cobertura; verificar o uso, a entrada e o funcionamento de um espaço exige outras evidências. A <a href="#fig-terra-fontes" class="quarto-xref">Figura&nbsp;<span>11.8</span></a> organiza essa passagem da pergunta à medida, articulada ao <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
 <div id="fig-terra-fontes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap11-06-fontes-print.png" alt="Quatro percursos relacionam imagens, mapas classificados, cadastros e população às medidas possíveis. Versão, data, escala e validação delimitam a interpretação; imagem não comprova acesso público.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -816,11 +825,11 @@ Figura&nbsp;11.6: Condições de acesso e distribuição dos benefícios do verd
 <img src="../../assets/figures/arte-cap11-06-fontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro percursos relacionam imagens, mapas classificados, cadastros e população às medidas possíveis. Versão, data, escala e validação delimitam a interpretação; imagem não comprova acesso público.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terra-fontes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;11.7: Da pergunta territorial à fonte e à medida
+Figura&nbsp;11.8: Da pergunta territorial à fonte e à medida
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em IBGE (2013); MapBiomas (2023); <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>, <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a> e <a href="../part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>. Autoria: composição e rótulos próprios. Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em IBGE (2013); MapBiomas (2023); <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>, <a href="../part-1/05-fontes-fichas.html" class="quarto-xref"><span>Capítulo 5</span></a> e <a href="../part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>.</span></p>
 </div>
 <p>O <a href="../../backmatter/indice-fontes.html#mapbiomas">MapBiomas</a> oferece mapas classificados com métodos, legendas e versões documentados. O documento de base teórica do algoritmo, ou ATBD, descreve o processo de produção de uma coleção; sua consulta permite reconhecer quais classes e regras sustentam uma análise. A referência à Coleção 8 usada aqui documenta um método, sem indicar que ela seja a edição mais recente ou recomendar misturar suas classes com outras coleções <span class="citation" data-cites="mapbiomas2023atbd8">(<a href="../../backmatter/referencias.html#ref-mapbiomas2023atbd8" role="doc-biblioref">MapBiomas, 2023</a>)</span>.</p>
 <p>O <a href="../../backmatter/indice-fontes.html#landsat">Landsat</a> fornece observações para índices espectrais e análises térmicas. É necessário identificar sensor, nível de processamento, bandas, fatores de escala, máscaras de qualidade e resolução original. NDVI e temperatura de superfície resultam de operações diferentes; fatores de reflectância não se aplicam a um produto que já contém contraste térmico em graus Celsius. A <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-veg-01">ficha AMB-VEG-01</a> e a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-03">ficha AMB-URB-03</a> explicitam as escolhas adotadas.</p>
@@ -887,7 +896,7 @@ Quadro&nbsp;11.1: Indicadores de vegetação e ambiente urbano usados em saúde 
 </section>
 <section id="protocolo-de-cálculo-e-disponibilidade" class="level2 page-columns page-full" data-number="11.7">
 <h2 data-number="11.7" class="anchored" data-anchor-id="protocolo-de-cálculo-e-disponibilidade"><span class="header-section-number">11.7</span> Protocolo de cálculo e disponibilidade</h2>
-<p>Um protocolo transforma o conceito em uma medida reproduzível: fixa produto, população, unidade espacial, período, operações, regras de validade e saída. Os quatro protocolos deste capítulo são especificações operacionais do livro. Critérios como cobertura mínima e recorte municipal precisam acompanhar o resultado; não devem ser apresentados como limiares universais de saúde. A <a href="#fig-terra-protocolo" class="quarto-xref">Figura&nbsp;<span>11.8</span></a> distingue seus percursos.</p>
+<p>Um protocolo transforma o conceito em uma medida reproduzível: fixa produto, população, unidade espacial, período, operações, regras de validade e saída. Os quatro protocolos deste capítulo são especificações operacionais do livro. Critérios como cobertura mínima e recorte municipal precisam acompanhar o resultado; não devem ser apresentados como limiares universais de saúde. A <a href="#fig-terra-protocolo" class="quarto-xref">Figura&nbsp;<span>11.9</span></a> distingue seus percursos.</p>
 <div class="figure-with-source page-columns page-full">
 <div id="fig-terra-protocolo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap11-07-protocolo-print.png" alt="NDVI combina tempo, entorno e ponderação populacional; espaço público separa área e percurso; verde público usa distância linear; SUHII conserva o produto e separa dia e noite. Validade e universo antecedem a publicação.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -895,18 +904,18 @@ Quadro&nbsp;11.1: Indicadores de vegetação e ambiente urbano usados em saúde 
 <img src="../../assets/figures/arte-cap11-07-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="NDVI combina tempo, entorno e ponderação populacional; espaço público separa área e percurso; verde público usa distância linear; SUHII conserva o produto e separa dia e noite. Validade e universo antecedem a publicação.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terra-protocolo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;11.8: Quatro protocolos e suas operações distintas
+Figura&nbsp;11.9: Quatro protocolos e suas operações distintas
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em Protocolos das fichas AMB-VEG-01 e AMB-URB-01 a 03. Autoria: composição e rótulos próprios. Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em Protocolos das fichas AMB-VEG-01 e AMB-URB-01 a 03.</span></p>
 </div>
-<p>Na <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-veg-01">ficha AMB-VEG-01</a>, a entrada é a reflectância de superfície Landsat Collection 2 Level-2, com bandas correspondentes a cada sensor. O processamento aplica escala e deslocamento, remove pixels inválidos pelas máscaras, calcula NDVI por cena e evita duplicar observações do mesmo dia. A mediana anual por pixel exige pelo menos três dias válidos; não se calcula NDVI diretamente sobre números digitais sem a conversão prescrita.</p>
-<p>Em seguida, obtém-se a média espacial no círculo de 300 m ao redor do centro de cada célula populacional GHS-POP com população positiva. O entorno pode ultrapassar o limite municipal. Exige-se pelo menos 90% de área válida no círculo e, para publicar a média municipal ponderada pela população, pelo menos 90% da população municipal com entorno válido. Esses critérios são escolhas do protocolo. A interpolação populacional, a repartição das células de fronteira e a ordem mediana temporal → média espacial → ponderação populacional integram a definição; trocá-las produz outra medida.</p>
+<p>Na <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-veg-01">ficha AMB-VEG-01</a>, imagens Landsat são qualificadas para calcular NDVI a partir da reflectância de superfície. As bandas, máscaras e procedimentos de composição constam na ficha.</p>
+<p>O NDVI do entorno é calculado em círculos ao redor de células populacionais e ponderado pela população. O entorno pode ultrapassar o limite municipal; os requisitos de área válida e cobertura populacional seguem o protocolo da ficha.</p>
 <p>Na <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-01">ficha AMB-URB-01</a>, o recorte U é a interseção da malha municipal IBGE 2022 com centros urbanos da classe 30 do GHS-SMOD 2020. A medida territorial divide a área da união de espaços abertos e ruas públicos em U pela área de U. A união evita contar sobreposições duas vezes. Eixos de ruas precisam de larguras observadas para representar área; o protocolo não autoriza imputar uma largura padrão.</p>
 <p>A medida populacional dessa mesma ficha requer rede caminhável, barreiras e entradas datadas. Calcula-se separadamente a população de U atendida por percurso de até 400 m a uma entrada de espaço aberto público, admitindo destinos e trajetos além do município. Ruas isoladamente não são destinos dessa medida. Sem rede e entradas suficientes, o acesso fica ausente mesmo quando a parcela territorial pode ser calculada. Os dois resultados conservam nomes, unidades e denominadores próprios.</p>
 <p>Na <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-02">ficha AMB-URB-02</a>, selecionam-se espaços verdes públicos contínuos com pelo menos 1 ha, verificando a área total antes de recortar pelo município. Unem-se as zonas de 300 m de distância linear ao limite dos espaços, inclusive os externos ao município, para contar cada fragmento populacional uma vez. Divide-se a população coberta pela população de U. Essa variante não usa rede caminhável; um obstáculo pode tornar o percurso real mais longo do que a proximidade representada.</p>
-<p>Na <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-03">ficha AMB-URB-03</a>, as bandas Daytime e Nighttime do YCEO v4 já contêm SUHII em graus Celsius. A série anual é limitada a 2003–2018. Mantêm-se a referência térmica original e uma máscara fixa de elegibilidade por banda, formada pela união dos pixels válidos no período. Calcula-se a média municipal ponderada pela área de interseção, exigindo pelo menos 90% de área elegível válida em cada ano. Não subtrair outra referência rural, aplicar escala de reflectância ou juntar dia e noite <span class="citation" data-cites="yceo2026uhi">(<a href="../../backmatter/referencias.html#ref-yceo2026uhi" role="doc-biblioref">Yale Center for Earth Observation, 2026</a>)</span>.</p>
+<p>Na <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-03">ficha AMB-URB-03</a>, o YCEO v4 já fornece o contraste SUHII em °C, separado para dia e noite. A agregação conserva a referência original e a elegibilidade espacial, com critérios de cobertura documentados na ficha <span class="citation" data-cites="yceo2026uhi">(<a href="../../backmatter/referencias.html#ref-yceo2026uhi" role="doc-biblioref">Yale Center for Earth Observation, 2026</a>)</span>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -922,23 +931,28 @@ Figura&nbsp;11.8: Quatro protocolos e suas operações distintas
 <td>Imagens e população com cobertura válida</td>
 </tr>
 <tr class="even">
-<td><a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-01">AMB-URB-01</a></td>
+<td><a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-01">AMB-URB-01</a> — parcela territorial</td>
 <td>Depende de dados locais</td>
-<td>Cadastro público datado; rede e entradas para acesso</td>
+<td>Cadastro datado de espaços e ruas públicos, com geometria de área; dispensa rede caminhável</td>
 </tr>
 <tr class="odd">
+<td><a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-01">AMB-URB-01</a> — acesso populacional</td>
+<td>Depende de dados locais</td>
+<td>Cadastro, rede caminhável, barreiras, entradas e população</td>
+</tr>
+<tr class="even">
 <td><a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-02">AMB-URB-02</a></td>
 <td>Depende de dados locais</td>
 <td>Cadastro de verde público elegível e população</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-03">AMB-URB-03</a></td>
 <td>Calculável com dados abertos</td>
 <td>Cobertura urbana histórica do produto YCEO v4</td>
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-default callout-warning no-icon callout-titled" title="Atenção: ausência, zero e não aplicação">
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -952,16 +966,12 @@ Figura&nbsp;11.8: Quatro protocolos e suas operações distintas
 </div>
 </div>
 <p>Disponibilidade aberta não significa que uma série municipal completa esteja pronta ou validada. As fichas distinguem documentação verificada, acesso testado e cálculo integral. A publicação deve incluir cobertura, versão, ano, método e limitações, conforme o <a href="../part-1/04-espaco-tempo-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e o <a href="../../backmatter/apendice-metodologico.html">Apêndice metodológico</a>. Os detalhes e as fontes persistentes estão nas fichas do <a href="../part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>.</p>
-<p><span id="sec-amb-veg-01"></span> Consulte a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-veg-01">ficha AMB-VEG-01 — NDVI do entorno residencial estimado — 300 m</a>, na Parte IV.</p>
-<p><span id="sec-amb-urb-01"></span> Consulte a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-01">ficha AMB-URB-01 — Espaço público aberto — adaptação do ODS 11.7.1</a>, na Parte IV.</p>
-<p><span id="sec-amb-urb-02"></span> Consulte a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-02">ficha AMB-URB-02 — Proximidade de verde público — 300 m lineares</a>, na Parte IV.</p>
-<p><span id="sec-amb-urb-03"></span> Consulte a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-03">ficha AMB-URB-03 — SUHII anual — YCEO v4</a>, na Parte IV.</p>
 </section>
 <section id="aplicação-na-gestão" class="level2 page-columns page-full" data-number="11.8">
 <h2 data-number="11.8" class="anchored" data-anchor-id="aplicação-na-gestão"><span class="header-section-number">11.8</span> Aplicação na gestão</h2>
 <p>Na gestão, a pergunta territorial deve indicar o problema, a população, a decisão e o resultado a acompanhar. Investigar pouca sombra em rotas a unidades de saúde, acesso desigual a parques e exposição em áreas suscetíveis a inundação exige combinações diferentes de dados. O <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a> oferece o percurso entre diagnóstico, escolha de ação e avaliação.</p>
 <p>O diagnóstico pode combinar as fichas de <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-veg-01">NDVI — AMB-VEG-01</a>, <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-01">espaço público — AMB-URB-01</a>, <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-02">proximidade de verde — AMB-URB-02</a> e <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-03">SUHII — AMB-URB-03</a> com população, moradia, deslocamentos e equipamentos. Acrescentar levantamentos locais permite verificar se o déficit detectado corresponde à experiência de quem vive e trabalha no território.</p>
-<p>A <a href="#fig-camadas-urbanas" class="quarto-xref">Figura&nbsp;<span>11.9</span></a> organiza o caminho das camadas territoriais à ação. Prioridade não decorre apenas da maior temperatura superficial ou do menor NDVI: depende da coincidência entre condição ambiental, presença de pessoas, dificuldade de proteção e possibilidade de intervenção. O <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a> e as fichas do <a href="../part-4/23-fichas-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 23</span></a> ajudam a tornar esses critérios explícitos.</p>
+<p>A <a href="#fig-camadas-urbanas" class="quarto-xref">Figura&nbsp;<span>11.10</span></a> organiza o caminho das camadas territoriais à ação. Prioridade não decorre apenas da maior temperatura superficial ou do menor NDVI: depende da coincidência entre condição ambiental, presença de pessoas, dificuldade de proteção e possibilidade de intervenção. O <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a> e as fichas do <a href="../part-4/23-fichas-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 23</span></a> ajudam a tornar esses critérios explícitos.</p>
 <div class="figure-with-source page-columns page-full">
 <div id="fig-camadas-urbanas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap11-08-gestao-print.png" alt="Vegetação, espaço e acesso, contraste térmico e população alimentam o diagnóstico. Priorizar, executar, manter e avaliar formam um ciclo com retorno ao diagnóstico e critérios explícitos.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -969,17 +979,29 @@ Figura&nbsp;11.8: Quatro protocolos e suas operações distintas
 <img src="../../assets/figures/arte-cap11-08-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Vegetação, espaço e acesso, contraste térmico e população alimentam o diagnóstico. Priorizar, executar, manter e avaliar formam um ciclo com retorno ao diagnóstico e critérios explícitos.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-camadas-urbanas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;11.9: Camadas territoriais, decisão e avaliação distributiva
+Figura&nbsp;11.10: Camadas territoriais, decisão e avaliação distributiva
 </figcaption>
 </figure>
 </div>
-<p><span class="figure-source">Fonte: elaboração conceitual com base em <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>, <a href="#sec-uso-terra" class="quarto-xref"><span>Capítulo 11</span></a>, <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>, <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> e <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>; CDC (2024). Autoria: composição e rótulos próprios. Cenas e esquemas sem dados observados. Licença: a mesma dos textos autorais da obra.</span></p>
+<p><span class="figure-source">Fonte: elaboração conceitual com base em <a href="../part-1/06-indicador-decisao.html" class="quarto-xref"><span>Capítulo 6</span></a>, <a href="#sec-uso-terra" class="quarto-xref"><span>Capítulo 11</span></a>, <a href="../part-3/13-exposicao-vulnerabilidade.html" class="quarto-xref"><span>Capítulo 13</span></a>, <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> e <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a>; CDC (2024).</span></p>
 </div>
 <p>Para cada área priorizada, registrar o problema mensurado, os grupos envolvidos, as informações ainda necessárias e a ação possível. Uma carteira de intervenções deve identificar órgão responsável, participação local, orçamento, prazo, manutenção e critérios de acompanhamento. Saúde contribui com mecanismos de exposição e necessidades de cuidado; ambiente, urbanismo, habitação, mobilidade e saneamento dispõem de instrumentos complementares. Responsabilidades compartilhadas precisam de coordenação definida.</p>
 <p>As ações podem incluir arborização de rotas e áreas de espera, recuperação de permeabilidade, melhoria de travessias e acessos, manutenção de parques e proteção de margens. A seleção deve considerar condições locais, segurança, espécies adequadas e usos existentes. Uma intervenção pode melhorar uma dimensão e prejudicar outra; ouvir moradores, trabalhadores e usuários dos serviços ajuda a reconhecer conflitos, barreiras e efeitos distributivos antes e depois da implantação <span class="citation" data-cites="who2016greenspace who2024sdhequity">(<a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2016greenspace" role="doc-biblioref">World Health Organization Regional Office for Europe, 2016</a>)</span>.</p>
 <p>Unidades de saúde integram essa paisagem. Acesso caminhável, sombra, espera protegida e continuidade de serviços devem ser examinados junto a condições do edifício e da rede assistencial. A <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-ris-01">ficha RES-RIS-01</a> organiza o perfil de riscos do estabelecimento, e a <a href="../../chapters/part-4/25-fichas-resposta-adaptacao-resiliencia.html#sec-res-pla-01">ficha RES-PLA-01</a> trata do plano de emergência com continuidade. O <a href="../part-3/15-resposta-adaptacao-resiliencia.html" class="quarto-xref"><span>Capítulo 15</span></a> conecta essas condições ao funcionamento dos serviços.</p>
-<p>Na avaliação, distinguir execução, manutenção, mudança ambiental, acesso, uso e efeitos na saúde. Registrar sobrevivência e crescimento das árvores, condições dos percursos, permanência dos usuários e distribuição dos benefícios, conforme a intervenção. Quando houver uma pergunta de saúde, escolher desfecho, período e desenho de comparação adequados, com apoio do <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> e das fichas de mortalidade e internações hospitalares (<a href="../part-4/24-fichas-efeitos-saude.html" class="quarto-xref"><span>Capítulo 24</span></a>). Uma redução isolada de atendimentos não comprova eficácia <span class="citation" data-cites="cdc2024evaluation hernan2020causal">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
+<p>Na avaliação, distinguir execução, manutenção, mudança ambiental, acesso, uso e efeitos na saúde. Registrar sobrevivência e crescimento das árvores, condições dos percursos, permanência dos usuários e distribuição dos benefícios, conforme a intervenção. Quando houver uma pergunta de saúde, escolher desfecho, período e desenho de comparação adequados, com apoio do <a href="../part-3/14-efeitos-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> e das fichas de mortalidade e internações hospitalares (<a href="../part-4/24-fichas-efeitos-saude.html" class="quarto-xref"><span>Capítulo 24</span></a>). Para avaliar mudanças nos atendimentos, examine também as condições de acesso e o contexto da intervenção <span class="citation" data-cites="cdc2024evaluation hernan2020causal">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
 <p>O acompanhamento deve permitir revisão da decisão. Diante de copa ainda insuficiente, acesso restrito, manutenção interrompida ou benefícios concentrados, verificar se o problema está na execução, no tempo de maturação ou na hipótese de intervenção. Conservar linha de base, versões dos dados e registros das ações torna essa aprendizagem verificável e permite ajustar projetos e recursos com participação dos grupos afetados.</p>
+</section>
+<section id="síntese" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="síntese"><span class="header-section-number">11.9</span> Síntese</h2>
+<p>Uso e cobertura da terra influenciam o balanço térmico, os habitats e as oportunidades de proteção. Vegetação, proximidade e acesso público representam dimensões diferentes; a SUHII caracteriza o contraste de superfície. A avaliação deve considerar a distribuição dos benefícios e as condições de acesso.</p>
+</section>
+<section id="localização-das-fichas-operacionais" class="level2" data-number="11.10">
+<h2 data-number="11.10" class="anchored" data-anchor-id="localização-das-fichas-operacionais"><span class="header-section-number">11.10</span> Localização das fichas operacionais</h2>
+<p>As fichas a seguir apresentam as especificações completas dos indicadores.</p>
+<p><span id="sec-amb-veg-01"></span> Consulte a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-veg-01">ficha AMB-VEG-01 — NDVI do entorno residencial estimado — 300 m</a>, na Parte IV.</p>
+<p><span id="sec-amb-urb-01"></span> Consulte a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-01">ficha AMB-URB-01 — Espaço público aberto — adaptação do ODS 11.7.1</a>, na Parte IV.</p>
+<p><span id="sec-amb-urb-02"></span> Consulte a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-02">ficha AMB-URB-02 — Proximidade de verde público — 300 m lineares</a>, na Parte IV.</p>
+<p><span id="sec-amb-urb-03"></span> Consulte a <a href="../../chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.html#sec-amb-urb-03">ficha AMB-URB-03 — SUHII anual — YCEO v4</a>, na Parte IV.</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
@@ -1025,6 +1047,9 @@ OKE, T. R. The energetic basis of the urban heat island. <strong>Quarterly Journ
 <div id="ref-rojasrueda2019greenspace" class="csl-entry" role="listitem">
 ROJAS-RUEDA, David <em>et al.</em> Green spaces and mortality: a systematic review and meta-analysis of cohort studies. <strong>The Lancet Planetary Health</strong>, v. 3, n. 11, p. e469–e477, 2019. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.1016/S2542-5196(19)30215-3">10.1016/S2542-5196(19)30215-3</a>&gt;.
 </div>
+<div id="ref-stewart2012lcz" class="csl-entry" role="listitem">
+STEWART, Iain D.; OKE, Timothy R. Local Climate Zones for Urban Temperature Studies. <strong>Bulletin of the American Meteorological Society</strong>, v. 93, n. 12, p. 1879–1900, 2012. Disponível em: &lt;https://doi.org/<a href="https://doi.org/10.1175/BAMS-D-11-00019.1">10.1175/BAMS-D-11-00019.1</a>&gt;.
+</div>
 <div id="ref-un2026sdg1171" class="csl-entry" role="listitem">
 UNITED NATIONS STATISTICS DIVISION. <strong>SDG indicator metadata 11.7.1: average share of the built-up area of cities that is open space for public use for all</strong>. 2025. Disponível em: &lt;<a href="https://unstats.un.org/sdgs/metadata/files/Metadata-11-07-01.pdf">https://unstats.un.org/sdgs/metadata/files/Metadata-11-07-01.pdf</a>&gt;. Acesso em: 28 jul. 2026.
 </div>
@@ -1048,15 +1073,50 @@ YALE CENTER FOR EARTH OBSERVATION. <strong>YCEO Surface Urban Heat Islands: Year
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1131,11 +1191,30 @@ YALE CENTER FOR EARTH OBSERVATION. <strong>YCEO Surface Urban Heat Islands: Year
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1149,8 +1228,70 @@ YALE CENTER FOR EARTH OBSERVATION. <strong>YCEO Surface Urban Heat Islands: Year
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1164,6 +1305,7 @@ YALE CENTER FOR EARTH OBSERVATION. <strong>YCEO Surface Urban Heat Islands: Year
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1326,44 +1468,54 @@ YALE CENTER FOR EARTH OBSERVATION. <strong>YCEO Surface Urban Heat Islands: Year
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1462,7 +1614,10 @@ YALE CENTER FOR EARTH OBSERVATION. <strong>YCEO Surface Urban Heat Islands: Year
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-2/10-agua-saneamento-qualidade-ambiental.html" class="pagination-link" aria-label="Água, saneamento e higiene">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Água, saneamento e higiene</span></span>
