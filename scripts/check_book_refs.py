@@ -2,6 +2,7 @@
 """Confere remissões nativas e ausência de numeração editorial manual."""
 from pathlib import Path
 import re
+import unicodedata
 from book_refs import ROOT, chapters, section_ids, visible
 
 
@@ -29,6 +30,11 @@ def check(root=ROOT):
             identifier = chapter_paths.get((path.parent/file).resolve())
             assert not identifier or (anchor and anchor != identifier), f'{path}: remissão a capítulo sem @sec: {target}'
         count += len(refs)
+    for item in inventory.values():
+        title = unicodedata.normalize('NFKD', item['title'])
+        slug = re.sub(r'[^a-z0-9]+', '-', ''.join(c for c in title if not unicodedata.combining(c)).lower()).strip('-')
+        expected = f"{item['number']:02d}-{slug}.qmd"
+        assert Path(item['path']).name == expected, f"{item['path']}: nome esperado {expected}"
     print(f'Remissões: {len(inventory)} capítulos; {count} destinos citados em {len(files)} fontes; identificadores válidos.')
 
 

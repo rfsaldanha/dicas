@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confere figuras, citações, remissões e compatibilidade do capítulo 11."""
+"""Confere figuras, citações, remissões e compatibilidade do capítulo 10."""
 import argparse
 import hashlib
 import json
@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
-CHAPTER = ROOT / "chapters/part-2/11-uso-cobertura-terra-ambiente-urbano.qmd"
+CHAPTER = ROOT / "chapters/part-2/10-uso-e-cobertura-da-terra-vegetacao-e-ambiente-urbano.qmd"
 
 class Page(HTMLParser):
     def __init__(self, path):
@@ -58,7 +58,7 @@ def check(rendered=False):
     citations = {ref for ref in refs if not ref.startswith(("fig-", "qua-", "sec-"))}
     assert not citations-set(bib), citations-set(bib)
     imported = json.loads((ROOT/"assets/figures/arte-cap7-manifest.json").read_text())
-    records += [r for r in imported if r.get("display_chapter") == 11]
+    records += [r for r in imported if r.get("display_chapter") == 10]
     ids = {r["id"] for r in records}
     assert len(ids) == 10 and "fig-ilhas-calor-contexto" in ids
     listing = (ROOT/"backmatter/lista-figuras.qmd").read_text()
@@ -76,7 +76,7 @@ def check(rendered=False):
             assert hashlib.sha256(original.read_bytes()).hexdigest() == r["sha256_original"]
             assert r["min_effective_raster_ppi"] >= 300
             assert (ROOT/"assets/figures"/r["prompt"]).is_file()
-    cards = ROOT/"chapters/part-4/21-fichas-uso-cobertura-terra-ambiente-urbano.qmd"
+    cards = ROOT/"chapters/part-4/21-fichas-vegetacao-espacos-publicos-e-calor-urbano.qmd"
     expected = {"sec-"+c for c in re.findall(r"indicators/includes/([a-z0-9-]+)\.qmd", cards.read_text())}
     anchors = re.findall(r'<span id="(sec-[^"]+)"></span>', body)
     assert len(anchors) == 4 and set(anchors) == expected
@@ -115,10 +115,10 @@ def check(rendered=False):
             href = "../../chapters/part-4/"+cards.with_suffix(".html").name+"#"+code
             assert href in page.links, href
         card_html = (web/cards.relative_to(ROOT)).with_suffix(".html")
-        assert any("11-uso-cobertura-terra-ambiente-urbano.html" in h for h in Page(card_html).links)
+        assert any("10-uso-e-cobertura-da-terra-vegetacao-e-ambiente-urbano.html" in h for h in Page(card_html).links)
         alias = (web/"chapters/part-2/09-uso-cobertura-terra-ambiente-urbano.html").read_text()
-        assert "11-uso-cobertura-terra-ambiente-urbano.html" in alias and "window.location.hash" in alias
-    print(f"Capítulo 11: dez seções, dez figuras, quatro âncoras e {len(citations)} referências válidas.")
+        assert "10-uso-e-cobertura-da-terra-vegetacao-e-ambiente-urbano.html" in alias and "window.location.hash" in alias
+    print(f"Capítulo 10: dez seções, dez figuras, quatro âncoras e {len(citations)} referências válidas.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

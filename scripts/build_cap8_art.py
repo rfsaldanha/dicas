@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compõe 20 pranchas do capítulo 8: esquemas conceituais, sem dados observados.
+"""Compõe 20 pranchas do capítulo sobre precipitação, secas, inundações e deslizamentos: esquemas conceituais, sem dados observados.
 
 Uso: DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap8_art.py [00 ... 19]
 Aquarelas originais produzidas por image_gen; textos e conexões em SVG editável.
@@ -37,7 +37,7 @@ SPECS = [
 ('07','encostas','fig-encostas-chuva','Chuva, suscetibilidade da encosta e consequências',
  'Encosta urbana hipotética com cicatriz de deslizamento e material sobre acesso viário. Chuva antecedente e recente interage com material, relevo e drenagem; pessoas, redes e acessos podem ser atingidos. A imagem não classifica o risco de um local real.',True,'Cemaden; OMS, Landslides.'),
 ('08','vias','fig-vias-hidrossanitarias','Vias entre condições hidrometeorológicas e saúde',
- 'Esquema relaciona chuva, déficit e resposta territorial a seis vias: energia da água e detritos; água e saneamento; habitats de vetores; alimentos e ar; perdas e deslocamentos; serviços e acesso. Efeitos dependem da exposição, vulnerabilidade, capacidade e tempo.',False,'IPCC (2022); OMS; capítulos 13 a 15.'),
+ 'Esquema relaciona chuva, déficit e resposta territorial a seis vias: energia da água e detritos; água e saneamento; habitats de vetores; alimentos e ar; perdas e deslocamentos; serviços e acesso. Efeitos dependem da exposição, vulnerabilidade, capacidade e tempo.',False,'IPCC (2022); OMS; capítulos 12 a 14.'),
 ('09','recuperacao','fig-recuperacao-exposicoes','Exposições durante o evento, o retorno e a recuperação',
  'Duas cenas hipotéticas mostram rua inundada sem pessoas na água e preparação de limpeza após a água baixar. Adultos usam roupas compridas, botas e luvas. O esquema distingue perigos do evento, exposições no retorno e necessidade de acompanhamento; a cena não é um protocolo de limpeza.',True,'OMS (2014); OMS (2022), pesquisa em gestão de riscos de emergências e desastres.'),
 ('10','agua','fig-agua-contato','Excesso e déficit de chuva alteram as vias de exposição à água',
@@ -51,13 +51,13 @@ SPECS = [
 ('14','servicos','fig-continuidade-hidrica','Dependências hídricas e de acesso que sustentam o atendimento',
  'Uma unidade de saúde hipotética é vista da rua e da sala de atendimento. A inundação pode interromper vias e entregas. A seca pode limitar a água para higiene e o transporte fluvial. O prédio pode continuar de pé mesmo quando a rede perde capacidade.',True,'OMS (2023), sistemas de saúde resilientes ao clima.'),
 ('15','relogios','fig-relogios-hidrometeorologicos','Relógios do fenômeno, da exposição e do registro sanitário',
- 'Quatro faixas distinguem precipitação ou déficit, resposta hidrológica, contato e deslocamento, e sintomas, atendimento e notificação. Setas não têm escala de tempo; defasagem física, biológica e atraso informacional são distintos.',False,'Gasparrini et al. (2010); Levy et al. (2016); capítulos 4 e 14.'),
+ 'Quatro faixas distinguem precipitação ou déficit, resposta hidrológica, contato e deslocamento, e sintomas, atendimento e notificação. Setas não têm escala de tempo; defasagem física, biológica e atraso informacional são distintos.',False,'Gasparrini et al. (2010); Levy et al. (2016); capítulos 4 e 13.'),
 ('16','fontes','fig-fontes-hidrometeorologicas','Cinco camadas de informação para perguntas diferentes',
  'Matriz relaciona precipitação a observações ou estimativas, processo físico a nível ou mancha, exposição a presença e território, impacto a cadastro de consequências e saúde a registros sanitários. Cada camada mantém fonte, tempo e definição.',False,'OMM; UNDRR; arquitetura das fichas do livro.'),
 ('17','protocolo','fig-protocolo-precipitacao','Calendário, qualidade e ordem das operações',
- 'Fluxo parte da precipitação diária qualificada e se divide. Índices anuais são calculados por célula antes da média municipal; SPI-3 começa pela precipitação média municipal, seguida de somas e ajuste. Ambos exigem documentação de versão, referência e cobertura.',False,'Protocolos das sete fichas do capítulo 17; ECMWF.'),
+ 'Fluxo parte da precipitação diária qualificada e se divide. Índices anuais são calculados por célula antes da média municipal; SPI-3 começa pela precipitação média municipal, seguida de somas e ajuste. Ambos exigem documentação de versão, referência e cobertura.',False,'Protocolos das sete fichas do capítulo 18; ECMWF.'),
 ('18','gestao','fig-gestao-hidrometeorologica','Preparar, acompanhar, agir e aprender',
- 'Equipe em reunião e visita a uma comunidade, em cenas hipotéticas. Ciclo vetorial articula preparação, acompanhamento, ação e avaliação; gatilhos exigem responsabilidade e contexto. A cena não representa eficácia medida.',True,'OMS (2023); Ministério da Saúde (2026); capítulo 6.'),
+ 'Equipe em reunião e visita a uma comunidade, em cenas hipotéticas. Ciclo vetorial articula preparação, acompanhamento, ação e avaliação; gatilhos exigem responsabilidade e contexto. A cena não representa eficácia medida.',True,'OMS (2023); Ministério da Saúde (2026); capítulo sobre análise de situação de saúde e decisão pública.'),
 ('19','navegacao','fig-navegacao-hidrologica','Da pergunta à ficha e à leitura conjunta',
  'Roteiro liga contexto do fenômeno, fichas operacionais, fontes e protocolo, e indicadores complementares de ambiente e saúde. Links no texto permitem retorno ao contexto e acesso ao indicador específico.',False,'Arquitetura editorial do livro.'),
 ]

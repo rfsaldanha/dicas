@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHAPTER = ROOT / 'chapters/part-3/16-comunicacao-risco-saude-clima.qmd'
+CHAPTER = ROOT / 'chapters/part-3/16-comunicacao-de-risco-em-saude-e-clima.qmd'
 ART = ROOT / 'assets/figures'
 NS = {'s': 'http://www.w3.org/2000/svg'}
 

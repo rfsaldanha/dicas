@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verifica a integração editorial do capítulo 7 e seus artefatos gráficos."""
+"""Verifica a integração editorial do capítulo 6 e seus artefatos gráficos."""
 import argparse
 import hashlib
 import json
@@ -9,7 +9,7 @@ from pathlib import Path
 from book_refs import chapter_remission, section_ids, illustrated_sections
 
 ROOT = Path(__file__).resolve().parent.parent
-CHAPTER = ROOT/'chapters/part-2/07-temperatura-condicoes-termicas.qmd'
+CHAPTER = ROOT/'chapters/part-2/06-temperatura-e-condicoes-termicas.qmd'
 
 
 def check(rendered=False):
@@ -19,10 +19,10 @@ def check(rendered=False):
     assert '## Síntese' in text and '## Localização das fichas operacionais' in text
     assert not re.search(r'(?im)^\s*(?:TODO|FIXME)\b', text), 'Pendência editorial no capítulo.'
     assert len(manifest) == len({r['id'] for r in manifest}) == 18
-    displayed = [r for r in manifest if r.get('display_chapter', 7) == 7]
+    displayed = [r for r in manifest if r.get('display_chapter', 6) == 6]
     figure_ids = re.findall(r'\{#(fig-[\w-]+)', text)
     assert len(figure_ids) == 16 and set(figure_ids) == {r['id'] for r in displayed}
-    transferred = {'fig-ilhas-calor-contexto': 11, 'fig-limiar-percentil-anomalia': 4}
+    transferred = {'fig-ilhas-calor-contexto': 10, 'fig-limiar-percentil-anomalia': 4}
     for identifier, number in transferred.items():
         chapter = next((ROOT / 'chapters').glob(f'part-*/{number:02d}-*.qmd'))
         assert '{#' + identifier in chapter.read_text()
@@ -62,7 +62,7 @@ def check(rendered=False):
             assert r['min_effective_raster_ppi']>=300
             assert (ROOT/'assets/figures'/r['prompt']).is_file()
     anchors=re.findall(r'<span id="(sec-[^"]+)"></span>',text)
-    cardchapter=ROOT/'chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd'
+    cardchapter=ROOT/'chapters/part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.qmd'
     expected=re.findall(r'indicators/includes/([a-z0-9-]+)\.qmd',cardchapter.read_text())
     assert len(anchors)==23 and set(anchors)=={'sec-'+c for c in expected}
     directory=text.split('## Localização das fichas operacionais')[1]
@@ -79,7 +79,7 @@ def check(rendered=False):
                 body+='\n'+(dest.parent/include).resolve().read_text()
             assert '{#'+anchor in body or 'id="'+anchor+'"' in body,target
     if rendered:
-        html=(ROOT/'_output/web/chapters/part-2/07-temperatura-condicoes-termicas.html').read_text()
+        html=(ROOT/'_output/web/chapters/part-2/06-temperatura-e-condicoes-termicas.html').read_text()
         assert 'id="qua-indices-biometeorologicos"' in html
         for r in displayed:
             assert 'id="'+r['id']+'"' in html
@@ -90,7 +90,7 @@ def check(rendered=False):
             relative=(CHAPTER.parent/file).resolve().relative_to(ROOT)
             dest=(ROOT/'_output/web'/relative).with_suffix('.html')
             assert 'id="'+anchor+'"' in dest.read_text(),str(dest)+'#'+anchor
-    print('Capítulo 7: 16 figuras, incluindo a introdução a ilhas de calor, 23 âncoras; citações, links e artefatos válidos; sem TODOs.')
+    print('Capítulo 6: 16 figuras, incluindo a introdução a ilhas de calor, 23 âncoras; citações, links e artefatos válidos; sem TODOs.')
 
 
 if __name__=='__main__':

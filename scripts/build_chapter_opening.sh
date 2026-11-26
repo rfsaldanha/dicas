@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prepara as vinhetas dos capítulos 1 a 12, preservando os originais.
+# Prepara as vinhetas dos capítulos 1 a 11 e 15, preservando os originais.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -50,7 +50,7 @@ build_opening() {
 }
 
 # Sem argumentos, recompõe a série completa; números selecionam capítulos.
-if [ "$#" -eq 0 ]; then set -- 1 2 3 4 5 6 7 8 9 10 11 12; fi
+if [ "$#" -eq 0 ]; then set -- 1 2 3 4 5 6 7 8 9 10 11 15; fi
 for chapter in "$@"; do
   case "$chapter" in
     1) build_opening cap1-clima-ambiente-saude v3 ;;
@@ -59,13 +59,13 @@ for chapter in "$@"; do
     4) build_opening cap4-espaco-tempo-qualidade v2 ;;
     # Preserva também a borda inferior da aguada do rio.
     5) build_opening cap5-fontes-fichas v2 70 ;;
-    6) build_opening cap6-indicador-decisao v1 ;;
-    7) build_opening cap7-temperatura-condicoes-termicas v1 ;;
-    8) build_opening cap8-precipitacao-secas-eventos-hidrologicos v1 ;;
-    9) build_opening cap9-qualidade-ar-queimadas-fumaca v1 ;;
-    10) build_opening cap10-agua-saneamento-qualidade-ambiental v1 ;;
-    11) build_opening cap11-uso-cobertura-terra-ambiente-urbano v1 ;;
-    12) build_opening cap12-eventos-severos-desastres v1 ;;
-    *) printf 'Capítulo inválido: %s (use 1 a 12).\n' "$chapter" >&2; exit 1 ;;
+    6) build_opening cap7-temperatura-condicoes-termicas v1 ;;
+    7) build_opening cap8-precipitacao-secas-eventos-hidrologicos v1 ;;
+    8) build_opening cap9-qualidade-ar-queimadas-fumaca v1 ;;
+    9) build_opening cap10-agua-saneamento-qualidade-ambiental v1 ;;
+    10) build_opening cap11-uso-cobertura-terra-ambiente-urbano v1 ;;
+    11) build_opening cap12-eventos-severos-desastres v1 ;;
+    15) build_opening cap6-indicador-decisao v1 ;;
+    *) printf 'Capítulo inválido: %s (use 1 a 11 ou 15).\n' "$chapter" >&2; exit 1 ;;
   esac
 done

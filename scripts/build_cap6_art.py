@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compõe as aquarelas do capítulo 6 com rótulos e conexões editáveis.
+"""Compõe as aquarelas do capítulo da ASIS com rótulos e conexões editáveis.
 
 Uso: DICAS_BROWSER_CHANNEL=chrome python3 scripts/build_cap6_art.py [01 02 03]
 Os originais e os prompts são preservados; a versão de impressão usa tons de cinza.

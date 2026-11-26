@@ -80,7 +80,7 @@ main <- function() {
   }
   check(identical(before, snapshot()), "Comentários nas entradas regravaram as saídas.")
 
-  chapter <- file.path(fixture, "chapters/part-2/07-temperatura-condicoes-termicas.qmd")
+  chapter <- file.path(fixture, "chapters/part-2/06-temperatura-e-condicoes-termicas.qmd")
   chapter_lines <- readLines(chapter, encoding = "UTF-8")
   # Altera o título, preservando a âncora e o restante do capítulo.
   heading <- grep("^# ", chapter_lines)
@@ -126,9 +126,24 @@ main <- function() {
   restored <- snapshot()
   check(length(run(incremental = TRUE)) == 0L, "A saída reparada não foi armazenada no cache.")
 
+  code <- tolower(entry$codigo)
+  for (relative in c(entry$capitulo, entry$capitulo_fichas)) {
+    path <- file.path(fixture, relative)
+    lines <- readLines(path, encoding = "UTF-8")
+    marker <- if (relative == entry$capitulo) paste0('<span id="sec-', code, '">') else paste0("includes/", code, ".qmd")
+    hit <- grep(marker, lines, fixed = TRUE)
+    check(length(hit) == 1L, paste("Marcação da ficha ausente ou duplicada:", relative))
+    edited <- lines
+    edited[hit] <- paste0("<!-- ", lines[hit], " -->")
+    writeLines(edited, path)
+    run(success = FALSE, incremental = TRUE)
+    check(identical(restored, snapshot()), "Âncora ou inclusão ausente alterou as saídas.")
+    writeLines(lines, path)
+  }
+
   valid_destination <- entry$capitulo_fichas
   for (invalid in c(entry$capitulo, "chapters/part-4/ausente.qmd",
-                    "chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd")) {
+                    "chapters/part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.qmd")) {
     entry$capitulo_fichas <- invalid
     if (grouped) document$indicators[[1L]] <- entry else document <- entry
     yaml::write_yaml(document, input)

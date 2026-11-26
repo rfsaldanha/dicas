@@ -18,7 +18,7 @@ Comece pelo [guia de revisão](docs/guia-de-revisao.md) e consulte o [relatório
 
 - Arquivo `_quarto.yml`: metadados centrais e configuração compartilhada.
 - Arquivos `_quarto-web.yml` e `_quarto-print.yml`: ordem do livro e configuração de cada saída.
-- Diretório `chapters/`: 25 capítulos organizados em quatro partes; a Parte I termina com “Análise de situação de saúde e decisão pública”, no capítulo 6. As pastas correspondem às partes e os prefixos dos arquivos, de `01` a `25`, acompanham a ordem dos perfis Quarto. Os endereços HTML anteriores redirecionam para os atuais.
+- Diretório `chapters/`: 25 capítulos organizados em quatro partes; a Parte I termina com a seleção de fontes e a qualificação de indicadores. Na Parte III, “Análise de situação de saúde e decisão pública” é o capítulo 15, entre resiliência e comunicação de risco. As pastas correspondem às partes e os prefixos dos arquivos, de `01` a `25`, acompanham a ordem dos perfis Quarto. Os endereços HTML anteriores redirecionam para os atuais.
 - Diretórios `frontmatter/` e `backmatter/`: elementos pré e pós-textuais compartilhados.
 - Diretório `frontmatter/`: fonte única dos elementos pré-textuais das duas edições.
 - Diretório `indicators/data/`: fichas estruturadas em YAML.
@@ -62,7 +62,7 @@ make
 ## Edição preliminar no GitHub Pages
 
 A edição pública em <https://rfsaldanha.github.io/dicas/> apresenta as partes I e II
-(capítulos 1–12), os elementos iniciais, o glossário, as referências e os dois
+(capítulos 1–11), os elementos iniciais, o glossário, as referências e os dois
 apêndices. As partes III e IV e os catálogos ficam fora do site; suas remissões
 permanecem como texto, sem links. O repositório público continua contendo a obra
 completa, inclusive seus fontes e PDF.
@@ -101,10 +101,10 @@ não precisa baixar o PDF completo via Git LFS.
 
 ## Adicionar um capítulo
 
-1. Crie o `.qmd` no diretório da parte correspondente, com prefixo numérico de dois dígitos igual à sua posição no livro.
+1. Crie o `.qmd` no diretório da parte correspondente, com o número de dois dígitos e o título completo do sumário. No nome do arquivo, use minúsculas, retire os acentos e separe as palavras com hífens (por exemplo, `09-agua-saneamento-e-higiene.qmd`).
 2. Use um título de nível 1 e um identificador estável.
 3. Acrescente o caminho à parte correta em `_quarto-web.yml` e `_quarto-print.yml`, conforme as saídas em que o capítulo deve aparecer.
-4. Ao alterar a ordem, ajuste os prefixos, os vínculos das fichas e as referências aos arquivos; declare os endereços HTML anteriores em `aliases` para preservar os links. Atualize a matriz editorial e execute `make`.
+4. Ao alterar a ordem ou o título, atualize os nomes dos arquivos e seus usos nos perfis, fichas e remissões. Declare os endereços HTML anteriores em `aliases` e mantenha os identificadores das seções. Atualize a matriz editorial e execute `make`.
 
 ## Adicionar uma ficha
 

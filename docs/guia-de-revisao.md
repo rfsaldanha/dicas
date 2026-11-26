@@ -14,10 +14,10 @@ Os artefatos são:
 
 ## Ordem sugerida
 
-1. Avaliar propósito, público, vocabulário e roteiro de aplicação nos capítulos 1 a 6, que compõem a Parte I.
-2. Revisar cada fenômeno nos capítulos 7 a 12, verificando a síntese dos principais indicadores e as remissões às fichas da Parte IV.
-3. Examinar exposição, vulnerabilidade, efeitos, capacidade e comunicação de risco nos capítulos 13 a 16. No capítulo 16, conferir a definição de comunicação de risco, a sustentação dos exemplos históricos, o diálogo entre os autores e os limites do caso documentado de 2024. Verificar os modelos por canal, o fluxo para falhas de apoio, as responsabilidades públicas e as definições e limitações das medidas de avaliação local.
-4. Retomar os quatro casos do capítulo 6 para testar a aplicação dos indicadores após a revisão dos capítulos temáticos e integrados.
+1. Avaliar propósito, público, vocabulário e seleção de fontes nos capítulos 1 a 5, que compõem a Parte I.
+2. Revisar cada fenômeno nos capítulos 6 a 11, verificando a síntese dos principais indicadores e as remissões às fichas da Parte IV.
+3. Examinar exposição, vulnerabilidade, efeitos, capacidade de resposta, análise de situação de saúde e comunicação de risco nos capítulos 12 a 16. No capítulo 16, conferir a definição de comunicação de risco, a sustentação dos exemplos históricos, o diálogo entre os autores e os limites do caso documentado de 2024. Verificar os modelos por canal, o fluxo para falhas de apoio, as responsabilidades públicas e as definições e limitações das medidas de avaliação local.
+4. Retomar os quatro casos do capítulo 15 para testar a aplicação dos indicadores após a revisão dos capítulos temáticos e integrados.
 5. Conferir os capítulos 17–25, seus índices, as remissões de ida e retorno e o catálogo de fontes da Parte IV; revisar também glossário, listas e referências.
 6. Revisar site e PDF como produtos editoriais distintos.
 

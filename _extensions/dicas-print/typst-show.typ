@@ -166,7 +166,7 @@
   }
 }
 
-// Vinhetas dos capítulos 1 a 12, identificadas pelo título editorial.
+// Vinhetas dos capítulos 1 a 11 e 15, identificadas pelo título editorial.
 #let dicas-chapter-openings = (
   "Análise de situação de saúde e decisão pública": (
     source: "assets/openings/cap6-indicador-decisao-print.png",

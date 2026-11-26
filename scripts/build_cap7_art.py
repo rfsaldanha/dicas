@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compõe as 17 figuras conceituais do capítulo 7, sem dados simulados.
+"""Compõe as figuras conceituais do capítulo sobre temperatura e condições térmicas, sem dados simulados.
 
 Uso: DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap7_art.py [00 ... 16]
 Cenas produzidas com image_gen; rótulos e relações permanecem editáveis.
@@ -57,7 +57,7 @@ SPECS = [
 ('08', 'defasagens', 'fig-temperatura-defasagens',
  'Da exposição ao registro: diferentes tempos',
  'Etapas distinguem exposição térmica, resposta biológica, procura por cuidado, atendimento e registro. As conexões separam defasagem biológica, tempo até o cuidado e atraso informacional. As distâncias gráficas não correspondem a durações.',
- False, 'Gasparrini et al. (2010); capítulos 4 e 14.'),
+ False, 'Gasparrini et al. (2010); capítulos 4 e 13.'),
 ('09', 'selecao', 'fig-selecao-termica',
  'Escolher a medida a partir da pergunta',
  'Matriz de decisão relaciona extremos a séries de temperatura, persistência a sequências, carga térmica a variáveis simultâneas e alcance a território e população. Toda escolha passa por verificação de fonte, escala, qualidade e finalidade.',
@@ -404,7 +404,7 @@ def build(spec):
               conceptual=True,print_width='100%',max_print_width_mm=120,
               review='Relações conceituais, legibilidade, anatomia e instrumentos conferidos; sem dados observados.')
     if number in {'06', '16'}:
-        meta['display_chapter'] = {'06': 11, '16': 4}[number]
+        meta['display_chapter'] = {'06': 10, '16': 4}[number]
     definition=''
     if watercolor:
         original=raster_path(number)

@@ -113,11 +113,11 @@ Quadrantes, curvas e Venn são exclusivamente vetoriais e usam `export_print(...
 
 A composição sobre desigualdades usa 90% da largura na impressão para preservar pelo menos 300 ppi efetivos no original, antes da rasterização. As curvas de impacto são uma elaboração didática sobre os horizontes de Freitas et al. (2014): sua Figura 1 contém blocos temporais, sem curvas ou dados quantitativos.
 
-### Vinhetas de abertura dos capítulos 1 a 12
+### Vinhetas de abertura dos capítulos 1 a 11 e 15
 
-Executar `sh scripts/build_chapter_opening.sh` para preparar WebP colorido e PNG em cinza para os doze capítulos, ou passar os números desejados, como `sh scripts/build_chapter_opening.sh 6 7 8 9 10 11 12`. O montador usa ImageMagick 7 (`magick`) ou ImageMagick 6 (`convert` e `identify`). Seleciona as aquarelas sem sufixo `-turner`: `v3` no capítulo 1, `v1` no 2, `v2` nos capítulos 3 a 5 e `v1` nos capítulos 6 a 12. As experiências Turner dos capítulos 1 a 6 estão arquivadas. O índice de arquivos ativos e históricos está em `assets/openings/README.md`.
+Executar `sh scripts/build_chapter_opening.sh` para preparar WebP colorido e PNG em cinza para os doze capítulos, ou passar os números desejados, como `sh scripts/build_chapter_opening.sh 6 7 8 9 10 11 15`. O montador usa ImageMagick 7 (`magick`) ou ImageMagick 6 (`convert` e `identify`). Seleciona as aquarelas sem sufixo `-turner`: `v3` no capítulo 1, `v1` no 2, `v2` nos capítulos 3 a 5 e `v1` nos capítulos 6 a 11 e 15. As experiências Turner dos capítulos 1 a 5 e 15 estão arquivadas. O índice de arquivos ativos e históricos está em `assets/openings/README.md`.
 
-A composição de 2400 × 600 pixels remove apenas margens verticais de papel, previamente conferidas, e acrescenta respiro lateral. O script lê as dimensões reais dos originais; não redimensiona a pintura nem amplia artificialmente seu detalhe. A resolução efetiva é de 508 ppi a 120 mm de largura, ou aproximadamente 521 ppi na coluna de 117 mm do miolo. Originais, prompts e créditos por capítulo ficam preservados no diretório da arte. `credits.json` documenta o capítulo 1; os arquivos `<nome-base>.credits.json`, sem `-turner`, documentam os capítulos 2 a 12.
+A composição de 2400 × 600 pixels remove apenas margens verticais de papel, previamente conferidas, e acrescenta respiro lateral. O script lê as dimensões reais dos originais; não redimensiona a pintura nem amplia artificialmente seu detalhe. A resolução efetiva é de 508 ppi a 120 mm de largura, ou aproximadamente 521 ppi na coluna de 117 mm do miolo. Originais, prompts e créditos por capítulo ficam preservados no diretório da arte. `credits.json` documenta o capítulo 1; os arquivos `<nome-base>.credits.json`, sem `-turner`, documentam os capítulos 2 a 11 e 15.
 
 O parcial `includes/chapter-opening/title-block.html` é ativado no YAML de cada capítulo pelos campos `chapter-opening.image` e `chapter-opening.alt`. Na web, a vinheta fica entre breadcrumb e título. O modelo Typst consulta um mapa de títulos editoriais atuais, imagens e descrições e mantém a vinheta abaixo do título, no mesmo bloco indivisível. Conferir as aberturas em desktop e celular nos dois temas, e a paginação e a versão em cinza no PDF. As vinhetas não devem alterar a numeração ou a lista de figuras.
 
@@ -169,7 +169,7 @@ O filtro `figure_metadata.lua` identifica os dois apêndices pelo título, acres
 
 A revisão operacional da Parte III também é verificada por `python3 scripts/test_part_iii.py` (requer PyYAML). O teste confere a resposta real arquivada do SIDRA, pesos, códigos, fronteiras etárias, janela semanal, não resposta, modelos vazios e códigos retirados. Ele integra `validate_project.R`; os casos de fronteira são entradas técnicas de teste, não dados de estabelecimentos.
 
-### Figuras da revisão do capítulo 7
+### Figuras da revisão do capítulo 6
 
 Recompor as 17 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap7_art.py`,
 no ambiente de arte descrito acima. O montador aceita os códigos 00 a 16 para
@@ -197,7 +197,7 @@ conferir figuras por seção, citações, links, âncoras legadas e arquivos gr�
 Essa verificação integra `make validate`. As 23 fichas conservam seus protocolos;
 a seção 7.12 reúne os destinos de navegação e compatibilidade.
 
-### Figuras da revisão do capítulo 8
+### Figuras da revisão do capítulo 7
 
 `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap8_art.py` recompõe as 20 figuras de precipitação, seca e eventos hidrológicos no ambiente com Pillow e Playwright. O montador aceita números de produção para exportação seletiva, como `03 12`. Onze pranchas incorporam aquarelas produzidas com `image_gen`; nove são exclusivamente vetoriais. Os originais, prompts efetivamente enviados, composições SVG e variantes em cinza ficam em `assets/figures`, com proveniência em `arte-cap8-manifest.json`.
 
@@ -205,7 +205,7 @@ A cobertura inclui introdução, nove seções e dez subseções. Os identificad
 
 As cenas são hipotéticas; o calendário de persistência é apenas um esquema da regra, sem medições. Conferir em especial os quatro processos hidrológicos, a diferenciação entre CDD e SPI-3 e a ordem distinta de agregação dos seis índices anuais e do SPI-3. As provas visuais da revisão ficam em `_output/proofs/revisao-cap8/`.
 
-### Figuras da revisão do capítulo 10
+### Figuras da revisão do capítulo 9
 
 Recompor as 14 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap10_art.py`,
 no ambiente de arte descrito acima. O montador aceita os códigos 00 a 13.
@@ -223,7 +223,7 @@ integra `make validate`. Os protocolos das fichas e o recorte SINISA 2025,
 referência 2024, permanecem preservados. As figuras são conceituais, sem dados
 observados; formas e rótulos mantêm as distinções na edição em cinza.
 
-### Figuras da revisão do capítulo 9
+### Figuras da revisão do capítulo 8
 
 Recompor as 11 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap9_art.py`,
 no ambiente de arte descrito acima. O montador aceita os códigos 00 a 10 para
@@ -266,7 +266,7 @@ A variável `DICAS_PYTHON` também pode ser usada com `make print` ou
 `scripts/render_all.sh`. Não há redução de resolução nem conversão para JPEG.
 
 
-### Revisão do capítulo 12: eventos severos e desastres
+### Revisão do capítulo 11: eventos severos e desastres
 
 O capítulo possui dez figuras: cinco composições com aquarela (00, 01, 03, 04 e 05) e cinco esquemas vetoriais (02, 06, 07, 08 e 09). Reproduzir com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap12_art.py`, no ambiente com Pillow e Playwright descrito acima. O exportador usa ImageMagick para os PNGs de impressão em cinza de 8 bits.
 
@@ -274,7 +274,7 @@ Os originais produzidos com `image_gen`, os prompts efetivamente utilizados e o 
 
 Executar `python3 scripts/check_cap12.py` antes da renderização e acrescentar `--rendered` depois da compilação web. A verificação integra `make validate` e confere figuras, acessibilidade, citações, links e quatro âncoras de compatibilidade com as fichas. Na web, o capítulo habilita ampliação por lightbox; em tela estreita, as duas tabelas usam rolagem horizontal com largura mínima para preservar a leitura das colunas. As fichas e a edição do Atlas mantêm seus protocolos. Conferir também todas as figuras em desktop e celular, nos dois temas, e no PDF em tamanho real; provas da revisão ficam em `_output/proofs/revisao-cap12`. Renderizar os perfis web e print sequencialmente.
 
-### Figuras da revisão do capítulo 11
+### Figuras da revisão do capítulo 10
 
 Recompor as nove figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap11_art.py`, no ambiente com Pillow e Playwright descrito acima. O montador aceita códigos de 00 a 08 para seleção. Seis figuras incorporam aquarelas produzidas com `image_gen`; três são vetoriais. Originais, prompts, SVGs com fontes e rótulos editáveis, PNGs em cinza e proveniência ficam em `assets/figures`, com manifesto `arte-cap11-manifest.json`. As cenas são conceituais, sem dados observados.
 

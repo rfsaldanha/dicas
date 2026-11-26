@@ -2,7 +2,7 @@
 
 ## Solução escolhida
 
-Cada conjunto de fichas é mantido em YAML em `indicators/data/`. O script `scripts/build_catalogs.R` valida os registros, resolve IDs de fontes, produz trechos Quarto em `indicators/includes/` e atualiza os índices. Os trechos são incorporados aos nove capítulos de fichas da Parte IV, numerados de 16 a 24. O campo `capitulo` identifica o capítulo de contexto nas partes II/III; `capitulo_fichas` identifica o destino da ficha. Ambos são obrigatórios. Os identificadores `sec-<código>` pertencem às fichas; os antigos destinos mantêm âncoras HTML junto das remissões, sem duplicar identificadores na impressão.
+Cada conjunto de fichas é mantido em YAML em `indicators/data/`. O script `scripts/build_catalogs.R` valida os registros, resolve IDs de fontes, produz trechos Quarto em `indicators/includes/` e atualiza os índices. Os trechos são incorporados aos nove capítulos de fichas da Parte IV, numerados de 17 a 25. O campo `capitulo` identifica o capítulo de contexto nas partes II/III; `capitulo_fichas` identifica o destino da ficha. O gerador verifica se o capítulo de contexto contém a âncora do código e se o capítulo de destino incorpora a ficha correspondente. Os identificadores `sec-<código>` pertencem às fichas; os antigos destinos mantêm âncoras HTML junto das remissões, sem duplicar identificadores na impressão.
 
 Essa abordagem foi escolhida porque:
 

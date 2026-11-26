@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compõe dez ilustrações do capítulo 12: cinco aquarelas e cinco esquemas.
+"""Compõe dez ilustrações do capítulo sobre eventos meteorológicos severos e desastres: cinco aquarelas e cinco esquemas.
 
 DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap12_art.py [00 ... 09]
 Originais image_gen preservados; textos e conexões permanecem editáveis.
@@ -39,16 +39,16 @@ SPECS = [
  'Freitas et al. (2014); Ministério da Saúde (2024); OMS (2025).'),
 ('06', 'vigilancia', 'fig-desastre-vigilancia', 'Da informação verificada à ação e ao acompanhamento',
  'Fluxo liga alerta, verificação local, decisão, ação e acompanhamento. Retorno tracejado orienta revisar a informação e a decisão. Um identificador de episódio conecta registros preservando fonte, horário, versão, unidade e incerteza.', False,
- 'OMS (2019, 2022, 2023); capítulo 6.'),
+ 'OMS (2019, 2022, 2023); capítulo sobre análise de situação de saúde e decisão pública.'),
 ('07', 'fontes', 'fig-desastre-fontes', 'Pergunta, fonte e unidade de observação',
  'Matriz associa condições esperadas a alertas, danos a S2iD e Atlas, eventos de saúde aos sistemas sanitários, continuidade a registros locais e população ao IBGE. A integração exige compatibilidade temporal, territorial e conceitual; vinculação não é automática.', False,
  'Atlas Digital de Desastres; DATASUS; IBGE; Cemaden; capítulo 5.'),
 ('08', 'protocolo', 'fig-desastre-protocolo', 'Quatro fichas e dois caminhos de obtenção dos dados',
  'Duas colunas separam dados abertos do Atlas, usados nas fichas DES-HUM-01 e DES-SAU-01, de dados locais necessários às fichas DES-HUM-02 e DES-SAU-02. O fluxo destaca versão, completude, unidade e publicação. Ausência de registro, incompletude e zero informado permanecem distintos.', False,
- 'Protocolos das quatro fichas do capítulo 21.'),
+ 'Protocolos das quatro fichas do capítulo 22.'),
 ('09', 'gestao', 'fig-linha-tempo-desastre', 'Registros e decisões ao longo de um desastre',
  'Cinco etapas relacionam preparação, alerta, impacto e resposta, recuperação e avaliação. Cada etapa distingue os registros necessários e as decisões correspondentes. O retorno ao planejamento indica correções e aprendizagem; as fases podem se sobrepor.', False,
- 'OMS (2019, 2024); capítulos 6 e 15.'),
+ 'OMS (2019, 2024); capítulos 15 e 14.'),
 ]
 
 

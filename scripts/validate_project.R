@@ -138,11 +138,11 @@ required <- c(required, "scripts/build_cap5_art.py", "assets/figures/arte-cap5-m
       paste0(art, ".svg"), paste0(art, "-print.png")
     ))
   }), use.names = FALSE))
-chapter_six_manifest <- yaml::read_yaml("assets/figures/arte-cap6-manifest.json")
-chapter_six_art <- vapply(chapter_six_manifest, function(a) a$svg, character(1L))
-chapter_six_ids <- vapply(chapter_six_manifest, function(a) a$id, character(1L))
+asis_manifest <- yaml::read_yaml("assets/figures/arte-cap6-manifest.json")
+asis_art <- vapply(asis_manifest, function(a) a$svg, character(1L))
+asis_ids <- vapply(asis_manifest, function(a) a$id, character(1L))
 required <- c(required, "scripts/build_cap6_art.py", "assets/figures/arte-cap6-manifest.json",
-  unlist(lapply(chapter_six_manifest, function(a) {
+  unlist(lapply(asis_manifest, function(a) {
     paste0("assets/figures/", unlist(a[c("svg", "print", "prompt", "source")]))
   }), use.names = FALSE))
 invisible(lapply(required, check_file))
@@ -207,7 +207,7 @@ mermaid_blocks <- unlist(lapply(chapter_files, function(path) {
     paste(lines[seq.int(start, start + relative_end)], collapse = "\n")
   }, character(1L))
 }), use.names = FALSE)
-# Os capítulos 11 e 12 usam composições SVG; permanecem quatro Mermaid na Parte III.
+# Os capítulos 10 e 11 usam composições SVG; permanecem quatro Mermaid na Parte III.
 if (length(mermaid_blocks) != 4L) {
   fail("Esperados 4 diagramas Mermaid; encontrados ", length(mermaid_blocks), ".")
 }
@@ -222,12 +222,12 @@ if (length(framebox_lines)) {
 chapter_seven_manifest <- yaml::read_yaml("assets/figures/arte-cap7-manifest.json")
 chapter_seven_art <- vapply(chapter_seven_manifest, function(a) a$svg, character(1L))
 chapter_nine_manifest <- yaml::read_yaml("assets/figures/arte-cap9-manifest.json")
-if (length(chapter_nine_manifest) != 11L) fail("O capítulo 9 deve ter onze figuras no manifesto.")
+if (length(chapter_nine_manifest) != 11L) fail("O capítulo 8 deve ter onze figuras no manifesto.")
 chapter_nine_art <- vapply(chapter_nine_manifest, function(a) a$svg, character(1L))
 illustration_paths <- c(
   paste0("assets/figures/", chapter_nine_art),
   paste0("assets/figures/", chapter_seven_art),
-  paste0("assets/figures/", chapter_six_art),
+  paste0("assets/figures/", asis_art),
   paste0("assets/figures/arte-cap5-", chapter_five_art, ".svg"),
   paste0("assets/figures/arte-cap4-", chapter_four_art, ".svg"),
   paste0("assets/figures/arte-cap3-", chapter_three_art, ".svg"),
@@ -343,17 +343,17 @@ if (!grepl("quarto-search", home_html, fixed = TRUE)) {
   fail("A interface de busca não foi localizada na página inicial.")
 }
 if (!grepl("CLI-TEM-01", search_index, fixed = TRUE) ||
-    !grepl("17-fichas-temperatura-condicoes-termicas.html#sec-cli-tem-01", search_index, fixed = TRUE)) {
+    !grepl("17-fichas-extremos-de-temperatura-e-estresse-termico.html#sec-cli-tem-01", search_index, fixed = TRUE)) {
   fail("A ficha CLI-TEM-01 não foi localizada no índice de busca.")
 }
 
 html_files <- list.files(html_root, pattern = "\\.html$", recursive = TRUE, full.names = TRUE)
 chapter_one_html <- paste(readLines(
-  file.path(html_root, "chapters/part-1/01-clima-ambiente-saude.html"),
+  file.path(html_root, "chapters/part-1/01-clima-ambiente-e-saude-publica.html"),
   warn = FALSE, encoding = "UTF-8"
 ), collapse = "\n")
 chapter_one_source <- paste(readLines(
-  "chapters/part-1/01-clima-ambiente-saude.qmd", warn = FALSE, encoding = "UTF-8"
+  "chapters/part-1/01-clima-ambiente-e-saude-publica.qmd", warn = FALSE, encoding = "UTF-8"
 ), collapse = "\n")
 chapter_one_ids <- c(
   "fig-tempo-clima-ambiente", "fig-cadeia-risco", "fig-quadrantes-impacto",
@@ -392,7 +392,7 @@ if (!identical(sub(".*#", "", first_figure), "fig-quadrantes-impacto") ||
   fail("A figura de quadrantes deve consolidar os exemplos e substituir o antigo Quadro 1.3.")
 }
 chapter_two_html <- paste(readLines(
-  file.path(html_root, "chapters/part-1/02-mudanca-climatica-resposta-sus.html"),
+  file.path(html_root, "chapters/part-1/02-mudanca-climatica-planejamento-e-resposta-do-sus.html"),
   warn = FALSE, encoding = "UTF-8"
 ), collapse = "\n")
 # A arte 07-grades integra o capítulo 3; o inventário de produção permanece completo.
@@ -409,7 +409,7 @@ if (grepl('id="sec-grades-planejamento-sus"', chapter_two_html, fixed = TRUE) ||
     grepl('id="fig-dados-grade-sus"', chapter_two_html, fixed = TRUE)) {
   fail("A seção sobre dados em grade ou sua figura ainda está no capítulo 2.")
 }
-chapter_three_path <- "chapters/part-1/03-dados-variaveis-indices-indicadores.qmd"
+chapter_three_path <- "chapters/part-1/03-dados-variaveis-indices-e-indicadores.qmd"
 chapter_three_source <- paste(readLines(chapter_three_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 chapter_three_html <- paste(readLines(
   file.path(html_root, sub("[.]qmd$", ".html", chapter_three_path)),
@@ -452,7 +452,7 @@ if (grepl("ARTE CAP[23]-", gsub("(?s)<!--.*?-->", "", chapter_three_html, perl =
   fail("Instruções de produção do capítulo 3 aparecem no conteúdo renderizado.")
 }
 
-chapter_four_path <- "chapters/part-1/04-espaco-tempo-qualidade.qmd"
+chapter_four_path <- "chapters/part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.qmd"
 chapter_four_source <- paste(readLines(chapter_four_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 chapter_four_html <- paste(readLines(
   file.path(html_root, sub("[.]qmd$", ".html", chapter_four_path)),
@@ -498,7 +498,7 @@ if (grepl("ARTE CAP4-", gsub("(?s)<!--.*?-->", "", chapter_four_html, perl = TRU
   fail("Instruções de produção do capítulo 4 aparecem no conteúdo renderizado.")
 }
 
-chapter_five_path <- "chapters/part-1/05-fontes-fichas.qmd"
+chapter_five_path <- "chapters/part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.qmd"
 chapter_five_source <- paste(readLines(chapter_five_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 chapter_five_html <- paste(readLines(
   file.path(html_root, sub("[.]qmd$", ".html", chapter_five_path)),
@@ -527,25 +527,25 @@ if (grepl("ARTE CAP5-", gsub("(?s)<!--.*?-->", "", chapter_five_html, perl = TRU
   fail("Instruções de produção do capítulo 5 aparecem no conteúdo renderizado.")
 }
 
-chapter_six_path <- "chapters/part-1/06-indicador-decisao.qmd"
-chapter_six_source <- paste(readLines(chapter_six_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-chapter_six_html <- paste(readLines(
-  file.path(html_root, sub("[.]qmd$", ".html", chapter_six_path)),
+asis_path <- "chapters/part-3/15-analise-de-situacao-de-saude-e-decisao-publica.qmd"
+asis_source <- paste(readLines(asis_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+asis_html <- paste(readLines(
+  file.path(html_root, sub("[.]qmd$", ".html", asis_path)),
   warn = FALSE, encoding = "UTF-8"
 ), collapse = "\n")
-for (i in seq_along(chapter_six_art)) {
-  art <- chapter_six_art[[i]]
-  id <- chapter_six_ids[[i]]
+for (i in seq_along(asis_art)) {
+  art <- asis_art[[i]]
+  id <- asis_ids[[i]]
   check_file(file.path(html_root, "assets/figures", art))
-  if (!grepl(paste0('id="', id, '"'), chapter_six_html, fixed = TRUE) ||
-      !grepl(paste0("Figura&nbsp;6.", i, ":"), chapter_six_html, fixed = TRUE) ||
-      !grepl(paste0("@", id), chapter_six_source, fixed = TRUE) ||
+  if (!grepl(paste0('id="', id, '"'), asis_html, fixed = TRUE) ||
+      !grepl(paste0("Figura&nbsp;15.", i, ":"), asis_html, fixed = TRUE) ||
+      !grepl(paste0("@", id), asis_source, fixed = TRUE) ||
       !grepl(paste0("@", id), figure_list, fixed = TRUE)) {
-    fail("Figura do capítulo 6 ausente, sem chamada ou com numeração incorreta: ", id)
+    fail("Figura do capítulo 15 ausente, sem chamada ou com numeração incorreta: ", id)
   }
 }
-if (grepl("ARTE CAP6-", gsub("(?s)<!--.*?-->", "", chapter_six_html, perl = TRUE), fixed = TRUE)) {
-  fail("Instruções de produção do capítulo 6 aparecem no conteúdo renderizado.")
+if (grepl("ARTE CAP6-", gsub("(?s)<!--.*?-->", "", asis_html, perl = TRUE), fixed = TRUE)) {
+  fail("Instruções de produção do capítulo 15 aparecem no conteúdo renderizado.")
 }
 
 references_html_path <- file.path(html_root, "backmatter/referencias.html")
@@ -647,23 +647,23 @@ if (system2("python3", "scripts/check_book_refs.py") != 0L) {
   fail("Falha na validação das remissões automáticas.")
 }
 if (system2("python3", c("scripts/check_cap7.py", "--rendered")) != 0L) {
-  fail("Integração editorial do capítulo 7 inválida.")
+  fail("Integração editorial do capítulo 6 inválida.")
 }
 
 if (system2("python3", c("scripts/check_cap8.py", "--rendered")) != 0L) {
-  fail("Integração editorial do capítulo 8 inválida.")
+  fail("Integração editorial do capítulo 7 inválida.")
 }
 
 if (system2("python3", c("scripts/check_cap10.py", "--rendered")) != 0L) {
-  fail("Integração editorial do capítulo 10 inválida.")
+  fail("Integração editorial do capítulo 9 inválida.")
 }
 
 if (system2("python3", c("scripts/check_cap11.py", "--rendered")) != 0L) {
-  fail("Falha na integração das ilustrações do capítulo 11.")
+  fail("Falha na integração das ilustrações do capítulo 10.")
 }
 
 if (system2("python3", c("scripts/check_cap12.py", "--rendered")) != 0L) {
-  fail("Falha na integração editorial do capítulo 12.")
+  fail("Falha na integração editorial do capítulo 11.")
 }
 
 if (system2("python3", c("scripts/check_cap16.py", "--rendered")) != 0L) {

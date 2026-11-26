@@ -61,8 +61,8 @@ def check_site(root, output):
         if not condition:
             errors.append(message)
 
-    require(chapter_paths == expected_chapters and len(chapter_paths) == 12,
-            "O perfil deve conter exatamente os capítulos 1–12, na ordem.")
+    require(chapter_paths == expected_chapters and len(chapter_paths) == 11,
+            "O perfil deve conter exatamente os capítulos 1–11, na ordem.")
     expected_inputs = [
         "index.qmd", "frontmatter/agradecimentos.qmd", "frontmatter/prefacio.qmd",
         "frontmatter/siglas.qmd", *expected_chapters, "backmatter/glossario.qmd",

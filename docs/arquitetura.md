@@ -6,7 +6,7 @@ O identificador `dicas` foi mantido: não havia arquivo, pacote ou configuraçã
 
 Os 25 capítulos e os elementos pré-textuais em QMD são compartilhados entre as duas saídas. A extensão Typst acrescenta apenas folha de rosto, verso editorial, paginação e composição gráfica próprias da edição impressa.
 
-A organização editorial tem quatro partes: fundamentos, métodos e decisão em saúde (capítulos 1–6), fenômenos e indicadores de clima e ambiente (7–12), exposição, vulnerabilidade, efeitos e resposta em saúde (13–16) e fichas de indicadores e fontes de dados (17–25). “Análise de situação de saúde e decisão pública” encerra a Parte I como capítulo 6, em `chapters/part-1/06-indicador-decisao.qmd`. “Comunicação de risco em saúde e clima” encerra a Parte III como capítulo 16, em `chapters/part-3/16-comunicacao-risco-saude-clima.qmd`. As pastas correspondem às partes e os prefixos dos arquivos, de `01` a `25`, acompanham a ordem definida nos perfis Quarto.
+A organização editorial tem quatro partes: fundamentos, métodos e decisão em saúde (capítulos 1–5), fenômenos e indicadores de clima e ambiente (6–11), exposição, vulnerabilidade, efeitos e resposta em saúde (12–16) e fichas de indicadores e fontes de dados (17–25). “Análise de situação de saúde e decisão pública” integra a Parte III como capítulo 15, após resiliência, em `chapters/part-3/15-analise-de-situacao-de-saude-e-decisao-publica.qmd`. “Comunicação de risco em saúde e clima” encerra a Parte III como capítulo 16, em `chapters/part-3/16-comunicacao-de-risco-em-saude-e-clima.qmd`. As pastas correspondem às partes e os prefixos dos arquivos, de `01` a `25`, acompanham a ordem definida nos perfis Quarto.
 
 ## Perfis
 

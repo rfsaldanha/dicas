@@ -42,7 +42,7 @@ SPECS = [
 ('10','fontes','fig-agua-fontes','Da pergunta à fonte e à unidade de observação',
  'Quatro linhas relacionam população e domicílios ao IBGE e levantamentos locais, amostras ao Sisagua, operação ao SINISA e comparação internacional ao JMP. Integrar exige compatibilizar ano, universo e denominador.',False,'Oliveira Júnior et al. (2019); JMP; SINISA 2025; capítulo 5.'),
 ('11','protocolo','fig-agua-protocolo','Selecionar, classificar e publicar sem trocar denominadores',
- 'O fluxo separa elegibilidade, validade, classificação e publicação. Três bases são distintas: população, resultados de amostras e volumes de esgoto. Ausente, indeterminado e zero conservam significados próprios.',False,'Protocolos das nove fichas do capítulo 19.'),
+ 'O fluxo separa elegibilidade, validade, classificação e publicação. Três bases são distintas: população, resultados de amostras e volumes de esgoto. Ausente, indeterminado e zero conservam significados próprios.',False,'Protocolos das nove fichas do capítulo 20.'),
 ('12','gestao','fig-agua-gestao','Da identificação do problema à verificação da resposta',
  'Três cenas hipotéticas mostram planejamento, observação e comunicação. O ciclo conecta verificar, avaliar risco, agir e acompanhar, com retorno ao planejamento. A quantidade de ações não demonstra por si só proteção alcançada.',True,'OMS (2023), Water safety plan manual; Ministério da Saúde (2024).'),
 ('13','navegacao','fig-agua-navegacao','Percurso entre contexto, fichas e aplicação',

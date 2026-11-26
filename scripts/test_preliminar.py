@@ -41,20 +41,22 @@ class References(unittest.TestCase):
         )
         citations = [c["citationId"] for node in nodes(document, "Cite") for c in node["c"][0]]
         self.assertEqual(citations, ["hernan2020causal", "gasparrini2010dlnm"])
-        self.assertIn("capítulo 14", [node["c"] for node in nodes(document, "Str")])
+        self.assertIn("capítulo 13", [node["c"] for node in nodes(document, "Str")])
 
     def test_only_omitted_local_links_are_removed(self):
         links = {
-            "ficha": "../../chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd#sec-cli-tem-01",
+            "ficha": "../../chapters/part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.qmd#sec-cli-tem-01",
             "catálogo": "../../backmatter/indice-fontes.qmd#inmet",
-            "capítulo": "../../chapters/part-1/01-clima-ambiente-saude.qmd",
+            "capítulo": "../../chapters/part-1/01-clima-ambiente-e-saude-publica.qmd",
+            "antigo": "/chapters/part-1/06-indicador-decisao.html",
+            "asis": "../../chapters/part-3/15-analise-de-situacao-de-saude-e-decisao-publica.qmd",
             "alias": "/chapters/part-4/14-indicador-decisao.html#sec-indicador-decisao",
-            "fonte": "https://github.com/rfsaldanha/dicas/blob/main/chapters/part-4/17-fichas-temperatura-condicoes-termicas.qmd",
+            "fonte": "https://github.com/rfsaldanha/dicas/blob/main/chapters/part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.qmd",
         }
         document = self.filtered(" ".join(f"[**{label}**]({url})" for label, url in links.items()))
         self.assertEqual([node["c"][2][0] for node in nodes(document, "Link")],
-                         [links[key] for key in ("capítulo", "alias", "fonte")])
-        self.assertEqual(len(list(nodes(document, "Strong"))), 5)
+                         [links[key] for key in ("capítulo", "fonte")])
+        self.assertEqual(len(list(nodes(document, "Strong"))), len(links))
 
 
 class Artifact(unittest.TestCase):
@@ -74,7 +76,7 @@ class Artifact(unittest.TestCase):
             check_preliminar.check_site(ROOT, self.site)
 
     def test_rejects_omitted_page_even_without_navigation_link(self):
-        path = self.site / "chapters/part-3/13-exposicao-vulnerabilidade.html"
+        path = self.site / "chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         try:
             path.write_text("<p>Conteúdo que não deve ser publicado.</p>")

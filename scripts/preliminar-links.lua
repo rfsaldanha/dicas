@@ -51,11 +51,8 @@ function Link(link)
   if target:match("^%a[%w+.-]*:") or target:match("^//") then
     return
   end
-  -- Este endereço antigo pertence ao capítulo 6, atualmente na Parte I.
-  if target:match("chapters/part%-4/14%-indicador%-decisao%.html$") then
-    return
-  end
   if target:match("chapters/part%-[34]/")
+      or target:match("chapters/part%-1/06%-indicador%-decisao%.html$")
       or target:match("backmatter/indice%-fontes%.[%w]+$")
       or target:match("backmatter/indice%-instituicoes%.[%w]+$")
       or target:match("backmatter/indice%-indicadores%.[%w]+$")

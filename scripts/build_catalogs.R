@@ -203,26 +203,31 @@ chapter_paths <- configured_chapters("_quarto-web.yml")
 if (!identical(chapter_paths, configured_chapters("_quarto-print.yml"))) {
   fail("A ordem dos capítulos difere entre web e impressão.")
 }
-chapter_numbers <- setNames(seq_along(chapter_paths), chapter_paths)
 
 chapter_info <- function(path) {
   full_path <- file.path(root, path)
   if (!file.exists(full_path)) fail("Capítulo não encontrado: ", path)
-  heading <- grep("^# ", readLines(full_path, warn = FALSE, encoding = "UTF-8"), value = TRUE)
+  lines <- readLines(full_path, warn = FALSE, encoding = "UTF-8")
+  heading <- grep("^# ", lines, value = TRUE)
   if (length(heading) != 1L || !grepl("\\{#sec-", heading)) {
     fail("Capítulo sem título e identificador estável: ", path)
   }
   list(title = sub(" \\{.*$", "", sub("^# ", "", heading)),
-       anchor = sub(".*\\{#([^ }]+).*", "\\1", heading))
+       anchor = sub(".*\\{#([^ }]+).*", "\\1", heading),
+       text = gsub("(?s)<!--.*?-->", "", paste(lines, collapse = "\n"), perl = TRUE))
 }
 chapter_metadata <- setNames(lapply(chapter_paths, chapter_info), chapter_paths)
 for (indicator in indicators) {
   context <- as.character(indicator$capitulo)
   target <- as.character(indicator$capitulo_fichas)
+  code <- tolower(indicator$codigo)
+  context_anchor <- paste0('`<span id="sec-', code, '"></span>`{=html}')
+  card_include <- paste0("\\{\\{<\\s*include\\s+\\.\\./\\.\\./indicators/includes/", code, "\\.qmd\\s*>\\}\\}")
   if (!context %in% chapter_paths || !target %in% chapter_paths ||
       !grepl("^chapters/part-[23]/", context) || !grepl("^chapters/part-4/", target) ||
       !startsWith(chapter_metadata[[target]]$title, "Fichas — ") ||
-      unname(chapter_numbers[target]) != unname(chapter_numbers[context]) + 10L) {
+      !grepl(context_anchor, chapter_metadata[[context]]$text, fixed = TRUE) ||
+      !grepl(card_include, chapter_metadata[[target]]$text, perl = TRUE)) {
     fail("Vínculo de contexto/fichas inválido para ", indicator$codigo, ".")
   }
 }

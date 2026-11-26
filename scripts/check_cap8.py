@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida remissões, cobertura editorial e artefatos do capítulo 8."""
+"""Valida remissões, cobertura editorial e artefatos do capítulo 7."""
 import argparse
 import hashlib
 import json
@@ -11,7 +11,7 @@ from book_refs import chapter_remission, section_ids, illustrated_sections
 from urllib.parse import unquote, urlsplit
 
 ROOT=Path(__file__).resolve().parent.parent
-CHAPTER=ROOT/'chapters/part-2/08-precipitacao-secas-eventos-hidrologicos.qmd'
+CHAPTER=ROOT/'chapters/part-2/07-precipitacao-secas-inundacoes-e-deslizamentos.qmd'
 
 class Page(HTMLParser):
     def __init__(self,path):
@@ -98,14 +98,14 @@ def check(rendered=False):
                 assert unquote(parsed.fragment) in cache[dest],href
         assert not any('.qmd' in h for h in page.links if not urlsplit(h).scheme)
         assert all(i.get('alt') for i in page.images if 'arte-cap8-' in i.get('src',''))
-        card=Page(web/'chapters/part-4/18-fichas-precipitacao-secas-eventos-hidrologicos.html')
+        card=Page(web/'chapters/part-4/18-fichas-precipitacao-e-seca-meteorologica.html')
         assert expected<=set(card.ids)
-        assert any(urlsplit(h).path.endswith('/08-precipitacao-secas-eventos-hidrologicos.html')
+        assert any(urlsplit(h).path.endswith('/07-precipitacao-secas-inundacoes-e-deslizamentos.html')
                    and urlsplit(h).fragment in ('', 'sec-precipitacao') for h in card.links)
         assert 'sec-precipitacao' in page.ids
         alias=(web/'chapters/part-2/06-precipitacao-secas-eventos-hidrologicos.html').read_text()
-        assert '08-precipitacao-secas-eventos-hidrologicos.html' in alias
-    print('Capítulo 8: 10 seções, 10 subseções, 20 figuras e 7 âncoras; citações e links válidos.'
+        assert '07-precipitacao-secas-inundacoes-e-deslizamentos.html' in alias
+    print('Capítulo 7: 10 seções, 10 subseções, 20 figuras e 7 âncoras; citações e links válidos.'
           + (' HTML e retornos conferidos.' if rendered else ''))
 
 if __name__=='__main__':

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verifica referências, navegação e acessibilidade das figuras do capítulo 12."""
+"""Verifica referências, navegação e acessibilidade das figuras do capítulo 11."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,7 @@ from pathlib import Path
 from book_refs import chapter_remission, section_ids, illustrated_sections
 
 ROOT=Path(__file__).resolve().parent.parent
-CHAPTER=ROOT/'chapters/part-2/12-eventos-severos-desastres.qmd'
+CHAPTER=ROOT/'chapters/part-2/11-eventos-meteorologicos-severos-e-desastres.qmd'
 
 
 def check(rendered=False):
@@ -50,7 +50,7 @@ def check(rendered=False):
             assert hashlib.sha256(original.read_bytes()).hexdigest()==r['sha256_original']
             assert r['min_effective_raster_ppi']>=300
             assert (ROOT/'assets/figures'/r['prompt']).is_file()
-    cards=ROOT/'chapters/part-4/22-fichas-eventos-severos-desastres.qmd'
+    cards=ROOT/'chapters/part-4/22-fichas-impactos-dos-desastres.qmd'
     expected=re.findall(r'indicators/includes/([a-z0-9-]+)\.qmd',cards.read_text())
     anchors=re.findall(r'<span id="(sec-[^"]+)"></span>',body)
     assert len(anchors)==4 and set(anchors)=={'sec-'+c for c in expected}
@@ -73,9 +73,9 @@ def check(rendered=False):
         for r in records:assert 'id="'+r['id']+'"' in html
         for anchor in anchors:assert 'id="'+anchor+'"' in html
         assert not re.search(r'<h2[^>]*>[^<]*Síntese',html)
-        assert 'href="../../chapters/part-4/22-fichas-eventos-severos-desastres.html#sec-des-hum-01"' in html
+        assert 'href="../../chapters/part-4/22-fichas-impactos-dos-desastres.html#sec-des-hum-01"' in html
         assert not re.search(r'href="(?!https?://)[^"]+\.qmd(?:#|\")',html),'Link QMD não convertido'
-    print(f'Capítulo 12: 10 figuras (5 aquarelas), 11 seções, 4 âncoras, {len(refs-set(crossrefs))} referências e {len(targets)} destinos; integração válida.')
+    print(f'Capítulo 11: 10 figuras (5 aquarelas), 11 seções, 4 âncoras, {len(refs-set(crossrefs))} referências e {len(targets)} destinos; integração válida.')
 
 
 if __name__=='__main__':

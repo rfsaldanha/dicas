@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta as 11 figuras do capítulo 9; cenas conceituais, sem dados simulados.
+"""Monta as 11 figuras do capítulo sobre qualidade do ar, queimadas e fumaça; cenas conceituais, sem dados simulados.
 
 DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap9_art.py [00 ... 10]
 Aquarelas produzidas por image_gen; texto e relações permanecem vetoriais.
@@ -47,13 +47,13 @@ SPECS = [
  True, 'EPA (2019); Reid et al. (2016); Ye et al. (2021).'),
 ('08', 'selecao', 'fig-ar-selecao', 'Escolher a medida conforme a pergunta',
  'Cinco linhas associam exposição prolongada a PM2,5 anual ponderado; concentrações diárias elevadas a P99; comunicação a IQAr; parcela de fumaça a PM2,5 de fogo; extensão territorial a área queimada. As medidas mantêm diferentes suportes e não formam uma escala única de risco.',
- False, 'Protocolos das cinco fichas do capítulo 18.'),
+ False, 'Protocolos das cinco fichas do capítulo 19.'),
 ('09', 'protocolo', 'fig-ar-protocolo', 'Da entrada documentada ao resultado com cobertura',
  'Fluxo liga escolha de produto e versão, controle de qualidade, cálculo e publicação. Três ramificações distinguem séries de estação, grades com população e cicatrizes territoriais. Cada uma mantém regras próprias; cobertura, unidade e incerteza acompanham o resultado.',
- False, 'Protocolos das cinco fichas do capítulo 18 e princípios do capítulo 4.'),
+ False, 'Protocolos das cinco fichas do capítulo 19 e princípios do capítulo 4.'),
 ('10', 'gestao', 'fig-ar-gestao', 'Monitoramento, decisão, comunicação e avaliação',
  'Três cenas de aquarela mostram equipe intersetorial, orientação no trabalho e unidade de saúde em funcionamento. O ciclo vetorial liga monitorar, decidir, comunicar e avaliar, retornando ao planejamento. Responsabilidades e recursos sustentam as ações; as cenas não medem eficácia.',
- True, 'MMA (2025); Ministério da Saúde, Nota Técnica Conjunta 217/2024; capítulos 6 e 15.'),
+ True, 'MMA (2025); Ministério da Saúde, Nota Técnica Conjunta 217/2024; capítulos 15 e 14.'),
 ]
 
 
