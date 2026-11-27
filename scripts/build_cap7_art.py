@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compõe as figuras conceituais do capítulo sobre temperatura e condições térmicas, sem dados simulados.
 
-Uso: DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap7_art.py [00 ... 16]
+Uso: DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap7_art.py [00 ... 17]
 Cenas produzidas com image_gen; rótulos e relações permanecem editáveis.
 """
 import base64
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / 'assets/figures'
 INK, GREEN, BLUE, TERRA = '#303B36', '#536B50', '#597482', '#AE6B50'
 SAND, PALE = '#F3F0E8', '#EEF2F4'
-RASTER_VERSIONS = {'00': 'v2', '15': 'v4'}
+RASTER_VERSIONS = {'00': 'v2', '15': 'v4', '17': 'v2'}
 SPECS = [
 ('00', 'conceitos', 'fig-temperatura-conceitos',
  'Condições térmicas, exposição e efeitos na saúde',
@@ -91,9 +91,9 @@ SPECS = [
  'Três painéis conceituais sem dados: um eixo de temperatura posiciona T em relação ao limiar fixo L; uma faixa ordenada marca P90 e a fração superior de aproximadamente dez por cento; outro eixo mostra a diferença entre temperatura observada e referência. Posições não indicam temperaturas numéricas nem limiares de segurança.',
  False, 'OMM, práticas climatológicas e normais; Zhang et al. (2005).'),
 ('17', 'ilhas-medicao', 'fig-ilhas-calor-medicao',
- 'Como observar uma ilha de calor no ar e na superfície',
- 'Duas cenas da mesma cidade, na mesma tarde, mostram um abrigo meteorológico em praça pavimentada e outro em área gramada. Termômetros nos abrigos medem o ar. Um sensor térmico pode observar telhados, pavimento e copas. O contraste depende da variável e da referência territorial. Ilustração conceitual, sem temperaturas medidas.',
- True, 'Oke (1982); Voogt e Oke (2003); Jin (2012).'),
+ 'Ilha de calor urbana: formação e contraste na temperatura do ar',
+ 'Paisagem hipotética após o pôr do sol, com área urbana densa entre dois trechos de entorno aberto e vegetado. Abaixo, em gráfico separado, um perfil conceitual da temperatura do ar sobe na área urbana e diminui no entorno. Uma linha tracejada marca a temperatura da referência e uma indicação vertical de delta T mostra o contraste urbano. Dois quadros explicam a sombra e a evapotranspiração na vegetação e o armazenamento diurno e a liberação noturna de calor nos materiais urbanos. A comparação exige a mesma variável, horário e método. Sem dados observados; a curva não representa relevo nem temperatura de superfície.',
+ True, 'Oke (1982); Voogt e Oke (2003).'),
 ]
 
 
@@ -381,15 +381,35 @@ def layout(n):
               text(900,1530,'Limiar, percentil e anomalia não estabelecem segurança sanitária.',size=43)]
         return 1590,p
     if n == '17':
-        return 1090, [
-            text(450, 67, 'Área construída', size=51, weight=700),
-            text(1350, 67, 'Área de referência', size=51, weight=700),
-            picture(n, 30, 105, 1740, 580),
-            text(900, 755, 'Nos dois locais, observe a mesma variável', size=50, weight=700),
-            text(900, 844, 'Ar • termômetros nos abrigos, à mesma altura e horário', size=47),
-            text(900, 925, 'Superfície • telhados, pavimento e copas vistos pelo sensor', size=47),
-            text(900, 1020, 'A referência territorial e o horário acompanham cada comparação.', size=44),
-        ]
+        sw, sh = Image.open(raster_path(n)).size
+        p += [text(900, 60, 'Uma cidade pode resfriar mais lentamente à noite', size=51, weight=700),
+              text(280, 140, 'Entorno aberto', size=46),
+              text(900, 140, 'Área urbana', size=46, weight=700),
+              text(1550, 140, 'Entorno aberto', size=46),
+              picture(n, 30, 150, 1740, 710, (0, sh*.19, sw, sh*.81)),
+              text(900, 885, 'Perfil esquemático da temperatura do ar', size=49, weight=700),
+              arrow('M145 1170 V920'), arrow('M145 1170 H1730'),
+              '<text x="68" y="1050" text-anchor="middle" font-size="43" '
+              'transform="rotate(-90 68 1050)">Temperatura do ar</text>',
+              f'<path d="M190 1100 H1700" fill="none" stroke="{BLUE}" stroke-width="3" stroke-dasharray="12 9"/>',
+              text(300, 1060, 'Referência', size=43, fill=BLUE),
+              f'<path d="M190 1100 C350 1100 400 1090 490 1065 '
+              f'S730 960 920 950 S1230 1000 1370 1060 S1580 1100 1700 1100" '
+              f'fill="none" stroke="{TERRA}" stroke-width="7" stroke-linecap="round"/>',
+              f'<circle cx="250" cy="1100" r="10" fill="{BLUE}"/>'
+              f'<circle cx="920" cy="950" r="10" fill="{TERRA}"/>',
+              '<path d="M920 950 H1030 M1000 950 V1100 M980 1100 H1030" '
+              f'fill="none" stroke="{INK}" stroke-width="3"/>',
+              text(1055, 1045, 'ΔT', size=51, weight=700, anchor='start'),
+              text(900, 1235, 'Posição ao longo do território', size=44),
+              text(900, 1310, 'ΔT = T urbana − T referência', size=49, weight=700),
+              panel(40, 1370, 840, 225, 'Vegetação e água',
+                    ['Sombra e evapotranspiração', 'reduzem o aquecimento diurno.']),
+              panel(920, 1370, 840, 225, 'Materiais urbanos',
+                    ['Armazenam energia durante o dia', 'e liberam calor após o pôr do sol.'], PALE),
+              text(900, 1665, 'Comparar: mesma variável, horário e método; referência definida.', size=43),
+              text(900, 1730, 'Perfil conceitual, sem dados; não representa temperatura de superfície.', size=42)]
+        return 1790, p
     raise ValueError(n)
 
 
@@ -416,7 +436,13 @@ def build(spec):
                     original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
                     min_effective_raster_ppi=round(sw/(120/25.4),1))
         if number == '17':
-            meta['reference_delivery'] = 'Referência visual original fornecida para estilo.'
+            meta.update(
+                reference_delivery='Arquivo original inspecionado e fornecido por referenced_image_paths; referência apenas de estilo.',
+                generation_date='2026-11-27', previous_raster='arte-cap7-17-v1.png',
+                previous_prompt='arte-cap7-17-v1.prompt.txt',
+                revision='v2: paisagem ao anoitecer e perfil vetorial conceitual do contraste da temperatura do ar, com referência, delta T e mecanismos de aquecimento e resfriamento.',
+                profile='Traçado conceitual sem dados, valores numéricos, unidade de distância ou escala térmica; não representa relevo nem temperatura de superfície.',
+                review='Paisagem, contraste urbano, referência, perfil separado e distinção entre ar e superfície conferidos; sem dados observados.')
         if number=='00':
             meta.update(
                 previous_raster='arte-cap7-00-v1.png',

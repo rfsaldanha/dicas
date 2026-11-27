@@ -7,11 +7,14 @@ import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from book_refs import chapter_remission, section_ids, illustrated_sections
+from book_refs import section_ids
 from urllib.parse import unquote, urlsplit
 
 ROOT=Path(__file__).resolve().parent.parent
 CHAPTER=ROOT/'chapters/part-2/07-precipitacao-secas-inundacoes-e-deslizamentos.qmd'
+# As artes permanecem arquivadas; o capítulo conserva âncoras para links antigos.
+ARCHIVED_FIGURES={'fig-chuvas-persistentes','fig-ausencia-chuva',
+                  'fig-continuidade-hidrica','fig-navegacao-hidrologica'}
 
 class Page(HTMLParser):
     def __init__(self,path):
@@ -32,25 +35,28 @@ def expanded(path):
 def check(rendered=False):
     text=CHAPTER.read_text()
     records=json.loads((ROOT/'assets/figures/arte-cap8-manifest.json').read_text())
-    parts=illustrated_sections(text, r'(?m)^#{2,3} ')
     assert len(re.findall(r'(?m)^## ',text))==10,'Esperadas dez seções.'
     assert len(re.findall(r'(?m)^### ',text))==10,'Esperadas dez subseções.'
-    assert len(parts)==len(records)==20,'Esperadas 20 figuras, uma por trecho.'
     assert '## Síntese' in text
     assert '<!-- CAP8:' not in text,'Marcador de produção ainda presente.'
     ids={r['id'] for r in records}
     assert len(ids)==20 and {'fig-cadeia-hidrometeorologica','fig-processos-hidrologicos'}<=ids
+    displayed=re.findall(r'(?m)^!\[.*?\]\([^\n]+\)\{#(fig-[\w-]+)',text)
+    assert len(displayed)==len(set(displayed)), 'Figura incorporada mais de uma vez.'
+    assert set(displayed)==ids-ARCHIVED_FIGURES, 'Figuras ativas incompatíveis com o acervo.'
     bib=re.findall(r'(?m)^@\w+\{([^,]+)',(ROOT/'references.bib').read_text())
     assert len(bib)==len(set(bib)),'Chave BibTeX duplicada.'
     cited=set(re.findall(r'@([A-Za-z][\w-]+)',text))
-    crossrefs = ids | section_ids() | set(re.findall(r'\{#(qua-[\w-]+)', text))
+    crossrefs = ids | section_ids() | set(re.findall(r'\{#((?:qua|tbl)-[\w-]+)', text))
     assert not cited - set(bib) - crossrefs, cited - set(bib) - crossrefs
     figure_list=(ROOT/'backmatter/lista-figuras.qmd').read_text()
-    for part,r in zip(parts,records):
-        assert len(re.findall(r'\{#fig-',part))==1,'Trecho sem figura própria ou com duplicação.'
-        assert '{#'+r['id'] in part and '@'+r['id'] in part,r['id']
-        assert '@'+r['id'] in figure_list,r['id']
-        assert chapter_remission(part),'Trecho sem remissão a capítulo.'
+    for r in records:
+        if r['id'] in ARCHIVED_FIGURES:
+            assert '<span id="'+r['id']+'"></span>' in text,r['id']
+            assert '@'+r['id'] not in text and '@'+r['id'] not in figure_list,r['id']
+        else:
+            assert '{#'+r['id'] in text and '@'+r['id'] in text,r['id']
+            assert '@'+r['id'] in figure_list,r['id']
         for key in ('svg','print'):assert (ROOT/'assets/figures'/r[key]).is_file(),r[key]
         svg=ET.parse(ROOT/'assets/figures'/r['svg']).getroot()
         ns={'s':'http://www.w3.org/2000/svg'}
@@ -105,7 +111,7 @@ def check(rendered=False):
         assert 'sec-precipitacao' in page.ids
         alias=(web/'chapters/part-2/06-precipitacao-secas-eventos-hidrologicos.html').read_text()
         assert '07-precipitacao-secas-inundacoes-e-deslizamentos.html' in alias
-    print('Capítulo 7: 10 seções, 10 subseções, 20 figuras e 7 âncoras; citações e links válidos.'
+    print('Capítulo 7: 10 seções, 10 subseções, 16 figuras ativas, 4 artes arquivadas e 7 âncoras de fichas; citações e links válidos.'
           + (' HTML e retornos conferidos.' if rendered else ''))
 
 if __name__=='__main__':

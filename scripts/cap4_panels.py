@@ -41,7 +41,7 @@ def layout(number, sw, sh, text, line, box, picture):
     if number == '08':
         height = 2280
         rows = [
-            ('Campo ambiental', ['Cada célula g representa', 'um valor ambiental xg.'], True, False, False),
+            ('Concentração de PM2,5', ['xg: média anual na célula g,', 'expressa em µg/m³.'], True, False, False),
             ('População residente', ['Localizar os moradores', 'em relação à mesma grade.'], False, True, False),
             ('Recorte territorial', ['pgm: população na parte de g', 'que pertence ao território m.'], True, True, True),
         ]
@@ -55,7 +55,7 @@ def layout(number, sw, sh, text, line, box, picture):
         parts += [box(80, 1660, 1640, 330, '#f1f4f1'), text(900, 1735, 'Síntese: cada valor recebe o peso da população correspondente', 46)]
         formula(900, 1850)
         parts += [text(900, 1940, 'Somar valor × população; dividir pela população incluída.', 46),
-                  text(900, 2070, 'A ponderação muda a síntese; não muda o valor ambiental da célula.', 44),
+                  text(900, 2070, 'O resultado permanece em µg/m³ e se refere aos locais de residência.', 43),
                   text(900, 2140, 'Exigir população positiva e examinar a cobertura dos valores válidos.', 43),
                   text(900, 2220, 'Paisagem e pontos conceituais; não representam medições nem contagens.', 40)]
     elif number == '09':
@@ -92,26 +92,28 @@ def layout(number, sw, sh, text, line, box, picture):
     elif number == '10':
         height = 2240
         rows = [
-            ('Média', ['Nível médio', 'Pode ocultar picos', 'e variação interna.']),
-            ('Soma', ['Quantidade acumulada', 'Pode ocultar a distribuição', 'no período.']),
-            ('Máximo', ['Maior valor', 'Não informa frequência', 'nem persistência.']),
-            ('Contagem', ['Frequência', 'Perde a ordem', 'dos dias selecionados.']),
-            ('Sequência', ['Persistência', 'Não resume a intensidade', 'durante o episódio.']),
+            ('Média', ['PM2,5: nível médio', 'Pode ocultar picos', 'e variação interna.']),
+            ('Soma', ['Chuva acumulada', 'Pode ocultar a distribuição', 'no período.']),
+            ('Máximo', ['Maior chuva diária', 'Não informa frequência', 'nem persistência.']),
+            ('Contagem', ['Dias com pouca chuva', 'Perde a ordem', 'dos dias selecionados.']),
+            ('Sequência', ['Persistência do critério', 'Não resume o déficit', 'acumulado no período.']),
         ]
         for i, (title, detail) in enumerate(rows):
             y = 20 + i*410
             parts += [text(200, y+100, title, 58), text(1390, y+100, detail, 46, step=65)]
             if i < 3:
-                expressions = [('x₁, x₂, …, xₙ', 'x̄ = (x₁ + x₂ + … + xₙ) / n'),
+                expressions = [('c₁, c₂, …, cₙ', 'c̄ = (c₁ + c₂ + … + cₙ) / n'),
                                ('p₁ + p₂ + … + pₙ', 'Precipitação de intervalos → total'),
-                               ('{x₁, x₂, …, xₙ}', 'Selecionar max{x₁, x₂, …, xₙ}')]
+                               ('{p₁, p₂, …, pₙ}', 'Selecionar max{p₁, p₂, …, pₙ}')]
                 parts += [box(420, y+25, 690, 105, '#f1f4f1'), text(765, y+95, expressions[i][0], 53),
                           line(f'M765 {y+135} V{y+185}', arrow=True),
                           text(765, y+255, expressions[i][1], 42)]
                 if i == 0:
-                    parts.append(text(765, y+330, 'Pesos iguais; observações comparáveis.', 38))
+                    parts.append(text(765, y+330, 'c em µg/m³; intervalos e pesos iguais.', 38))
                 if i == 1:
                     parts.append(text(765, y+330, 'p em mm; intervalos sem sobreposição.', 38))
+                if i == 2:
+                    parts.append(text(765, y+330, 'p em mm; acumulados diários válidos.', 38))
             else:
                 # Mesmo padrão esquemático nos dois painéis, sem contagem publicada.
                 active = [True, False, True, True, True, False]
@@ -122,7 +124,7 @@ def layout(number, sw, sh, text, line, box, picture):
                 if i == 4:
                     parts.append(line(f'M645 {y+160} V{y+180} H955 V{y+160}', width=5))
                 parts.append(text(765, y+255, 'Somar dias que atendem ao critério.' if i == 3 else 'Buscar o maior bloco consecutivo.', 41))
-                parts.append(text(765, y+330, '✓ atende ao critério; – não atende.', 38))
+                parts.append(text(765, y+330, '✓ p < L; – p ≥ L. Limiar em mm.', 38))
             if i < 4:
                 parts.append(line(f'M55 {y+375} H1745', width=1.5, stroke='#c6ccc5'))
         parts += [text(900, 2120, 'Definir variável, unidade, intervalo, critério e regra para dados ausentes.', 43),
@@ -156,6 +158,7 @@ def layout(number, sw, sh, text, line, box, picture):
         raise ValueError(number)
     # Mesma notação da equação do capítulo, com índices realmente subscritos.
     parts = [p.replace('ambiental xg.', 'ambiental x<tspan baseline-shift="sub" font-size="65%">g</tspan>.')
+             .replace('xg:', 'x<tspan baseline-shift="sub" font-size="65%">g</tspan>:')
              .replace('pgm: população', 'p<tspan baseline-shift="sub" font-size="65%">gm</tspan>: população')
              for p in parts]
     return 1800, height, parts, placements

@@ -66,7 +66,9 @@ def check(rendered=False):
     expected=re.findall(r'indicators/includes/([a-z0-9-]+)\.qmd',cardchapter.read_text())
     assert len(anchors)==23 and set(anchors)=={'sec-'+c for c in expected}
     directory=text.split('## Localização das fichas operacionais')[1]
-    rows='\n'.join(l for l in directory.splitlines() if l.startswith('|'))
+    assert '@sec-fichas-temperatura-condicoes-termicas' in directory
+    selection = text.split('## Da pergunta à escolha dos indicadores')[1].split('## Protocolo de cálculo')[0]
+    rows = '\n'.join(line for line in selection.splitlines() if line.startswith('|'))
     for code in expected:
         assert '#sec-'+code+')' in rows,code
     for target in re.findall(r'\]\(([^)]+\.qmd(?:#[^)]+)?)\)',text):

@@ -171,9 +171,9 @@ A revisão operacional da Parte III também é verificada por `python3 scripts/t
 
 ### Figuras da revisão do capítulo 6
 
-Recompor as 17 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap7_art.py`,
-no ambiente de arte descrito acima. O montador aceita os códigos 00 a 16 para
-recomposição seletiva. São dez aquarelas e sete esquemas vetoriais: os originais,
+Recompor as 18 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap7_art.py`,
+no ambiente de arte descrito acima. O montador aceita os códigos 00 a 17 para
+recomposição seletiva. São onze aquarelas e sete esquemas vetoriais: os originais,
 prompts, fontes e créditos estão em `assets/figures/arte-cap7-manifest.json`.
 As cenas são conceituais e não contêm observações empíricas. Os identificadores das
 figuras de ar/superfície e índices biometeorológicos foram preservados.
@@ -187,6 +187,13 @@ Os códigos de produção não determinam a ordem editorial. O verificador assoc
 figuras e seções pelos identificadores e aceita várias figuras por seção,
 mantendo as 23 âncoras existentes.
 
+CAP7-17 usa a aquarela `v2` de uma cidade ao anoitecer, com o original e o prompt
+anteriores preservados. O perfil vetorial separado da paisagem representa apenas
+o contraste conceitual da temperatura do ar, sem dados ou escala numérica.
+A linha de referência, a indicação de ΔT e os quadros de mecanismos permanecem
+editáveis. Recompor com `python scripts/build_cap7_art.py 17`; conferir a seção
+6.6 e a legenda também na impressão em cinza.
+
 A exportação utiliza fontes incorporadas, SVG colorido e PNG de 8 bits em cinza.
 O manifesto registra dimensões, hashes e resolução efetiva conservadora dos
 originais. Conferir especialmente as distinções entre observação e índice, as
@@ -195,7 +202,9 @@ regras de persistência, as exceções de agregação e o ciclo de gestão.
 Executar `python3 scripts/check_cap7.py --rendered` após a renderização para
 conferir figuras por seção, citações, links, âncoras legadas e arquivos gráficos.
 Essa verificação integra `make validate`. As 23 fichas conservam seus protocolos;
-a seção 7.12 reúne os destinos de navegação e compatibilidade.
+os quadros da seção 6.9 reúnem os links diretos às 23 fichas. A seção 6.12
+conserva a navegação geral e as âncoras de compatibilidade; a síntese encerra
+o capítulo na seção 6.13.
 
 ### Figuras da revisão do capítulo 7
 
@@ -238,9 +247,11 @@ mais de 300 ppi a 120 mm e reduzindo o peso do PDF. A arte de monitoramento usa 
 a versão v1 permanece no histórico. A figura de fogo reutiliza o mesmo recorte
 nos painéis de ocorrência e detecção, com grade meramente ilustrativa.
 
-Conferir as 11 figuras na introdução, nas oito seções e nas duas subseções de
-poluentes; ausência da síntese; remissões às fichas e aos capítulos relacionados;
-e preservação das cinco âncoras legadas. Os identificadores `fig-cadeia-ar-saude`
+Conferir as 11 figuras na introdução e no desenvolvimento, as três subseções
+de fontes e poluentes e as três de exposição e efeitos, o exemplo hipotético
+retomado ao longo do texto e a síntese ao final. Verificar as remissões às fichas
+e aos capítulos relacionados e a preservação das cinco âncoras legadas.
+Os identificadores `fig-cadeia-ar-saude`
 e `fig-fumaca-exposicao` foram mantidos. Os protocolos operacionais das fichas não
 foram alterados. Renderizar web e impressão em sequência e executar `make validate`.
 
