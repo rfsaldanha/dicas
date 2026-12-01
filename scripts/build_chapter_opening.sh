@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prepara as vinhetas dos capítulos 1 a 11 e 15, preservando os originais.
+# Prepara as vinhetas dos capítulos 1 a 16, preservando os originais.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -50,7 +50,7 @@ build_opening() {
 }
 
 # Sem argumentos, recompõe a série completa; números selecionam capítulos.
-if [ "$#" -eq 0 ]; then set -- 1 2 3 4 5 6 7 8 9 10 11 15; fi
+if [ "$#" -eq 0 ]; then set -- 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; fi
 for chapter in "$@"; do
   case "$chapter" in
     1) build_opening cap1-clima-ambiente-saude v3 ;;
@@ -65,7 +65,11 @@ for chapter in "$@"; do
     9) build_opening cap10-agua-saneamento-qualidade-ambiental v1 ;;
     10) build_opening cap11-uso-cobertura-terra-ambiente-urbano v1 ;;
     11) build_opening cap12-eventos-severos-desastres v1 ;;
+    12) build_opening cap12-abertura-exposicao-vulnerabilidade v1 130 ;;
+    13) build_opening cap13-abertura-efeitos-saude v1 130 ;;
+    14) build_opening cap14-abertura-resiliencia-saude v1 130 ;;
     15) build_opening cap6-indicador-decisao v1 ;;
-    *) printf 'Capítulo inválido: %s (use 1 a 11 ou 15).\n' "$chapter" >&2; exit 1 ;;
+    16) build_opening cap16-abertura-comunicacao-risco v1 130 ;;
+    *) printf 'Capítulo inválido: %s (use 1 a 16).\n' "$chapter" >&2; exit 1 ;;
   esac
 done

@@ -168,6 +168,22 @@
 
 // Vinhetas dos capítulos 1 a 11 e 15, identificadas pelo título editorial.
 #let dicas-chapter-openings = (
+  "Exposição e vulnerabilidade socioambiental": (
+    source: "assets/openings/cap12-abertura-exposicao-vulnerabilidade-print.png",
+    alt: "Bairro brasileiro hipotético com moradias, comércio, acessos, arborização, córrego e unidade de saúde; diferentes condições de exposição e proteção no território.",
+  ),
+  "Efeitos na saúde: mensuração e atribuição": (
+    source: "assets/openings/cap13-abertura-efeitos-saude-print.png",
+    alt: "Território brasileiro hipotético com moradias, comércio, unidade básica de saúde e hospital, mostrando diferentes espaços relacionados ao cuidado.",
+  ),
+  "Resiliência dos sistemas de saúde": (
+    source: "assets/openings/cap14-abertura-resiliencia-saude-print.png",
+    alt: "Unidade de saúde hipotética com acesso desobstruído, reservatório fechado, painéis solares e abrigo técnico, integrada a um bairro brasileiro.",
+  ),
+  "Comunicação de risco em saúde e clima": (
+    source: "assets/openings/cap16-abertura-comunicacao-risco-print.png",
+    alt: "Praça, centro comunitário, unidade de saúde e ruas acessíveis em bairro hipotético, com quadro de avisos vazio e antena de rádio discretos.",
+  ),
   "Análise de situação de saúde e decisão pública": (
     source: "assets/openings/cap6-indicador-decisao-print.png",
     alt: "Aquarela de cidade brasileira hipotética sem pessoas, com rio, ponte ligando bairros, vias ribeirinhas, praça arborizada e edifícios públicos. Luz suave e traços delicados destacam as conexões entre território, acesso e serviços.",
