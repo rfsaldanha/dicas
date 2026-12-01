@@ -4,7 +4,7 @@ Livro técnico em Quarto sobre dados e indicadores aplicáveis à vigilância, a
 
 A identidade visual “Território, evidência e cuidado” integra capa colorida, miolo em cinza e web. A direção de arte e as regras de composição estão no [guia editorial](docs/guia-editorial.md). A capa frontal é gerada com `make cover`; fontes e ilustrações são mantidas no próprio projeto.
 
-Consulte a [prova visual reunida](_output/proofs/identidade-visual.pdf) e o [registro das verificações](docs/relatorio-identidade-visual.md).
+Consulte a [versão web](_output/web/index.html), o [PDF do livro](_output/print/dados-indicadores-clima-ambiente-saude.pdf) e o [registro das verificações de identidade visual](docs/relatorio-identidade-visual.md).
 
 O público principal inclui profissionais de secretarias de saúde, vigilância em saúde ambiental, epidemiologia, planejamento, pesquisa e ensino em saúde coletiva.
 
