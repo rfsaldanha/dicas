@@ -3,9 +3,19 @@ aliases:
   - /chapters/part-3/12-exposicao-vulnerabilidade.html
   - /chapters/part-3/13-exposicao-vulnerabilidade.html
   - /chapters/part-3/11-exposicao-vulnerabilidade.html
+lightbox: true
+format:
+  html:
+    template-partials:
+      - ../../includes/chapter-opening/title-block.html
+chapter-opening:
+  image: ../../assets/openings/cap12-abertura-exposicao-vulnerabilidade-web.webp
+  alt: "Bairro brasileiro hipotético com moradias, comércio, acessos, arborização, córrego e unidade de saúde; diferentes condições de exposição e proteção no território."
 ---
 
 # Exposição e vulnerabilidade socioambiental {#sec-exposicao-vulnerabilidade}
+
+Conhecer a intensidade de um perigo é apenas parte da análise de risco. Para organizar a proteção, é preciso saber quem está no lugar atingido, por quanto tempo e em quais condições. Este capítulo acompanha esse percurso: da definição da exposição à interpretação das desigualdades e à escolha de respostas possíveis.
 
 ::: {.callout-note icon=false title="Conceito-chave: exposição e vulnerabilidade"}
 
@@ -13,24 +23,22 @@ Exposição e vulnerabilidade explicam por que um mesmo perigo climático ou amb
 
 :::
 
-Essa distinção é operacional. Um bairro pode ter temperatura elevada, mas pouca população presente durante o dia; outro pode registrar temperatura moderadamente menor e concentrar moradias sem ventilação, trabalho ao ar livre, pessoas clinicamente suscetíveis e acesso precário a água e atenção à saúde. Um indicador de perigo isolado favoreceria o primeiro. Um indicador de exposição e uma análise de vulnerabilidade podem mostrar por que o segundo exige maior proteção [@who2021vulnerability].
+Essa distinção é operacional. Um bairro pode ter temperatura elevada, mas pouca população presente durante o dia; outro pode registrar temperatura moderadamente menor e concentrar moradias sem ventilação, trabalho ao ar livre, pessoas clinicamente suscetíveis e acesso precário a água e atenção à saúde. Uma priorização baseada apenas na temperatura tenderia a destacar o primeiro bairro. Um indicador de exposição e uma análise de vulnerabilidade podem mostrar por que o segundo exige maior proteção [@who2021vulnerability].
 
-A avaliação recomendada pela OMS (Organização Mundial da Saúde) parte de riscos de saúde definidos, descreve populações e regiões afetadas, examina programas existentes e identifica opções de adaptação [@who2021vulnerability]. O processo não deve fabricar um índice único para toda decisão. Deve preservar a cadeia entre perigo, exposição, condições sociais, capacidade de resposta e efeito.
+A avaliação recomendada pela Organização Mundial da Saúde (OMS) parte de riscos de saúde definidos, descreve populações e regiões afetadas, examina programas existentes e identifica opções de adaptação [@who2021vulnerability]. O processo não deve fabricar um índice único para toda decisão. Deve preservar a cadeia entre perigo, exposição, condições sociais, capacidade de resposta e efeito.
 
-```{mermaid}
-%%| label: fig-cadeia-exposicao-vulnerabilidade
-%%| fig-cap: "Relação analítica entre perigo, exposição, vulnerabilidade, capacidade e efeito"
-%%| fig-alt: "Diagrama mostra o perigo alcançando pessoas e ativos expostos; vulnerabilidade amplia e capacidade de proteção reduz os efeitos."
-%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
-flowchart TD
-  P["Perigo<br/>intensidade, duração, área"] --> E["Exposição<br/>quem, onde, quando"]
-  V["Vulnerabilidade<br/>suscetibilidade e proteção"] --> R["Risco de efeito"]
-  E --> R
-  C["Capacidade de resposta"] -->|reduz ou modifica| R
-  R --> D["Desfechos observados"]
-  D --> A["Aprendizado e adaptação"]
-  A --> C
-```
+<!-- ARTE REVISÃO CAP12-01: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-cadeia-exposicao-vulnerabilidade distingue os componentes que a análise precisa relacionar antes de interpretar os efeitos.
+
+::: {.figure-with-source}
+
+![Perigo, exposição e condições de proteção](../../assets/figures/revisao-cap12-01-cadeia.svg){#fig-cadeia-exposicao-vulnerabilidade fig-alt="Perigo, exposição e condições de proteção. Perigo: Intensidade, duração e área; Exposição: Pessoas e atividades presentes; Vulnerabilidade: Suscetibilidade e barreiras; Capacidade: Recursos e condições para agir. Esses componentes interagem no risco; o desfecho precisa ser observado ou estimado." width="100%" print-src="revisao-cap12-01-cadeia-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@ipcc2022glossario; @undrr2017terminology]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
+
 
 ## Exposição individual, populacional e territorial
 
@@ -48,19 +56,31 @@ Exposição populacional combina uma superfície de perigo com uma distribuiçã
 
 :::
 
-As fichas temáticas da Parte IV documentam aplicações consolidadas dessas construções: pessoas-dia de ondas de calor na @sec-cli-exp-02; PM2,5 (Material particulado com diâmetro aerodinâmico igual ou inferior a 2,5 µm) anual ponderado pela população na @sec-amb-ar-01; PM2,5 atribuível à fumaça de incêndios ponderado pela população na @sec-amb-fum-01; acesso residencial a área verde na @sec-amb-urb-02; e pessoas diretamente afetadas por desastres na @sec-des-hum-02. Esses indicadores não são substituídos por uma ficha genérica de “população exposta”: a definição do perigo, a população, o tempo e o suporte espacial pertencem ao próprio indicador.
+As fichas temáticas da Parte IV documentam aplicações consolidadas dessas construções: pessoas-dia de ondas de calor na @sec-cli-exp-02; material particulado fino, identificado como PM2,5 por seu corte aerodinâmico nominal de 2,5 µm, anual ponderado pela população na @sec-amb-ar-01; PM2,5 atribuível à fumaça de incêndios ponderado pela população na @sec-amb-fum-01; acesso residencial a área verde na @sec-amb-urb-02; e pessoas diretamente afetadas por desastres na @sec-des-hum-02. Esses indicadores não são substituídos por uma ficha genérica de “população exposta”: a definição do perigo, a população, o tempo e o suporte espacial pertencem ao próprio indicador.
 
 ### O denominador muda a pergunta
 
 Uma contagem de pessoas expostas é indispensável para dimensionar recursos. Uma proporção é necessária para comparar territórios de tamanhos diferentes. Dias por pessoa separam parcialmente o tamanho populacional da persistência do evento. Nenhuma medida deve ser escolhida apenas por produzir um mapa visualmente mais contrastado [@ripsa2026; @iso2023geoquality].
 
-Se \(I_{g,t}\) indica exposição na célula \(g\) e no tempo \(t\), e \(Pop_{g,t}\) representa a população, uma estrutura frequente é:
+Considere uma grade espacial observada diariamente. Seja \(I_{g,t}\) igual a 1 quando a célula \(g\) atende ao critério de exposição no dia \(t\), e igual a 0 quando há informação suficiente para concluir que não atende. Se \(Pop_{g,t}\) representa a população considerada presente nessa célula e nesse dia, a soma é:
 
 $$
-Pessoas\text{-}tempo=\sum_t\sum_g I_{g,t}\times Pop_{g,t}
+Pessoas\text{-}dia=\sum_t\sum_g I_{g,t}\times Pop_{g,t}
 $$
 
-A expressão só é válida depois de definir o que torna \(I_{g,t}=1\). Para calor, pode ser a participação em uma onda com percentis de máxima e mínima; para inundação, presença na mancha com profundidade mínima; para fumaça, concentração atribuível acima de um critério. Sem a definição do perigo, a fórmula é vazia.
+O resultado tem unidade de pessoas-dia. Uma mesma pessoa pode contribuir em vários dias; por isso, a soma não é uma contagem de indivíduos únicos. Células sem informação não recebem automaticamente zero. Para comparar a exposição média entre populações, o denominador e o período precisam ser explicitados. A expressão só é válida depois de definir o que torna \(I_{g,t}=1\). Para calor, pode ser a participação em uma onda com percentis de máxima e mínima; para inundação, presença na mancha com profundidade mínima; para fumaça, concentração atribuível acima de um critério. Cada aplicação exige sua própria definição do perigo; o esquema não estabelece limiares de calor, inundação ou fumaça.
+
+<!-- ARTE REVISÃO CAP12-03: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A escolha entre contagem, proporção e pessoas-dia muda a leitura do problema, como resume a @fig-exposicao-denominadores.
+
+::: {.figure-with-source}
+
+![A unidade da medida muda a pergunta](../../assets/figures/revisao-cap12-03-denominadores.svg){#fig-exposicao-denominadores fig-alt="A unidade da medida muda a pergunta. Pessoas: Quantas pessoas únicas?; Proporção: Qual parcela da população?; Pessoas-dia: Quanto se acumula no tempo?. Definir população, período e critério; ausência de informação não é zero." width="100%" print-src="revisao-cap12-03-denominadores-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@ripsa2026; @who2003environmentalindicators]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
 
 ### Residência não é presença
 
@@ -70,63 +90,99 @@ O ambiente interno também modifica a exposição. Temperatura de estação não
 
 O percurso esquemático da @fig-residencia-presenca-exposicao reúne essas diferenças sem transformar residência, presença e dose em medidas equivalentes.
 
-![Residência, presença e microambientes na construção da exposição](../../assets/figures/residencia-presenca-exposicao.svg){#fig-residencia-presenca-exposicao fig-alt="Linha esquemática entre moradia, transporte, trabalho ou escola, serviço ou lazer e retorno. Quatro faixas distinguem condição ambiental, microambiente, permanência e dose potencial, contrastando residência com presença efetiva." width="100%"}
+<!-- ARTE REVISÃO CAP12-02: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 
-[Fonte e autoria: elaboração própria. Licença: a mesma dos textos autorais da obra.]{.figure-source}
+::: {.figure-with-source}
+
+![Residência, presença e microambientes](../../assets/figures/revisao-cap12-02-presenca.svg){#fig-residencia-presenca-exposicao fig-alt="Residência, presença e microambientes. Residência: Local do domicílio habitual; Trajetória: Deslocamento, trabalho e cuidado; Microambiente: Condições e tempo de permanência. Endereço residencial não descreve toda a exposição nem a dose." width="100%" print-src="revisao-cap12-02-presenca-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2003environmentalindicators; @who2021vulnerability]. Cena hipotética; aquarela com auxílio de IA e composição autoral.]{.figure-source}
+
+:::
 
 ## Vulnerabilidade, suscetibilidade e barreiras de proteção
 
-Vulnerabilidade não é essência de uma pessoa, idade, povo ou lugar. Ela é produzida por relações sociais, decisões públicas, discriminação, ocupação do território, condições de trabalho, moradia, renda, redes de cuidado, acesso a informação e disponibilidade de serviços. Dizer que “pessoas idosas são vulneráveis” é insuficiente. É necessário distinguir suscetibilidade fisiológica, doença preexistente, dependência para atividades, isolamento, conforto térmico da moradia, renda, acesso a energia e presença de uma rede de apoio [@who2010sdhframework; @who2021vulnerability].
+Vulnerabilidade descreve condições e relações que podem mudar; não é uma característica imutável de uma pessoa, de um povo ou de um lugar. Ela é produzida por relações sociais, decisões públicas, discriminação, ocupação do território, condições de trabalho, moradia, renda, redes de cuidado, acesso a informação e disponibilidade de serviços. Dizer que “pessoas idosas são vulneráveis” é insuficiente. É necessário distinguir suscetibilidade fisiológica, doença preexistente, dependência para atividades, isolamento, conforto térmico da moradia, renda, acesso a energia e presença de uma rede de apoio [@who2010sdhframework; @who2021vulnerability].
 
 O mesmo cuidado vale para raça, cor, etnia, gênero, deficiência, situação migratória e pertencimento a povos e comunidades tradicionais. Essas categorias podem revelar desigualdades persistentes, mas não as causam biologicamente. Racismo ambiental, remoção territorial, barreiras linguísticas, invisibilidade estatística, informalidade do trabalho e menor acesso a políticas são mecanismos que devem aparecer na interpretação [@who2010sdhframework; @who2024sdhequity].
 
 
+### Idade e necessidades de cuidado
+
 Lactentes dependem de cuidadores, têm termorregulação distinta e podem ser afetados por interrupções de água, energia, alimentação e atenção. Pessoas idosas formam um grupo heterogêneo; risco pode aumentar com doença cardiovascular ou renal, uso de medicamentos, mobilidade reduzida, isolamento e residência sem resfriamento. Idade deve ser desagregada em faixas pertinentes e combinada com condições de proteção, sem converter um ponto de corte administrativo em diagnóstico individual [@who2021vulnerability; @who2024sdhequity].
 
 
+### Condições de saúde e acessibilidade
+
 Doenças cardiovasculares, respiratórias, renais, metabólicas e neurológicas podem modificar a resposta ao calor, à poluição e a interrupções de cuidado. A continuidade de medicamentos, oxigênio, diálise, refrigeração de insumos e transporte é parte da exposição funcional durante emergências. Deficiência não equivale automaticamente a dependência, mas barreiras físicas, comunicacionais e atitudinais podem impedir acesso a alertas, abrigos, evacuação e serviços.
 
-Dados de saúde individual exigem proteção de confidencialidade. Mapas de pequenos números ou condições raras podem identificar pessoas. Quando a finalidade for planejamento local, controles de acesso e divulgação agregada devem ser definidos antes da vinculação das bases.
+
+### Trabalho e autonomia para se proteger
+
+Ocupação determina local, horário, esforço, vestimenta, proteção e capacidade de interromper a atividade. Trabalhadores rurais, da construção, limpeza urbana, transporte, cozinha, indústria e resposta a emergências podem enfrentar calor, fumaça, radiação e contaminantes em condições que a residência não revela. Informalidade e remuneração por produção reduzem a autonomia para fazer pausas [@who2025workplaceheat; @who2024sdhequity]. O índice de temperatura de globo e bulbo úmido (WBGT, na sigla em inglês) da @sec-cli-est-05 ilustra por que a avaliação ocupacional deve combinar ambiente, carga metabólica, vestimenta, aclimatação e organização do trabalho.
 
 
-Ocupação determina local, horário, esforço, vestimenta, proteção e capacidade de interromper a atividade. Trabalhadores rurais, da construção, limpeza urbana, transporte, cozinha, indústria e resposta a emergências podem enfrentar calor, fumaça, radiação e contaminantes em condições que a residência não revela. Informalidade e remuneração por produção reduzem a autonomia para fazer pausas [@who2025workplaceheat; @who2024sdhequity]. O WBGT (Temperatura de Globo e Bulbo Úmido) da @sec-cli-est-05 ilustra por que a avaliação ocupacional deve combinar ambiente, carga metabólica, vestimenta, aclimatação e organização do trabalho.
-
+### Povos, comunidades e relações com o território
 
 Território, água, alimento, mobilidade, práticas culturais e autonomia são dimensões inseparáveis da saúde. Indicadores baseados apenas em renda domiciliar podem omitir perdas territoriais, contaminação, restrição de acesso a recursos e impactos sobre modos de vida. A análise deve respeitar direitos coletivos, consulta, governança dos dados e conhecimento local. A ausência de registros em sistemas nacionais não autoriza concluir ausência de exposição ou efeito [@who2024sdhequity; @who2023dqa].
 
-A análise de vulnerabilidade precisa explicitar o mecanismo que liga uma condição ao dano. Idade pode modificar termorregulação ou dependência de cuidado; deficiência pode interagir com barreiras de comunicação e evacuação; trabalho define lugar, esforço e autonomia; renda influencia acesso a proteção; discriminação distribui exposição e recursos. Listar categorias sem mecanismo produz rótulo, não explicação. O mecanismo orienta a ação e indica quais dados adicionais são necessários [@who2010sdhframework; @who2021vulnerability].
+### Reconhecer diferenças dentro dos grupos
+
+A categoria usada para desagregar deve corresponder à pergunta. Um diagnóstico registrado pode indicar necessidade de cuidado, mas omite pessoas sem acesso; um cadastro ocupacional pode deixar de fora o trabalho informal. É necessário documentar quem aparece na base e quem permanece pouco representado [@who2023dqa; @who2024sdhequity].
 
 ::: {.callout-important icon=false title="Conceito-chave: suscetibilidade, barreira e capacidade"}
 
-Suscetibilidade é a propensão a sofrer determinado efeito sob uma exposição. Barreira é a condição que impede acesso à proteção, informação ou cuidado. Capacidade é o recurso individual, comunitário ou institucional que permite antecipar, responder e recuperar. Uma mesma pessoa pode apresentar suscetibilidade em um mecanismo e capacidade elevada em outro; nenhum desses conceitos é identidade fixa.
+Suscetibilidade é a propensão a sofrer determinado efeito sob uma exposição. Barreira é uma condição que dificulta ou impede acesso à proteção, à informação ou ao cuidado. Capacidade reúne recursos individuais, comunitários e institucionais para antecipar, responder e recuperar. Essas dimensões podem coexistir e variar conforme o perigo.
 
 :::
 
-A categoria usada para desagregar precisa corresponder à finalidade. Faixas etárias administrativas podem ser úteis para cobertura de políticas e insuficientes para fisiologia. Diagnóstico registrado pode identificar necessidade clínica e omitir pessoas sem acesso. Ocupação formal pode excluir trabalho informal. Endereço pode localizar residência e omitir deslocamento. A análise deve documentar quem aparece, quem é aproximado e quem permanece invisível [@who2023dqa; @who2024sdhequity].
+Uma pessoa que depende de equipamento elétrico, por exemplo, precisa que o plano considere a continuidade de energia e a alternativa de cuidado. A informação sobre sua idade, isoladamente, não revela essa necessidade. O exemplo é hipotético e ilustra a ligação entre uma condição, um mecanismo de dano e uma resposta verificável.
 
-A interseção de condições também importa. Uma pessoa pode depender de equipamento elétrico, morar em área quente e enfrentar interrupção de energia; outra pode trabalhar ao ar livre, usar transporte demorado e residir em bairro com pouca água. Somar características em um escore não revela necessariamente essas dependências. Matrizes de perfis e cenários preservam combinações relevantes e permitem associar respostas específicas.
+Municípios e setores censitários também têm diversidade interna. A classificação média de um território não autoriza atribuir a mesma condição a todos os moradores. A interpretação deve abrir os componentes do indicador e incorporar conhecimentos de trabalhadores e comunidades sobre horários, rotas, barreiras e recursos locais [@openshaw1984; @who2024sdhequity].
 
-Vulnerabilidade territorial não significa homogeneidade interna. Setores e municípios reúnem pessoas, moradias e capacidades distintas. Taxas e índices apoiam priorização, mas precisam ser acompanhados por distribuição, componentes e validação local. Um território classificado com menor privação média ainda pode conter instituições, ocupações ou grupos com alto risco. A decisão deve evitar excluir pessoas por estarem fora da classe predominante [@openshaw1984; @who2024sdhequity].
+### Participação e proteção dos registros
 
-Dados sensíveis exigem minimização. A pergunta deve definir o menor detalhamento necessário, quem pode acessar, por quanto tempo e com qual forma de divulgação. Pequenos números, condições raras, localização de povos e dependência tecnológica podem produzir reidentificação ou dano coletivo. Agregação e supressão reduzem risco, mas também podem apagar desigualdades; por isso, acesso protegido para ação local e publicação agregada podem ter desenhos diferentes.
+A participação deve começar na definição da pergunta e influenciar as decisões. Uma rota conhecida pela comunidade ou um horário de trabalho ausente do cadastro pode mudar a estimativa de exposição e a organização do apoio. Registre como essa contribuição alterou a análise ou a resposta [@who2024sdhequity].
 
-Participação não é apenas validação final do mapa. Comunidades e trabalhadores podem identificar horários, rotas, barreiras, recursos e efeitos que os cadastros omitem. Sua contribuição deve ter consequência documentada sobre indicador, interpretação ou resposta. Consulta sem possibilidade de alterar a decisão oferece aparência de reconhecimento sem redistribuir poder [@who2024sdhequity].
+Quando a ação exige informações pessoais, recolha apenas o detalhamento necessário e defina quem poderá acessá-lo. A divulgação de condições raras ou de pequenos grupos pode permitir identificação. O acompanhamento protegido de pessoas que precisam de apoio e a publicação de informações agregadas cumprem funções diferentes; ambos precisam de regras claras.
 
-O produto final deve ligar perfil a proteção. Para cada mecanismo priorizado, registre população, evidência, ação, responsável, recurso, antecedência, canal, cobertura e critério de avaliação. Essa matriz transforma vulnerabilidade em hipótese modificável e reduz o risco de publicar ordenações sem resposta.
+<!-- ARTE REVISÃO CAP12-04: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A situação hipotética da @fig-vulnerabilidade-barreiras liga uma necessidade de cuidado à barreira encontrada e à resposta que pode ser verificada.
+
+::: {.figure-with-source}
+
+![Da condição de vulnerabilidade à proteção](../../assets/figures/revisao-cap12-04-barreiras.svg){#fig-vulnerabilidade-barreiras fig-alt="Da condição de vulnerabilidade à proteção. Condição: Necessidade de cuidado contínuo; Barreira: Dificuldade para chegar ao serviço; Resposta: Transporte e cuidado confirmados. Reconhecer o mecanismo permite escolher e verificar uma resposta." width="100%" print-src="revisao-cap12-04-barreiras-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2021vulnerability; @who2024sdhequity]. Cena hipotética; aquarela com auxílio de IA e composição autoral.]{.figure-source}
+
+:::
 
 ## Moradia e infraestrutura cotidiana
 
 Moradia liga perigos externos à exposição real. Cobertura e paredes, densidade de ocupação, ventilação, umidade, acesso a água e saneamento, estabilidade da posse, custo e localização influenciam calor interno, contaminação, possibilidade de permanecer em casa e capacidade de recuperar perdas [@un2024sdg111; @who2021vulnerability].
 
-O ODS (Objetivo de Desenvolvimento Sustentável) 11.1.1 combina condições de assentamento e inadequação habitacional e não equivale a uma medida isolada de adensamento [@un2024sdg111]. O catálogo brasileiro adota a proporção de domicílios com mais de três moradores por dormitório, calculável na tabela SIDRA 9933 do Censo 2022. A unidade é domicílio particular permanente ocupado; os resultados são estimativas amostrais e não medem todas as privações habitacionais [@ibge2025domicilios2022].
+O indicador 11.1.1 dos Objetivos de Desenvolvimento Sustentável (ODS) combina condições de assentamento e inadequação habitacional e não equivale a uma medida isolada de adensamento [@un2024sdg111]. O catálogo brasileiro adota a proporção de domicílios com mais de três moradores por dormitório, calculável na tabela SIDRA 9933 do Censo 2022. A unidade é domicílio particular permanente ocupado; os resultados são estimativas amostrais e não medem todas as privações habitacionais [@ibge2025domicilios2022].
+
+<!-- ARTE REVISÃO CAP12-05: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-moradia-protecao reúne condições da edificação, dos serviços e da ocupação que precisam ser examinadas separadamente.
+
+::: {.figure-with-source}
+
+![A moradia modifica a experiência do ambiente](../../assets/figures/revisao-cap12-05-moradia.svg){#fig-moradia-protecao fig-alt="A moradia modifica a experiência do ambiente. Edificação: Cobertura, sombra e ventilação; Serviços: Água, saneamento e energia; Ocupação: Permanência e espaço disponível. Adensamento domiciliar é uma dimensão; não resume toda a inadequação habitacional." width="100%" print-src="revisao-cap12-05-moradia-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@ibge2025domicilios2022; @un2024sdg111]. Cena hipotética; aquarela com auxílio de IA e composição autoral.]{.figure-source}
+
+:::
 
 ## Índices compostos
 
 Índices compostos são úteis para triagem territorial quando sua arquitetura é pública. Também comprimem decisões: escolha de variáveis, transformação, peso, direção e universo de comparação. Dois índices com o mesmo nome podem medir realidades diferentes [@oecd2008composite].
 
-O IVS (Índice de Vulnerabilidade Social) do Ipea (Instituto de Pesquisa Econômica Aplicada) foi construído para o Brasil e combina 16 indicadores em infraestrutura urbana, capital humano e renda e trabalho [@ipea2015ivs]. Nesta edição, a ficha fixa os Censos 2000 e 2010 e calcula apenas a média dos três subíndices municipais publicados. Não pressupõe disponibilidade de IVS municipal do Censo 2022. O CDC (*Centers for Disease Control and Prevention*)/ATSDR (Agência para Substâncias Tóxicas e Registro de Doenças (*Agency for Toxic Substances and Disease Registry*)) SVI (Índice de Vulnerabilidade Social (*Social Vulnerability Index*)) usa 16 variáveis e classificações percentílicas em quatro temas para planejamento de saúde pública e emergências nos Estados Unidos [@cdc2024svi; @flanagan2011svi]. O primeiro produz uma escala normalizada ancorada em parâmetros metodológicos; o segundo classifica posições relativas no universo da edição. Eles não são intercambiáveis. O SVI permanece aqui como comparação metodológica; não integra as fichas operacionais brasileiras.
+O Índice de Vulnerabilidade Social (IVS) do Instituto de Pesquisa Econômica Aplicada (Ipea) foi construído para o Brasil e combina 16 indicadores em infraestrutura urbana, capital humano e renda e trabalho [@ipea2015ivs]. Nesta edição, a ficha fixa os Censos 2000 e 2010 e calcula apenas a média dos três subíndices municipais publicados. Não pressupõe disponibilidade de IVS municipal do Censo 2022. Nos Estados Unidos, o *Social Vulnerability Index* (SVI) dos Centros de Controle e Prevenção de Doenças (CDC) e da Agência para Substâncias Tóxicas e Registro de Doenças (ATSDR) usa 16 variáveis e classificações percentílicas em quatro temas para planejamento de saúde pública e emergências nos Estados Unidos [@cdc2024svi; @flanagan2011svi]. O primeiro produz uma escala normalizada ancorada em parâmetros metodológicos; o segundo classifica posições relativas no universo da edição. Eles não são intercambiáveis. O SVI permanece aqui como comparação metodológica; não integra as fichas operacionais brasileiras.
 
-::: {.callout-warning title="O que não fazer"}
+::: {.callout-warning icon=false title="Atenção: componentes não são intercambiáveis"}
 Não somar perigo, exposição, vulnerabilidade e capacidade em um escore único apenas porque todas as camadas foram normalizadas entre zero e um. A operação pode compensar uma exposição extrema por um valor social baixo e ocultar justamente o território que exige ação.
 :::
 
@@ -139,6 +195,18 @@ Quando um índice composto for usado, o painel deve permitir abrir:
 5. Erro ou qualidade;
 6. Mudanças de limites territoriais;
 7. Critério de prioridade.
+
+<!-- ARTE REVISÃO CAP12-06: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+O percurso da @fig-vulnerabilidade-indices permite voltar da síntese aos componentes e às fontes que lhe dão significado.
+
+::: {.figure-with-source}
+
+![Abrir o índice para interpretar o resultado](../../assets/figures/revisao-cap12-06-indices.svg){#fig-vulnerabilidade-indices fig-alt="Abrir o índice para interpretar o resultado. Índice: Síntese dependente do método; Dimensões: Agrupamentos conceituais; Componentes: Variáveis e fontes originais; Contexto: Ano, território e qualidade. Pesos e compensações são escolhas; índices de metodologias diferentes não são equivalentes." width="100%" print-src="revisao-cap12-06-indices-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@ipea2015ivs; @oecd2008composite]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
 
 ## Principais indicadores usados em saúde pública e gestão de riscos
 
@@ -158,17 +226,17 @@ Indicadores de exposição e vulnerabilidade e suas funções
 
 As duas fichas operacionais correspondentes na Parte IV documentam medidas publicadas que podem apoiar análise territorial. As fichas de exposição específicas estão agrupadas pelos respectivos fenômenos nessa mesma parte.
 
-`<span id="sec-exp-vul-01"></span>`{=html}
-Consulte a [ficha EXP-VUL-01 — Índice de Vulnerabilidade Social — IVS](../../chapters/part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.qmd#sec-exp-vul-01), na Parte IV`~(p. #ref(<sec-exp-vul-01>, form: "page", supplement: none))`{=typst}.
+<!-- ARTE REVISÃO CAP12-07: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 
-`<span id="sec-exp-vul-02"></span>`{=html}
-Consulte a [nota de retirada do código EXP-VUL-02 — CDC/ATSDR Social Vulnerability Index — SVI](../../chapters/part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.qmd#sec-exp-vul-02), na Parte IV`~(p. #ref(<sec-exp-vul-02>, form: "page", supplement: none))`{=typst}.
+A @fig-exposicao-selecao organiza a escolha por finalidade, mantendo separadas medidas de exposição, privação e proteção.
 
-`<span id="sec-exp-hab-01"></span>`{=html}
-Consulte a [nota de retirada do código EXP-HAB-01 — População urbana em moradia inadequada — ODS 11.1.1](../../chapters/part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.qmd#sec-exp-hab-01), na Parte IV`~(p. #ref(<sec-exp-hab-01>, form: "page", supplement: none))`{=typst}.
+::: {.figure-with-source}
 
-`<span id="sec-exp-hab-02"></span>`{=html}
-Consulte a [ficha EXP-HAB-02 — Domicílios com mais de três moradores por dormitório](../../chapters/part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.qmd#sec-exp-hab-02), na Parte IV`~(p. #ref(<sec-exp-hab-02>, form: "page", supplement: none))`{=typst}.
+![Escolher a medida pela decisão](../../assets/figures/revisao-cap12-07-selecao.svg){#fig-exposicao-selecao fig-alt="Escolher a medida pela decisão. Alcance do perigo: Indicador próprio do fenômeno; Privação social: IVS e componentes; Adensamento: Moradores por dormitório; Proteção: Capacidade e funcionamento. As fichas preservam definição, fonte e limite de cada medida." width="100%" print-src="revisao-cap12-07-selecao-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@ripsa2026; @ipea2015ivs; @ibge2025domicilios2022]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
 
 ## Múltiplas exposições
 
@@ -187,6 +255,18 @@ Contar camadas sobrepostas é um começo, não uma estimativa de efeito conjunto
 
 Uma matriz de coocorrência é mais transparente do que um escore arbitrário. Linhas podem representar territórios; colunas, exposições definidas; células, intensidade, duração ou presença. A gestão pode então priorizar combinações relevantes — por exemplo, calor forte, interrupção de energia e alta concentração de pessoas que dependem de equipamentos elétricos — sem perder o significado de cada variável.
 
+<!-- ARTE REVISÃO CAP12-08: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-exposicoes-combinadas distingue combinações que podem exigir respostas diferentes, sem estimar sua carga conjunta.
+
+::: {.figure-with-source}
+
+![Coincidência, sequência e dependência](../../assets/figures/revisao-cap12-08-combinacoes.svg){#fig-exposicoes-combinadas fig-alt="Coincidência, sequência e dependência. Simultaneidade: Calor e fumaça no mesmo período; Sequência: Um evento dificulta a recuperação; Dependência: Falha de energia interrompe cuidado. Sobrepor perigos não estima a magnitude do efeito conjunto." width="100%" print-src="revisao-cap12-08-combinacoes-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@ipcc2022saude; @oecd2008composite]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
+
 ## Mapas de risco e incerteza
 
 Mapas são instrumentos de análise e decisão, não fotografias neutras. Unidade territorial, classificação, paleta, escala e ausência de dados alteram a mensagem. Percentis destacam posição relativa; limites absolutos mostram cumprimento de referência; números absolutos dimensionam recursos; taxas e proporções apoiam comparação [@iso2023geoquality; @openshaw1984].
@@ -199,6 +279,18 @@ O problema da unidade de área modificável e a falácia ecológica, discutidos 
 - Use mapas de componentes junto ao índice;
 - Valide interpretações com equipes e comunidades;
 - Registre quem pode acessar camadas sensíveis.
+
+<!-- ARTE REVISÃO CAP12-09: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+Os cuidados da @fig-vulnerabilidade-mapas ajudam a conservar lacunas e diferenças internas na leitura territorial.
+
+::: {.figure-with-source}
+
+![O que a leitura de um mapa precisa conservar](../../assets/figures/revisao-cap12-09-mapas.svg){#fig-vulnerabilidade-mapas fig-alt="O que a leitura de um mapa precisa conservar. Unidade territorial: Limites e heterogeneidade interna; Classificação: Critério e universo de comparação; Lacunas: Ausência de dado identificada; Contexto local: Recursos, barreiras e conhecimentos. A condição média de uma área não descreve cada pessoa." width="100%" print-src="revisao-cap12-09-mapas-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@openshaw1984; @iso2023geoquality]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
 
 ## Da descrição à proteção
 
@@ -215,6 +307,34 @@ O produto mínimo de uma análise de exposição e vulnerabilidade deve responde
 
 Priorizar não significa apenas ordenar territórios. Pode significar ampliar antecedência do alerta, oferecer mensagem em formatos acessíveis, garantir água e energia, ajustar jornada de trabalho, organizar transporte, proteger medicamentos, abrir pontos de apoio ou intensificar vigilância. O valor do indicador está na ligação explícita entre uma condição mensurada, um direito e uma resposta possível [@who2024sdhequity; @who2021vulnerability].
 
+<!-- ARTE REVISÃO CAP12-10: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-vulnerabilidade-acao liga o achado à entrega e ao acompanhamento, incluindo necessidades ainda sem resposta.
+
+::: {.figure-with-source}
+
+![Uma prioridade precisa de resposta verificável](../../assets/figures/revisao-cap12-10-protecao.svg){#fig-vulnerabilidade-acao fig-alt="Uma prioridade precisa de resposta verificável. Achado: Condição e população identificadas; Ação: Responsável, recurso e prazo; Verificação: Cobertura e necessidades pendentes. A devolutiva à população integra o acompanhamento." width="100%" print-src="revisao-cap12-10-protecao-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2021vulnerability; @who2024sdhequity]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
+
 ## Síntese
 
 Exposição depende de presença, duração e microambiente; vulnerabilidade resulta de processos que alteram suscetibilidade e proteção. Mapas e índices só orientam ação quando preservam componentes, incertezas e populações mal representadas e quando cada prioridade é ligada a uma medida concreta de proteção.
+
+## Localização das fichas operacionais
+
+As definições, fontes, regras de cálculo e limitações estão no @sec-fichas-exposicao-vulnerabilidade. As remissões abaixo incluem as notas de retirada dos códigos que não integram o catálogo operacional.
+
+`<span id="sec-exp-vul-01"></span>`{=html}
+Consulte a [ficha EXP-VUL-01 — Índice de Vulnerabilidade Social — IVS](../../chapters/part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.qmd#sec-exp-vul-01), na Parte IV`~(p. #ref(<sec-exp-vul-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-exp-vul-02"></span>`{=html}
+Consulte a [nota de retirada do código EXP-VUL-02 — CDC/ATSDR Social Vulnerability Index — SVI](../../chapters/part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.qmd#sec-exp-vul-02), na Parte IV`~(p. #ref(<sec-exp-vul-02>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-exp-hab-01"></span>`{=html}
+Consulte a [nota de retirada do código EXP-HAB-01 — População urbana em moradia inadequada — ODS 11.1.1](../../chapters/part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.qmd#sec-exp-hab-01), na Parte IV`~(p. #ref(<sec-exp-hab-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-exp-hab-02"></span>`{=html}
+Consulte a [ficha EXP-HAB-02 — Domicílios com mais de três moradores por dormitório](../../chapters/part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.qmd#sec-exp-hab-02), na Parte IV`~(p. #ref(<sec-exp-hab-02>, form: "page", supplement: none))`{=typst}.
