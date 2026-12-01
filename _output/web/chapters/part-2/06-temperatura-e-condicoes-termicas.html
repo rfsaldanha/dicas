@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,19 +61,18 @@ div.csl-indent {
 <link href="../../chapters/part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -135,7 +134,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -158,7 +157,6 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -188,19 +186,13 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -294,7 +286,6 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -309,13 +300,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Temperatura e condições térmicas</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Temperatura e condições térmicas</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -326,13 +317,13 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -369,10 +360,13 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -407,10 +401,13 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link active">
@@ -451,10 +448,13 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -489,10 +489,13 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -581,10 +584,13 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -611,7 +617,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -652,12 +658,12 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-2/06-temperatura-e-condicoes-termicas.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Temperatura e condições térmicas</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Temperatura e condições térmicas</span></a></li></ol></nav>
 <div class="chapter-opening">
-  <img src="../../assets/openings/cap7-temperatura-condicoes-termicas-web.webp" alt="Aquarela de bairro brasileiro hipotético sem pessoas, sob sol: rua pavimentada e telhados expostos contrastam com uma praça arborizada e caminhos sombreados, remetendo às diferentes condições térmicas do território." width="2400" height="600" class="no-lightbox" fetchpriority="high">
+  <img src="../../assets/openings/cap06-abertura-temperatura-condicoes-termicas-web.webp" alt="Aquarela de bairro brasileiro hipotético sem pessoas, sob sol: rua pavimentada e telhados expostos contrastam com uma praça arborizada e caminhos sombreados, remetendo às diferentes condições térmicas do território." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-temperatura" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Temperatura e condições térmicas</span></span></h1>
@@ -683,7 +689,7 @@ window.Quarto = {
 <p>Além dos efeitos sobre as pessoas, as condições térmicas afetam a prestação do cuidado. Na rede do Sistema Único de Saúde (SUS), ambientes assistenciais, abastecimento de água, energia e conservação de insumos precisam funcionar durante episódios de calor e frio. A preparação dos serviços integra, portanto, a análise das condições ambientais e das necessidades de saúde <span class="citation" data-cites="who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
 <p>Considere uma equipe municipal que pretende organizar o acompanhamento domiciliar de pessoas idosas durante períodos de calor. Ela precisa conhecer a frequência e a persistência das temperaturas elevadas, as condições noturnas e as dificuldades de proteção nas moradias. Esse exemplo didático, sem resultados empíricos, acompanhará a discussão: primeiro é necessário compreender o que cada medida representa; depois, escolher os indicadores e relacioná-los às ações possíveis.</p>
 <p>Alguns conceitos orientam a discussão deste capítulo:</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceitos-chave: do ambiente ao efeito em saúde">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -703,10 +709,10 @@ window.Quarto = {
 </div>
 <p>A <a href="#fig-temperatura-conceitos" class="quarto-xref">Figura&nbsp;<span>6.1</span></a> organiza essas distinções. Moradia, vestimenta, atividade, condições de saúde e acesso à proteção modificam a relação entre ambiente e resposta individual, como desenvolvido no <a href="../part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="quarto-xref"><span>Capítulo 12</span></a>. O capítulo parte da medição do ar e da superfície, examina extremos e índices térmicos e chega à escolha dos indicadores e à aplicação na vigilância. As fichas operacionais ficam reunidas no <a href="../part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.html" class="quarto-xref"><span>Capítulo 17</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-temperatura-conceitos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-00-conceitos-print.png" alt="Duas cenas hipotéticas mostram um trabalhador da construção civil cansado em um canteiro sob calor e uma pessoa em situação de rua encolhida sob uma manta no frio. Ambos têm expressões sérias. O esquema distingue temperatura do ar e da superfície, índices calculados, exposição, resposta fisiológica e efeito em saúde. Moradia, trabalho e proteção modificam as relações. As setas não demonstram causalidade.">
+<div id="fig-temperatura-conceitos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-01-conceitos-print.png" alt="Duas cenas hipotéticas mostram um trabalhador da construção civil cansado em um canteiro sob calor e uma pessoa em situação de rua encolhida sob uma manta no frio. Ambos têm expressões sérias. O esquema distingue temperatura do ar e da superfície, índices calculados, exposição, resposta fisiológica e efeito em saúde. Moradia, trabalho e proteção modificam as relações. As setas não demonstram causalidade.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-temperatura-conceitos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-00-conceitos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas hipotéticas mostram um trabalhador da construção civil cansado em um canteiro sob calor e uma pessoa em situação de rua encolhida sob uma manta no frio. Ambos têm expressões sérias. O esquema distingue temperatura do ar e da superfície, índices calculados, exposição, resposta fisiológica e efeito em saúde. Moradia, trabalho e proteção modificam as relações. As setas não demonstram causalidade.">
+<img src="../../assets/figures/arte-cap06-01-conceitos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas hipotéticas mostram um trabalhador da construção civil cansado em um canteiro sob calor e uma pessoa em situação de rua encolhida sob uma manta no frio. Ambos têm expressões sérias. O esquema distingue temperatura do ar e da superfície, índices calculados, exposição, resposta fisiológica e efeito em saúde. Moradia, trabalho e proteção modificam as relações. As setas não demonstram causalidade.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-temperatura-conceitos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.1: Condições térmicas, exposição e efeitos na saúde
@@ -719,10 +725,10 @@ Figura&nbsp;6.1: Condições térmicas, exposição e efeitos na saúde
 <p>A temperatura do ar caracteriza seu estado térmico no local e no momento da observação. Nas estações meteorológicas, o sensor próximo à superfície é geralmente protegido da radiação solar direta por um abrigo ventilado. Tipo de abrigo, ventilação, altura, terreno e entorno integram a definição da medida. Um termômetro exposto ao sol pode registrar seu próprio aquecimento, comprometendo a medição da temperatura do ar <span class="citation" data-cites="wmo2024instrumentos">(<a href="../../backmatter/referencias.html#ref-wmo2024instrumentos" role="doc-biblioref">World Meteorological Organization, 2024</a>)</span>.</p>
 <p>O abrigo de Stevenson é um exemplo dessa proteção: uma caixa branca com venezianas que permitem a circulação do ar e reduzem a incidência direta de radiação e chuva sobre os sensores. A <a href="#fig-abrigo-stevenson" class="quarto-xref">Figura&nbsp;<span>6.2</span></a> mostra o abrigo fechado e aberto para a leitura do termômetro <span class="citation" data-cites="metoffice2025temperature wmo2024instrumentos">(<a href="../../backmatter/referencias.html#ref-metoffice2025temperature" role="doc-biblioref">Met Office, 2025</a>; <a href="../../backmatter/referencias.html#ref-wmo2024instrumentos" role="doc-biblioref">World Meteorological Organization, 2024</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-abrigo-stevenson" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-13-stevenson-print.png" alt="Duas vistas ilustrativas de um abrigo branco com venezianas, cobertura dupla e pernas sobre gramado em terreno aberto. À esquerda, o abrigo fechado; à direita, a porta aberta revela os termômetros. Rótulos explicam proteção contra radiação e chuva, ventilação e medição do ar. A abertura é um recurso didático, sem leituras observadas.">
+<div id="fig-abrigo-stevenson" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-02-stevenson-print.png" alt="Duas vistas ilustrativas de um abrigo branco com venezianas, cobertura dupla e pernas sobre gramado em terreno aberto. À esquerda, o abrigo fechado; à direita, a porta aberta revela os termômetros. Rótulos explicam proteção contra radiação e chuva, ventilação e medição do ar. A abertura é um recurso didático, sem leituras observadas.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-abrigo-stevenson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-13-stevenson.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas vistas ilustrativas de um abrigo branco com venezianas, cobertura dupla e pernas sobre gramado em terreno aberto. À esquerda, o abrigo fechado; à direita, a porta aberta revela os termômetros. Rótulos explicam proteção contra radiação e chuva, ventilação e medição do ar. A abertura é um recurso didático, sem leituras observadas.">
+<img src="../../assets/figures/arte-cap06-02-stevenson.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas vistas ilustrativas de um abrigo branco com venezianas, cobertura dupla e pernas sobre gramado em terreno aberto. À esquerda, o abrigo fechado; à direita, a porta aberta revela os termômetros. Rótulos explicam proteção contra radiação e chuva, ventilação e medição do ar. A abertura é um recurso didático, sem leituras observadas.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-abrigo-stevenson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.2: Abrigo de Stevenson: proteção e ventilação dos instrumentos
@@ -731,7 +737,7 @@ Figura&nbsp;6.2: Abrigo de Stevenson: proteção e ventilação dos instrumentos
 </div>
 </div>
 <p>A padronização das medições favorece comparações, mas não torna os locais equivalentes. Altitude, relevo, proximidade de água, vegetação e construções condicionam a representatividade das observações. Uma estação em terreno aberto pode representar bem seu entorno, mas não necessariamente o interior de uma residência, uma rua estreita ou um posto de trabalho. O <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a> detalha instrumentos e instalações; o <a href="../part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> distingue a localização da observação do suporte da análise.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: média, máxima e mínima">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -751,10 +757,10 @@ Figura&nbsp;6.2: Abrigo de Stevenson: proteção e ventilação dos instrumentos
 <p>Temperaturas instantâneas, médias e extremos descrevem aspectos distintos da variação térmica. Leituras horárias permitem calcular sínteses dos horários observados. Para identificar picos ou quedas entre essas medições, utilize registros mais frequentes, considerando o volume de dados a processar <span class="citation" data-cites="wmo2024instrumentos wmo2023climatological">(<a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>, <a href="../../backmatter/referencias.html#ref-wmo2024instrumentos" role="doc-biblioref">2024</a>)</span>.</p>
 <p>A <a href="#fig-temperatura-observacao" class="quarto-xref">Figura&nbsp;<span>6.3</span></a> sintetiza a passagem da medição à análise estatística. O processo inclui registrar metadados, verificar unidades, frequência e cobertura das observações e definir critérios de qualidade e cálculo de médias e extremos. Uma medição ausente não equivale a zero. Valores muito altos ou baixos exigem verificação da consistência temporal, dos metadados e de observações independentes antes de serem classificados como eventos reais ou erros. Preserve os registros originais, sinalize exclusões justificadas e mantenha identificados os casos duvidosos <span class="citation" data-cites="wmo2024instrumentos wmo2023climatological">(<a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>, <a href="../../backmatter/referencias.html#ref-wmo2024instrumentos" role="doc-biblioref">2024</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-temperatura-observacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-01-observacao-print.png" alt="Estação ilustrativa em terreno aberto. O fluxo liga observação com abrigo e horário, controle de qualidade e síntese diária de média, máxima e mínima. A máxima de leituras horárias pode diferir do extremo instrumental.">
+<div id="fig-temperatura-observacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-03-observacao-print.png" alt="Estação ilustrativa em terreno aberto. O fluxo liga observação com abrigo e horário, controle de qualidade e síntese diária de média, máxima e mínima. A máxima de leituras horárias pode diferir do extremo instrumental.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-temperatura-observacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-01-observacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Estação ilustrativa em terreno aberto. O fluxo liga observação com abrigo e horário, controle de qualidade e síntese diária de média, máxima e mínima. A máxima de leituras horárias pode diferir do extremo instrumental.">
+<img src="../../assets/figures/arte-cap06-03-observacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Estação ilustrativa em terreno aberto. O fluxo liga observação com abrigo e horário, controle de qualidade e síntese diária de média, máxima e mínima. A máxima de leituras horárias pode diferir do extremo instrumental.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-temperatura-observacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.3: Do sensor de temperatura do ar à síntese diária
@@ -769,10 +775,10 @@ Figura&nbsp;6.3: Do sensor de temperatura do ar à síntese diária
 <p>A temperatura de superfície descreve a condição térmica de uma superfície observada. Em produtos de infravermelho termal, é estimada a partir da radiância, considerando os efeitos atmosféricos e a emissividade. Esta expressa a capacidade de emissão de uma superfície em relação a um corpo negro à mesma temperatura. Sensores próximos ao alvo e sensores orbitais observam radiação infravermelha, mas diferem em finalidade, escala e calibração. No sensoriamento remoto terrestre, LST é a sigla de <em>land surface temperature</em>, ou temperatura da superfície terrestre <span class="citation" data-cites="nasaTemperaturaSuperficie voogt2003thermal">(<a href="../../backmatter/referencias.html#ref-nasaTemperaturaSuperficie" role="doc-biblioref">National Aeronautics and Space Administration, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-voogt2003thermal" role="doc-biblioref">Voogt; Oke, 2003</a>)</span>.</p>
 <p>O termômetro infravermelho sem contato, utilizado na testa (<a href="#fig-termometro-infravermelho" class="quarto-xref">Figura&nbsp;<span>6.4</span></a>), recebe a radiação emitida pela pele, sem medir a temperatura do ar ou diretamente a do interior do corpo. A interpretação clínica depende do aparelho e de sua finalidade. Posição, distância, condições da testa e ambiente influenciam a leitura, que deve seguir as instruções do fabricante <span class="citation" data-cites="fda2025infrared">(<a href="../../backmatter/referencias.html#ref-fda2025infrared" role="doc-biblioref">Food and Drug Administration, 2025</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-termometro-infravermelho" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-14-infravermelho-print.png" alt="Profissional de saúde e homem adulto, ambos com máscara, em ambiente interno. A profissional segura um termômetro infravermelho próximo à testa descoberta, sem contato e sem feixe luminoso. Rótulos distinguem a superfície observada, o sensor e os cuidados de posicionamento. Não há leitura numérica ou diagnóstico representado.">
+<div id="fig-termometro-infravermelho" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-04-infravermelho-print.png" alt="Profissional de saúde e homem adulto, ambos com máscara, em ambiente interno. A profissional segura um termômetro infravermelho próximo à testa descoberta, sem contato e sem feixe luminoso. Rótulos distinguem a superfície observada, o sensor e os cuidados de posicionamento. Não há leitura numérica ou diagnóstico representado.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-termometro-infravermelho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-14-infravermelho.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Profissional de saúde e homem adulto, ambos com máscara, em ambiente interno. A profissional segura um termômetro infravermelho próximo à testa descoberta, sem contato e sem feixe luminoso. Rótulos distinguem a superfície observada, o sensor e os cuidados de posicionamento. Não há leitura numérica ou diagnóstico representado.">
+<img src="../../assets/figures/arte-cap06-04-infravermelho.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Profissional de saúde e homem adulto, ambos com máscara, em ambiente interno. A profissional segura um termômetro infravermelho próximo à testa descoberta, sem contato e sem feixe luminoso. Rótulos distinguem a superfície observada, o sensor e os cuidados de posicionamento. Não há leitura numérica ou diagnóstico representado.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-termometro-infravermelho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.4: Termômetro infravermelho sem contato: a pele como alvo
@@ -782,10 +788,10 @@ Figura&nbsp;6.4: Termômetro infravermelho sem contato: a pele como alvo
 </div>
 <p>A <a href="#fig-lst-observacao" class="quarto-xref">Figura&nbsp;<span>6.5</span></a> apresenta a mesma paisagem em uma vista convencional e em uma representação térmica. As cores ilustram contrastes hipotéticos durante o dia, sem valores observados ou temperaturas fixas por tipo de cobertura. Horário, umidade, sombra e propriedades dos materiais modificam esses contrastes. A estimativa da LST requer considerar a atmosfera e a emissividade no processamento da radiância <span class="citation" data-cites="nasaTemperaturaSuperficie voogt2003thermal">(<a href="../../backmatter/referencias.html#ref-nasaTemperaturaSuperficie" role="doc-biblioref">National Aeronautics and Space Administration, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-voogt2003thermal" role="doc-biblioref">Voogt; Oke, 2003</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-lst-observacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-15-lst-print.png" alt="Dois painéis da mesma área hipotética vista de cima: à esquerda, rio, árvores, gramado, quatro telhados, rua com ponte ligando as margens e solo; à direita, raster em cores falsas com as mesmas posições. Uma escala vai de menor a maior temperatura, sem valores. As letras A e B identificam copas e pavimento, com menor e maior temperatura apenas neste esquema diurno. Não há dados observados nem temperaturas fixas por cobertura.">
+<div id="fig-lst-observacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-05-lst-print.png" alt="Dois painéis da mesma área hipotética vista de cima: à esquerda, rio, árvores, gramado, quatro telhados, rua com ponte ligando as margens e solo; à direita, raster em cores falsas com as mesmas posições. Uma escala vai de menor a maior temperatura, sem valores. As letras A e B identificam copas e pavimento, com menor e maior temperatura apenas neste esquema diurno. Não há dados observados nem temperaturas fixas por cobertura.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-lst-observacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-15-lst.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Dois painéis da mesma área hipotética vista de cima: à esquerda, rio, árvores, gramado, quatro telhados, rua com ponte ligando as margens e solo; à direita, raster em cores falsas com as mesmas posições. Uma escala vai de menor a maior temperatura, sem valores. As letras A e B identificam copas e pavimento, com menor e maior temperatura apenas neste esquema diurno. Não há dados observados nem temperaturas fixas por cobertura.">
+<img src="../../assets/figures/arte-cap06-05-lst.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Dois painéis da mesma área hipotética vista de cima: à esquerda, rio, árvores, gramado, quatro telhados, rua com ponte ligando as margens e solo; à direita, raster em cores falsas com as mesmas posições. Uma escala vai de menor a maior temperatura, sem valores. As letras A e B identificam copas e pavimento, com menor e maior temperatura apenas neste esquema diurno. Não há dados observados nem temperaturas fixas por cobertura.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lst-observacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.5: Da superfície vista pelo satélite à representação da LST
@@ -796,7 +802,7 @@ Figura&nbsp;6.5: Da superfície vista pelo satélite à representação da LST
 <p>Em áreas urbanas, um pixel de imagem térmica pode reunir telhados, pavimentos e vegetação. A estimativa sintetiza as superfícies visíveis ao sensor conforme o ângulo de observação. Para caracterizar fachadas ocultas, ambientes internos e espaços sob copas, são necessárias observações complementares. A temperatura da superfície e a do ar também podem apresentar padrões espaciais e ciclos diários distintos <span class="citation" data-cites="voogt2003thermal">(<a href="../../backmatter/referencias.html#ref-voogt2003thermal" role="doc-biblioref">Voogt; Oke, 2003</a>)</span>.</p>
 <p>Durante o dia, radiação solar, sombreamento, umidade do solo e propriedades dos materiais influenciam o aquecimento das superfícies. À noite, a liberação do calor armazenado modifica esses contrastes. Imagens diurnas e noturnas representam momentos distintos do comportamento térmico urbano; sua comparação exige horários e procedimentos de processamento compatíveis. Também é necessário distinguir o tamanho dos pixels do arquivo da resolução original da medição: reamostrar para pixels menores não acrescenta, por si só, informação observada <span class="citation" data-cites="jin2012uhi nasaTemperaturaSuperficie">(<a href="../../backmatter/referencias.html#ref-jin2012uhi" role="doc-biblioref">Jin, 2012</a>; <a href="../../backmatter/referencias.html#ref-nasaTemperaturaSuperficie" role="doc-biblioref">National Aeronautics and Space Administration, <em>[S.d.]</em></a>)</span>.</p>
 <p>Nuvens limitam a estimativa da temperatura de superfície por infravermelho termal. A exclusão de pixels contaminados faz com que as composições representem apenas os momentos com observações válidas, frequentemente sob céu limpo. A ausência de uma imagem utilizável não indica ausência de calor ou frio. Para explicitar essas limitações e garantir a reprodutibilidade, documente datas de aquisição, máscaras de qualidade, emissividade, coleção e versão do produto, algoritmo e número de observações válidas.</p>
-<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout callout-style-default callout-warning no-icon callout-titled" title="Atenção: medidas complementares">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -811,10 +817,10 @@ Figura&nbsp;6.5: Da superfície vista pelo satélite à representação da LST
 </div>
 <p>A <a href="#fig-temperatura-ar-superficie" class="quarto-xref">Figura&nbsp;<span>6.6</span></a> reúne os três alvos que precisam orientar a escolha dos dados: a superfície vista pelo sensor, o ar medido pela estação e o microambiente onde a pessoa permanece.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-temperatura-ar-superficie" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-02-ar-superficie-print.png" alt="Paisagem hipotética com satélite, superfícies, estação em área aberta e pessoa à sombra. Rótulos distinguem temperatura da superfície, temperatura do ar e microambiente. A perspectiva não representa escala de satélite, resolução ou dados medidos.">
+<div id="fig-temperatura-ar-superficie" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-06-ar-superficie-print.png" alt="Paisagem hipotética com satélite, superfícies, estação em área aberta e pessoa à sombra. Rótulos distinguem temperatura da superfície, temperatura do ar e microambiente. A perspectiva não representa escala de satélite, resolução ou dados medidos.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-temperatura-ar-superficie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-02-ar-superficie.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética com satélite, superfícies, estação em área aberta e pessoa à sombra. Rótulos distinguem temperatura da superfície, temperatura do ar e microambiente. A perspectiva não representa escala de satélite, resolução ou dados medidos.">
+<img src="../../assets/figures/arte-cap06-06-ar-superficie.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética com satélite, superfícies, estação em área aberta e pessoa à sombra. Rótulos distinguem temperatura da superfície, temperatura do ar e microambiente. A perspectiva não representa escala de satélite, resolução ou dados medidos.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-temperatura-ar-superficie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.6: Temperatura do ar e temperatura da superfície medem componentes distintos
@@ -838,10 +844,10 @@ Figura&nbsp;6.6: Temperatura do ar e temperatura da superfície medem componente
 <p>Os limiares relativos identificam condições incomuns em relação à distribuição local; anomalias quantificam desvios em relação a uma referência. O <a href="../part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> apresenta as operações, a <a href="../part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html#fig-limiar-percentil-anomalia" class="quarto-xref">Figura&nbsp;<span>4.10</span></a> e o cálculo das normais climatológicas. Na análise térmica, um valor acima de um percentil local pode ser inferior à temperatura habitual de outra região; a referência climatológica não constitui limite de segurança <span class="citation" data-cites="zhang2005 wmo2017normals gasparrini2015temperature">(<a href="../../backmatter/referencias.html#ref-gasparrini2015temperature" role="doc-biblioref"><span class="nocase">Gasparrini et al.</span>, 2015</a>; <a href="../../backmatter/referencias.html#ref-wmo2017normals" role="doc-biblioref">World Meteorological Organization, 2017</a>; <a href="../../backmatter/referencias.html#ref-zhang2005" role="doc-biblioref">Zhang et al., 2005</a>)</span>. Os períodos-base e janelas dos indicadores térmicos são definidos no <a href="../part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.html" class="quarto-xref"><span>Capítulo 17</span></a>.</p>
 <p>A temperatura associada a um desfecho, como internações ou mortalidade, depende da população, do período, do modelo e das defasagens, não constituindo uma temperatura ideal universal. A carga associada à temperatura pode envolver muitos dias moderadamente desfavoráveis, além dos extremos raros <span class="citation" data-cites="gasparrini2015temperature">(<a href="../../backmatter/referencias.html#ref-gasparrini2015temperature" role="doc-biblioref"><span class="nocase">Gasparrini et al.</span>, 2015</a>)</span>. A <a href="#fig-referencias-termicas" class="quarto-xref">Figura&nbsp;<span>6.7</span></a> compara essas três referências.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-referencias-termicas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-03-referencias-print.png" alt="Três faixas comparam valor absoluto, posição na climatologia e associação epidemiológica. Temperatura, percentil e temperatura de mínima mortalidade são referências diferentes. Não são propostos valores de alerta.">
+<div id="fig-referencias-termicas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-07-referencias-print.png" alt="Três faixas comparam valor absoluto, posição na climatologia e associação epidemiológica. Temperatura, percentil e temperatura de mínima mortalidade são referências diferentes. Não são propostos valores de alerta.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-referencias-termicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-03-referencias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três faixas comparam valor absoluto, posição na climatologia e associação epidemiológica. Temperatura, percentil e temperatura de mínima mortalidade são referências diferentes. Não são propostos valores de alerta.">
+<img src="../../assets/figures/arte-cap06-07-referencias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três faixas comparam valor absoluto, posição na climatologia e associação epidemiológica. Temperatura, percentil e temperatura de mínima mortalidade são referências diferentes. Não são propostos valores de alerta.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-referencias-termicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.7: Três referências para interpretar calor e frio
@@ -858,7 +864,7 @@ Figura&nbsp;6.7: Três referências para interpretar calor e frio
 <p>Para reconhecer uma onda, é preciso responder a três perguntas: qual temperatura será analisada, qual limiar define a condição extrema e por quantos dias ela deve persistir? A escolha de um limiar fixo ou de um percentil histórico mantém a distinção entre intensidade absoluta e raridade local apresentada na seção anterior.</p>
 <p>Definições baseadas na temperatura máxima destacam a persistência do calor diurno; as baseadas na mínima podem identificar noites excepcionalmente quentes, com menor oportunidade de recuperação térmica. Outras abordagens utilizam a temperatura média ou combinam medidas. Para o frio, mínimas abaixo de um percentil local identificam condições excepcionais, mas não necessariamente os mesmos episódios de um limiar absoluto. Critérios distintos podem, portanto, gerar resultados diferentes na mesma série <span class="citation" data-cites="perkins2013heatwaves climdex2024">(<a href="../../backmatter/referencias.html#ref-climdex2024" role="doc-biblioref">Climdex, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-perkins2013heatwaves" role="doc-biblioref">Perkins; Alexander, 2013</a>)</span>.</p>
 <p>A reprodução de uma definição exige explicitar variável, limiar, duração mínima, continuidade, área e período. Índices climáticos padronizados favorecem comparações e análises de tendências; sistemas de alerta precisam considerar a exposição prevista, os efeitos potenciais e a capacidade de resposta. A identificação retrospectiva de ondas e a emissão de alertas atendem a finalidades distintas e podem exigir critérios próprios <span class="citation" data-cites="wmoWho2015heat">(<a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: persistência e contagem">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -875,10 +881,10 @@ Figura&nbsp;6.7: Três referências para interpretar calor e frio
 <p>A magnitude acrescenta informação sobre as temperaturas durante os episódios. A magnitude média (HWM) e a amplitude máxima (HWA) resumem aspectos distintos e dependem da definição adotada. O quadro de seleção de indicadores reúne as siglas e os links para os métodos; a interpretação deve começar pela pergunta que cada medida responde.</p>
 <p>Uma sequência pode atender ao critério de três dias e não ao de seis. Mesmo quando ambas as definições utilizam o percentil 90, diferenças na janela de estimação podem alterar os limiares. A <a href="#fig-episodios-termicos" class="quarto-xref">Figura&nbsp;<span>6.8</span></a> permite acompanhar a contagem e reconhecer uma terceira situação: a lacuna de dados. Um dia ausente deixa a continuidade indeterminada; ele não pode receber a classificação de dia sem evento nem unir automaticamente períodos separados.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-episodios-termicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-04-episodios-print.png" alt="Calendário esquemático sem temperaturas observadas. Círculos indicam critério atendido, traços indicam não atendido e interrogação indica lacuna. Uma sequência de três dias atende à persistência TX90; outra de seis atende à persistência WSDI ou CSDI se a variável e o limiar próprios forem cumpridos. Lacunas não unem episódios.">
+<div id="fig-episodios-termicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-08-episodios-print.png" alt="Calendário esquemático sem temperaturas observadas. Círculos indicam critério atendido, traços indicam não atendido e interrogação indica lacuna. Uma sequência de três dias atende à persistência TX90; outra de seis atende à persistência WSDI ou CSDI se a variável e o limiar próprios forem cumpridos. Lacunas não unem episódios.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-episodios-termicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-04-episodios.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Calendário esquemático sem temperaturas observadas. Círculos indicam critério atendido, traços indicam não atendido e interrogação indica lacuna. Uma sequência de três dias atende à persistência TX90; outra de seis atende à persistência WSDI ou CSDI se a variável e o limiar próprios forem cumpridos. Lacunas não unem episódios.">
+<img src="../../assets/figures/arte-cap06-08-episodios.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Calendário esquemático sem temperaturas observadas. Círculos indicam critério atendido, traços indicam não atendido e interrogação indica lacuna. Uma sequência de três dias atende à persistência TX90; outra de seis atende à persistência WSDI ou CSDI se a variável e o limiar próprios forem cumpridos. Lacunas não unem episódios.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-episodios-termicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.8: Dias classificados e sequências persistentes
@@ -894,7 +900,7 @@ Figura&nbsp;6.8: Dias classificados e sequências persistentes
 <p>Uma mesma temperatura do ar pode corresponder a diferentes condições de troca de calor com o ambiente. Umidade, vento e radiação solar influenciam essas trocas, a percepção térmica e a regulação da temperatura corporal.</p>
 <p>O resfriamento pela sudorese depende da evaporação do suor, influenciada pela umidade do ar e pelo vento. A umidade relativa expressa a proximidade da saturação àquela temperatura, não a quantidade de vapor independentemente da temperatura <span class="citation" data-cites="wmo2024instrumentos masterton1979">(<a href="../../backmatter/referencias.html#ref-masterton1979" role="doc-biblioref">Masterton; Richardson, 1979</a>; <a href="../../backmatter/referencias.html#ref-wmo2024instrumentos" role="doc-biblioref">World Meteorological Organization, 2024</a>)</span>.</p>
 <p>O gradiente de pressão de vapor, a ventilação junto à pele e a resistência da vestimenta condicionam a perda de calor por evaporação. A radiação solar e as superfícies quentes podem aumentar a carga térmica mesmo com pouca variação da temperatura do ar. O vento modifica as trocas convectivas e evaporativas, em interação com temperatura, umidade e condições de exposição <span class="citation" data-cites="niosh2016heat">(<a href="../../backmatter/referencias.html#ref-niosh2016heat" role="doc-biblioref">National Institute for Occupational Safety and Health, 2016</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: sensação, conforto e estresse térmico">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -914,10 +920,10 @@ Figura&nbsp;6.8: Dias classificados e sequências persistentes
 </div>
 <p>A <a href="#fig-indices-biometeorologicos" class="quarto-xref">Figura&nbsp;<span>6.9</span></a> relaciona fatores ambientais aos índices de sensação, conforto e estresse térmico. A interpretação depende das variáveis meteorológicas e das hipóteses de atividade, vestimenta e exposição.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-indices-biometeorologicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-05-indices-print.png" alt="Pessoa em ambiente externo entre superfície exposta ao sol e árvore. O quadro associa temperatura e umidade ao HI e Humidex; acrescenta vento para AT e radiação para UTCI; distingue as medidas instrumentais do WBGT/IBUTG. Atividade e vestimenta condicionam a interpretação.">
+<div id="fig-indices-biometeorologicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-09-indices-print.png" alt="Pessoa em ambiente externo entre superfície exposta ao sol e árvore. O quadro associa temperatura e umidade ao HI e Humidex; acrescenta vento para AT e radiação para UTCI; distingue as medidas instrumentais do WBGT/IBUTG. Atividade e vestimenta condicionam a interpretação.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-indices-biometeorologicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-05-indices.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Pessoa em ambiente externo entre superfície exposta ao sol e árvore. O quadro associa temperatura e umidade ao HI e Humidex; acrescenta vento para AT e radiação para UTCI; distingue as medidas instrumentais do WBGT/IBUTG. Atividade e vestimenta condicionam a interpretação.">
+<img src="../../assets/figures/arte-cap06-09-indices.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Pessoa em ambiente externo entre superfície exposta ao sol e árvore. O quadro associa temperatura e umidade ao HI e Humidex; acrescenta vento para AT e radiação para UTCI; distingue as medidas instrumentais do WBGT/IBUTG. Atividade e vestimenta condicionam a interpretação.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-indices-biometeorologicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.9: Trocas térmicas e domínios dos índices biometeorológicos
@@ -1058,10 +1064,10 @@ Quadro&nbsp;6.2: Índices biometeorológicos: entradas, aplicações e limites d
 </ul>
 <p>Uma ilha de calor pode ocorrer sem uma onda de calor. A primeira descreve uma <strong>diferença entre lugares</strong>; a segunda, um <strong>episódio persistente em relação à referência climática</strong>. Durante uma onda de calor, tanto a cidade quanto seu entorno podem atingir temperaturas perigosas, mesmo que a diferença entre eles seja pequena. Na saúde pública, interessa examinar as temperaturas absolutas, sua duração e a possibilidade de recuperação noturna, além do contraste urbano. Medições do ar ajudam a caracterizar as condições externas; imagens térmicas ajudam a localizar superfícies aquecidas e orientar levantamentos de campo. A avaliação da exposição exige ainda conhecer os locais de permanência, as moradias e o acesso à proteção (<a href="../part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="quarto-xref"><span>Capítulo 12</span></a>). O <a href="10-uso-e-cobertura-da-terra-vegetacao-e-ambiente-urbano.html" class="quarto-xref"><span>Capítulo 10</span></a> aprofunda o papel da vegetação e da forma urbana na <a href="10-uso-e-cobertura-da-terra-vegetacao-e-ambiente-urbano.html#fig-ilhas-calor-contexto" class="quarto-xref">Figura&nbsp;<span>10.5</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ilhas-calor-medicao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Paisagem hipotética após o pôr do sol, com área urbana densa entre dois trechos de entorno aberto e vegetado. Abaixo, em gráfico separado, um perfil conceitual da temperatura do ar sobe na área urbana e diminui no entorno. Uma linha tracejada marca a temperatura da referência e uma indicação vertical de delta T mostra o contraste urbano. Dois quadros explicam a sombra e a evapotranspiração na vegetação e o armazenamento diurno e a liberação noturna de calor nos materiais urbanos. A comparação exige a mesma variável, horário e método. Sem dados observados; a curva não representa relevo nem temperatura de superfície." data-print-src="arte-cap7-17-ilhas-medicao-print.png">
+<div id="fig-ilhas-calor-medicao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-10-ilhas-medicao-print.png" alt="Paisagem hipotética após o pôr do sol, com área urbana densa entre dois trechos de entorno aberto e vegetado. Abaixo, em gráfico separado, um perfil conceitual da temperatura do ar sobe na área urbana e diminui no entorno. Uma linha tracejada marca a temperatura da referência e uma indicação vertical de delta T mostra o contraste urbano. Dois quadros explicam a sombra e a evapotranspiração na vegetação e o armazenamento diurno e a liberação noturna de calor nos materiais urbanos. A comparação exige a mesma variável, horário e método. Sem dados observados; a curva não representa relevo nem temperatura de superfície.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ilhas-calor-medicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-17-ilhas-medicao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética após o pôr do sol, com área urbana densa entre dois trechos de entorno aberto e vegetado. Abaixo, em gráfico separado, um perfil conceitual da temperatura do ar sobe na área urbana e diminui no entorno. Uma linha tracejada marca a temperatura da referência e uma indicação vertical de delta T mostra o contraste urbano. Dois quadros explicam a sombra e a evapotranspiração na vegetação e o armazenamento diurno e a liberação noturna de calor nos materiais urbanos. A comparação exige a mesma variável, horário e método. Sem dados observados; a curva não representa relevo nem temperatura de superfície.">
+<img src="../../assets/figures/arte-cap06-10-ilhas-medicao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética após o pôr do sol, com área urbana densa entre dois trechos de entorno aberto e vegetado. Abaixo, em gráfico separado, um perfil conceitual da temperatura do ar sobe na área urbana e diminui no entorno. Uma linha tracejada marca a temperatura da referência e uma indicação vertical de delta T mostra o contraste urbano. Dois quadros explicam a sombra e a evapotranspiração na vegetação e o armazenamento diurno e a liberação noturna de calor nos materiais urbanos. A comparação exige a mesma variável, horário e método. Sem dados observados; a curva não representa relevo nem temperatura de superfície.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ilhas-calor-medicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.10: Ilha de calor urbana: formação e contraste na temperatura do ar
@@ -1070,7 +1076,7 @@ Figura&nbsp;6.10: Ilha de calor urbana: formação e contraste na temperatura do
 </div>
 <p><span class="figure-source">Fontes conceituais: <span class="citation" data-cites="oke1982energy voogt2003thermal">(<a href="../../backmatter/referencias.html#ref-oke1982energy" role="doc-biblioref">Oke, 1982</a>; <a href="../../backmatter/referencias.html#ref-voogt2003thermal" role="doc-biblioref">Voogt; Oke, 2003</a>)</span>.</span></p>
 </div>
-<!-- CAP7-17. Aquarela ativa arte-cap7-17-v2.png e prompt correspondente, gerados com image_gen em 2026-11-27 a partir da referência de estilo da série. Perfil térmico conceitual, rótulos e exportação em scripts/build_cap7_art.py; sem dados observados. Original v1 preservado. -->
+<!-- CAP7-17. Aquarela ativa arte-cap06-10-ilhas-medicao-v2.png e prompt correspondente, gerados com image_gen em 2026-11-27 a partir da referência de estilo da série. Perfil térmico conceitual, rótulos e exportação em scripts/production/serie07_art.py; sem dados observados. Original v1 preservado. -->
 </section>
 <section id="exposição-ocupacional" class="level2 page-columns page-full" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="exposição-ocupacional"><span class="header-section-number">6.7</span> Exposição ocupacional</h2>
@@ -1078,10 +1084,10 @@ Figura&nbsp;6.10: Ilha de calor urbana: formação e contraste na temperatura do
 <p>A avaliação pelo WBGT/IBUTG combina medidas ambientais e características da atividade. A norma ISO 7243:2017 da Organização Internacional de Normalização o emprega como método de triagem. No Brasil, a <a href="../../chapters/part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.html#sec-cli-est-05">ficha de IBUTG</a> especifica a medição no posto e a interpretação conforme a NHO 06 da Fundacentro. A janela de avaliação é de 60 minutos, não uma média diária de estação, e exige estimativa da taxa metabólica e verificação das condições previstas no método <span class="citation" data-cites="iso2017wbgt fundacentro2025nho06">(<a href="../../backmatter/referencias.html#ref-fundacentro2025nho06" role="doc-biblioref">Fundacentro, 2025</a>; <a href="../../backmatter/referencias.html#ref-iso2017wbgt" role="doc-biblioref">International Organization for Standardization, 2017</a>)</span>.</p>
 <p>O frio exige avaliação própria, como em câmaras refrigeradas, transporte de produtos e trabalho externo sob vento e umidade. Tempo de permanência, contato com superfícies frias, roupa molhada e possibilidade de recuperação em ambiente aquecido modificam a exposição. Proteção, treinamento e organização do trabalho devem considerar essas condições, sem extrapolar índices concebidos para o calor <span class="citation" data-cites="nioshcold">(<a href="../../backmatter/referencias.html#ref-nioshcold" role="doc-biblioref">National Institute for Occupational Safety and Health, <em>[S.d.]</em></a>)</span>. A <a href="#fig-trabalho-termico" class="quarto-xref">Figura&nbsp;<span>6.11</span></a> contrapõe as duas situações e destaca fatores que a temperatura externa não resume.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-trabalho-termico" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-07-trabalho-print.png" alt="Duas cenas hipotéticas mostram trabalho externo com área de pausa e trabalho em câmara refrigerada. Rótulos destacam carga ambiental, esforço, roupa, tempo de permanência e recuperação. A imagem não estabelece limites ocupacionais.">
+<div id="fig-trabalho-termico" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-11-trabalho-print.png" alt="Duas cenas hipotéticas mostram trabalho externo com área de pausa e trabalho em câmara refrigerada. Rótulos destacam carga ambiental, esforço, roupa, tempo de permanência e recuperação. A imagem não estabelece limites ocupacionais.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-trabalho-termico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-07-trabalho.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas hipotéticas mostram trabalho externo com área de pausa e trabalho em câmara refrigerada. Rótulos destacam carga ambiental, esforço, roupa, tempo de permanência e recuperação. A imagem não estabelece limites ocupacionais.">
+<img src="../../assets/figures/arte-cap06-11-trabalho.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas hipotéticas mostram trabalho externo com área de pausa e trabalho em câmara refrigerada. Rótulos destacam carga ambiental, esforço, roupa, tempo de permanência e recuperação. A imagem não estabelece limites ocupacionais.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trabalho-termico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.11: Calor e frio no trabalho: ambiente, atividade e proteção
@@ -1096,10 +1102,10 @@ Figura&nbsp;6.11: Calor e frio no trabalho: ambiente, atividade e proteção
 <p>A análise das relações entre temperatura e saúde começa pela definição do desfecho e do mecanismo plausível. Agravos diretamente relacionados ao calor ou ao frio, descompensações de condições crônicas e mudanças na utilização dos serviços são resultados distintos. Estudos sobre extremos térmicos e mortalidade cardiovascular oferecem evidências populacionais para orientar a vigilância <span class="citation" data-cites="alahmad2023temperature">(<a href="../../backmatter/referencias.html#ref-alahmad2023temperature" role="doc-biblioref"><span class="nocase">Alahmad et al.</span>, 2023</a>)</span>. O <a href="../part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.html" class="quarto-xref"><span>Capítulo 13</span></a> distingue contagem, taxa, excesso e atribuição, incluindo os requisitos para avaliar a contribuição da exposição.</p>
 <p>Os efeitos podem ocorrer no mesmo dia ou nos dias subsequentes. Exposição, resposta biológica, procura por cuidado e registro não compartilham necessariamente a mesma data. Uma internação registrada após o término de um episódio, por exemplo, pode exigir a investigação das condições dos dias anteriores. A <a href="#fig-temperatura-defasagens" class="quarto-xref">Figura&nbsp;<span>6.12</span></a> distingue esses tempos sem estabelecer uma duração universal para calor ou frio.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-temperatura-defasagens" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-08-defasagens-print.png" alt="Etapas distinguem exposição térmica, resposta biológica, procura por cuidado, atendimento e registro. As conexões separam defasagem biológica, tempo até o cuidado e atraso informacional. As distâncias gráficas não correspondem a durações.">
+<div id="fig-temperatura-defasagens" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-12-defasagens-print.png" alt="Etapas distinguem exposição térmica, resposta biológica, procura por cuidado, atendimento e registro. As conexões separam defasagem biológica, tempo até o cuidado e atraso informacional. As distâncias gráficas não correspondem a durações.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-temperatura-defasagens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-08-defasagens.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Etapas distinguem exposição térmica, resposta biológica, procura por cuidado, atendimento e registro. As conexões separam defasagem biológica, tempo até o cuidado e atraso informacional. As distâncias gráficas não correspondem a durações.">
+<img src="../../assets/figures/arte-cap06-12-defasagens.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Etapas distinguem exposição térmica, resposta biológica, procura por cuidado, atendimento e registro. As conexões separam defasagem biológica, tempo até o cuidado e atraso informacional. As distâncias gráficas não correspondem a durações.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-temperatura-defasagens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.12: Da exposição ao registro: diferentes tempos
@@ -1118,10 +1124,10 @@ Figura&nbsp;6.12: Da exposição ao registro: diferentes tempos
 <h2 data-number="6.9" class="anchored" data-anchor-id="fontes-seleção-e-principais-indicadores"><span class="header-section-number">6.9</span> Da pergunta à escolha dos indicadores</h2>
 <p>A pergunta orienta a escolha do indicador térmico. No exemplo municipal, a equipe precisa distinguir duas tarefas: caracterizar o histórico de calor para preparar o acompanhamento domiciliar e reconhecer, com antecedência, condições que demandem uma resposta. A <a href="#fig-selecao-termica" class="quarto-xref">Figura&nbsp;<span>6.13</span></a> aplica os critérios gerais do <a href="../part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.html" class="quarto-xref"><span>Capítulo 5</span></a> a essas escolhas.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-selecao-termica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-09-selecao-print.png" alt="Matriz de decisão relaciona extremos a séries de temperatura, persistência a sequências, carga térmica a variáveis simultâneas e alcance a território e população. Toda escolha passa por verificação de fonte, escala, qualidade e finalidade.">
+<div id="fig-selecao-termica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-13-selecao-print.png" alt="Matriz de decisão relaciona extremos a séries de temperatura, persistência a sequências, carga térmica a variáveis simultâneas e alcance a território e população. Toda escolha passa por verificação de fonte, escala, qualidade e finalidade.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-selecao-termica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-09-selecao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Matriz de decisão relaciona extremos a séries de temperatura, persistência a sequências, carga térmica a variáveis simultâneas e alcance a território e população. Toda escolha passa por verificação de fonte, escala, qualidade e finalidade.">
+<img src="../../assets/figures/arte-cap06-13-selecao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Matriz de decisão relaciona extremos a séries de temperatura, persistência a sequências, carga térmica a variáveis simultâneas e alcance a território e população. Toda escolha passa por verificação de fonte, escala, qualidade e finalidade.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-selecao-termica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.13: Escolher a medida a partir da pergunta
@@ -1219,10 +1225,10 @@ Quadro&nbsp;6.4: Perguntas e famílias de indicadores térmicos: exposição e c
 <h2 data-number="6.10" class="anchored" data-anchor-id="protocolo-de-cálculo-e-disponibilidade"><span class="header-section-number">6.10</span> Protocolo de cálculo e disponibilidade</h2>
 <p>Depois de escolher as medidas, é necessário definir como serão produzidas. O protocolo organiza quatro decisões: quais dados entram, quais referências temporais serão adotadas, em que unidade espacial o cálculo ocorre e como o resultado será documentado. A <a href="#fig-protocolo-termico" class="quarto-xref">Figura&nbsp;<span>6.14</span></a> apresenta esse percurso. A compatibilização das fontes é aprofundada no <a href="../part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e no <a href="../../backmatter/apendice-metodologico.html">Apêndice metodológico</a>; as especificações de cada indicador estão nas fichas.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-protocolo-termico" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-10-protocolo-print.png" alt="Quatro etapas: qualificar entradas; fixar calendário e referência; calcular na célula e agregar; documentar resultado e cobertura. Exceções são explícitas: pessoas-dia soma exposição e extensão regional acompanha componentes espaciais.">
+<div id="fig-protocolo-termico" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-14-protocolo-print.png" alt="Quatro etapas: qualificar entradas; fixar calendário e referência; calcular na célula e agregar; documentar resultado e cobertura. Exceções são explícitas: pessoas-dia soma exposição e extensão regional acompanha componentes espaciais.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-protocolo-termico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-10-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro etapas: qualificar entradas; fixar calendário e referência; calcular na célula e agregar; documentar resultado e cobertura. Exceções são explícitas: pessoas-dia soma exposição e extensão regional acompanha componentes espaciais.">
+<img src="../../assets/figures/arte-cap06-14-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro etapas: qualificar entradas; fixar calendário e referência; calcular na célula e agregar; documentar resultado e cobertura. Exceções são explícitas: pessoas-dia soma exposição e extensão regional acompanha componentes espaciais.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-protocolo-termico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.14: Entradas, referências, cálculo e documentação
@@ -1310,10 +1316,10 @@ Quadro&nbsp;6.5: Referências temporais e definições que devem acompanhar o c�
 <h2 data-number="6.11" class="anchored" data-anchor-id="aplicação-na-vigilância-e-na-gestão"><span class="header-section-number">6.11</span> Aplicação na vigilância e na gestão</h2>
 <p>No exemplo municipal, o diagnóstico térmico e o conhecimento das moradias permitem organizar o acompanhamento domiciliar. Para transformar essa preparação em resposta, é necessário definir quem acompanha as informações, quem decide e quais recursos serão mobilizados. A <a href="#fig-gestao-termica" class="quarto-xref">Figura&nbsp;<span>6.15</span></a> sintetiza quatro etapas que articulam meteorologia, vigilância, atenção primária, assistência, saúde do trabalhador, defesa civil e proteção social. O <a href="../part-3/14-resiliencia-dos-sistemas-de-saude.html" class="quarto-xref"><span>Capítulo 14</span></a> aprofunda essa organização institucional <span class="citation" data-cites="wmoWho2015heat who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>; <a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-gestao-termica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-11-gestao-print.png" alt="Três cenas hipotéticas mostram planejamento, visita de cuidado e infraestrutura do serviço. Um ciclo vetorial articula preparar, monitorar, agir e avaliar, com retorno ao planejamento. As cenas não representam cobertura ou eficácia medidas.">
+<div id="fig-gestao-termica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-15-gestao-print.png" alt="Três cenas hipotéticas mostram planejamento, visita de cuidado e infraestrutura do serviço. Um ciclo vetorial articula preparar, monitorar, agir e avaliar, com retorno ao planejamento. As cenas não representam cobertura ou eficácia medidas.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-gestao-termica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-11-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram planejamento, visita de cuidado e infraestrutura do serviço. Um ciclo vetorial articula preparar, monitorar, agir e avaliar, com retorno ao planejamento. As cenas não representam cobertura ou eficácia medidas.">
+<img src="../../assets/figures/arte-cap06-15-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram planejamento, visita de cuidado e infraestrutura do serviço. Um ciclo vetorial articula preparar, monitorar, agir e avaliar, com retorno ao planejamento. As cenas não representam cobertura ou eficácia medidas.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gestao-termica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.15: Preparação, resposta e aprendizagem para calor e frio
@@ -1349,10 +1355,10 @@ Figura&nbsp;6.15: Preparação, resposta e aprendizagem para calor e frio
 <p>As 23 fichas estão reunidas no <a href="../part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.html" class="quarto-xref"><span>Capítulo 17</span></a>. Os quadros da seção de escolha dos indicadores oferecem os links diretos por pergunta; cada ficha documenta entradas, fórmula, fonte, qualidade e interpretação. A <a href="#fig-navegacao-termica" class="quarto-xref">Figura&nbsp;<span>6.16</span></a> resume como passar da escolha conceitual ao método e retornar à aplicação.</p>
 <p>Conforme a pergunta, esse percurso se articula às fichas de ambiente urbano (<a href="../part-4/21-fichas-vegetacao-espacos-publicos-e-calor-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>), vulnerabilidade (<a href="../part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.html" class="quarto-xref"><span>Capítulo 23</span></a>), mortalidade e internações (<a href="../part-4/24-fichas-mortalidade-e-internacoes-hospitalares.html" class="quarto-xref"><span>Capítulo 24</span></a>) e preparação e continuidade dos serviços (<a href="../part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.html" class="quarto-xref"><span>Capítulo 25</span></a>).</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-navegacao-termica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap7-12-navegacao-print.png" alt="Roteiro liga capítulo de contexto, ficha de indicador e fonte com versão e método. O retorno apoia interpretação e aplicação. Indicadores urbanos, de vulnerabilidade, efeitos e resposta complementam o percurso.">
+<div id="fig-navegacao-termica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap06-16-navegacao-print.png" alt="Roteiro liga capítulo de contexto, ficha de indicador e fonte com versão e método. O retorno apoia interpretação e aplicação. Indicadores urbanos, de vulnerabilidade, efeitos e resposta complementam o percurso.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-navegacao-termica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap7-12-navegacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Roteiro liga capítulo de contexto, ficha de indicador e fonte com versão e método. O retorno apoia interpretação e aplicação. Indicadores urbanos, de vulnerabilidade, efeitos e resposta complementam o percurso.">
+<img src="../../assets/figures/arte-cap06-16-navegacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Roteiro liga capítulo de contexto, ficha de indicador e fonte com versão e método. O retorno apoia interpretação e aplicação. Indicadores urbanos, de vulnerabilidade, efeitos e resposta complementam o percurso.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-navegacao-termica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;6.16: Percurso entre contexto, ficha, fonte e aplicação
@@ -1534,50 +1540,15 @@ ZHANG, Xuebin <em>et al.</em> Avoiding inhomogeneity in percentile-based indices
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Alternar modo escuro");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Alternar modo escuro");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1652,30 +1623,11 @@ ZHANG, Xuebin <em>et al.</em> Avoiding inhomogeneity in percentile-based indices
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1689,70 +1641,8 @@ ZHANG, Xuebin <em>et al.</em> Avoiding inhomogeneity in percentile-based indices
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1766,7 +1656,6 @@ ZHANG, Xuebin <em>et al.</em> Avoiding inhomogeneity in percentile-based indices
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1929,54 +1818,44 @@ ZHANG, Xuebin <em>et al.</em> Avoiding inhomogeneity in percentile-based indices
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2075,10 +1954,7 @@ ZHANG, Xuebin <em>et al.</em> Avoiding inhomogeneity in percentile-based indices
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
-  </script>
-<nav class="page-navigation" aria-label="Página">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.html" class="pagination-link" aria-label="Seleção de fontes e qualificação de indicadores">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></span>

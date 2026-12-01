@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,19 +61,18 @@ div.csl-indent {
 <link href="../../frontmatter/siglas.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -109,7 +108,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -132,7 +131,6 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -162,19 +160,13 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -268,7 +260,6 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -283,13 +274,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Clima, ambiente e saúde pública</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Clima, ambiente e saúde pública</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -300,13 +291,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -343,10 +334,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link active">
@@ -381,10 +375,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -425,10 +422,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -463,10 +463,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -555,10 +558,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -585,7 +591,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -609,12 +615,12 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-1/01-clima-ambiente-e-saude-publica.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Clima, ambiente e saúde pública</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Clima, ambiente e saúde pública</span></a></li></ol></nav>
 <div class="chapter-opening">
-  <img src="../../assets/openings/cap1-clima-ambiente-saude-web.webp" alt="Aquarela panorâmica de um bairro brasileiro hipotético, sem pessoas: casas e prédios, ruas arborizadas, rio com margens vegetadas e ponte, sob sol à esquerda e nuvens de chuva à direita. Uma pequena edificação com rampa integra a paisagem." width="2400" height="600" class="no-lightbox" fetchpriority="high">
+  <img src="../../assets/openings/cap01-abertura-clima-ambiente-saude-web.webp" alt="Aquarela panorâmica de um bairro brasileiro hipotético, sem pessoas: casas e prédios, ruas arborizadas, rio com margens vegetadas e ponte, sob sol à esquerda e nuvens de chuva à direita. Uma pequena edificação com rampa integra a paisagem." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-clima-ambiente-saude" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Clima, ambiente e saúde pública</span></span></h1>
@@ -645,7 +651,7 @@ Padrão das aquarelas: aquarela tradicional translúcida, traços finos de grafi
 
 Artes preservadas: CAP1-01 cadeia entre ambiente e saúde; CAP1-02 trajetórias de uma inundação; CAP1-03 exposição ao calor; CAP1-04 medida ambiental e dose; CAP1-05 territórios e proteção; CAP1-06 justiça ambiental e climática.
 Novas artes: CAP1-07 tempo, clima e ambiente; CAP1-08 quadrantes; CAP1-09 curvas de impacto; CAP1-10 Venn do risco; CAP1-11 caracterização do perigo; CAP1-12 desigualdades.
-Produção das novas artes: scripts/build_cap1_revision.py; prompts e manifestos preservados em assets/figures. A composição CAP1-12 usa 90% da largura na impressão para manter a resolução efetiva do original acima de 300 ppi.
+Produção das novas artes: scripts/production/serie01_revision.py; prompts e manifestos preservados em assets/figures. A composição CAP1-12 usa 90% da largura na impressão para manter a resolução efetiva do original acima de 300 ppi.
 -->
 <p>A saúde é produzida nas condições concretas de vida. As possibilidades de adoecer, recuperar-se e viver com saúde dependem da alimentação, da moradia, do trabalho, da renda, das relações sociais, do ambiente e do acesso ao cuidado. A abordagem dos determinantes da saúde procura compreender como essas condições se combinam e por que seus efeitos se distribuem de forma desigual entre pessoas e territórios <span class="citation" data-cites="who2010sdhframework">(<a href="../../backmatter/referencias.html#ref-who2010sdhframework" role="doc-biblioref">Solar; Irwin, 2010</a>)</span>.</p>
 <p>Os determinantes ambientais integram a produção social da saúde e abrangem componentes físicos, químicos, biológicos e construídos, como qualidade do ar e da água, saneamento, vegetação, uso da terra, contaminantes, condições térmicas e infraestrutura. Sua distribuição resulta de processos naturais e de decisões sobre produção, ocupação do território, habitação e serviços públicos <span class="citation" data-cites="brasilsaudeambiental">(<a href="../../backmatter/referencias.html#ref-brasilsaudeambiental" role="doc-biblioref">Brasil. Ministério da Saúde, 2026</a>)</span>. Uma mesma condição ambiental pode oferecer diferentes possibilidades de exposição e proteção, conforme o contexto <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–16</a>)</span>.</p>
@@ -665,10 +671,10 @@ Produção das novas artes: scripts/build_cap1_revision.py; prompts e manifestos
 <p>O ambiente reúne as condições naturais e construídas nas quais ocorrem as exposições. Para a saúde pública, interessa compreender como decisões sobre ocupação do solo, habitação, transporte, energia e saneamento produzem e transformam essas condições. O sombreamento, a ventilação, os materiais e as fontes locais de calor, por exemplo, ajudam a explicar por que a temperatura experimentada pelas pessoas varia entre microclimas de moradias, ruas, locais de trabalho e meios de transporte.</p>
 <p>Essas três perspectivas se complementam na leitura de um território (<a href="#fig-tempo-clima-ambiente" class="quarto-xref">Figura&nbsp;<span>1.1</span></a>). Na ilustração, as vistas repetidas representam a observação ao longo do tempo; a caracterização do clima exige séries históricas que permitam identificar padrões, variabilidade e extremos.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-tempo-clima-ambiente" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três painéis em aquarela mostram um bairro hipotético. À esquerda, chuva em um momento; no centro, vistas repetidas da mesma rua sob chuva, sol e vento; à direita, rio, vegetação, moradias, prédios e serviços. Os rótulos distinguem condições do momento, padrões em séries históricas e condições naturais e construídas. As três vistas centrais não constituem uma série climática." data-print-src="arte-cap1-07-tempo-clima-ambiente-print.png">
+<div id="fig-tempo-clima-ambiente" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três painéis em aquarela mostram um bairro hipotético. À esquerda, chuva em um momento; no centro, vistas repetidas da mesma rua sob chuva, sol e vento; à direita, rio, vegetação, moradias, prédios e serviços. Os rótulos distinguem condições do momento, padrões em séries históricas e condições naturais e construídas. As três vistas centrais não constituem uma série climática." data-print-src="arte-cap01-01-tempo-clima-ambiente-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-tempo-clima-ambiente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-07-tempo-clima-ambiente.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1.1: Tempo, clima e ambiente: três leituras do mesmo território"><img src="../../assets/figures/arte-cap1-07-tempo-clima-ambiente.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três painéis em aquarela mostram um bairro hipotético. À esquerda, chuva em um momento; no centro, vistas repetidas da mesma rua sob chuva, sol e vento; à direita, rio, vegetação, moradias, prédios e serviços. Os rótulos distinguem condições do momento, padrões em séries históricas e condições naturais e construídas. As três vistas centrais não constituem uma série climática."></a>
+<a href="../../assets/figures/arte-cap01-01-tempo-clima-ambiente.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1.1: Tempo, clima e ambiente: três leituras do mesmo território"><img src="../../assets/figures/arte-cap01-01-tempo-clima-ambiente.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três painéis em aquarela mostram um bairro hipotético. À esquerda, chuva em um momento; no centro, vistas repetidas da mesma rua sob chuva, sol e vento; à direita, rio, vegetação, moradias, prédios e serviços. Os rótulos distinguem condições do momento, padrões em séries históricas e condições naturais e construídas. As três vistas centrais não constituem uma série climática."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tempo-clima-ambiente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.1: Tempo, clima e ambiente: três leituras do mesmo território
@@ -678,12 +684,12 @@ Figura&nbsp;1.1: Tempo, clima e ambiente: três leituras do mesmo território
 </div>
 <!--
 ARTE CAP1-07 — Revisão conceitual do capítulo.
-Composição: scripts/build_cap1_revision.py.
-Metadados, descrição acessível e proveniência: assets/figures/arte-cap1-revisao-manifest.json.
-SVG: assets/figures/arte-cap1-07-tempo-clima-ambiente.svg.
-Impressão: assets/figures/arte-cap1-07-tempo-clima-ambiente-print.png.
-Original: assets/figures/arte-cap1-07-v1.png.
-Prompt completo efetivamente utilizado: assets/figures/arte-cap1-07-v1.prompt.txt.
+Composição: scripts/production/serie01_revision.py.
+Metadados, descrição acessível e proveniência: assets/figures/producao-serie01-revisao-manifest.json.
+SVG: assets/figures/arte-cap01-01-tempo-clima-ambiente.svg.
+Impressão: assets/figures/arte-cap01-01-tempo-clima-ambiente-print.png.
+Original: assets/figures/arte-cap01-01-tempo-clima-ambiente-v1.png.
+Prompt completo efetivamente utilizado: assets/figures/arte-cap01-01-tempo-clima-ambiente-v1.prompt.txt.
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 Produção: image_gen; versão não informada. Rótulos editáveis acrescentados na montagem.
 -->
@@ -737,7 +743,7 @@ Quadro&nbsp;1.1: Distinções operacionais entre tempo, clima e ambiente
 <section id="dos-determinantes-aos-caminhos-entre-ambiente-e-saúde" class="level2 page-columns page-full" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="dos-determinantes-aos-caminhos-entre-ambiente-e-saúde"><span class="header-section-number">1.2</span> Dos determinantes aos caminhos entre ambiente e saúde</h2>
 <p>Para acompanhar esses caminhos, quatro conceitos ajudam a distinguir a condição capaz de causar danos, quem pode ser atingido e as possibilidades de proteção.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: perigo, exposição, vulnerabilidade e risco">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -818,10 +824,10 @@ Quadro&nbsp;1.2: Exemplos de cadeias entre condições ambientais, efeitos sanit
 </div>
 <p>Para organizar a vigilância de uma inundação, o esquema da <a href="#fig-cadeia-risco" class="quarto-xref">Figura&nbsp;<span>1.2</span></a> articula perigo, exposição e efeitos com vigilância, resposta e condições de proteção. Enquanto o FPSEEA ajuda a explicar a produção das condições ambientais, esse esquema focaliza o evento, suas consequências e as possibilidades de resposta; seus componentes não correspondem termo a termo aos do modelo. As setas de retorno indicam que a ação pública pode modificar a exposição e a proteção ao longo desse processo.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-cadeia-risco" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Cinco cenas hipotéticas em aquarela ilustram perigo, exposição, efeitos, resposta e proteção. As setas ligam perigo e proteção à exposição, exposição a efeitos e efeitos à resposta. Duas setas pontilhadas indicam a ação sobre exposição e proteção. As cenas se passam em bairro urbano com prédios residenciais, casas, comércio, calçadas e arborização." data-print-src="arte-cap1-01-diagrama-print.png">
+<div id="fig-cadeia-risco" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Cinco cenas hipotéticas em aquarela ilustram perigo, exposição, efeitos, resposta e proteção. As setas ligam perigo e proteção à exposição, exposição a efeitos e efeitos à resposta. Duas setas pontilhadas indicam a ação sobre exposição e proteção. As cenas se passam em bairro urbano com prédios residenciais, casas, comércio, calçadas e arborização." data-print-src="arte-cap01-02-diagrama-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-cadeia-risco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-01-diagrama.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;1.2: Do fenômeno ambiental à ação em saúde"><img src="../../assets/figures/arte-cap1-01-diagrama.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco cenas hipotéticas em aquarela ilustram perigo, exposição, efeitos, resposta e proteção. As setas ligam perigo e proteção à exposição, exposição a efeitos e efeitos à resposta. Duas setas pontilhadas indicam a ação sobre exposição e proteção. As cenas se passam em bairro urbano com prédios residenciais, casas, comércio, calçadas e arborização."></a>
+<a href="../../assets/figures/arte-cap01-02-diagrama.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;1.2: Do fenômeno ambiental à ação em saúde"><img src="../../assets/figures/arte-cap01-02-diagrama.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco cenas hipotéticas em aquarela ilustram perigo, exposição, efeitos, resposta e proteção. As setas ligam perigo e proteção à exposição, exposição a efeitos e efeitos à resposta. Duas setas pontilhadas indicam a ação sobre exposição e proteção. As cenas se passam em bairro urbano com prédios residenciais, casas, comércio, calçadas e arborização."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cadeia-risco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.2: Do fenômeno ambiental à ação em saúde
@@ -832,14 +838,14 @@ Figura&nbsp;1.2: Do fenômeno ambiental à ação em saúde
 <!--
 ARTE CAP1-01 — Revisão urbana v3
 Finalidade e descrição acessível: Cinco cenas hipotéticas em aquarela ilustram perigo, exposição, efeitos, resposta e proteção. As setas ligam perigo e proteção à exposição, exposição a efeitos e efeitos à resposta. Duas setas pontilhadas indicam a ação sobre exposição e proteção. As cenas se passam em bairro urbano com prédios residenciais, casas, comércio, calçadas e arborização.
-Arte incorporada: assets/figures/arte-cap1-01-diagrama.svg.
-Impressão: assets/figures/arte-cap1-01-diagrama-print.png.
-Original da edição: assets/figures/arte-cap1-01-v2.png; preservado junto das versões anteriores.
-Aquarela revisada: assets/figures/arte-cap1-01-v3.png.
-Prompt completo utilizado: assets/figures/arte-cap1-01-v3.prompt.txt.
+Arte incorporada: assets/figures/arte-cap01-02-diagrama.svg.
+Impressão: assets/figures/arte-cap01-02-diagrama-print.png.
+Original da edição: assets/figures/arte-cap01-02-diagrama-v2.png; preservado junto das versões anteriores.
+Aquarela revisada: assets/figures/arte-cap01-02-diagrama-v3.png.
+Prompt completo utilizado: assets/figures/arte-cap01-02-diagrama-v3.prompt.txt.
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
-Montagem: scripts/build_cap1_art.py; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie01_art.py; rótulos, setas e identificadores editáveis preservados.
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
@@ -857,10 +863,10 @@ Formato: mesma proporção do original 1122 × 1402; resolução igual ou superi
 <p>O eixo vertical distingue o mecanismo predominante. Efeitos diretos decorrem principalmente da ação do perigo sobre a pessoa, como a carga térmica do calor ou a força da água. Efeitos indiretos envolvem alterações em sistemas ambientais, sociais, econômicos ou institucionais, como abastecimento, alimentação, dinâmica de vetores de doenças, renda, mobilidade e serviços de saúde. A classificação depende do perigo de referência: a inalação de fumaça constitui exposição direta ao poluente; em uma análise que parte da seca, a queimada e a emissão de partículas são mediações até o agravo. As condições sociais influenciam ambos os mecanismos <span class="citation" data-cites="barcellos2009clima ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-barcellos2009clima" role="doc-biblioref">Barcellos et al., 2009</a>; <a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>)</span>.</p>
 <p>O eixo horizontal considera o início e a persistência do efeito. Uma fratura pode ocorrer no dia da inundação e exigir meses de reabilitação; os sintomas de uma infecção adquirida no contato com a água podem aparecer depois que o rio volta ao leito. Uma falha de energia pode comprometer imediatamente um tratamento dependente de equipamentos, embora seu mecanismo seja indireto. Portanto, “direto” não significa necessariamente “imediato”, assim como “indireto” não equivale a “tardio”.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-quadrantes-impacto" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Gráfico de quatro quadrantes sem escala numérica. Na horizontal, efeitos imediatos ou de curto prazo à esquerda e prolongados ou cumulativos à direita; na vertical, mecanismo direto acima e indireto abaixo. Diretos e imediatos: trauma pela ação física da água e adoecimento agudo pela carga térmica. Diretos e prolongados: sequela física do trauma e consequências persistentes de lesões relacionadas à exposição. Indiretos e imediatos: interrupção do cuidado por falha de energia, transporte ou abastecimento. Indiretos e prolongados: agravamento associado à interrupção persistente de tratamentos e consequências da perda de moradia e renda. Não há sequência obrigatória entre quadrantes." data-print-src="arte-cap1-08-quadrantes-print.png">
+<div id="fig-quadrantes-impacto" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Gráfico de quatro quadrantes sem escala numérica. Na horizontal, efeitos imediatos ou de curto prazo à esquerda e prolongados ou cumulativos à direita; na vertical, mecanismo direto acima e indireto abaixo. Diretos e imediatos: trauma pela ação física da água e adoecimento agudo pela carga térmica. Diretos e prolongados: sequela física do trauma e consequências persistentes de lesões relacionadas à exposição. Indiretos e imediatos: interrupção do cuidado por falha de energia, transporte ou abastecimento. Indiretos e prolongados: agravamento associado à interrupção persistente de tratamentos e consequências da perda de moradia e renda. Não há sequência obrigatória entre quadrantes." data-print-src="arte-cap01-03-quadrantes-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-quadrantes-impacto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-08-quadrantes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;1.3: Mecanismo e temporalidade: dois eixos para analisar os impactos"><img src="../../assets/figures/arte-cap1-08-quadrantes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Gráfico de quatro quadrantes sem escala numérica. Na horizontal, efeitos imediatos ou de curto prazo à esquerda e prolongados ou cumulativos à direita; na vertical, mecanismo direto acima e indireto abaixo. Diretos e imediatos: trauma pela ação física da água e adoecimento agudo pela carga térmica. Diretos e prolongados: sequela física do trauma e consequências persistentes de lesões relacionadas à exposição. Indiretos e imediatos: interrupção do cuidado por falha de energia, transporte ou abastecimento. Indiretos e prolongados: agravamento associado à interrupção persistente de tratamentos e consequências da perda de moradia e renda. Não há sequência obrigatória entre quadrantes."></a>
+<a href="../../assets/figures/arte-cap01-03-quadrantes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;1.3: Mecanismo e temporalidade: dois eixos para analisar os impactos"><img src="../../assets/figures/arte-cap01-03-quadrantes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Gráfico de quatro quadrantes sem escala numérica. Na horizontal, efeitos imediatos ou de curto prazo à esquerda e prolongados ou cumulativos à direita; na vertical, mecanismo direto acima e indireto abaixo. Diretos e imediatos: trauma pela ação física da água e adoecimento agudo pela carga térmica. Diretos e prolongados: sequela física do trauma e consequências persistentes de lesões relacionadas à exposição. Indiretos e imediatos: interrupção do cuidado por falha de energia, transporte ou abastecimento. Indiretos e prolongados: agravamento associado à interrupção persistente de tratamentos e consequências da perda de moradia e renda. Não há sequência obrigatória entre quadrantes."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quadrantes-impacto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.3: Mecanismo e temporalidade: dois eixos para analisar os impactos
@@ -871,18 +877,18 @@ Figura&nbsp;1.3: Mecanismo e temporalidade: dois eixos para analisar os impactos
 <!--
 ARTE CAP1-08 — Revisão conceitual do capítulo.
 Síntese consolidada: incorpora os exemplos do antigo Quadro 1.3 nos quatro quadrantes.
-Composição: scripts/build_cap1_revision.py.
-Metadados, descrição acessível e proveniência: assets/figures/arte-cap1-revisao-manifest.json.
-SVG: assets/figures/arte-cap1-08-quadrantes.svg.
-Impressão: assets/figures/arte-cap1-08-quadrantes-print.png.
+Composição: scripts/production/serie01_revision.py.
+Metadados, descrição acessível e proveniência: assets/figures/producao-serie01-revisao-manifest.json.
+SVG: assets/figures/arte-cap01-03-quadrantes.svg.
+Impressão: assets/figures/arte-cap01-03-quadrantes-print.png.
 -->
 <p>Os quadrantes constituem uma proposta conceitual: efeitos de diferentes tipos podem coexistir na mesma pessoa. Os exemplos não estimam frequências ou probabilidades nem demonstram relações causais. Sua aplicação exige explicitar o perigo de referência e fundamentar as relações em evidências. Uma lesão que deixa sequelas mantém sua causa, mas sua trajetória passa a incluir outras necessidades de cuidado.</p>
 <p>Depois de distinguir os efeitos, a vigilância precisa definir por quanto tempo acompanhar as necessidades de saúde. Freitas e colaboradores, em figura adaptada de Redmond, organizaram os impactos e as respostas aos desastres em três horizontes: horas a dias, semanas a meses e meses a anos. Eles relacionam resgate e traumas agudos, vigilância e retomada dos serviços, cuidado prolongado e reconstrução <span class="citation" data-cites="freitas2014desastres redmond2005natural">(<a href="../../backmatter/referencias.html#ref-freitas2014desastres" role="doc-biblioref">Freitas et al., 2014</a>; <a href="../../backmatter/referencias.html#ref-redmond2005natural" role="doc-biblioref">Redmond, 2005</a>)</span>. A <a href="#fig-curvas-impacto-desastres" class="quarto-xref">Figura&nbsp;<span>1.4</span></a> retoma esses horizontes e acrescenta curvas conceituais para representar a sobreposição dos impactos, sem dados quantitativos ou limites universais entre fases.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-curvas-impacto-desastres" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Esquema com eixo vertical Impactos e horizontal Escala temporal, sem valores numéricos. Três curvas editoriais se sobrepõem: A, contínua, destaca resgate, trauma e óbitos; B, tracejada, cuidado e vigilância de doenças transmissíveis e não transmissíveis e retomada dos serviços; C, pontilhada, condições crônicas, efeitos psicossociais, reabilitação e reconstrução. Os horizontes são horas a dias, semanas a meses e meses a anos. As curvas foram acrescentadas ao esquema temporal de Freitas et al. (2014), não são dados observados e não definem limites universais." data-print-src="arte-cap1-09-curvas-impacto-print.png">
+<div id="fig-curvas-impacto-desastres" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Esquema com eixo vertical Impactos e horizontal Escala temporal, sem valores numéricos. Três curvas editoriais se sobrepõem: A, contínua, destaca resgate, trauma e óbitos; B, tracejada, cuidado e vigilância de doenças transmissíveis e não transmissíveis e retomada dos serviços; C, pontilhada, condições crônicas, efeitos psicossociais, reabilitação e reconstrução. Os horizontes são horas a dias, semanas a meses e meses a anos. As curvas foram acrescentadas ao esquema temporal de Freitas et al. (2014), não são dados observados e não definem limites universais." data-print-src="arte-cap01-04-curvas-impacto-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-curvas-impacto-desastres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-09-curvas-impacto.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;1.4: Impactos e respostas em diferentes tempos após um desastre"><img src="../../assets/figures/arte-cap1-09-curvas-impacto.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Esquema com eixo vertical Impactos e horizontal Escala temporal, sem valores numéricos. Três curvas editoriais se sobrepõem: A, contínua, destaca resgate, trauma e óbitos; B, tracejada, cuidado e vigilância de doenças transmissíveis e não transmissíveis e retomada dos serviços; C, pontilhada, condições crônicas, efeitos psicossociais, reabilitação e reconstrução. Os horizontes são horas a dias, semanas a meses e meses a anos. As curvas foram acrescentadas ao esquema temporal de Freitas et al. (2014), não são dados observados e não definem limites universais."></a>
+<a href="../../assets/figures/arte-cap01-04-curvas-impacto.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;1.4: Impactos e respostas em diferentes tempos após um desastre"><img src="../../assets/figures/arte-cap01-04-curvas-impacto.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Esquema com eixo vertical Impactos e horizontal Escala temporal, sem valores numéricos. Três curvas editoriais se sobrepõem: A, contínua, destaca resgate, trauma e óbitos; B, tracejada, cuidado e vigilância de doenças transmissíveis e não transmissíveis e retomada dos serviços; C, pontilhada, condições crônicas, efeitos psicossociais, reabilitação e reconstrução. Os horizontes são horas a dias, semanas a meses e meses a anos. As curvas foram acrescentadas ao esquema temporal de Freitas et al. (2014), não são dados observados e não definem limites universais."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-curvas-impacto-desastres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.4: Impactos e respostas em diferentes tempos após um desastre
@@ -892,20 +898,20 @@ Figura&nbsp;1.4: Impactos e respostas em diferentes tempos após um desastre
 </div>
 <!--
 ARTE CAP1-09 — Revisão conceitual do capítulo.
-Composição: scripts/build_cap1_revision.py.
-Metadados, descrição acessível e proveniência: assets/figures/arte-cap1-revisao-manifest.json.
-SVG: assets/figures/arte-cap1-09-curvas-impacto.svg.
-Impressão: assets/figures/arte-cap1-09-curvas-impacto-print.png.
+Composição: scripts/production/serie01_revision.py.
+Metadados, descrição acessível e proveniência: assets/figures/producao-serie01-revisao-manifest.json.
+SVG: assets/figures/arte-cap01-04-curvas-impacto.svg.
+Impressão: assets/figures/arte-cap01-04-curvas-impacto-print.png.
 A figura original apresenta blocos temporais, não curvas. As curvas foram acrescentadas nesta composição como recurso didático, sem escala quantitativa.
 -->
 <p>A reabilitação e o cuidado em saúde mental podem começar durante o evento e persistir por longo período. Por isso, a redução dos atendimentos de urgência não significa que todas as necessidades cessaram. O mecanismo, o desfecho e as condições de recuperação orientam as janelas de acompanhamento da população.</p>
 <p>Para acompanhar essas necessidades em uma mesma população, é útil reconstruir as trajetórias de impacto. Durante uma inundação, lesões, falhas de energia, perda de medicamentos e de moradia podem gerar necessidades simultâneas de reabilitação, continuidade dos tratamentos e apoio à recuperação das condições de vida. A análise das inundações de 2024 no Rio Grande do Sul ilustra a importância de examinar conjuntamente população, infraestrutura e vulnerabilidades <span class="citation" data-cites="xavier2025inundacoes">(<a href="../../backmatter/referencias.html#ref-xavier2025inundacoes" role="doc-biblioref">Xavier et al., 2025</a>)</span>.</p>
 <p>Essas trajetórias podem se ramificar quando o mesmo perigo produz consequências distintas, ou convergir quando diferentes danos comprometem uma mesma necessidade de saúde. Na <a href="#fig-trajetorias-inundacao" class="quarto-xref">Figura&nbsp;<span>1.5</span></a>, a interrupção do cuidado e a perda da moradia convergem em dificuldades de acompanhamento; a seta pontilhada indica um novo evento durante a recuperação. A recorrência exige acompanhar perdas acumuladas e capacidade de recuperação, sem pressupor agravamento inevitável ou uma sequência fixa de acontecimentos.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-trajetorias-inundacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Vinhetas em aquarela mostram uma inundação com três ramificações: lesão, falha de energia e acesso e perda de moradia. A lesão pode exigir reabilitação. A falha de serviços pode interromper o cuidado e, junto da perda de moradia, dificultar o acompanhamento. Retomada do tratamento e recuperação da moradia aparecem como possibilidades de apoio. Uma seta pontilhada liga um novo episódio de chuva à família ainda em recuperação. Os caminhos podem coexistir e não têm escala temporal fixa; processos graduais também podem iniciar trajetórias. Prédios, comércio, casas e calçadas situam as trajetórias em um bairro urbano hipotético." data-print-src="arte-cap1-02-trajetorias-print.png">
+<div id="fig-trajetorias-inundacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Vinhetas em aquarela mostram uma inundação com três ramificações: lesão, falha de energia e acesso e perda de moradia. A lesão pode exigir reabilitação. A falha de serviços pode interromper o cuidado e, junto da perda de moradia, dificultar o acompanhamento. Retomada do tratamento e recuperação da moradia aparecem como possibilidades de apoio. Uma seta pontilhada liga um novo episódio de chuva à família ainda em recuperação. Os caminhos podem coexistir e não têm escala temporal fixa; processos graduais também podem iniciar trajetórias. Prédios, comércio, casas e calçadas situam as trajetórias em um bairro urbano hipotético." data-print-src="arte-cap01-05-trajetorias-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-trajetorias-inundacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-02-trajetorias.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;1.5: Trajetórias possíveis após uma inundação"><img src="../../assets/figures/arte-cap1-02-trajetorias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Vinhetas em aquarela mostram uma inundação com três ramificações: lesão, falha de energia e acesso e perda de moradia. A lesão pode exigir reabilitação. A falha de serviços pode interromper o cuidado e, junto da perda de moradia, dificultar o acompanhamento. Retomada do tratamento e recuperação da moradia aparecem como possibilidades de apoio. Uma seta pontilhada liga um novo episódio de chuva à família ainda em recuperação. Os caminhos podem coexistir e não têm escala temporal fixa; processos graduais também podem iniciar trajetórias. Prédios, comércio, casas e calçadas situam as trajetórias em um bairro urbano hipotético."></a>
+<a href="../../assets/figures/arte-cap01-05-trajetorias.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;1.5: Trajetórias possíveis após uma inundação"><img src="../../assets/figures/arte-cap01-05-trajetorias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Vinhetas em aquarela mostram uma inundação com três ramificações: lesão, falha de energia e acesso e perda de moradia. A lesão pode exigir reabilitação. A falha de serviços pode interromper o cuidado e, junto da perda de moradia, dificultar o acompanhamento. Retomada do tratamento e recuperação da moradia aparecem como possibilidades de apoio. Uma seta pontilhada liga um novo episódio de chuva à família ainda em recuperação. Os caminhos podem coexistir e não têm escala temporal fixa; processos graduais também podem iniciar trajetórias. Prédios, comércio, casas e calçadas situam as trajetórias em um bairro urbano hipotético."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trajetorias-inundacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.5: Trajetórias possíveis após uma inundação
@@ -916,14 +922,14 @@ Figura&nbsp;1.5: Trajetórias possíveis após uma inundação
 <!--
 ARTE CAP1-02 — Revisão urbana v2
 Finalidade e descrição acessível: Vinhetas em aquarela mostram uma inundação com três ramificações: lesão, falha de energia e acesso e perda de moradia. A lesão pode exigir reabilitação. A falha de serviços pode interromper o cuidado e, junto da perda de moradia, dificultar o acompanhamento. Retomada do tratamento e recuperação da moradia aparecem como possibilidades de apoio. Uma seta pontilhada liga um novo episódio de chuva à família ainda em recuperação. Os caminhos podem coexistir e não têm escala temporal fixa; processos graduais também podem iniciar trajetórias. Prédios, comércio, casas e calçadas situam as trajetórias em um bairro urbano hipotético.
-Arte incorporada: assets/figures/arte-cap1-02-trajetorias.svg.
-Impressão: assets/figures/arte-cap1-02-trajetorias-print.png.
-Original da edição: assets/figures/arte-cap1-02-v1.png; preservado junto das versões anteriores.
-Aquarela revisada: assets/figures/arte-cap1-02-v2.png.
-Prompt completo utilizado: assets/figures/arte-cap1-02-v2.prompt.txt.
+Arte incorporada: assets/figures/arte-cap01-05-trajetorias.svg.
+Impressão: assets/figures/arte-cap01-05-trajetorias-print.png.
+Original da edição: assets/figures/arte-cap01-05-trajetorias-v1.png; preservado junto das versões anteriores.
+Aquarela revisada: assets/figures/arte-cap01-05-trajetorias-v2.png.
+Prompt completo utilizado: assets/figures/arte-cap01-05-trajetorias-v2.prompt.txt.
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
-Montagem: scripts/build_cap1_trajectories.py; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie01_trajectories.py; rótulos, setas e identificadores editáveis preservados.
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
@@ -943,10 +949,10 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 <p>Em uma investigação sobre calor, a equipe pode começar pela duração do episódio e pelas temperaturas registradas. Para saber quem esteve exposto, precisa localizar as pessoas nos horários mais quentes. Quem trabalha ao sol e quem passa a tarde em uma casa mal ventilada podem enfrentar condições muito diferentes no mesmo bairro. Acesso a sombra, água e cuidado ajuda a explicar quem consegue se proteger. Cada uma dessas perguntas orienta a escolha de um indicador e de uma possível intervenção.</p>
 <p>A interação entre perigo, exposição e vulnerabilidade produz o risco (<a href="#fig-venn-risco" class="quarto-xref">Figura&nbsp;<span>1.6</span></a>). A proteção pode modificar essa interação ao reduzir a exposição e a vulnerabilidade ou ampliar a capacidade de resposta. Por isso, caracterizar cada componente ajuda a identificar o que a ação pública pode transformar.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-venn-risco" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três círculos parcialmente sobrepostos representam perigo, exposição e vulnerabilidade. Risco ocupa a interseção dos três. Rótulos, posições e diferentes tracejados permitem distinguir os componentes sem depender de cor. Áreas e interseções não representam probabilidades ou quantidades." data-print-src="arte-cap1-10-venn-risco-print.png">
+<div id="fig-venn-risco" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três círculos parcialmente sobrepostos representam perigo, exposição e vulnerabilidade. Risco ocupa a interseção dos três. Rótulos, posições e diferentes tracejados permitem distinguir os componentes sem depender de cor. Áreas e interseções não representam probabilidades ou quantidades." data-print-src="arte-cap01-06-venn-risco-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-venn-risco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-10-venn-risco.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;1.6: Perigo, exposição e vulnerabilidade interagem na produção do risco"><img src="../../assets/figures/arte-cap1-10-venn-risco.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três círculos parcialmente sobrepostos representam perigo, exposição e vulnerabilidade. Risco ocupa a interseção dos três. Rótulos, posições e diferentes tracejados permitem distinguir os componentes sem depender de cor. Áreas e interseções não representam probabilidades ou quantidades."></a>
+<a href="../../assets/figures/arte-cap01-06-venn-risco.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;1.6: Perigo, exposição e vulnerabilidade interagem na produção do risco"><img src="../../assets/figures/arte-cap01-06-venn-risco.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três círculos parcialmente sobrepostos representam perigo, exposição e vulnerabilidade. Risco ocupa a interseção dos três. Rótulos, posições e diferentes tracejados permitem distinguir os componentes sem depender de cor. Áreas e interseções não representam probabilidades ou quantidades."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-venn-risco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.6: Perigo, exposição e vulnerabilidade interagem na produção do risco
@@ -957,10 +963,10 @@ Figura&nbsp;1.6: Perigo, exposição e vulnerabilidade interagem na produção d
 </div>
 <!--
 ARTE CAP1-10 — Revisão conceitual do capítulo.
-Composição: scripts/build_cap1_revision.py.
-Metadados, descrição acessível e proveniência: assets/figures/arte-cap1-revisao-manifest.json.
-SVG: assets/figures/arte-cap1-10-venn-risco.svg.
-Impressão: assets/figures/arte-cap1-10-venn-risco-print.png.
+Composição: scripts/production/serie01_revision.py.
+Metadados, descrição acessível e proveniência: assets/figures/producao-serie01-revisao-manifest.json.
+SVG: assets/figures/arte-cap01-06-venn-risco.svg.
+Impressão: assets/figures/arte-cap01-06-venn-risco-print.png.
 -->
 <section id="perigo-não-é-desastre" class="level3 page-columns page-full" data-number="1.3.1">
 <h3 data-number="1.3.1" class="anchored" data-anchor-id="perigo-não-é-desastre"><span class="header-section-number">1.3.1</span> Perigo não é desastre</h3>
@@ -969,10 +975,10 @@ Impressão: assets/figures/arte-cap1-10-venn-risco-print.png.
 <p>Alguns perigos têm início súbito, como enxurradas, enquanto outros se desenvolvem gradualmente, como secas. Também podem ocorrer em conjunto ou em sequência. A seca pode favorecer a propagação do fogo, cuja fumaça introduz um perigo adicional à saúde. A ocorrência simultânea de uma onda de calor com seca pode agravar os impactos à saúde. A análise deve explicitar e investigar essas interações <span class="citation" data-cites="undrr2017hazard">(<a href="../../backmatter/referencias.html#ref-undrr2017hazard" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017b</a>)</span>.</p>
 <p>A finalidade da análise orienta a escolha das medidas, do limiar e da janela de observação, como exemplifica a <a href="#fig-caracterizacao-perigo" class="quarto-xref">Figura&nbsp;<span>1.7</span></a>. Uma classificação meteorológica caracteriza o fenômeno; um nível de alerta ajuda a decidir quando mobilizar equipes. Para saber quais danos ocorreram, é preciso consultar também os registros de consequências.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-caracterizacao-perigo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três aquarelas hipotéticas mostram chuva e inundação de um bairro, calor sobre uma rua e poluição do ar em área urbana. Perguntas distinguem chuva, profundidade e extensão da água; intensidade e duração do calor e alívio noturno; concentração e permanência de poluentes. Localização, frequência e probabilidade completam a caracterização. Não se representam medidas observadas." data-print-src="arte-cap1-11-perigos-print.png">
+<div id="fig-caracterizacao-perigo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três aquarelas hipotéticas mostram chuva e inundação de um bairro, calor sobre uma rua e poluição do ar em área urbana. Perguntas distinguem chuva, profundidade e extensão da água; intensidade e duração do calor e alívio noturno; concentração e permanência de poluentes. Localização, frequência e probabilidade completam a caracterização. Não se representam medidas observadas." data-print-src="arte-cap01-07-perigos-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-caracterizacao-perigo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-11-perigos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;1.7: Caracterizar o perigo: intensidade, duração e território"><img src="../../assets/figures/arte-cap1-11-perigos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três aquarelas hipotéticas mostram chuva e inundação de um bairro, calor sobre uma rua e poluição do ar em área urbana. Perguntas distinguem chuva, profundidade e extensão da água; intensidade e duração do calor e alívio noturno; concentração e permanência de poluentes. Localização, frequência e probabilidade completam a caracterização. Não se representam medidas observadas."></a>
+<a href="../../assets/figures/arte-cap01-07-perigos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;1.7: Caracterizar o perigo: intensidade, duração e território"><img src="../../assets/figures/arte-cap01-07-perigos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três aquarelas hipotéticas mostram chuva e inundação de um bairro, calor sobre uma rua e poluição do ar em área urbana. Perguntas distinguem chuva, profundidade e extensão da água; intensidade e duração do calor e alívio noturno; concentração e permanência de poluentes. Localização, frequência e probabilidade completam a caracterização. Não se representam medidas observadas."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-caracterizacao-perigo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.7: Caracterizar o perigo: intensidade, duração e território
@@ -982,12 +988,12 @@ Figura&nbsp;1.7: Caracterizar o perigo: intensidade, duração e território
 </div>
 <!--
 ARTE CAP1-11 — Revisão conceitual do capítulo.
-Composição: scripts/build_cap1_revision.py.
-Metadados, descrição acessível e proveniência: assets/figures/arte-cap1-revisao-manifest.json.
-SVG: assets/figures/arte-cap1-11-perigos.svg.
-Impressão: assets/figures/arte-cap1-11-perigos-print.png.
-Original: assets/figures/arte-cap1-11-v1.png.
-Prompt completo efetivamente utilizado: assets/figures/arte-cap1-11-v1.prompt.txt.
+Composição: scripts/production/serie01_revision.py.
+Metadados, descrição acessível e proveniência: assets/figures/producao-serie01-revisao-manifest.json.
+SVG: assets/figures/arte-cap01-07-perigos.svg.
+Impressão: assets/figures/arte-cap01-07-perigos-print.png.
+Original: assets/figures/arte-cap01-07-perigos-v1.png.
+Prompt completo efetivamente utilizado: assets/figures/arte-cap01-07-perigos-v1.prompt.txt.
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 Produção: image_gen; versão não informada. Rótulos editáveis acrescentados na montagem.
 -->
@@ -1000,10 +1006,10 @@ Produção: image_gen; versão não informada. Rótulos editáveis acrescentados
 <p>Por exemplo, a temperatura de uma estação meteorológica caracteriza o ar no local de medição. A condição térmica experimentada pelas pessoas em diversos bairros não será necessariamente igual à observada na estação: depende também da radiação solar, da umidade, da ventilação e dos ambientes frequentados. Uma residência que retém calor à noite, um local de trabalho sombreado e climatizado e um deslocamento sob sol intenso representam condições distintas de exposição.</p>
 <p>O esforço físico aumenta a produção metabólica de calor, enquanto as roupas modificam as trocas térmicas e a evaporação do suor. Sob a mesma temperatura externa, atividades, roupas, sombra e ventilação podem produzir exposições distintas. Para caracterizar a exposição térmica ao longo do dia, é necessário combinar a localização residencial e a temperatura externa com informações sobre os deslocamentos e ambientes frequentados <span class="citation" data-cites="wmoWho2015heat">(<a href="../../backmatter/referencias.html#ref-wmoWho2015heat" role="doc-biblioref">World Meteorological Organization; World Health Organization, 2015</a>)</span>. O percurso da <a href="#fig-exposicao-calor-dia" class="quarto-xref">Figura&nbsp;<span>1.8</span></a> exemplifica essas mudanças de ambiente, atividade e proteção.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-exposicao-calor-dia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro vinhetas em aquarela acompanham a mesma mulher em um bairro urbano misto, com casas, edifícios residenciais e comerciais, calçadas e praça: ela sai de casa pela manhã, com uma estação meteorológica em área aberta; caminha olhando para a frente, sob sol intenso em uma rua com poucas árvores e pouca sombra; trabalha como vendedora ambulante junto a uma banca e faz uma pausa à sombra com água; e repousa em casa à noite, sob calor retido nas paredes e na cobertura. A estação mede as condições em um ponto. Local, horário, duração, atividade e condições ambientais modificam a exposição ao longo do percurso. As cenas não representam durações medidas." data-print-src="arte-cap1-03-exposicao-print.png">
+<div id="fig-exposicao-calor-dia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro vinhetas em aquarela acompanham a mesma mulher em um bairro urbano misto, com casas, edifícios residenciais e comerciais, calçadas e praça: ela sai de casa pela manhã, com uma estação meteorológica em área aberta; caminha olhando para a frente, sob sol intenso em uma rua com poucas árvores e pouca sombra; trabalha como vendedora ambulante junto a uma banca e faz uma pausa à sombra com água; e repousa em casa à noite, sob calor retido nas paredes e na cobertura. A estação mede as condições em um ponto. Local, horário, duração, atividade e condições ambientais modificam a exposição ao longo do percurso. As cenas não representam durações medidas." data-print-src="arte-cap01-08-exposicao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-exposicao-calor-dia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-03-exposicao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;1.8: Uma pessoa, diferentes condições térmicas"><img src="../../assets/figures/arte-cap1-03-exposicao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro vinhetas em aquarela acompanham a mesma mulher em um bairro urbano misto, com casas, edifícios residenciais e comerciais, calçadas e praça: ela sai de casa pela manhã, com uma estação meteorológica em área aberta; caminha olhando para a frente, sob sol intenso em uma rua com poucas árvores e pouca sombra; trabalha como vendedora ambulante junto a uma banca e faz uma pausa à sombra com água; e repousa em casa à noite, sob calor retido nas paredes e na cobertura. A estação mede as condições em um ponto. Local, horário, duração, atividade e condições ambientais modificam a exposição ao longo do percurso. As cenas não representam durações medidas."></a>
+<a href="../../assets/figures/arte-cap01-08-exposicao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;1.8: Uma pessoa, diferentes condições térmicas"><img src="../../assets/figures/arte-cap01-08-exposicao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro vinhetas em aquarela acompanham a mesma mulher em um bairro urbano misto, com casas, edifícios residenciais e comerciais, calçadas e praça: ela sai de casa pela manhã, com uma estação meteorológica em área aberta; caminha olhando para a frente, sob sol intenso em uma rua com poucas árvores e pouca sombra; trabalha como vendedora ambulante junto a uma banca e faz uma pausa à sombra com água; e repousa em casa à noite, sob calor retido nas paredes e na cobertura. A estação mede as condições em um ponto. Local, horário, duração, atividade e condições ambientais modificam a exposição ao longo do percurso. As cenas não representam durações medidas."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-exposicao-calor-dia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.8: Uma pessoa, diferentes condições térmicas
@@ -1015,15 +1021,15 @@ Figura&nbsp;1.8: Uma pessoa, diferentes condições térmicas
 ARTE CAP1-03 — Revisão das cenas de deslocamento e venda ambulante v3
 Finalidade e leitura: Quatro vinhetas em aquarela acompanham a mesma mulher em um bairro urbano misto, com casas, edifícios residenciais e comerciais, calçadas e praça: ela sai de casa pela manhã, com uma estação meteorológica em área aberta; caminha olhando para a frente, sob sol intenso em uma rua com poucas árvores e pouca sombra; trabalha como vendedora ambulante junto a uma banca e faz uma pausa à sombra com água; e repousa em casa à noite, sob calor retido nas paredes e na cobertura. A estação mede as condições em um ponto. Local, horário, duração, atividade e condições ambientais modificam a exposição ao longo do percurso. As cenas não representam durações medidas.
 Identificador preservado: fig-exposicao-calor-dia.
-Arte incorporada: assets/figures/arte-cap1-03-exposicao.svg.
-Versão de impressão: assets/figures/arte-cap1-03-exposicao-print.png, em escala de cinza.
-Aquarela utilizada: assets/figures/arte-cap1-03-v3.png.
-Originais anteriores preservados: assets/figures/arte-cap1-03-v1.png e arte-cap1-03-v2.png.
-Prompts anteriores preservados: assets/figures/arte-cap1-03-v1.prompt.txt e arte-cap1-03-v2.prompt.txt.
-Prompt efetivamente utilizado: assets/figures/arte-cap1-03-v3.prompt.txt.
+Arte incorporada: assets/figures/arte-cap01-08-exposicao.svg.
+Versão de impressão: assets/figures/arte-cap01-08-exposicao-print.png, em escala de cinza.
+Aquarela utilizada: assets/figures/arte-cap01-08-exposicao-v3.png.
+Originais anteriores preservados: assets/figures/arte-cap01-08-exposicao-v1.png e arte-cap01-08-exposicao-v2.png.
+Prompts anteriores preservados: assets/figures/arte-cap01-08-exposicao-v1.prompt.txt e arte-cap01-08-exposicao-v2.prompt.txt.
+Prompt efetivamente utilizado: assets/figures/arte-cap01-08-exposicao-v3.prompt.txt.
 Referência visual: assets/references/aquarela-grafite-nanquim.png; original v2 como referência de composição. As referências foram fornecidas como prévias em memória na conversa, após falha de leitura dos caminhos locais pela ferramenta.
 Produção: edição com a ferramenta integrada image_gen; versão da ferramenta não informada.
-Composição reproduzível: scripts/build_cap1_heat_exposure.py; exportação por scripts/render_figure.py.
+Composição reproduzível: scripts/production/serie01_heat_exposure.py; exportação por scripts/render_figure.py.
 Rótulos e relações conceituais editáveis; fontes e aquarela incorporadas verificadas antes da exportação.
 Montagem e revisão: Acrescentar os rótulos “Manhã”, “Deslocamento”, “Trabalho e pausas” e “Noite”. Incluir, junto da estação, “Medição em um ponto” e, abaixo da sequência, “A exposição depende de local, horário, duração, atividade e condições ambientais”. As quatro vinhetas têm função narrativa; a largura de cada uma não representa duração medida.
 Prompt completo:
@@ -1039,10 +1045,10 @@ Formato: mesma proporção panorâmica 2:1 do original; resolução igual ou sup
 <p>Uma estação de qualidade do ar mede a concentração do poluente naquele local. Para estimar a exposição de uma pessoa, é preciso considerar o ar dos ambientes que ela frequentou e o tempo que passou em cada um. Estimar quanto poluente ela inalou exige ainda conhecer o volume de ar respirado. Na vigilância populacional, previsões de concentração de PM2,5 podem ajudar a antecipar períodos de maior demanda por atendimento respiratório, desde que seu desempenho tenha sido avaliado para a região <span class="citation" data-cites="roux2020alerta">(<a href="../../backmatter/referencias.html#ref-roux2020alerta" role="doc-biblioref">Roux et al., 2020</a>)</span>.</p>
 <p>Na análise da água, a presença de um contaminante no ambiente, o contato, a ingestão e a dose absorvida constituem etapas distintas (<a href="#fig-medida-exposicao-dose" class="quarto-xref">Figura&nbsp;<span>1.9</span></a>). A detecção de uma substância na fonte de abastecimento orienta a investigação da rota de exposição, que deve considerar a população consumidora, a quantidade ingerida e o tratamento da água. A coleta informa sobre uma amostra; a conexão à rede, o consumo e a absorção do contaminante exigem dados próprios.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-medida-exposicao-dose" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro vinhetas em aquarela separam perguntas sobre água: uma profissional coleta uma amostra; casas e prédios estão conectados à rede; uma pessoa segura um copo junto à torneira; uma silhueta mostra um percurso digestivo simplificado. As perguntas distinguem o que foi medido na água, quem pode acessá-la, se houve consumo e quanto do contaminante atravessou as barreiras do organismo. Não há setas entre as cenas: uma etapa não comprova a seguinte, e a absorção requer informação própria. A rede abastece casas e prédios de apartamentos, e a janela da cozinha mostra o bairro urbano." data-print-width="90%" data-print-src="arte-cap1-04-dose-print.png">
+<div id="fig-medida-exposicao-dose" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro vinhetas em aquarela separam perguntas sobre água: uma profissional coleta uma amostra; casas e prédios estão conectados à rede; uma pessoa segura um copo junto à torneira; uma silhueta mostra um percurso digestivo simplificado. As perguntas distinguem o que foi medido na água, quem pode acessá-la, se houve consumo e quanto do contaminante atravessou as barreiras do organismo. Não há setas entre as cenas: uma etapa não comprova a seguinte, e a absorção requer informação própria. A rede abastece casas e prédios de apartamentos, e a janela da cozinha mostra o bairro urbano." data-print-width="90%" data-print-src="arte-cap01-09-dose-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-medida-exposicao-dose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-04-dose.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;1.9: Da medida ambiental à dose absorvida"><img src="../../assets/figures/arte-cap1-04-dose.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro vinhetas em aquarela separam perguntas sobre água: uma profissional coleta uma amostra; casas e prédios estão conectados à rede; uma pessoa segura um copo junto à torneira; uma silhueta mostra um percurso digestivo simplificado. As perguntas distinguem o que foi medido na água, quem pode acessá-la, se houve consumo e quanto do contaminante atravessou as barreiras do organismo. Não há setas entre as cenas: uma etapa não comprova a seguinte, e a absorção requer informação própria. A rede abastece casas e prédios de apartamentos, e a janela da cozinha mostra o bairro urbano."></a>
+<a href="../../assets/figures/arte-cap01-09-dose.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;1.9: Da medida ambiental à dose absorvida"><img src="../../assets/figures/arte-cap01-09-dose.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro vinhetas em aquarela separam perguntas sobre água: uma profissional coleta uma amostra; casas e prédios estão conectados à rede; uma pessoa segura um copo junto à torneira; uma silhueta mostra um percurso digestivo simplificado. As perguntas distinguem o que foi medido na água, quem pode acessá-la, se houve consumo e quanto do contaminante atravessou as barreiras do organismo. Não há setas entre as cenas: uma etapa não comprova a seguinte, e a absorção requer informação própria. A rede abastece casas e prédios de apartamentos, e a janela da cozinha mostra o bairro urbano."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-medida-exposicao-dose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.9: Da medida ambiental à dose absorvida
@@ -1053,14 +1059,14 @@ Figura&nbsp;1.9: Da medida ambiental à dose absorvida
 <!--
 ARTE CAP1-04 — Revisão urbana v2
 Finalidade e descrição acessível: Quatro vinhetas em aquarela separam perguntas sobre água: uma profissional coleta uma amostra; casas e prédios estão conectados à rede; uma pessoa segura um copo junto à torneira; uma silhueta mostra um percurso digestivo simplificado. As perguntas distinguem o que foi medido na água, quem pode acessá-la, se houve consumo e quanto do contaminante atravessou as barreiras do organismo. Não há setas entre as cenas: uma etapa não comprova a seguinte, e a absorção requer informação própria. A rede abastece casas e prédios de apartamentos, e a janela da cozinha mostra o bairro urbano.
-Arte incorporada: assets/figures/arte-cap1-04-dose.svg.
-Impressão: assets/figures/arte-cap1-04-dose-print.png.
-Original da edição: assets/figures/arte-cap1-04-v1.png; preservado junto das versões anteriores.
-Aquarela revisada: assets/figures/arte-cap1-04-v2.png.
-Prompt completo utilizado: assets/figures/arte-cap1-04-v2.prompt.txt.
+Arte incorporada: assets/figures/arte-cap01-09-dose.svg.
+Impressão: assets/figures/arte-cap01-09-dose-print.png.
+Original da edição: assets/figures/arte-cap01-09-dose-v1.png; preservado junto das versões anteriores.
+Aquarela revisada: assets/figures/arte-cap01-09-dose-v2.png.
+Prompt completo utilizado: assets/figures/arte-cap01-09-dose-v2.prompt.txt.
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
-Montagem: scripts/build_cap1_remaining_art.py 04; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie01_remaining_art.py 04; rótulos, setas e identificadores editáveis preservados.
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
@@ -1080,10 +1086,10 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 <p>Durante uma onda de calor, uma pessoa idosa em moradia termicamente adequada, com apoio familiar e acesso a serviços de saúde, pode estar mais protegida que uma pessoa jovem submetida a trabalho físico intenso ao ar livre, sem pausas ou acesso regular à água. O contraste entre os territórios hipotéticos da <a href="#fig-territorios-contraste" class="quarto-xref">Figura&nbsp;<span>1.10</span></a> ressalta que a idade é apenas uma das dimensões da suscetibilidade e deve ser analisada em conjunto com a exposição e a proteção. Condições favoráveis e desfavoráveis também podem coexistir em um mesmo bairro ou entre grupos.</p>
 <p>Capacidade não é simplesmente o oposto da vulnerabilidade. Um município com hospitais, ambulâncias e planos de contingência pode perder capacidade operacional durante um evento se houver imprevistos como bloqueios de vias, falhas de energia ou comunicação e dificuldades de deslocamento dos trabalhadores. Sua avaliação deve considerar funcionamento, acesso, alternativas operacionais e desempenho em diferentes cenários, além da existência formal de recursos <span class="citation" data-cites="who2021vulnerability who2024resilienceindicators">(<a href="../../backmatter/referencias.html#ref-who2021vulnerability" role="doc-biblioref">World Health Organization, 2021</a>, <a href="../../backmatter/referencias.html#ref-who2024resilienceindicators" role="doc-biblioref">2024a</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-territorios-contraste" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Dois bairros urbanos hipotéticos, ambos com casas e prédios, durante o mesmo episódio de calor. No território A, uma pessoa idosa está à sombra, com água, apoio familiar, moradia ventilada e unidade de saúde próxima. No território B, uma pessoa jovem realiza trabalho físico ao sol, em rua com pouca sombra, moradias quentes e uma construção; vizinhos se ajudam a transportar água. Sombra, ventilação, água regular, apoio e serviços preparados favorecem a proteção. Trabalho externo intenso, água distante e serviços frágeis ampliam barreiras, sem eliminar as capacidades locais de apoio." data-print-src="arte-cap1-05-territorios-print.png">
+<div id="fig-territorios-contraste" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Dois bairros urbanos hipotéticos, ambos com casas e prédios, durante o mesmo episódio de calor. No território A, uma pessoa idosa está à sombra, com água, apoio familiar, moradia ventilada e unidade de saúde próxima. No território B, uma pessoa jovem realiza trabalho físico ao sol, em rua com pouca sombra, moradias quentes e uma construção; vizinhos se ajudam a transportar água. Sombra, ventilação, água regular, apoio e serviços preparados favorecem a proteção. Trabalho externo intenso, água distante e serviços frágeis ampliam barreiras, sem eliminar as capacidades locais de apoio." data-print-src="arte-cap01-10-territorios-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-territorios-contraste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-05-territorios.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;1.10: O mesmo perigo pode produzir riscos diferentes. Territórios hipotéticos; condições favoráveis e desfavoráveis podem coexistir."><img src="../../assets/figures/arte-cap1-05-territorios.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Dois bairros urbanos hipotéticos, ambos com casas e prédios, durante o mesmo episódio de calor. No território A, uma pessoa idosa está à sombra, com água, apoio familiar, moradia ventilada e unidade de saúde próxima. No território B, uma pessoa jovem realiza trabalho físico ao sol, em rua com pouca sombra, moradias quentes e uma construção; vizinhos se ajudam a transportar água. Sombra, ventilação, água regular, apoio e serviços preparados favorecem a proteção. Trabalho externo intenso, água distante e serviços frágeis ampliam barreiras, sem eliminar as capacidades locais de apoio."></a>
+<a href="../../assets/figures/arte-cap01-10-territorios.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;1.10: O mesmo perigo pode produzir riscos diferentes. Territórios hipotéticos; condições favoráveis e desfavoráveis podem coexistir."><img src="../../assets/figures/arte-cap01-10-territorios.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Dois bairros urbanos hipotéticos, ambos com casas e prédios, durante o mesmo episódio de calor. No território A, uma pessoa idosa está à sombra, com água, apoio familiar, moradia ventilada e unidade de saúde próxima. No território B, uma pessoa jovem realiza trabalho físico ao sol, em rua com pouca sombra, moradias quentes e uma construção; vizinhos se ajudam a transportar água. Sombra, ventilação, água regular, apoio e serviços preparados favorecem a proteção. Trabalho externo intenso, água distante e serviços frágeis ampliam barreiras, sem eliminar as capacidades locais de apoio."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-territorios-contraste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.10: O mesmo perigo pode produzir riscos diferentes. Territórios hipotéticos; condições favoráveis e desfavoráveis podem coexistir.
@@ -1095,15 +1101,15 @@ Figura&nbsp;1.10: O mesmo perigo pode produzir riscos diferentes. Territórios h
 ARTE CAP1-05 — Revisão urbana v2
 Finalidade e leitura: Dois bairros urbanos hipotéticos, ambos com casas e prédios, durante o mesmo episódio de calor. No território A, uma pessoa idosa está à sombra, com água, apoio familiar, moradia ventilada e unidade de saúde próxima. No território B, uma pessoa jovem realiza trabalho físico ao sol, em rua com pouca sombra, moradias quentes e uma construção; vizinhos se ajudam a transportar água. Sombra, ventilação, água regular, apoio e serviços preparados favorecem a proteção. Trabalho externo intenso, água distante e serviços frágeis ampliam barreiras, sem eliminar as capacidades locais de apoio.
 Identificador preservado: fig-territorios-contraste.
-Arte incorporada: assets/figures/arte-cap1-05-territorios.svg.
-Versão de impressão: assets/figures/arte-cap1-05-territorios-print.png, em escala de cinza.
-Aquarela utilizada: assets/figures/arte-cap1-05-v2.png.
-Original anterior preservado: assets/figures/arte-cap1-05-v1.png.
-Prompt anterior preservado: assets/figures/arte-cap1-05-v1.prompt.txt.
-Prompt efetivamente utilizado: assets/figures/arte-cap1-05-v2.prompt.txt.
+Arte incorporada: assets/figures/arte-cap01-10-territorios.svg.
+Versão de impressão: assets/figures/arte-cap01-10-territorios-print.png, em escala de cinza.
+Aquarela utilizada: assets/figures/arte-cap01-10-territorios-v2.png.
+Original anterior preservado: assets/figures/arte-cap01-10-territorios-v1.png.
+Prompt anterior preservado: assets/figures/arte-cap01-10-territorios-v1.prompt.txt.
+Prompt efetivamente utilizado: assets/figures/arte-cap01-10-territorios-v2.prompt.txt.
 Referência visual: assets/references/aquarela-grafite-nanquim.png; original v1 como referência de composição.
 Produção: edição com a ferramenta integrada image_gen; versão da ferramenta não informada.
-Composição reproduzível: scripts/build_cap1_remaining_art.py 05; exportação por scripts/render_figure.py.
+Composição reproduzível: scripts/production/serie01_remaining_art.py 05; exportação por scripts/render_figure.py.
 Rótulos e relações conceituais editáveis; fontes e aquarela incorporadas verificadas antes da exportação.
 Montagem e revisão: Usar os rótulos “Território A” e “Território B” e conservar as condições de exposição e proteção descritas no diagrama atual. Colocar “Mesmo episódio de calor” acima de ambos. A legenda deve declarar que os territórios são hipotéticos e que condições favoráveis e desfavoráveis podem coexistir. Manter nesta composição o estilo da referência visual fornecida pelo autor.
 Prompt completo:
@@ -1127,10 +1133,10 @@ Scene/backdrop: Transformar ambos os bairros em bairros urbanos mistos com edif�
 <p>Médias territoriais podem ocultar essas desigualdades. Um indicador municipal pode melhorar enquanto determinados bairros ou grupos permanecem em condições desfavoráveis. Sempre que possível, o monitoramento deve combinar medidas gerais com desagregações territoriais e sociais justificadas, considerando os grupos pouco representados nos sistemas de informação <span class="citation" data-cites="who2024sdhequity">(<a href="../../backmatter/referencias.html#ref-who2024sdhequity" role="doc-biblioref">World Health Organization, 2024b</a>)</span>.</p>
 <p>Esses mecanismos podem ser investigados no cotidiano: a moradia modifica a proteção; o trabalho condiciona a exposição e as possibilidades de pausa; a mobilidade e a organização dos serviços influenciam o acesso ao cuidado (<a href="#fig-desigualdades-risco" class="quarto-xref">Figura&nbsp;<span>1.11</span></a>). A escuta e a busca ativa, ilustradas na quarta cena, ajudam a identificar necessidades ausentes dos registros e a orientar intervenções.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-desigualdades-risco" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro aquarelas mostram uma moradora abrindo a janela, trabalhadores urbanos com diferentes momentos de esforço e pausa, uma pessoa em cadeira de rodas chegando ao serviço de saúde e uma agente comunitária ouvindo uma moradora. Os rótulos relacionam moradia, trabalho, acesso ao cuidado e presença nos dados às possibilidades de proteção. São situações hipotéticas, sem escores de vulnerabilidade." data-print-width="90%" data-print-src="arte-cap1-12-desigualdades-print.png">
+<div id="fig-desigualdades-risco" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro aquarelas mostram uma moradora abrindo a janela, trabalhadores urbanos com diferentes momentos de esforço e pausa, uma pessoa em cadeira de rodas chegando ao serviço de saúde e uma agente comunitária ouvindo uma moradora. Os rótulos relacionam moradia, trabalho, acesso ao cuidado e presença nos dados às possibilidades de proteção. São situações hipotéticas, sem escores de vulnerabilidade." data-print-width="90%" data-print-src="arte-cap01-11-desigualdades-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-desigualdades-risco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-12-desigualdades.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-11" title="Figura&nbsp;1.11: Quatro caminhos das desigualdades na produção do risco"><img src="../../assets/figures/arte-cap1-12-desigualdades.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro aquarelas mostram uma moradora abrindo a janela, trabalhadores urbanos com diferentes momentos de esforço e pausa, uma pessoa em cadeira de rodas chegando ao serviço de saúde e uma agente comunitária ouvindo uma moradora. Os rótulos relacionam moradia, trabalho, acesso ao cuidado e presença nos dados às possibilidades de proteção. São situações hipotéticas, sem escores de vulnerabilidade."></a>
+<a href="../../assets/figures/arte-cap01-11-desigualdades.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-11" title="Figura&nbsp;1.11: Quatro caminhos das desigualdades na produção do risco"><img src="../../assets/figures/arte-cap01-11-desigualdades.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro aquarelas mostram uma moradora abrindo a janela, trabalhadores urbanos com diferentes momentos de esforço e pausa, uma pessoa em cadeira de rodas chegando ao serviço de saúde e uma agente comunitária ouvindo uma moradora. Os rótulos relacionam moradia, trabalho, acesso ao cuidado e presença nos dados às possibilidades de proteção. São situações hipotéticas, sem escores de vulnerabilidade."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-desigualdades-risco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.11: Quatro caminhos das desigualdades na produção do risco
@@ -1140,12 +1146,12 @@ Figura&nbsp;1.11: Quatro caminhos das desigualdades na produção do risco
 </div>
 <!--
 ARTE CAP1-12 — Revisão conceitual do capítulo.
-Composição: scripts/build_cap1_revision.py.
-Metadados, descrição acessível e proveniência: assets/figures/arte-cap1-revisao-manifest.json.
-SVG: assets/figures/arte-cap1-12-desigualdades.svg.
-Impressão: assets/figures/arte-cap1-12-desigualdades-print.png.
-Original: assets/figures/arte-cap1-12-v1.png.
-Prompt completo efetivamente utilizado: assets/figures/arte-cap1-12-v1.prompt.txt.
+Composição: scripts/production/serie01_revision.py.
+Metadados, descrição acessível e proveniência: assets/figures/producao-serie01-revisao-manifest.json.
+SVG: assets/figures/arte-cap01-11-desigualdades.svg.
+Impressão: assets/figures/arte-cap01-11-desigualdades-print.png.
+Original: assets/figures/arte-cap01-11-desigualdades-v1.png.
+Prompt completo efetivamente utilizado: assets/figures/arte-cap01-11-desigualdades-v1.prompt.txt.
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 Produção: image_gen; versão não informada. Rótulos editáveis acrescentados na montagem.
 -->
@@ -1164,10 +1170,10 @@ Produção: image_gen; versão não informada. Rótulos editáveis acrescentados
 <p>A participação e o conhecimento local ajudam a identificar essas barreiras. Moradores, trabalhadores, agentes comunitários e organizações territoriais podem reconhecer trajetos, abrigos, horários de exposição e redes de apoio ausentes das bases administrativas. A integração com informações técnicas exige diálogo, devolução dos resultados e condições efetivas de participação. No SUS, essa abordagem aproxima vigilância, controle social e ação intersetorial, permitindo que os indicadores apoiem decisões discutidas com as populações afetadas e a avaliação de quem foi efetivamente protegido.</p>
 <p>As dimensões distributiva, da participação e do reconhecimento, somadas à responsabilidade pela mudança do clima e à distribuição dos custos, orientam as quatro perguntas da <a href="#fig-justica-ambiental-climatica" class="quarto-xref">Figura&nbsp;<span>1.12</span></a> para avaliar medidas de adaptação.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-justica-ambiental-climatica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro cenas em aquarela têm o mesmo destaque: moradores observam diferenças de sombra, água e acesso ao cuidado; moradores, trabalhadores, uma técnica e uma pessoa com deficiência participam de uma reunião; uma moradora idosa compartilha conhecimento do território com profissionais; e pessoas de diferentes gerações discutem proteção diante de fontes de emissão ligadas à produção e ao transporte. As perguntas são: quem recebe danos e proteção; quem participa das decisões; quais conhecimentos são reconhecidos; e quem contribui para o problema e arca com os custos. A representação é conceitual, sem inventário de emissões nem atribuição de quantidades. Casas, edifícios, ruas, equipamentos públicos e vegetação compõem os territórios urbanos das quatro cenas." data-print-width="90%" data-print-src="arte-cap1-06-justica-print.png">
+<div id="fig-justica-ambiental-climatica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro cenas em aquarela têm o mesmo destaque: moradores observam diferenças de sombra, água e acesso ao cuidado; moradores, trabalhadores, uma técnica e uma pessoa com deficiência participam de uma reunião; uma moradora idosa compartilha conhecimento do território com profissionais; e pessoas de diferentes gerações discutem proteção diante de fontes de emissão ligadas à produção e ao transporte. As perguntas são: quem recebe danos e proteção; quem participa das decisões; quais conhecimentos são reconhecidos; e quem contribui para o problema e arca com os custos. A representação é conceitual, sem inventário de emissões nem atribuição de quantidades. Casas, edifícios, ruas, equipamentos públicos e vegetação compõem os territórios urbanos das quatro cenas." data-print-width="90%" data-print-src="arte-cap01-12-justica-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-justica-ambiental-climatica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap1-06-justica.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-12" title="Figura&nbsp;1.12: Quatro perguntas para avaliar a justiça de uma resposta climática"><img src="../../assets/figures/arte-cap1-06-justica.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro cenas em aquarela têm o mesmo destaque: moradores observam diferenças de sombra, água e acesso ao cuidado; moradores, trabalhadores, uma técnica e uma pessoa com deficiência participam de uma reunião; uma moradora idosa compartilha conhecimento do território com profissionais; e pessoas de diferentes gerações discutem proteção diante de fontes de emissão ligadas à produção e ao transporte. As perguntas são: quem recebe danos e proteção; quem participa das decisões; quais conhecimentos são reconhecidos; e quem contribui para o problema e arca com os custos. A representação é conceitual, sem inventário de emissões nem atribuição de quantidades. Casas, edifícios, ruas, equipamentos públicos e vegetação compõem os territórios urbanos das quatro cenas."></a>
+<a href="../../assets/figures/arte-cap01-12-justica.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-12" title="Figura&nbsp;1.12: Quatro perguntas para avaliar a justiça de uma resposta climática"><img src="../../assets/figures/arte-cap01-12-justica.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro cenas em aquarela têm o mesmo destaque: moradores observam diferenças de sombra, água e acesso ao cuidado; moradores, trabalhadores, uma técnica e uma pessoa com deficiência participam de uma reunião; uma moradora idosa compartilha conhecimento do território com profissionais; e pessoas de diferentes gerações discutem proteção diante de fontes de emissão ligadas à produção e ao transporte. As perguntas são: quem recebe danos e proteção; quem participa das decisões; quais conhecimentos são reconhecidos; e quem contribui para o problema e arca com os custos. A representação é conceitual, sem inventário de emissões nem atribuição de quantidades. Casas, edifícios, ruas, equipamentos públicos e vegetação compõem os territórios urbanos das quatro cenas."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-justica-ambiental-climatica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1.12: Quatro perguntas para avaliar a justiça de uma resposta climática
@@ -1178,14 +1184,14 @@ Figura&nbsp;1.12: Quatro perguntas para avaliar a justiça de uma resposta clim�
 <!--
 ARTE CAP1-06 — Revisão urbana v2
 Finalidade e descrição acessível: Quatro cenas em aquarela têm o mesmo destaque: moradores observam diferenças de sombra, água e acesso ao cuidado; moradores, trabalhadores, uma técnica e uma pessoa com deficiência participam de uma reunião; uma moradora idosa compartilha conhecimento do território com profissionais; e pessoas de diferentes gerações discutem proteção diante de fontes de emissão ligadas à produção e ao transporte. As perguntas são: quem recebe danos e proteção; quem participa das decisões; quais conhecimentos são reconhecidos; e quem contribui para o problema e arca com os custos. A representação é conceitual, sem inventário de emissões nem atribuição de quantidades. Casas, edifícios, ruas, equipamentos públicos e vegetação compõem os territórios urbanos das quatro cenas.
-Arte incorporada: assets/figures/arte-cap1-06-justica.svg.
-Impressão: assets/figures/arte-cap1-06-justica-print.png.
-Original da edição: assets/figures/arte-cap1-06-v1.png; preservado junto das versões anteriores.
-Aquarela revisada: assets/figures/arte-cap1-06-v2.png.
-Prompt completo utilizado: assets/figures/arte-cap1-06-v2.prompt.txt.
+Arte incorporada: assets/figures/arte-cap01-12-justica.svg.
+Impressão: assets/figures/arte-cap01-12-justica-print.png.
+Original da edição: assets/figures/arte-cap01-12-justica-v1.png; preservado junto das versões anteriores.
+Aquarela revisada: assets/figures/arte-cap01-12-justica-v2.png.
+Prompt completo utilizado: assets/figures/arte-cap01-12-justica-v2.prompt.txt.
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
-Montagem: scripts/build_cap1_remaining_art.py 06; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie01_remaining_art.py 06; rótulos, setas e identificadores editáveis preservados.
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 Revisão: presença urbana, continuidade da aquarela, anatomia, recortes e relações conceituais. Cenários hipotéticos, sem novos dados observados.
 Licença dos arquivos autorais: GPL-3.0; fontes citadas mantêm suas condições de uso.
@@ -1290,50 +1296,15 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Alternar modo escuro");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Alternar modo escuro");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1408,30 +1379,11 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1445,70 +1397,8 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1522,7 +1412,6 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1685,54 +1574,44 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1831,10 +1710,7 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
-  </script>
-<nav class="page-navigation" aria-label="Página">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../frontmatter/siglas.html" class="pagination-link" aria-label="Lista de siglas">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Lista de siglas</span>

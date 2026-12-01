@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,19 +61,18 @@ div.csl-indent {
 <link href="../../chapters/part-3/15-analise-de-situacao-de-saude-e-decisao-publica.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -109,7 +108,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -132,7 +131,6 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -162,19 +160,13 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -268,7 +260,6 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -283,13 +274,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/16-comunicacao-de-risco-em-saude-e-clima.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Comunicação de risco em saúde e clima</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/16-comunicacao-de-risco-em-saude-e-clima.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Comunicação de risco em saúde e clima</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -300,13 +291,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -343,10 +334,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -381,10 +375,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -425,10 +422,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -463,10 +463,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -555,10 +558,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -585,7 +591,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -614,10 +620,13 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-3/16-comunicacao-de-risco-em-saude-e-clima.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/16-comunicacao-de-risco-em-saude-e-clima.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Comunicação de risco em saúde e clima</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/16-comunicacao-de-risco-em-saude-e-clima.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Comunicação de risco em saúde e clima</span></a></li></ol></nav>
+<div class="chapter-opening">
+  <img src="../../assets/openings/cap16-abertura-comunicacao-risco-web.webp" alt="Praça, centro comunitário, unidade de saúde e ruas acessíveis em bairro hipotético, com quadro de avisos vazio e antena de rádio discretos." width="2400" height="600" class="no-lightbox" fetchpriority="high">
+</div>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-comunicacao-risco" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Comunicação de risco em saúde e clima</span></span></h1>
 </div>
@@ -637,7 +646,7 @@ div.csl-indent {
 
 
 <p>A comunicação de risco em saúde e clima deve articular a análise das ameaças ambientais, a compreensão das condições de exposição e a organização de medidas de proteção. Para orientar decisões, as informações precisam explicitar as possíveis consequências para a saúde, identificar os grupos expostos e considerar os recursos e serviços necessários à resposta. Esse processo exige diálogo entre equipes técnicas, gestores e população, com atenção às condições que permitem adotar as medidas propostas.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: comunicação de risco">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -655,7 +664,7 @@ div.csl-indent {
 <section id="dos-sinos-aos-sistemas-de-alerta" class="level2 page-columns page-full" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="dos-sinos-aos-sistemas-de-alerta"><span class="header-section-number">16.1</span> Do aviso à comunicação de risco</h2>
 <p>Avisar sobre perigos é uma prática antiga. No Rio de Janeiro, o uso de sinos para alertar sobre incêndios já estava regulamentado em 1856, quando o Decreto nº 1.775 estabeleceu toques que indicavam a freguesia atingida <span class="citation" data-cites="brasil1856incendios">(<a href="../../backmatter/referencias.html#ref-brasil1856incendios" role="doc-biblioref">Brasil, 1856</a>, arts. 21–24)</span>. Em Minas Gerais, o dossiê do Instituto do Patrimônio Histórico e Artístico Nacional (Iphan) documenta o toque de rebate para incêndios e outras calamidades, incluindo, em São João del-Rei, toques reconhecidos localmente para indicar a localização do fogo <span class="citation" data-cites="iphan2016sinos">(<a href="../../backmatter/referencias.html#ref-iphan2016sinos" role="doc-biblioref">Instituto do Patrimônio Histórico e Artístico Nacional, 2016, p. 120, 145</a>)</span>. Esses exemplos mostram que a utilidade do sinal depende de um significado compartilhado e de pessoas capazes de reconhecê-lo.</p>
-<p>Essa relação permanece nos canais atuais. Uma sirene pode chamar a atenção, enquanto rádio, celular e conversa presencial explicam a situação e esclarecem dúvidas. Os canais da <a href="#fig-comunicacao-praticas" class="quarto-xref">Figura&nbsp;<span>16.1</span></a> podem coexistir e cumprir funções complementares. Para quem recebe um aviso, importa reconhecer sua procedência, localizar-se na área indicada e compreender a orientação. A emissão abre um processo cujo resultado depende também das relações entre os participantes.</p>
+<p>Essa relação permanece nos canais atuais. Uma sirene pode chamar a atenção, enquanto rádio, celular e conversa presencial explicam a situação e esclarecem dúvidas. Os canais da <a href="#fig-comunicacao-praticas" class="quarto-xref">Figura&nbsp;<span>16.1</span></a> podem coexistir e cumprir funções complementares. Para quem recebe um aviso, importa reconhecer sua procedência, localizar-se na área indicada e compreender a orientação. Depois da emissão, é preciso verificar o recebimento, esclarecer dúvidas e acompanhar as condições de agir. As relações entre moradores, equipes e instituições influenciam cada uma dessas etapas.</p>
 <!-- ARTE CAP16-01
 Finalidade: Relacionar a antiguidade das práticas de aviso à necessidade de interpretação compartilhada, sem propor evolução tecnológica linear.
 Composição e montagem: Duas vinhetas sem conexão cronológica; rótulos inferiores e uma faixa comum de interpretação. Nenhum mapa, data ou episódio reconstruído.
@@ -677,7 +686,7 @@ Duas vinhetas lado a lado, separadas por papel branco, sem molduras. À esquerda
 Uma única ilustração final sem palavras, letras, números, setas, logotipos, marca-d’água ou títulos. A fauna, a água e a paisagem da referência não precisam aparecer. Usar a referência somente para o estilo.
 -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-comunicacao-praticas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas vinhetas conceituais mostram um sino e uma conversa atual com rádio e celular. Os rótulos distinguem o aviso histórico documentado dos canais contemporâneos e destacam reconhecimento e interpretação compartilhados. Não há sequência de substituição tecnológica nem reconstrução de um episódio histórico." data-print-width="117mm" data-print-src="arte-cap16-01-praticas-print.png">
+<div id="fig-comunicacao-praticas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas vinhetas conceituais mostram um sino e uma conversa atual com rádio e celular. Os rótulos distinguem o aviso histórico documentado dos canais contemporâneos e destacam reconhecimento e interpretação compartilhados. Não há sequência de substituição tecnológica nem reconstrução de um episódio histórico." data-print-src="arte-cap16-01-praticas-print.png" data-print-width="117mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-comunicacao-praticas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap16-01-praticas.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;16.1: Práticas de aviso: sinais e significados compartilhados"><img src="../../assets/figures/arte-cap16-01-praticas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas vinhetas conceituais mostram um sino e uma conversa atual com rádio e celular. Os rótulos distinguem o aviso histórico documentado dos canais contemporâneos e destacam reconhecimento e interpretação compartilhados. Não há sequência de substituição tecnológica nem reconstrução de um episódio histórico."></a>
@@ -690,7 +699,7 @@ Figura&nbsp;16.1: Práticas de aviso: sinais e significados compartilhados
 <p><span class="figure-source">Fonte: elaboração própria a partir de <span class="citation" data-cites="iphan2016sinos who2017riskcommunication">(<a href="../../backmatter/referencias.html#ref-iphan2016sinos" role="doc-biblioref">Instituto do Patrimônio Histórico e Artístico Nacional, 2016, p. 120, 145</a>; <a href="../../backmatter/referencias.html#ref-who2017riskcommunication" role="doc-biblioref">World Health Organization, 2017</a>)</span>. Representação genérica. Aquarela com IA; composição autoral. Licença da obra.</span></p>
 </div>
 <p>A comunicação de risco ganhou forma como campo de estudo nos anos 1980, em meio à crescente cobrança por participação nas decisões sobre riscos ambientais. Uma questão importante era entender por que especialistas e população avaliavam os mesmos perigos de maneiras diferentes. Esses debates ampliaram a atenção à confiança nas instituições, às experiências das pessoas e ao diálogo entre governos, empresas e comunidades. Com isso, o campo passou a reunir estudos sobre como as informações são produzidas, interpretadas e discutidas para orientar decisões que afetam a saúde e o ambiente <span class="citation" data-cites="looseQuinteros2025comunicacao">(<a href="../../backmatter/referencias.html#ref-looseQuinteros2025comunicacao" role="doc-biblioref">Loose; Quinteros, 2025, p. 92–94</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: aviso, alerta, alarme e termos relacionados">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -731,7 +740,7 @@ Figura&nbsp;16.1: Práticas de aviso: sinais e significados compartilhados
 </tr>
 <tr class="odd">
 <td>Sistema de alerta antecipado</td>
-<td>Conjunto integrado de conhecimento do risco, monitoramento e previsão, comunicação dos alertas e preparação para responder. Seu funcionamento depende de equipes, protocolos, recursos e participação da população.</td>
+<td>Conjunto integrado de conhecimento do risco, monitoramento e previsão, comunicação dos alertas e preparação para responder. Seu funcionamento depende de equipes, protocolos, recursos e participação da população, com responsabilidades definidas antes da emergência.</td>
 </tr>
 <tr class="even">
 <td>Comunicação de risco</td>
@@ -791,19 +800,34 @@ Quadro&nbsp;16.1: Práticas atuais de comunicação de riscos
 </div>
 <p>As situações apresentadas são exemplos de aplicação organizados para este capítulo. Elas também mostram por que a comunicação faz parte da gestão do risco: ao explicar um problema, a equipe ajuda a definir o que será discutido e quais respostas poderão ser cobradas.</p>
 </section>
-<section id="risco-conhecimento-e-poder" class="level2" data-number="16.2">
+<section id="risco-conhecimento-e-poder" class="level2 page-columns page-full" data-number="16.2">
 <h2 data-number="16.2" class="anchored" data-anchor-id="risco-conhecimento-e-poder"><span class="header-section-number">16.2</span> O que se comunica sobre o risco</h2>
 <p>Um boletim pode descrever a intensidade da chuva e deixar de fora a drenagem insuficiente, as moradias expostas e os serviços interrompidos. Isso altera a compreensão do problema. Quando toda a explicação se concentra no fenômeno meteorológico, as possibilidades de intervenção parecem se limitar a prever e avisar. Ao incluir as condições do território, tornam-se visíveis decisões sobre saneamento, habitação, acesso aos serviços e proteção social.</p>
 <p>Ulrich Beck, em <em>Sociedade de risco</em>, relaciona a produção de riquezas à produção social de riscos e discute as disputas sobre seu reconhecimento <span class="citation" data-cites="beck2010risco">(<a href="../../backmatter/referencias.html#ref-beck2010risco" role="doc-biblioref">Beck, 2010</a>)</span>. Essa contribuição ajuda a perguntar quem consegue tornar um problema visível e quais causas entram na explicação pública. Aplicada à comunicação em saúde e clima, ela convida a examinar a ligação entre a informação divulgada e as escolhas que distribuem exposição e proteção.</p>
 <p>Um exemplo hipotético é a discussão sobre calor em um bairro. Informar a temperatura permite reconhecer uma condição ambiental. Relacioná-la ao trabalho externo, às moradias quentes e ao acesso à água permite discutir quem permanece exposto e quais medidas são necessárias. A reunião com moradores pode então comparar prioridades, como intervenções nas edificações e nos espaços públicos. Para participar dessa escolha, as pessoas precisam conhecer os critérios utilizados, os recursos disponíveis e as limitações de cada proposta.</p>
 <p>Mapas também participam dessa discussão. Um mapa de locais que já inundaram descreve uma experiência registrada; um mapa de previsão estima uma situação futura. Confundi-los pode levar o leitor a interpretar uma área sem registro como uma área segura. A equipe precisa explicar o que a delimitação representa e incorporar informações locais sobre caminhos, usos do território e pessoas que os cadastros não alcançam. As escolhas de escala e cobertura discutidas no <a href="../part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> afetam, portanto, o sentido público do mapa.</p>
-<p>A análise brasileira de justiça socioambiental relaciona a gestão dos desastres aos processos que distribuem desigualmente riscos e recursos <span class="citation" data-cites="lacerdaFreitas2024justica">(<a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>. Isso exige examinar quais grupos participam do diagnóstico e quais experiências ficam ausentes. Publicar uma informação tecnicamente consistente é uma etapa; discutir suas implicações permite reconhecer necessidades e responsabilidades. A próxima questão é saber se a proteção proposta pode ser realizada por quem recebe a orientação.</p>
+<p>A análise brasileira de justiça socioambiental relaciona a gestão dos desastres aos processos que distribuem desigualmente riscos e recursos <span class="citation" data-cites="lacerdaFreitas2024justica">(<a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>. Isso exige examinar quais grupos participam do diagnóstico e quais experiências ficam ausentes. Publicar uma informação tecnicamente consistente é uma etapa; discutir suas implicações permite reconhecer necessidades e responsabilidades. Essa discussão leva à pergunta que orienta a seção seguinte: quais condições permitem que a população realize a proteção proposta?</p>
+<!-- ARTE REVISÃO CAP16-09: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+<p>A <a href="#fig-comunicacao-interpretacao" class="quarto-xref">Figura&nbsp;<span>16.2</span></a> reúne evidência técnica e experiência vivida na discussão pública sobre o risco.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-comunicacao-interpretacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Informação, experiência e participação na interpretação do risco. Evidência técnica: O que foi observado e estimado; Experiência vivida: Barreiras, perdas e recursos locais; Discussão pública: Critérios, alternativas e responsabilidades. Explicar o problema também abre espaço para discutir quem decide e quem recebe proteção." data-print-src="arte-cap16-02-interpretacao-print.png" data-print-width="117mm">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-comunicacao-interpretacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<a href="../../assets/figures/arte-cap16-02-interpretacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;16.2: Informação, experiência e participação na interpretação do risco"><img src="../../assets/figures/arte-cap16-02-interpretacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Informação, experiência e participação na interpretação do risco. Evidência técnica: O que foi observado e estimado; Experiência vivida: Barreiras, perdas e recursos locais; Discussão pública: Critérios, alternativas e responsabilidades. Explicar o problema também abre espaço para discutir quem decide e quem recebe proteção."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-interpretacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;16.2: Informação, experiência e participação na interpretação do risco
+</figcaption>
+</figure>
+</div>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de <span class="citation" data-cites="beck2010risco lacerdaFreitas2024justica araujoCardoso2007comunicacao">(<a href="../../backmatter/referencias.html#ref-araujoCardoso2007comunicacao" role="doc-biblioref">Araújo; Cardoso, 2007</a>; <a href="../../backmatter/referencias.html#ref-beck2010risco" role="doc-biblioref">Beck, 2010</a>; <a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>. Esquema didático, sem dados observados.</span></p>
+</div>
 </section>
 <section id="comunicar-sem-culpabilizar" class="level2 page-columns page-full" data-number="16.3">
 <h2 data-number="16.3" class="anchored" data-anchor-id="comunicar-sem-culpabilizar"><span class="header-section-number">16.3</span> Comunicar sem culpabilizar</h2>
 <p>Duas famílias podem compreender o mesmo aviso de saída e enfrentar possibilidades muito diferentes de agir. Uma dispõe de veículo e de um lugar onde ficar; outra depende de transporte acessível, de acompanhante e da continuidade de medicamentos. Se a avaliação observar apenas quem deixou a casa, poderá interpretar a falta de apoio como falta de disposição. Conhecer as condições da decisão muda tanto a conversa quanto a resposta necessária.</p>
 <p>Norma Valencio examina como o tecnicismo pode reduzir a experiência dos desastres à execução de procedimentos e desconsiderar o sofrimento social dos grupos afetados <span class="citation" data-cites="valencio2014tecnicismo">(<a href="../../backmatter/referencias.html#ref-valencio2014tecnicismo" role="doc-biblioref">Valencio, 2014</a>)</span>. Essa crítica ajuda a perceber o que se perde quando uma pessoa é tratada apenas como destinatária de uma ordem. O receio de separar-se da família, perder meios de trabalho ou interromper um tratamento precisa ser compreendido na organização da proteção. Uma orientação que ignora essas questões pode permanecer inviável mesmo depois de explicada várias vezes.</p>
-<p>Em uma situação hipotética de evacuação, a equipe pode descobrir que uma moradora entendeu o destino indicado, mas depende de equipamento de cuidado e não sabe se poderá utilizá-lo no acolhimento. Repetir a rota não responde à dúvida. É preciso verificar as condições do destino e organizar o deslocamento e o cuidado. A comunicação identifica a necessidade, encaminha a verificação e devolve uma resposta que permite decidir. A <a href="#fig-comunicacao-condicoes" class="quarto-xref">Figura&nbsp;<span>16.2</span></a> reúne barreiras desse tipo e suas relações com providências institucionais.</p>
+<p>Em uma situação hipotética de evacuação, a equipe pode descobrir que uma moradora entendeu o destino indicado, mas depende de equipamento de cuidado e não sabe se poderá utilizá-lo no acolhimento. Repetir a rota não responde à dúvida. É preciso verificar as condições do destino e organizar o deslocamento e o cuidado. A comunicação identifica a necessidade, encaminha a verificação e devolve uma resposta que permite decidir. A <a href="#fig-comunicacao-condicoes" class="quarto-xref">Figura&nbsp;<span>16.3</span></a> reúne barreiras desse tipo e suas relações com providências institucionais.</p>
 <!-- ARTE CAP16-02
 Finalidade: Tornar visíveis condições materiais de proteção e sua relação com responsabilidades institucionais.
 Composição e montagem: Três cenas na mesma escala, com rótulos de cuidado, mobilidade e trabalho. Faixa inferior associa barreiras a providências públicas e compromissos institucionais.
@@ -825,13 +849,13 @@ Três vinhetas de tamanho semelhante alinhadas horizontalmente, com branco entre
 Uma única ilustração final sem palavras, letras, números, setas, logotipos, marca-d’água ou títulos. A fauna, a água e a paisagem da referência não precisam aparecer. Usar a referência somente para o estilo.
 -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-comunicacao-condicoes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas de um bairro hipotético mostram cuidado de pessoa idosa, mobilidade em cadeira de rodas e organização do trabalho. Rótulos associam cada necessidade à continuidade do cuidado, ao transporte acessível e à organização do trabalho. Barreiras demandam providências públicas, sem julgamento da conduta dos moradores." data-print-width="117mm" data-print-src="arte-cap16-02-condicoes-print.png">
+<div id="fig-comunicacao-condicoes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas de um bairro hipotético mostram cuidado de pessoa idosa, mobilidade em cadeira de rodas e organização do trabalho. Rótulos associam cada necessidade à continuidade do cuidado, ao transporte acessível e à organização do trabalho. Barreiras demandam providências públicas, sem julgamento da conduta dos moradores." data-print-src="arte-cap16-03-condicoes-print.png" data-print-width="117mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-comunicacao-condicoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap16-02-condicoes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;16.2: Receber o aviso e conseguir agir são condições diferentes"><img src="../../assets/figures/arte-cap16-02-condicoes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas de um bairro hipotético mostram cuidado de pessoa idosa, mobilidade em cadeira de rodas e organização do trabalho. Rótulos associam cada necessidade à continuidade do cuidado, ao transporte acessível e à organização do trabalho. Barreiras demandam providências públicas, sem julgamento da conduta dos moradores."></a>
+<a href="../../assets/figures/arte-cap16-03-condicoes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;16.3: Receber o aviso e conseguir agir são condições diferentes"><img src="../../assets/figures/arte-cap16-03-condicoes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas de um bairro hipotético mostram cuidado de pessoa idosa, mobilidade em cadeira de rodas e organização do trabalho. Rótulos associam cada necessidade à continuidade do cuidado, ao transporte acessível e à organização do trabalho. Barreiras demandam providências públicas, sem julgamento da conduta dos moradores."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-condicoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;16.2: Receber o aviso e conseguir agir são condições diferentes
+Figura&nbsp;16.3: Receber o aviso e conseguir agir são condições diferentes
 </figcaption>
 </figure>
 </div>
@@ -845,7 +869,7 @@ Figura&nbsp;16.2: Receber o aviso e conseguir agir são condições diferentes
 <h2 data-number="16.4" class="anchored" data-anchor-id="escuta-confiança-e-participação"><span class="header-section-number">16.4</span> Ouvir, responder e construir confiança</h2>
 <p>A credibilidade de um aviso se relaciona à experiência com quem o emite. Se um serviço anunciou apoio e não respondeu às solicitações, uma nova mensagem será recebida à luz dessa experiência. A recomendação da OMS de construir confiança envolve transparência, reconhecimento das incertezas e participação das comunidades <span class="citation" data-cites="who2017riskcommunication">(<a href="../../backmatter/referencias.html#ref-who2017riskcommunication" role="doc-biblioref">World Health Organization, 2017</a>)</span>. No cotidiano, isso exige que a instituição consiga explicar suas decisões e demonstrar o que fez com as informações recebidas.</p>
 <p>Araújo e Cardoso situam a comunicação e a saúde nas relações de poder e no compromisso com o aperfeiçoamento do Sistema Único de Saúde (SUS) <span class="citation" data-cites="araujoCardoso2007comunicacao">(<a href="../../backmatter/referencias.html#ref-araujoCardoso2007comunicacao" role="doc-biblioref">Araújo; Cardoso, 2007</a>)</span>. Essa perspectiva permite examinar quem pode apresentar um problema e influenciar a resposta. Uma reunião em que moradores apenas recebem decisões prontas oferece uma oportunidade de participação diferente daquela em que podem discutir alternativas, apontar necessidades ausentes e acompanhar os compromissos assumidos. A forma de organizar a conversa afeta o que a gestão consegue conhecer.</p>
-<p>Considere um exercício hipotético em que moradores informam que a rota prevista para saída atravessa um trecho frequentemente interrompido. A equipe registra o relato, verifica a situação com o setor responsável e reavalia o trajeto. Depois, explica a decisão aos participantes e atualiza os canais de divulgação. Se uma alternativa sugerida não puder ser adotada, apresenta o motivo e discute outras possibilidades. Esse percurso, representado na <a href="#fig-comunicacao-escuta" class="quarto-xref">Figura&nbsp;<span>16.3</span></a>, torna visível a consequência da participação e permite conferir se o problema foi resolvido.</p>
+<p>Considere um exercício hipotético em que moradores informam que a rota prevista para saída atravessa um trecho frequentemente interrompido. A equipe registra o relato, verifica a situação com o setor responsável e reavalia o trajeto. Depois, explica a decisão aos participantes e atualiza os canais de divulgação. Se uma alternativa sugerida não puder ser adotada, apresenta o motivo e discute outras possibilidades. Esse percurso, representado na <a href="#fig-comunicacao-escuta" class="quarto-xref">Figura&nbsp;<span>16.4</span></a>, torna visível a consequência da participação e permite conferir se o problema foi resolvido.</p>
 <p>A escuta também depende de quem consegue chegar à conversa. Agentes comunitários, escolas, associações e comunicadores locais podem ajudar a reconhecer horários, idiomas e canais adequados. Precisam ter acesso às equipes técnicas e às orientações atualizadas, além de meios para encaminhar dúvidas. O contato presencial e o rádio ampliam as possibilidades de participação onde a conexão é limitada; visitas e deslocamentos precisam respeitar as condições de segurança das equipes.</p>
 <p>Na entrevista à RECIIS, revista do Instituto de Comunicação e Informação Científica e Tecnológica em Saúde (ICICT/Fiocruz), Eloisa Beling Loose discute a diferença entre mencionar povos indígenas e efetivamente ouvi-los nas reportagens <span class="citation" data-cites="loose2025entrevista">(<a href="../../backmatter/referencias.html#ref-loose2025entrevista" role="doc-biblioref">Loose, 2025, p. 8–9</a>)</span>. A questão se aplica à preparação local: reconhecer a importância de uma comunidade precisa se traduzir em oportunidades para que seus integrantes apresentem conhecimentos e prioridades. Também é necessário ouvir experiências diversas dentro do território, incluindo pessoas que não ocupam posições de liderança.</p>
 <!-- ARTE CAP16-03
@@ -856,16 +880,16 @@ Legenda: Escuta que modifica a decisão
 Fontes: [@who2017riskcommunication; @araujoCardoso2007comunicacao; @loose2025entrevista]
 Texto alternativo: Ciclo de quatro núcleos: relato dos moradores e comunicadores locais; verificação com agentes comunitários e equipes técnicas; decisão com responsável, recursos e prazo; resposta com acompanhamento do apoio. Uma seta retorna da resposta à escuta. A impossibilidade de atender requer justificativa e discussão de alternativas.
 Prompt completo:
-Diagrama vetorial; montagem integral em scripts/build_cap16_art.py, sem geração raster.
+Diagrama vetorial; montagem integral em scripts/production/serie16_art.py, sem geração raster.
 -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-comunicacao-escuta" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Ciclo de quatro núcleos: relato dos moradores e comunicadores locais; verificação com agentes comunitários e equipes técnicas; decisão com responsável, recursos e prazo; resposta com acompanhamento do apoio. Uma seta retorna da resposta à escuta. A impossibilidade de atender requer justificativa e discussão de alternativas." data-print-width="117mm" data-print-src="arte-cap16-03-escuta-print.png">
+<div id="fig-comunicacao-escuta" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Ciclo de quatro núcleos: relato dos moradores e comunicadores locais; verificação com agentes comunitários e equipes técnicas; decisão com responsável, recursos e prazo; resposta com acompanhamento do apoio. Uma seta retorna da resposta à escuta. A impossibilidade de atender requer justificativa e discussão de alternativas." data-print-src="arte-cap16-04-escuta-print.png" data-print-width="117mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-comunicacao-escuta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap16-03-escuta.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;16.3: Escuta que modifica a decisão"><img src="../../assets/figures/arte-cap16-03-escuta.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Ciclo de quatro núcleos: relato dos moradores e comunicadores locais; verificação com agentes comunitários e equipes técnicas; decisão com responsável, recursos e prazo; resposta com acompanhamento do apoio. Uma seta retorna da resposta à escuta. A impossibilidade de atender requer justificativa e discussão de alternativas."></a>
+<a href="../../assets/figures/arte-cap16-04-escuta.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;16.4: Escuta que modifica a decisão"><img src="../../assets/figures/arte-cap16-04-escuta.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Ciclo de quatro núcleos: relato dos moradores e comunicadores locais; verificação com agentes comunitários e equipes técnicas; decisão com responsável, recursos e prazo; resposta com acompanhamento do apoio. Uma seta retorna da resposta à escuta. A impossibilidade de atender requer justificativa e discussão de alternativas."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-escuta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;16.3: Escuta que modifica a decisão
+Figura&nbsp;16.4: Escuta que modifica a decisão
 </figcaption>
 </figure>
 </div>
@@ -882,7 +906,7 @@ Figura&nbsp;16.3: Escuta que modifica a decisão
 <h2 data-number="16.5" class="anchored" data-anchor-id="comunicar-evidências-e-incertezas"><span class="header-section-number">16.5</span> Dos dados à orientação</h2>
 <p><strong>Observação</strong> descreve o que foi medido ou registrado; <strong>previsão</strong> estima condições futuras para uma área e um período; <strong>projeção</strong> descreve possibilidades condicionadas a cenários. Essas distinções, discutidas no <a href="../part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a>, correspondem a decisões diferentes. Um registro de chuva ajuda a acompanhar a situação, uma previsão pode orientar a preparação dos serviços e uma projeção climática pode apoiar investimentos de adaptação. A projeção não informa o horário de uma inundação.</p>
 <p>Para transformar essas informações em orientação, a equipe relaciona a evidência às condições do território. Um acumulado de chuva precisa ser interpretado junto da situação dos rios, dos acessos e das áreas expostas (<a href="../part-2/07-precipitacao-secas-inundacoes-e-deslizamentos.html" class="quarto-xref"><span>Capítulo 7</span></a>). No calor, a temperatura do ar e a avaliação das condições de trabalho respondem a perguntas distintas (<a href="../part-2/06-temperatura-e-condicoes-termicas.html" class="quarto-xref"><span>Capítulo 6</span></a>). Na qualidade do ar, um mapa de focos de fogo não equivale à concentração de poluentes respirada pela população (<a href="../part-2/08-qualidade-do-ar-queimadas-e-fumaca.html" class="quarto-xref"><span>Capítulo 8</span></a>). Explicar essas diferenças evita usar um dado para uma decisão que ele não sustenta.</p>
-<p>A nota técnica da Rede Saúde Única (RSU/Fiocruz) orienta identificar as fontes, distinguir as escalas da informação e comunicar seus limites <span class="citation" data-cites="rsu2026integridade">(<a href="../../backmatter/referencias.html#ref-rsu2026integridade" role="doc-biblioref">Rede Saúde Única, 2026, p. 4, 6–7</a>)</span>. A <a href="#fig-comunicacao-evidencias" class="quarto-xref">Figura&nbsp;<span>16.4</span></a> organiza essa relação. A equipe precisa deixar claro qual área e período foram considerados, o que está sendo acompanhado e quais novas informações podem modificar a orientação. Isso permite ao público compreender por que um aviso tem validade definida e por que precisa ser atualizado.</p>
+<p>A nota técnica da Rede Saúde Única (RSU/Fiocruz) orienta identificar as fontes, distinguir as escalas da informação e comunicar seus limites <span class="citation" data-cites="rsu2026integridade">(<a href="../../backmatter/referencias.html#ref-rsu2026integridade" role="doc-biblioref">Rede Saúde Única, 2026, p. 4, 6–7</a>)</span>. A <a href="#fig-comunicacao-evidencias" class="quarto-xref">Figura&nbsp;<span>16.5</span></a> organiza essa relação. A equipe precisa deixar claro qual área e período foram considerados, o que está sendo acompanhado e quais novas informações podem modificar a orientação. Isso permite ao público compreender por que um aviso tem validade definida e por que precisa ser atualizado.</p>
 <!-- ARTE CAP16-04
 Finalidade: Distinguir tipos de evidência e suas escalas de decisão sem inventar probabilidades.
 Composição e montagem: Três campos paralelos, sem setas entre si, com convergência a uma faixa de contexto e a decisões pertinentes. Revisão retorna à avaliação, sem converter observação em previsão ou projeção.
@@ -891,16 +915,16 @@ Legenda: Observação, previsão e projeção apoiam decisões diferentes
 Fontes: [@rsu2026integridade, p. 4, 6–7]
 Texto alternativo: Três campos paralelos distinguem observação do que foi medido ou registrado, previsão para área e período e projeção condicionada a cenários. Todos precisam explicitar fonte, território, validade e limites e apoiar a decisão pertinente à sua escala. Novas evidências levam à revisão e à explicação das atualizações; os campos não são etapas sucessivas.
 Prompt completo:
-Diagrama vetorial; montagem integral em scripts/build_cap16_art.py, sem geração raster.
+Diagrama vetorial; montagem integral em scripts/production/serie16_art.py, sem geração raster.
 -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-comunicacao-evidencias" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três campos paralelos distinguem observação do que foi medido ou registrado, previsão para área e período e projeção condicionada a cenários. Todos precisam explicitar fonte, território, validade e limites e apoiar a decisão pertinente à sua escala. Novas evidências levam à revisão e à explicação das atualizações; os campos não são etapas sucessivas." data-print-width="117mm" data-print-src="arte-cap16-04-evidencias-print.png">
+<div id="fig-comunicacao-evidencias" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três campos paralelos distinguem observação do que foi medido ou registrado, previsão para área e período e projeção condicionada a cenários. Todos precisam explicitar fonte, território, validade e limites e apoiar a decisão pertinente à sua escala. Novas evidências levam à revisão e à explicação das atualizações; os campos não são etapas sucessivas." data-print-src="arte-cap16-05-evidencias-print.png" data-print-width="117mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-comunicacao-evidencias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap16-04-evidencias.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;16.4: Observação, previsão e projeção apoiam decisões diferentes"><img src="../../assets/figures/arte-cap16-04-evidencias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três campos paralelos distinguem observação do que foi medido ou registrado, previsão para área e período e projeção condicionada a cenários. Todos precisam explicitar fonte, território, validade e limites e apoiar a decisão pertinente à sua escala. Novas evidências levam à revisão e à explicação das atualizações; os campos não são etapas sucessivas."></a>
+<a href="../../assets/figures/arte-cap16-05-evidencias.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;16.5: Observação, previsão e projeção apoiam decisões diferentes"><img src="../../assets/figures/arte-cap16-05-evidencias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três campos paralelos distinguem observação do que foi medido ou registrado, previsão para área e período e projeção condicionada a cenários. Todos precisam explicitar fonte, território, validade e limites e apoiar a decisão pertinente à sua escala. Novas evidências levam à revisão e à explicação das atualizações; os campos não são etapas sucessivas."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-evidencias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;16.4: Observação, previsão e projeção apoiam decisões diferentes
+Figura&nbsp;16.5: Observação, previsão e projeção apoiam decisões diferentes
 </figcaption>
 </figure>
 </div>
@@ -967,7 +991,7 @@ Quadro&nbsp;16.2: Mensagens e condições materiais de proteção a verificar
 </figure>
 </div>
 <p>A adaptação aos canais conserva esse conteúdo. No celular, a orientação principal deve ser compreensível sem abrir um link. No rádio, a repetição de área, ação e apoio ajuda quem começa a ouvir durante a transmissão. Na conversa presencial, a equipe pode descobrir uma necessidade que não apareceu no cadastro. Esse retorno precisa circular entre os responsáveis, para que a família receba orientação compatível com o atendimento disponível.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Modelo para preparar e testar um aviso">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -982,7 +1006,7 @@ Quadro&nbsp;16.2: Mensagens e condições materiais de proteção a verificar
 <p>Se a orientação for sair de casa, acrescente rota, transporte e acolhimento confirmados. Preveja uma forma de pedir ajuda fora da internet. Não deixe campos em aberto na mensagem divulgada.</p>
 </div>
 </div>
-<p>A <a href="#fig-comunicacao-enchentes" class="quarto-xref">Figura&nbsp;<span>16.5</span></a> mostra a preparação para a saída em uma situação hipotética. Acompanhantes, crianças, animais e continuidade de medicamentos e equipamentos de cuidado precisam entrar na organização. Depois do deslocamento, surgem outras decisões: onde buscar atendimento, como acessar assistência e sob quais condições retornar. A comunicação deve acompanhar essas mudanças, atualizando o que a população precisa saber em cada momento.</p>
+<p>A <a href="#fig-comunicacao-enchentes" class="quarto-xref">Figura&nbsp;<span>16.6</span></a> mostra a preparação para a saída em uma situação hipotética. Acompanhantes, crianças, animais e continuidade de medicamentos e equipamentos de cuidado precisam entrar na organização. Depois do deslocamento, surgem outras decisões: onde buscar atendimento, como acessar assistência e sob quais condições retornar. A comunicação deve acompanhar essas mudanças, atualizando o que a população precisa saber em cada momento.</p>
 <!-- ARTE CAP16-05
 Finalidade: Associar orientação de saída às condições verificadas de deslocamento, acolhimento e cuidado.
 Composição e montagem: Duas vinhetas e três rótulos: rota verificada, transporte confirmado, acolhimento acessível. Faixa sobre acompanhantes e continuidade do cuidado. Identificar situação hipotética.
@@ -1004,13 +1028,13 @@ Duas vinhetas lado a lado com intervalo branco, na mesma escala de personagens. 
 Uma única ilustração final sem palavras, letras, números, setas, logotipos, marca-d’água ou títulos. A fauna, a água e a paisagem da referência não precisam aparecer. Usar a referência somente para o estilo.
 -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-comunicacao-enchentes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Situação hipotética de preparação para saída: equipe orienta moradores em rua seca junto a transporte acessível, enquanto outra vinheta mostra acolhimento com acompanhante e bolsa de cuidados. Os rótulos exigem rota verificada, transporte confirmado e acolhimento acessível, com continuidade do cuidado. Não representa Canoas ou uma operação real." data-print-width="117mm" data-print-src="arte-cap16-05-enchentes-print.png">
+<div id="fig-comunicacao-enchentes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Situação hipotética de preparação para saída: equipe orienta moradores em rua seca junto a transporte acessível, enquanto outra vinheta mostra acolhimento com acompanhante e bolsa de cuidados. Os rótulos exigem rota verificada, transporte confirmado e acolhimento acessível, com continuidade do cuidado. Não representa Canoas ou uma operação real." data-print-src="arte-cap16-06-enchentes-print.png" data-print-width="117mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-comunicacao-enchentes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap16-05-enchentes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;16.5: Enchentes: orientação acompanhada de transporte e acolhimento"><img src="../../assets/figures/arte-cap16-05-enchentes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Situação hipotética de preparação para saída: equipe orienta moradores em rua seca junto a transporte acessível, enquanto outra vinheta mostra acolhimento com acompanhante e bolsa de cuidados. Os rótulos exigem rota verificada, transporte confirmado e acolhimento acessível, com continuidade do cuidado. Não representa Canoas ou uma operação real."></a>
+<a href="../../assets/figures/arte-cap16-06-enchentes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;16.6: Enchentes: orientação acompanhada de transporte e acolhimento"><img src="../../assets/figures/arte-cap16-06-enchentes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Situação hipotética de preparação para saída: equipe orienta moradores em rua seca junto a transporte acessível, enquanto outra vinheta mostra acolhimento com acompanhante e bolsa de cuidados. Os rótulos exigem rota verificada, transporte confirmado e acolhimento acessível, com continuidade do cuidado. Não representa Canoas ou uma operação real."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-enchentes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;16.5: Enchentes: orientação acompanhada de transporte e acolhimento
+Figura&nbsp;16.6: Enchentes: orientação acompanhada de transporte e acolhimento
 </figcaption>
 </figure>
 </div>
@@ -1021,7 +1045,7 @@ Figura&nbsp;16.5: Enchentes: orientação acompanhada de transporte e acolhiment
 <h3 data-number="16.6.3" class="anchored" data-anchor-id="calor-relacionar-cuidado-trabalho-e-infraestrutura"><span class="header-section-number">16.6.3</span> Calor: cuidado e condições de trabalho</h3>
 <p>No calor, a orientação precisa alcançar situações em que a exposição faz parte da rotina. A OMS reconhece que ocupação, condições socioeconômicas e acesso a ambientes adequados modificam as possibilidades de proteção <span class="citation" data-cites="who2026heat">(<a href="../../backmatter/referencias.html#ref-who2026heat" role="doc-biblioref">World Health Organization, 2026</a>)</span>. Uma recomendação de reduzir atividades externas pode ser compreendida por um trabalhador e ainda entrar em conflito com sua jornada, sua remuneração ou as exigências da atividade.</p>
 <p>Em um exercício hipotético, a equipe prepara um aviso para trabalhadores externos e identifica que a pausa recomendada não foi prevista na organização do trabalho. O problema exige uma definição de quem pode reorganizar tarefas, disponibilizar sombra e água e viabilizar as pausas. A comunicação com empregadores e trabalhadores deve esclarecer essas medidas e como relatar dificuldades. Na articulação com saúde do trabalhador e fiscalização, a equipe precisa reconhecer também situações de trabalho informal, nas quais o apoio não pode depender apenas da existência de um empregador.</p>
-<p>A <a href="#fig-comunicacao-calor" class="quarto-xref">Figura&nbsp;<span>16.6</span></a> aproxima essa discussão do apoio a pessoas com dificuldade de deslocamento. Um local de proteção só é uma alternativa se puder ser alcançado e utilizado. O aviso precisa explicar as condições confirmadas de acesso, enquanto os serviços verificam quem permanece sem atendimento. A preparação para os períodos quentes permite identificar essas necessidades antes da urgência e acompanhar intervenções mais duradouras na moradia, nos serviços e nos espaços públicos.</p>
+<p>A <a href="#fig-comunicacao-calor" class="quarto-xref">Figura&nbsp;<span>16.7</span></a> aproxima essa discussão do apoio a pessoas com dificuldade de deslocamento. Um local de proteção só é uma alternativa se puder ser alcançado e utilizado. O aviso precisa explicar as condições confirmadas de acesso, enquanto os serviços verificam quem permanece sem atendimento. A preparação para os períodos quentes permite identificar essas necessidades antes da urgência e acompanhar intervenções mais duradouras na moradia, nos serviços e nos espaços públicos.</p>
 <!-- ARTE CAP16-06
 Finalidade: Relacionar proteção do calor à organização do trabalho e à oferta pública de apoio.
 Composição e montagem: Duas vinhetas com rótulos separados para medidas dos empregadores e serviços públicos. Faixa final sobre responsabilidades e recursos pactuados, sem limiares climáticos.
@@ -1043,13 +1067,13 @@ Duas vinhetas complementares lado a lado, sem molduras. À esquerda, área urban
 Uma única ilustração final sem palavras, letras, números, setas, logotipos, marca-d’água ou títulos. A fauna, a água e a paisagem da referência não precisam aparecer. Usar a referência somente para o estilo.
 -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-comunicacao-calor" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas vinhetas hipotéticas mostram trabalhadores em pausa com sombra e água, junto ao responsável pelas atividades, e apoio de serviço público a pessoa idosa com dificuldade de mobilidade. Rótulos ligam pausas e reorganização do trabalho aos empregadores e o acesso à proteção às equipes públicas. Não há limites de temperatura ou horários inventados." data-print-width="117mm" data-print-src="arte-cap16-06-calor-print.png">
+<div id="fig-comunicacao-calor" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas vinhetas hipotéticas mostram trabalhadores em pausa com sombra e água, junto ao responsável pelas atividades, e apoio de serviço público a pessoa idosa com dificuldade de mobilidade. Rótulos ligam pausas e reorganização do trabalho aos empregadores e o acesso à proteção às equipes públicas. Não há limites de temperatura ou horários inventados." data-print-src="arte-cap16-07-calor-print.png" data-print-width="117mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-comunicacao-calor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap16-06-calor.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;16.6: Calor: proteção também depende das condições de trabalho"><img src="../../assets/figures/arte-cap16-06-calor.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas vinhetas hipotéticas mostram trabalhadores em pausa com sombra e água, junto ao responsável pelas atividades, e apoio de serviço público a pessoa idosa com dificuldade de mobilidade. Rótulos ligam pausas e reorganização do trabalho aos empregadores e o acesso à proteção às equipes públicas. Não há limites de temperatura ou horários inventados."></a>
+<a href="../../assets/figures/arte-cap16-07-calor.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;16.7: Calor: proteção também depende das condições de trabalho"><img src="../../assets/figures/arte-cap16-07-calor.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas vinhetas hipotéticas mostram trabalhadores em pausa com sombra e água, junto ao responsável pelas atividades, e apoio de serviço público a pessoa idosa com dificuldade de mobilidade. Rótulos ligam pausas e reorganização do trabalho aos empregadores e o acesso à proteção às equipes públicas. Não há limites de temperatura ou horários inventados."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-calor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;16.6: Calor: proteção também depende das condições de trabalho
+Figura&nbsp;16.7: Calor: proteção também depende das condições de trabalho
 </figcaption>
 </figure>
 </div>
@@ -1060,7 +1084,7 @@ Figura&nbsp;16.6: Calor: proteção também depende das condições de trabalho
 <h3 data-number="16.6.4" class="anchored" data-anchor-id="queimadas-e-fumaça-proteção-diante-de-riscos-combinados"><span class="header-section-number">16.6.4</span> Queimadas e fumaça: considerar também o calor</h3>
 <p>Na fumaça de queimadas, a informação ambiental e a orientação de proteção precisam ser ajustadas à situação local. Uma medição, uma estimativa por modelo e um relato de moradores oferecem evidências diferentes. O boletim deve identificar sua origem e abrangência, para que uma informação de outra área ou de outro período não seja tomada como descrição da exposição atual. A OMS relaciona a proteção ao acompanhamento da qualidade do ar, à redução da exposição e ao acesso à assistência <span class="citation" data-cites="who2023wildfires">(<a href="../../backmatter/referencias.html#ref-who2023wildfires" role="doc-biblioref">World Health Organization. Regional Office for Europe, 2023</a>)</span>.</p>
 <p>Considere uma família, em situação hipotética, que recebe a orientação de permanecer em ambiente protegido da fumaça, mas vive em uma casa excessivamente quente. A equipe precisa examinar os dois problemas ao mesmo tempo. A OMS inclui ambientes mais frescos e protegidos da fumaça entre as alternativas de apoio <span class="citation" data-cites="who2023wildfires">(<a href="../../backmatter/referencias.html#ref-who2023wildfires" role="doc-biblioref">World Health Organization. Regional Office for Europe, 2023</a>)</span>. A resposta local exige verificar onde essas condições existem e como oferecer acesso; anunciar apenas o fechamento de janelas não resolve essa combinação de necessidades.</p>
-<p>Na <a href="#fig-comunicacao-fumaca" class="quarto-xref">Figura&nbsp;<span>16.7</span></a>, o acolhimento representa uma alternativa que depende dessas verificações. A mensagem deve explicar como chegar, que assistência está disponível e quando as condições serão reavaliadas. Mudanças no ar e na temperatura podem exigir revisão da orientação. Os relatos reunidos durante o episódio também ajudam a identificar necessidades de monitoramento e de ambientes adequados, alimentando a preparação seguinte. Prevenção de incêndios, fiscalização e redução de emissões continuam integrando a resposta pública.</p>
+<p>Na <a href="#fig-comunicacao-fumaca" class="quarto-xref">Figura&nbsp;<span>16.8</span></a>, o acolhimento representa uma alternativa que depende dessas verificações. A mensagem deve explicar como chegar, que assistência está disponível e quando as condições serão reavaliadas. Mudanças no ar e na temperatura podem exigir revisão da orientação. Os relatos reunidos durante o episódio também ajudam a identificar necessidades de monitoramento e de ambientes adequados, alimentando a preparação seguinte. Prevenção de incêndios, fiscalização e redução de emissões continuam integrando a resposta pública.</p>
 <!-- ARTE CAP16-07
 Finalidade: Mostrar que reduzir exposição à fumaça exige considerar calor, acesso e assistência conjuntamente.
 Composição e montagem: Duas cenas independentes e três rótulos inferiores. Sem fluxo de ar desenhado, gradiente quantitativo ou promessa de eficácia de equipamento. Faixa ressalta a verificação do ambiente.
@@ -1088,15 +1112,18 @@ Input image: a última imagem é o ORIGINAL a editar, referência de conteúdo, 
 Mudar SOMENTE dois detalhes na vinheta da direita. Remover inteiramente o aparelho branco com grande grade que parece climatizador evaporativo, deixando parede lisa no seu lugar. Fechar visualmente a abertura retangular ao fundo com esquadria e vidro contínuo, mostrando reflexos suaves no vidro, para não sugerir uma porta ou janela aberta ao ar externo com fumaça. O acesso ao acolhimento está fora do enquadramento. Não acrescentar outro equipamento nem rótulos. Conservar o bebedouro.
 Preservar integralmente a vinheta da esquerda, as pessoas, suas posições e anatomia, a cadeira de rodas, o espaço livre, os móveis, cores, técnica de aquarela, grafite, nanquim, textura, bordas dissolvidas e faixa branca inferior. Manter as duas cenas conceituais separadas pelo intervalo branco. Não associar intensidade pictórica da fumaça a concentração medida. Nenhum texto, número, seta ou marca.
 Manter proporção 3:2 e resolução de pelo menos 1536 × 1024 pixels. Uma imagem final.
+
+Revisão de ambientes assistenciais (2026-12-01), versão v3:
+Editar esta ilustração preservando integralmente o estilo de aquarela, as duas vinhetas, a fumaça distante à esquerda, a arquitetura, todas as pessoas e os equipamentos de cuidado. Na vinheta da direita, remover todos os vasos de plantas e toda vegetação colocada no interior do espaço de acolhimento e atendimento, inclusive os vasos do primeiro plano, as plantas próximas ao bebedouro, à parede e atrás das cadeiras. Recompor parede clara e piso limpo sem acrescentar objetos. Manter a vegetação da paisagem externa à esquerda e aquela claramente vista do lado de fora pelas janelas. Não alterar anatomia, expressão, posições ou proporções das pessoas. Não adicionar texto.
 -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-comunicacao-fumaca" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Uma paisagem hipotética com fumaça externa aparece separada de um espaço coletivo de acolhimento acessível. Três rótulos exigem verificar condições de ar e temperatura, organizar acesso e assegurar assistência. A adequação do ambiente depende de verificação; a cor da fumaça não mede concentração e fechar janelas não é apresentado como solução universal." data-print-width="117mm" data-print-src="arte-cap16-07-fumaca-print.png">
+<div id="fig-comunicacao-fumaca" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Uma paisagem hipotética com fumaça externa aparece separada de um espaço coletivo de acolhimento acessível. Três rótulos exigem verificar condições de ar e temperatura, organizar acesso e assegurar assistência. A adequação do ambiente depende de verificação; a cor da fumaça não mede concentração e fechar janelas não é apresentado como solução universal." data-print-src="arte-cap16-08-fumaca-print.png" data-print-width="117mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-comunicacao-fumaca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap16-07-fumaca.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;16.7: Fumaça e calor exigem proteção coordenada"><img src="../../assets/figures/arte-cap16-07-fumaca.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Uma paisagem hipotética com fumaça externa aparece separada de um espaço coletivo de acolhimento acessível. Três rótulos exigem verificar condições de ar e temperatura, organizar acesso e assegurar assistência. A adequação do ambiente depende de verificação; a cor da fumaça não mede concentração e fechar janelas não é apresentado como solução universal."></a>
+<a href="../../assets/figures/arte-cap16-08-fumaca.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;16.8: Fumaça e calor exigem proteção coordenada"><img src="../../assets/figures/arte-cap16-08-fumaca.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Uma paisagem hipotética com fumaça externa aparece separada de um espaço coletivo de acolhimento acessível. Três rótulos exigem verificar condições de ar e temperatura, organizar acesso e assegurar assistência. A adequação do ambiente depende de verificação; a cor da fumaça não mede concentração e fechar janelas não é apresentado como solução universal."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-fumaca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;16.7: Fumaça e calor exigem proteção coordenada
+Figura&nbsp;16.8: Fumaça e calor exigem proteção coordenada
 </figcaption>
 </figure>
 </div>
@@ -1106,7 +1133,7 @@ Figura&nbsp;16.7: Fumaça e calor exigem proteção coordenada
 <section id="quando-o-apoio-falha-ou-as-orientações-divergem" class="level3 page-columns page-full" data-number="16.6.5">
 <h3 data-number="16.6.5" class="anchored" data-anchor-id="quando-o-apoio-falha-ou-as-orientações-divergem"><span class="header-section-number">16.6.5</span> Quando o apoio falha ou as orientações divergem</h3>
 <p>Retomando o exercício de evacuação, suponha que o transporte anunciado não chegue. Quem aguarda precisa saber se continua no ponto ou se haverá outra orientação. A equipe registra a falha, aciona o responsável e verifica uma alternativa. A comunicação explica a situação e a providência em curso, sem anunciar um novo destino antes de sua confirmação. Enquanto isso, a operação precisa reavaliar as condições de segurança de quem espera.</p>
-<p>Nesse exercício, a atualização deve identificar ponto, data e hora, explicar a orientação vigente e indicar quando e por quais canais haverá nova informação. Se ainda não houver alternativa, a necessidade permanece pendente e exige acompanhamento. A <a href="#fig-comunicacao-falhas" class="quarto-xref">Figura&nbsp;<span>16.8</span></a> explicita essa diferença: corrigir uma mensagem é uma providência comunicacional; confirmar que o apoio chegou é uma verificação do atendimento. O registro só pode ser concluído depois dessa confirmação e da resposta a quem solicitou ajuda.</p>
+<p>Nesse exercício, a atualização deve identificar ponto, data e hora, explicar a orientação vigente e indicar quando e por quais canais haverá nova informação. Se ainda não houver alternativa, a necessidade permanece pendente e exige acompanhamento. A <a href="#fig-comunicacao-falhas" class="quarto-xref">Figura&nbsp;<span>16.9</span></a> explicita essa diferença: corrigir uma mensagem é uma providência comunicacional; confirmar que o apoio chegou é uma verificação do atendimento. O pedido só deve ser registrado como atendido depois de verificar a entrega do apoio e responder a quem o solicitou. Encaminhamento ou atualização da mensagem, isoladamente, não comprovam atendimento.</p>
 <p>Quando dois órgãos divulgam orientações diferentes, a coordenação precisa reunir as equipes, comparar os dados e definir a orientação dentro das competências de cada órgão. Ao público, cabe explicar o que está confirmado, o que mudou e como agir naquele momento. O episódio também deve alimentar a revisão dos procedimentos: quem tinha a informação, por que ela não circulou e que dependência deixou de ser verificada. É essa passagem da ocorrência para a correção acompanhada que conecta a resposta à avaliação.</p>
 <!-- ARTE CAP16-08
 Finalidade: Explicitar resposta a falhas sem promessa de alternativa inexistente e sem encerrar pedidos por simples encaminhamento.
@@ -1116,16 +1143,16 @@ Legenda: Uma falha no apoio exige correção e acompanhamento
 Fontes: [@who2017riskcommunication; @rsu2026integridade, p. 7]
 Texto alternativo: Fluxo hipotético começa com transporte anunciado que não chega: registrar a falha, acionar responsável e verificar alternativa. Com alternativa confirmada, atualizar a orientação e realizar o apoio. Sem alternativa, comunicar a limitação, manter a demanda pendente e retornar à coordenação. Somente atendimento verificado permite concluir o registro, dar uma resposta e corrigir procedimentos; pedidos sem confirmação permanecem abertos.
 Prompt completo:
-Diagrama vetorial; montagem integral em scripts/build_cap16_art.py, sem geração raster.
+Diagrama vetorial; montagem integral em scripts/production/serie16_art.py, sem geração raster.
 -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-comunicacao-falhas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Fluxo hipotético começa com transporte anunciado que não chega: registrar a falha, acionar responsável e verificar alternativa. Com alternativa confirmada, atualizar a orientação e realizar o apoio. Sem alternativa, comunicar a limitação, manter a demanda pendente e retornar à coordenação. Somente atendimento verificado permite concluir o registro, dar uma resposta e corrigir procedimentos; pedidos sem confirmação permanecem abertos." data-print-width="117mm" data-print-src="arte-cap16-08-falhas-print.png">
+<div id="fig-comunicacao-falhas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Fluxo hipotético começa com transporte anunciado que não chega: registrar a falha, acionar responsável e verificar alternativa. Com alternativa confirmada, atualizar a orientação e realizar o apoio. Sem alternativa, comunicar a limitação, manter a demanda pendente e retornar à coordenação. Somente atendimento verificado permite concluir o registro, dar uma resposta e corrigir procedimentos; pedidos sem confirmação permanecem abertos." data-print-src="arte-cap16-09-falhas-print.png" data-print-width="117mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-comunicacao-falhas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap16-08-falhas.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;16.8: Uma falha no apoio exige correção e acompanhamento"><img src="../../assets/figures/arte-cap16-08-falhas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Fluxo hipotético começa com transporte anunciado que não chega: registrar a falha, acionar responsável e verificar alternativa. Com alternativa confirmada, atualizar a orientação e realizar o apoio. Sem alternativa, comunicar a limitação, manter a demanda pendente e retornar à coordenação. Somente atendimento verificado permite concluir o registro, dar uma resposta e corrigir procedimentos; pedidos sem confirmação permanecem abertos."></a>
+<a href="../../assets/figures/arte-cap16-09-falhas.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;16.9: Uma falha no apoio exige correção e acompanhamento"><img src="../../assets/figures/arte-cap16-09-falhas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Fluxo hipotético começa com transporte anunciado que não chega: registrar a falha, acionar responsável e verificar alternativa. Com alternativa confirmada, atualizar a orientação e realizar o apoio. Sem alternativa, comunicar a limitação, manter a demanda pendente e retornar à coordenação. Somente atendimento verificado permite concluir o registro, dar uma resposta e corrigir procedimentos; pedidos sem confirmação permanecem abertos."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-falhas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;16.8: Uma falha no apoio exige correção e acompanhamento
+Figura&nbsp;16.9: Uma falha no apoio exige correção e acompanhamento
 </figcaption>
 </figure>
 </div>
@@ -1133,10 +1160,10 @@ Figura&nbsp;16.8: Uma falha no apoio exige correção e acompanhamento
 </div>
 </section>
 </section>
-<section id="planejamento-e-avaliação" class="level2" data-number="16.7">
+<section id="planejamento-e-avaliação" class="level2 page-columns page-full" data-number="16.7">
 <h2 data-number="16.7" class="anchored" data-anchor-id="planejamento-e-avaliação"><span class="header-section-number">16.7</span> Preparar, acompanhar e avaliar</h2>
 <p>O plano de comunicação deve acompanhar os planos de contingência e a organização dos serviços. Sua preparação começa pelo conhecimento dos públicos, das dúvidas recorrentes e das barreiras para receber informações e obter ajuda. Com esse diagnóstico, a gestão define quem verifica os dados, decide as orientações, atende pedidos e atualiza os canais. Recursos, contatos e substitutos precisam estar disponíveis para que o processo continue quando uma pessoa ou um serviço ficar indisponível <span class="citation" data-cites="who2017riskcommunication">(<a href="../../backmatter/referencias.html#ref-who2017riskcommunication" role="doc-biblioref">World Health Organization, 2017</a>)</span>.</p>
-<p>Exercícios com moradores e equipes permitem testar essas relações antes da emergência. Uma rota compreendida, mas impraticável para parte das pessoas, exige mudança na operação. Um canal que recebe perguntas sem encaminhá-las exige rever o fluxo de atendimento. O resultado do exercício deve registrar o problema, a providência e o responsável, seguido de nova verificação. Assim, o teste produz mudanças que poderão ser conferidas na situação real.</p>
+<p>Exercícios com moradores e equipes permitem testar essas relações antes da emergência. Uma rota compreendida, mas impraticável para parte das pessoas, exige mudança na operação. Se um canal recebe perguntas, mas elas não chegam à equipe capaz de responder, o exercício deve levar à revisão do fluxo de atendimento. O resultado do exercício deve registrar o problema, a providência e o responsável, seguido de nova verificação. Assim, o teste produz mudanças que poderão ser conferidas na situação real.</p>
 <p>A mesma lógica serve à adaptação de prazo mais longo. Reuniões sobre proteção do calor ou redução de inundações precisam apresentar critérios, alternativas e compromissos de investimento. Acompanhá-los entre os eventos permite discutir atrasos e mudanças de prioridade. Durante a recuperação, moradores e serviços podem avaliar dificuldades no retorno, na continuidade do cuidado e no acesso à assistência. Manter esse diálogo ajuda a impedir que necessidades ainda presentes desapareçam da pauta quando termina a fase mais visível da emergência.</p>
 <p>A avaliação precisa distinguir o envio da mensagem, seu recebimento, a compreensão e a possibilidade de agir. O <a href="#qua-avaliacao-comunicacao-risco" class="quarto-xref">Quadro&nbsp;<span>16.3</span></a> relaciona essas dimensões ao funcionamento do apoio. São perguntas para acompanhamento local, coerentes com a necessidade de vincular avaliação e melhoria dos programas <span class="citation" data-cites="cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>)</span>; não constituem um índice validado ou um padrão universal de desempenho.</p>
 <div id="qua-avaliacao-comunicacao-risco" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1195,22 +1222,37 @@ Quadro&nbsp;16.3: Critérios para avaliar comunicação e condições de proteç
 </figure>
 </div>
 <p>Cada dimensão pode levar a uma correção diferente. Uma falha de recebimento pede revisão dos canais; dificuldade de compreensão pede revisão da mensagem; ausência de transporte pede providência operacional. Uma pesquisa somente pela internet pode deixar de fora justamente quem ficou desconectado. Por isso, os registros dos canais precisam ser combinados com relatos no território e informações dos serviços, incluindo quem não recebeu o aviso ou permaneceu sem apoio.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" data-icon="false" title="Nota técnica: acompanhar os pedidos de apoio">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Detalhe de método: acompanhar os pedidos de apoio
+<span class="screen-reader-only">Nota</span>Nota técnica: acompanhar os pedidos de apoio
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Registro.</strong> Defina o que conta como pedido e evite duplicatas. Inclua necessidades identificadas pelas equipes e acompanhe recebimento, encaminhamentos, atendimentos e pendências, com dados pessoais protegidos.</p>
-<p><strong>Atendimento.</strong> Divida os pedidos do período com atendimento integral confirmado até a data de corte pelo total de pedidos registrados naquele período. Separe atendimentos parciais e não verificados. Essa proporção descreve os registros, sem representar todas as necessidades do território.</p>
-<p><strong>Tempo.</strong> Distinga a espera até o primeiro contato e até o apoio chegar. Apresente sua distribuição e os pedidos pendentes, ausentes da média dos casos concluídos. Identifique fonte, período e cobertura; defina metas conforme risco e capacidade de resposta.</p>
+<p><span class="field-label">Registro.</span> Defina o que conta como pedido e evite duplicatas. Inclua necessidades identificadas pelas equipes e acompanhe recebimento, encaminhamentos, atendimentos e pendências, com dados pessoais protegidos.</p>
+<p><span class="field-label">Atendimento.</span> Divida os pedidos do período com atendimento integral confirmado até a data de corte pelo total de pedidos registrados naquele período. Separe atendimentos parciais e não verificados. Essa proporção descreve os registros, sem representar todas as necessidades do território.</p>
+<p><span class="field-label">Tempo.</span> Distinga a espera até o primeiro contato e até o apoio chegar. Apresente sua distribuição e os pedidos pendentes, ausentes da média dos casos concluídos. Identifique fonte, período e cobertura; defina metas conforme risco e capacidade de resposta.</p>
 </div>
 </div>
-<p>Os resultados de saúde exigem interpretação adicional. Uma redução de internações pode decorrer da intensidade do evento, da exposição e de outras intervenções; isoladamente, não demonstra o efeito da comunicação. Para o aprendizado local, é necessário reunir equipes e moradores, examinar a relação entre avisos, decisões e atendimento e acompanhar as correções. Cada compromisso deve ter responsável, prazo e uma forma de verificar se a mudança resolveu o problema.</p>
+<p>Os resultados de saúde exigem interpretação adicional. A variação das internações pode refletir intensidade do evento, exposição, acesso aos serviços e outras intervenções. Isoladamente, não permite estimar o efeito da comunicação. Para o aprendizado local, é necessário reunir equipes e moradores, examinar a relação entre avisos, decisões e atendimento e acompanhar as correções. Cada compromisso deve ter responsável, prazo e uma forma de verificar se a mudança resolveu o problema.</p>
+<!-- ARTE REVISÃO CAP16-10: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+<p>A <a href="#fig-comunicacao-avaliacao" class="quarto-xref">Figura&nbsp;<span>16.10</span></a> distingue o percurso da mensagem das condições concretas de proteção e de aprendizagem.</p>
+<div class="figure-with-source page-columns page-full">
+<div id="fig-comunicacao-avaliacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Avaliar a mensagem e as condições de agir. Circulação: Emissão e recebimento; Compreensão: Sentido da orientação; Proteção: Apoio disponível e entregue; Aprendizagem: Problema corrigido e verificado. Uma mensagem enviada ou um pedido encaminhado não comprovam atendimento." data-print-src="arte-cap16-10-avaliacao-print.png" data-print-width="117mm">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-comunicacao-avaliacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<a href="../../assets/figures/arte-cap16-10-avaliacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;16.10: Avaliar a mensagem e as condições de agir"><img src="../../assets/figures/arte-cap16-10-avaliacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Avaliar a mensagem e as condições de agir. Circulação: Emissão e recebimento; Compreensão: Sentido da orientação; Proteção: Apoio disponível e entregue; Aprendizagem: Problema corrigido e verificado. Uma mensagem enviada ou um pedido encaminhado não comprovam atendimento."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comunicacao-avaliacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;16.10: Avaliar a mensagem e as condições de agir
+</figcaption>
+</figure>
+</div>
+<p><span class="figure-source">Fonte: elaboração conceitual a partir de <span class="citation" data-cites="who2017riskcommunication cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2017riskcommunication" role="doc-biblioref">World Health Organization, 2017</a>)</span>. Esquema didático, sem dados observados.</span></p>
+</div>
 </section>
 <section id="sintese-comunicacao-risco" class="level2" data-number="16.8">
 <h2 data-number="16.8" class="anchored" data-anchor-id="sintese-comunicacao-risco"><span class="header-section-number">16.8</span> Síntese</h2>
@@ -1296,50 +1338,15 @@ WORLD HEALTH ORGANIZATION. REGIONAL OFFICE FOR EUROPE. <strong>Public health adv
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Alternar modo escuro");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Alternar modo escuro");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1414,30 +1421,11 @@ WORLD HEALTH ORGANIZATION. REGIONAL OFFICE FOR EUROPE. <strong>Public health adv
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1451,70 +1439,8 @@ WORLD HEALTH ORGANIZATION. REGIONAL OFFICE FOR EUROPE. <strong>Public health adv
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1528,7 +1454,6 @@ WORLD HEALTH ORGANIZATION. REGIONAL OFFICE FOR EUROPE. <strong>Public health adv
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1691,54 +1616,44 @@ WORLD HEALTH ORGANIZATION. REGIONAL OFFICE FOR EUROPE. <strong>Public health adv
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1837,10 +1752,7 @@ WORLD HEALTH ORGANIZATION. REGIONAL OFFICE FOR EUROPE. <strong>Public health adv
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
-  </script>
-<nav class="page-navigation" aria-label="Página">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-3/15-analise-de-situacao-de-saude-e-decisao-publica.html" class="pagination-link" aria-label="Análise de situação de saúde e decisão pública">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Análise de situação de saúde e decisão pública</span></span>

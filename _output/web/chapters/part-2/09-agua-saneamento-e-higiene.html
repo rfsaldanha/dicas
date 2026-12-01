@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,19 +61,18 @@ div.csl-indent {
 <link href="../../chapters/part-2/08-qualidade-do-ar-queimadas-e-fumaca.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -106,7 +105,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -129,7 +128,6 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -159,19 +157,13 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -265,7 +257,6 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -280,13 +271,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/09-agua-saneamento-e-higiene.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Água, saneamento e higiene</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/09-agua-saneamento-e-higiene.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Água, saneamento e higiene</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -297,13 +288,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -340,10 +331,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -378,10 +372,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -422,10 +419,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -460,10 +460,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -552,10 +555,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -582,7 +588,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -606,12 +612,12 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-2/09-agua-saneamento-e-higiene.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/09-agua-saneamento-e-higiene.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Água, saneamento e higiene</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/09-agua-saneamento-e-higiene.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Água, saneamento e higiene</span></a></li></ol></nav>
 <div class="chapter-opening">
-  <img src="../../assets/openings/cap10-agua-saneamento-qualidade-ambiental-web.webp" alt="Aquarela de bairro brasileiro hipotético sem pessoas, articulando manancial, instalação de tratamento, reservatório fechado, moradias, equipamento de saúde e drenagem de rua. A cena remete à infraestrutura de água e saneamento." width="2400" height="600" class="no-lightbox" fetchpriority="high">
+  <img src="../../assets/openings/cap09-abertura-agua-saneamento-qualidade-ambiental-web.webp" alt="Aquarela de bairro brasileiro hipotético sem pessoas, articulando manancial, instalação de tratamento, reservatório fechado, moradias, equipamento de saúde e drenagem de rua. A cena remete à infraestrutura de água e saneamento." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-agua-saneamento" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Água, saneamento e higiene</span></span></h1>
@@ -633,7 +639,7 @@ div.csl-indent {
 
 <p>Água, saneamento e higiene participam da proteção da saúde em atividades tão diferentes quanto beber, preparar alimentos, tomar banho, cuidar de uma criança e realizar um procedimento em uma unidade de saúde. A proteção depende da quantidade disponível, da qualidade da água e das condições de acesso, mas também do destino das excretas e dos resíduos. Uma falha pode alcançar pessoas que não utilizam o serviço que a originou: o lançamento de esgoto, por exemplo, pode comprometer usos da água a jusante. Por isso, a análise reúne condições domiciliares, infraestrutura coletiva e qualidade ambiental <span class="citation" data-cites="who2020waterquantity who2018sanitation">(<a href="../../backmatter/referencias.html#ref-who2020waterquantity" role="doc-biblioref">Howard et al., 2020</a>; <a href="../../backmatter/referencias.html#ref-who2018sanitation" role="doc-biblioref">World Health Organization, 2018</a>)</span>.</p>
 <p>No Brasil, saneamento básico abrange abastecimento de água potável, esgotamento sanitário, limpeza urbana e manejo de resíduos sólidos, além de drenagem e manejo das águas pluviais urbanas. Esgotamento sanitário é, portanto, um componente desse conjunto. Na literatura internacional, incluindo as publicações da Organização Mundial da Saúde (OMS), a expressão WASH, de <em>water, sanitation and hygiene</em>, reúne água, manejo sanitário de excretas e higiene. Nesse contexto, <em>sanitation</em> se refere ao manejo de excretas e tem abrangência diferente da definição brasileira de saneamento básico <span class="citation" data-cites="brasil2007saneamento who2018sanitation">(<a href="../../backmatter/referencias.html#ref-brasil2007saneamento" role="doc-biblioref">Brasil, 2007</a>; <a href="../../backmatter/referencias.html#ref-who2018sanitation" role="doc-biblioref">World Health Organization, 2018</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: condições, serviços e saúde">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -648,10 +654,10 @@ div.csl-indent {
 </div>
 <p>Essas distinções, organizadas na <a href="#fig-cadeia-agua-saneamento" class="quarto-xref">Figura&nbsp;<span>9.1</span></a>, orientam a escolha dos indicadores. Uma ligação domiciliar informa uma condição de acesso; uma amostra informa o que foi encontrado em determinado ponto e momento; uma internação informa um evento assistencial. Para compreender a cadeia, é preciso relacionar esses registros e reconhecer as unidades, as populações e os períodos a que se referem, conforme os conceitos do <a href="../part-1/03-dados-variaveis-indices-e-indicadores.html" class="quarto-xref"><span>Capítulo 3</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-cadeia-agua-saneamento" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-00-conceitos-print.png" alt="Paisagem hipotética relaciona abastecimento, instalação sanitária e cuidado. O esquema distingue água segura, esgotamento, higiene, qualidade ambiental, exposição, efeitos e resposta. Segurança hídrica reúne condições que precisam persistir no tempo.">
+<div id="fig-cadeia-agua-saneamento" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Paisagem hipotética relaciona abastecimento, instalação sanitária e cuidado. O esquema distingue água segura, esgotamento, higiene, qualidade ambiental, exposição, efeitos e resposta. Segurança hídrica reúne condições que precisam persistir no tempo." data-print-src="arte-cap09-01-conceitos-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-cadeia-agua-saneamento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-00-conceitos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética relaciona abastecimento, instalação sanitária e cuidado. O esquema distingue água segura, esgotamento, higiene, qualidade ambiental, exposição, efeitos e resposta. Segurança hídrica reúne condições que precisam persistir no tempo.">
+<img src="../../assets/figures/arte-cap09-01-conceitos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética relaciona abastecimento, instalação sanitária e cuidado. O esquema distingue água segura, esgotamento, higiene, qualidade ambiental, exposição, efeitos e resposta. Segurança hídrica reúne condições que precisam persistir no tempo.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cadeia-agua-saneamento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.1: Água, saneamento e saúde: conceitos e relações
@@ -668,10 +674,10 @@ Figura&nbsp;9.1: Água, saneamento e saúde: conceitos e relações
 <p>Controle é a atividade do responsável pelo sistema ou solução coletiva para verificar e manter a qualidade. Vigilância é a atuação da autoridade de saúde pública para avaliar o atendimento à norma e o risco à população. O <a href="../../backmatter/indice-fontes.html#vigiagua">Sistema de Informação de Vigilância da Qualidade da Água para Consumo Humano (Sisagua)</a> reúne registros dessas duas atividades. Como elas diferem em finalidade, seleção dos pontos e frequência, a comparação dos resultados deve identificar a origem de cada registro e distinguir monitoramento operacional, rotina sanitária e investigação de situações críticas <span class="citation" data-cites="oliveira2019sisagua brasil2024agua">(<a href="../../backmatter/referencias.html#ref-brasil2024agua" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>; <a href="../../backmatter/referencias.html#ref-oliveira2019sisagua" role="doc-biblioref">Oliveira Júnior et al., 2019</a>)</span>.</p>
 <p>A OMS recomenda uma abordagem preventiva do manancial ao consumidor. O plano de segurança da água identifica perigos, situações capazes de introduzi-los e medidas para impedir ou reduzir a exposição. A verificação laboratorial participa dessa abordagem, juntamente com inspeção, acompanhamento operacional e correção. A <a href="#fig-agua-abastecimento" class="quarto-xref">Figura&nbsp;<span>9.2</span></a> relaciona essas etapas às responsabilidades de controle e vigilância <span class="citation" data-cites="who2023wsp">(<a href="../../backmatter/referencias.html#ref-who2023wsp" role="doc-biblioref">World Health Organization; International Water Association, 2023</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-abastecimento" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-01-abastecimento-print.png" alt="Paisagem hipotética mostra captação, tratamento, reservação e cidade. O esquema acompanha a cadeia até o uso, distinguindo controle pelo responsável e vigilância pela autoridade de saúde. A paisagem não prescreve uma tecnologia de tratamento.">
+<div id="fig-agua-abastecimento" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Paisagem hipotética mostra captação, tratamento, reservação e cidade. O esquema acompanha a cadeia até o uso, distinguindo controle pelo responsável e vigilância pela autoridade de saúde. A paisagem não prescreve uma tecnologia de tratamento." data-print-src="arte-cap09-02-abastecimento-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-abastecimento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-01-abastecimento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética mostra captação, tratamento, reservação e cidade. O esquema acompanha a cadeia até o uso, distinguindo controle pelo responsável e vigilância pela autoridade de saúde. A paisagem não prescreve uma tecnologia de tratamento.">
+<img src="../../assets/figures/arte-cap09-02-abastecimento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética mostra captação, tratamento, reservação e cidade. O esquema acompanha a cadeia até o uso, distinguindo controle pelo responsável e vigilância pela autoridade de saúde. A paisagem não prescreve uma tecnologia de tratamento.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-abastecimento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.2: Do manancial ao consumo: barreiras e responsabilidades
@@ -686,10 +692,10 @@ Figura&nbsp;9.2: Do manancial ao consumo: barreiras e responsabilidades
 <p>Fonte melhorada é uma classificação do tipo de instalação e de seu potencial de proteção. Ela não atesta a qualidade de cada fornecimento. O Programa Conjunto da OMS e do Fundo das Nações Unidas para a Infância (UNICEF) de Monitoramento do Abastecimento de Água, Saneamento e Higiene (JMP) distingue níveis de serviço. O nível básico utiliza fonte melhorada com coleta em até 30 minutos, considerando ida, volta e espera; acima desse tempo, o serviço é limitado. O nível gerido de forma segura exige fonte melhorada no domicílio ou terreno, disponível quando necessária e livre de contaminação fecal e química prioritária <span class="citation" data-cites="jmp2026water">(<a href="../../backmatter/referencias.html#ref-jmp2026water" role="doc-biblioref">World Health Organization; United Nations Children’s Fund, 2026</a>)</span>.</p>
 <p>O Objetivo de Desenvolvimento Sustentável (ODS) 6.1.1 acompanha essa última condição. Considere um bairro hipotético em que todas as moradias possuem ligação à rede, mas o fornecimento é interrompido com frequência. O registro de atendimento descreve o acesso à infraestrutura; para avaliar o serviço seguro, ainda é preciso verificar se a água está disponível quando necessária e se atende aos requisitos de qualidade. Mesmo um resultado favorável nas amostras coletadas durante o fornecimento deixa em aberto a disponibilidade nos demais momentos. A <a href="#fig-agua-acesso" class="quarto-xref">Figura&nbsp;<span>9.3</span></a> distingue esses requisitos.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-acesso" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-02-acesso-print.png" alt="Duas cenas conceituais mostram uso de água no quintal e transporte de recipiente. Três requisitos de serviço seguro aparecem separados: fonte no local, disponibilidade e qualidade. A aparência da água não comprova potabilidade.">
+<div id="fig-agua-acesso" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas cenas conceituais mostram uso de água no quintal e transporte de recipiente. Três requisitos de serviço seguro aparecem separados: fonte no local, disponibilidade e qualidade. A aparência da água não comprova potabilidade." data-print-src="arte-cap09-03-acesso-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-acesso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-02-acesso.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas conceituais mostram uso de água no quintal e transporte de recipiente. Três requisitos de serviço seguro aparecem separados: fonte no local, disponibilidade e qualidade. A aparência da água não comprova potabilidade.">
+<img src="../../assets/figures/arte-cap09-03-acesso.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas conceituais mostram uso de água no quintal e transporte de recipiente. Três requisitos de serviço seguro aparecem separados: fonte no local, disponibilidade e qualidade. A aparência da água não comprova potabilidade.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-acesso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.3: Acesso, disponibilidade e qualidade são requisitos distintos
@@ -708,10 +714,10 @@ Figura&nbsp;9.3: Acesso, disponibilidade e qualidade são requisitos distintos
 <p>A ausência de <em>E. coli</em> em 100 mL é uma referência central da avaliação microbiológica. O volume faz parte da informação: resultados obtidos com volumes ou métodos diferentes não podem ser classificados apenas pelo número ou pela palavra registrada. Coleta, conservação, transporte, tempo até a análise e procedimento laboratorial influenciam a validade do resultado. Esses aspectos devem acompanhar a cadeia de identificação da amostra e as regras de aceitação <span class="citation" data-cites="brasil2024agua">(<a href="../../backmatter/referencias.html#ref-brasil2024agua" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>)</span>.</p>
 <p>Uma amostra negativa informa a ausência de detecção no material examinado, naquele ponto e momento. A avaliação do abastecimento também precisa considerar contaminação intermitente, pontos não amostrados e agentes que se comportam diferentemente do indicador. A <a href="#fig-agua-microbiologia" class="quarto-xref">Figura&nbsp;<span>9.4</span></a> relaciona a observação ao alcance da conclusão. Diante de um resultado positivo, a investigação da causa e a recoleta devem acompanhar as medidas oportunas de proteção quando houver risco identificado <span class="citation" data-cites="who2023wsp">(<a href="../../backmatter/referencias.html#ref-who2023wsp" role="doc-biblioref">World Health Organization; International Water Association, 2023</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-microbiologia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-03-microbiologia-print.png" alt="O percurso liga ponto e momento, coleta e análise, resultado e avaliação. Ausência de E. coli em 100 mL se refere à amostra; detecção indica necessidade de ação. Cobertura do plano e representatividade limitam conclusões populacionais.">
+<div id="fig-agua-microbiologia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="O percurso liga ponto e momento, coleta e análise, resultado e avaliação. Ausência de E. coli em 100 mL se refere à amostra; detecção indica necessidade de ação. Cobertura do plano e representatividade limitam conclusões populacionais." data-print-src="arte-cap09-04-microbiologia-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-microbiologia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-03-microbiologia.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O percurso liga ponto e momento, coleta e análise, resultado e avaliação. Ausência de E. coli em 100 mL se refere à amostra; detecção indica necessidade de ação. Cobertura do plano e representatividade limitam conclusões populacionais.">
+<img src="../../assets/figures/arte-cap09-04-microbiologia.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O percurso liga ponto e momento, coleta e análise, resultado e avaliação. Ausência de E. coli em 100 mL se refere à amostra; detecção indica necessidade de ação. Cobertura do plano e representatividade limitam conclusões populacionais.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-microbiologia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.4: Da amostra microbiológica ao alcance da interpretação
@@ -728,10 +734,10 @@ Figura&nbsp;9.4: Da amostra microbiológica ao alcance da interpretação
 <p>Turbidez é uma propriedade óptica relacionada ao espalhamento da luz por partículas. Pode variar com características do manancial, remoção de partículas no tratamento e condições da distribuição. Sua utilidade sanitária inclui a avaliação da filtração e da possibilidade de partículas dificultarem a ação do desinfetante. A investigação de patógenos requer análises microbiológicas específicas. Aplique os critérios de turbidez à tecnologia, etapa e ponto correspondentes <span class="citation" data-cites="who2022drinking brasil2024agua">(<a href="../../backmatter/referencias.html#ref-brasil2024agua" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2022drinking" role="doc-biblioref">World Health Organization, 2022a</a>)</span>.</p>
 <p>O residual de desinfetante acompanha a permanência de uma barreira na água distribuída. Sua interpretação depende do agente empregado, do tempo de contato, das condições da água e das características do sistema. Avalie a proteção microbiológica em conjunto com o residual; valores insuficientes sinalizam a necessidade de investigar consumo do agente, dosagem, tempo de permanência e integridade da rede. Turbidez e residual são complementares, conforme a <a href="#fig-agua-desinfeccao" class="quarto-xref">Figura&nbsp;<span>9.5</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-desinfeccao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-04-desinfeccao-print.png" alt="Três cenas hipotéticas mostram tratamento, análise e ponto de consumo. O esquema distingue partículas, barreira de desinfecção e etapa de coleta. A figura não descreve um procedimento de coleta nem certifica a segurança pela aparência.">
+<div id="fig-agua-desinfeccao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas hipotéticas mostram tratamento, análise e ponto de consumo. O esquema distingue partículas, barreira de desinfecção e etapa de coleta. A figura não descreve um procedimento de coleta nem certifica a segurança pela aparência." data-print-src="arte-cap09-05-desinfeccao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-desinfeccao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-04-desinfeccao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram tratamento, análise e ponto de consumo. O esquema distingue partículas, barreira de desinfecção e etapa de coleta. A figura não descreve um procedimento de coleta nem certifica a segurança pela aparência.">
+<img src="../../assets/figures/arte-cap09-05-desinfeccao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram tratamento, análise e ponto de consumo. O esquema distingue partículas, barreira de desinfecção e etapa de coleta. A figura não descreve um procedimento de coleta nem certifica a segurança pela aparência.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-desinfeccao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.5: Turbidez e residual: observações complementares
@@ -750,10 +756,10 @@ Figura&nbsp;9.5: Turbidez e residual: observações complementares
 <p>Concentração e duração são dimensões distintas. Alguns perigos exigem resposta a episódios agudos; outros demandam acompanhamento de exposições repetidas. No caso do fluoreto, a interpretação considera a concentração e a finalidade do monitoramento. Para os subprodutos da desinfecção, o controle do processo deve preservar a proteção microbiológica. Essas diferenças orientam a avaliação de cada substância e precisam permanecer visíveis na apresentação das excedências <span class="citation" data-cites="brasil2024agua">(<a href="../../backmatter/referencias.html#ref-brasil2024agua" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>)</span>.</p>
 <p>A <a href="#fig-agua-quimica" class="quarto-xref">Figura&nbsp;<span>9.6</span></a> organiza fonte, ocorrência, contato e efeito como etapas de investigação. A detecção de uma substância em água bruta orienta a investigação das condições de exposição. Para estimar a concentração no consumo e a dose individual, considere tratamento, mistura de fontes, consumo, duração e outras vias relevantes, articulando o monitoramento ambiental à avaliação da exposição humana.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-quimica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-05-quimica-print.png" alt="Etapas separam fonte, ocorrência no meio, contato humano e efeito investigado. Duas notas distinguem concentração de duração e limite de quantificação de ausência. As setas indicam percurso de investigação, sem atribuição causal automática.">
+<div id="fig-agua-quimica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Etapas separam fonte, ocorrência no meio, contato humano e efeito investigado. Duas notas distinguem concentração de duração e limite de quantificação de ausência. As setas indicam percurso de investigação, sem atribuição causal automática." data-print-src="arte-cap09-06-quimica-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-quimica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-05-quimica.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Etapas separam fonte, ocorrência no meio, contato humano e efeito investigado. Duas notas distinguem concentração de duração e limite de quantificação de ausência. As setas indicam percurso de investigação, sem atribuição causal automática.">
+<img src="../../assets/figures/arte-cap09-06-quimica.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Etapas separam fonte, ocorrência no meio, contato humano e efeito investigado. Duas notas distinguem concentração de duração e limite de quantificação de ausência. As setas indicam percurso de investigação, sem atribuição causal automática.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-quimica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.6: Substância, concentração e tempo na avaliação da exposição
@@ -772,10 +778,10 @@ Figura&nbsp;9.6: Substância, concentração e tempo na avaliação da exposiç�
 <p>No ODS 6.2.1a, serviço gerido de forma segura utiliza instalação melhorada não compartilhada com outros domicílios e manejo seguro das excretas: tratamento e disposição no local, ou remoção e tratamento fora dele. A classificação distingue instalações compartilhadas, soluções não melhoradas e defecação a céu aberto. Soluções locais podem integrar o nível seguro, desde que sua cadeia seja demonstrada; conexão à rede não comprova tratamento <span class="citation" data-cites="jmp2026sanitation un2026sdg621">(<a href="../../backmatter/referencias.html#ref-un2026sdg621" role="doc-biblioref">United Nations Statistics Division, 2026a</a>; <a href="../../backmatter/referencias.html#ref-jmp2026sanitation" role="doc-biblioref">World Health Organization; United Nations Children’s Fund, <em>[S.d.]</em></a>)</span>.</p>
 <p>A <a href="#fig-esgotamento-cadeia" class="quarto-xref">Figura&nbsp;<span>9.7</span></a> apresenta dois percursos. Nos sistemas em rede, devem ser avaliados coleta, transporte, tratamento e destinação. Nas soluções locais, contenção e tratamento no terreno podem coexistir com remoção periódica do lodo, que também precisa de transporte e destino adequados. O planejamento de segurança do saneamento permite examinar perigos e grupos expostos em cada etapa, inclusive trabalhadores, moradores vizinhos e usuários da água ou do solo a jusante <span class="citation" data-cites="who2022ssp">(<a href="../../backmatter/referencias.html#ref-who2022ssp" role="doc-biblioref">World Health Organization, 2022b</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-esgotamento-cadeia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-06-esgotamento-print.png" alt="Duas cenas conceituais representam rede urbana e solução local com remoção de lodo. Percursos distinguem coleta, transporte, tratamento e destinação, incluindo tratamento e disposição no local. A segurança depende de verificar toda a cadeia.">
+<div id="fig-esgotamento-cadeia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas cenas conceituais representam rede urbana e solução local com remoção de lodo. Percursos distinguem coleta, transporte, tratamento e destinação, incluindo tratamento e disposição no local. A segurança depende de verificar toda a cadeia." data-print-src="arte-cap09-07-esgotamento-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-esgotamento-cadeia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-06-esgotamento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas conceituais representam rede urbana e solução local com remoção de lodo. Percursos distinguem coleta, transporte, tratamento e destinação, incluindo tratamento e disposição no local. A segurança depende de verificar toda a cadeia.">
+<img src="../../assets/figures/arte-cap09-07-esgotamento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas conceituais representam rede urbana e solução local com remoção de lodo. Percursos distinguem coleta, transporte, tratamento e destinação, incluindo tratamento e disposição no local. A segurança depende de verificar toda a cadeia.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-esgotamento-cadeia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.7: Cadeias de esgotamento em rede e de soluções locais
@@ -799,10 +805,10 @@ Figura&nbsp;9.7: Cadeias de esgotamento em rede e de soluções locais
 <p>Resíduos exigem observar geração, segregação quando aplicável, acondicionamento, coleta, transporte, tratamento e destinação. A taxa de coleta não descreve todos esses componentes. Resíduos acumulados podem criar abrigos ou condições favoráveis a animais de interesse sanitário, obstruir o escoamento e expor trabalhadores; esses mecanismos devem ser investigados segundo material, manejo e contexto, sem atribuir automaticamente qualquer doença à presença de lixo. Nos serviços de saúde, a avaliação deve incluir a proteção de trabalhadores e usuários <span class="citation" data-cites="who2022washfit">(<a href="../../backmatter/referencias.html#ref-who2022washfit" role="doc-biblioref">World Health Organization; United Nations Children’s Fund, 2022</a>)</span>.</p>
 <p>A <a href="#fig-higiene-ambiente" class="quarto-xref">Figura&nbsp;<span>9.8</span></a> reúne essas escalas de intervenção, do cuidado pessoal à infraestrutura coletiva. Para investigar a contaminação ambiental, identifique agente, meio e localização; para avaliar o contato humano, acrescente população, via e tempo. A coleta em um córrego caracteriza uma condição diferente da coleta na rede ou no recipiente doméstico. Manter essa identificação permite localizar em que ponto da cadeia a proteção precisa ser reforçada <span class="citation" data-cites="who2022drinking">(<a href="../../backmatter/referencias.html#ref-who2022drinking" role="doc-biblioref">World Health Organization, 2022a</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-higiene-ambiente" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-07-higiene-print.png" alt="Três vinhetas mostram lavagem das mãos, manutenção de drenagem e armazenamento de resíduos de serviço de saúde. Rótulos distinguem meios e práticas, escoamento e contato, coleta e destino. Cores dos recipientes não representam uma norma de segregação.">
+<div id="fig-higiene-ambiente" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três vinhetas mostram lavagem das mãos, manutenção de drenagem e armazenamento de resíduos de serviço de saúde. Rótulos distinguem meios e práticas, escoamento e contato, coleta e destino. Cores dos recipientes não representam uma norma de segregação." data-print-src="arte-cap09-08-higiene-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-higiene-ambiente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-07-higiene.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três vinhetas mostram lavagem das mãos, manutenção de drenagem e armazenamento de resíduos de serviço de saúde. Rótulos distinguem meios e práticas, escoamento e contato, coleta e destino. Cores dos recipientes não representam uma norma de segregação.">
+<img src="../../assets/figures/arte-cap09-08-higiene.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três vinhetas mostram lavagem das mãos, manutenção de drenagem e armazenamento de resíduos de serviço de saúde. Rótulos distinguem meios e práticas, escoamento e contato, coleta e destino. Cores dos recipientes não representam uma norma de segregação.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-higiene-ambiente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.8: Higiene, drenagem e resíduos: escalas complementares
@@ -819,10 +825,10 @@ Figura&nbsp;9.8: Higiene, drenagem e resíduos: escalas complementares
 <p>Na via fecal-oral, agentes eliminados nas fezes podem alcançar água, mãos, alimentos, objetos e solo e, posteriormente, ser ingeridos. Proteção do abastecimento, manejo de excretas, higiene das mãos e dos alimentos atuam em pontos distintos. Como uma doença diarreica pode resultar de mais de uma dessas vias, a investigação de sua origem precisa examinar os possíveis contatos <span class="citation" data-cites="who2018sanitation">(<a href="../../backmatter/referencias.html#ref-who2018sanitation" role="doc-biblioref">World Health Organization, 2018</a>)</span>.</p>
 <p>A leptospirose envolve contato com água ou solo contaminados pela urina de animais infectados, sobretudo roedores, com entrada da bactéria por mucosas ou pele, especialmente quando há lesões ou imersão prolongada. Manejo de resíduos, saneamento e redução do contato com água contaminada atuam sobre essa via, distinta da transmissão vetorial. O <a href="07-precipitacao-secas-inundacoes-e-deslizamentos.html" class="quarto-xref"><span>Capítulo 7</span></a> discute como inundações modificam essas exposições. Algumas parasitoses envolvem solo ou hospedeiros intermediários; a exposição química depende da substância, da concentração e da duração. A <a href="#fig-agua-vias-saude" class="quarto-xref">Figura&nbsp;<span>9.9</span></a> distingue essas trajetórias <span class="citation" data-cites="brasil2026leptospirose who2022ssp">(<a href="../../backmatter/referencias.html#ref-brasil2026leptospirose" role="doc-biblioref">Brasil. Ministério da Saúde, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-who2022ssp" role="doc-biblioref">World Health Organization, 2022b</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-vias-saude" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-08-vias-print.png" alt="Três linhas distinguem transmissão fecal-oral, contato com água ou solo contaminados e exposição química. As linhas se ligam à investigação de efeitos; suscetibilidade, proteção e acesso ao cuidado modificam as relações.">
+<div id="fig-agua-vias-saude" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três linhas distinguem transmissão fecal-oral, contato com água ou solo contaminados e exposição química. As linhas se ligam à investigação de efeitos; suscetibilidade, proteção e acesso ao cuidado modificam as relações." data-print-src="arte-cap09-09-vias-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-vias-saude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-08-vias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três linhas distinguem transmissão fecal-oral, contato com água ou solo contaminados e exposição química. As linhas se ligam à investigação de efeitos; suscetibilidade, proteção e acesso ao cuidado modificam as relações.">
+<img src="../../assets/figures/arte-cap09-09-vias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três linhas distinguem transmissão fecal-oral, contato com água ou solo contaminados e exposição química. As linhas se ligam à investigação de efeitos; suscetibilidade, proteção e acesso ao cuidado modificam as relações.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-vias-saude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.9: Vias de exposição e investigação dos efeitos na saúde
@@ -843,10 +849,10 @@ Figura&nbsp;9.9: Vias de exposição e investigação dos efeitos na saúde
 <p>Para a saúde pública, o ponto de partida é traduzir essas dimensões em perguntas sobre pessoas e serviços: quem dispõe de água, quando ela está disponível, quais barreiras sanitárias funcionam e como o cuidado será mantido durante uma falha. A confiabilidade depende de manutenção, energia, pessoal, insumos, comunicação e capacidade de recuperação. Uma fonte alternativa só contribui para a proteção quando sua disponibilidade, qualidade e acesso são avaliados <span class="citation" data-cites="who2023wsp who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023b</a>; <a href="../../backmatter/referencias.html#ref-who2023wsp" role="doc-biblioref">World Health Organization; International Water Association, 2023</a>)</span>.</p>
 <p>A <a href="#fig-seguranca-hidrica-dimensoes" class="quarto-xref">Figura&nbsp;<span>9.10</span></a> reúne dimensões complementares para orientar essa leitura conjunta. Um território pode melhorar cobertura e continuar com interrupções; outro pode ter bons resultados nas amostras e baixa cobertura da vigilância. A avaliação precisa tornar essas combinações visíveis, inclusive em soluções rurais, periferias e instituições que podem ficar pouco representadas nas médias.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-seguranca-hidrica-dimensoes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-09-seguranca-print.png" alt="Seis campos descrevem acesso, quantidade, qualidade, confiabilidade, ecossistemas e continuidade dos serviços essenciais. Campos sem pesos, escores ou magnitudes; o conjunto orienta perguntas e não constitui um índice.">
+<div id="fig-seguranca-hidrica-dimensoes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Seis campos descrevem acesso, quantidade, qualidade, confiabilidade, ecossistemas e continuidade dos serviços essenciais. Campos sem pesos, escores ou magnitudes; o conjunto orienta perguntas e não constitui um índice." data-print-src="arte-cap09-10-seguranca-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-seguranca-hidrica-dimensoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-09-seguranca.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Seis campos descrevem acesso, quantidade, qualidade, confiabilidade, ecossistemas e continuidade dos serviços essenciais. Campos sem pesos, escores ou magnitudes; o conjunto orienta perguntas e não constitui um índice.">
+<img src="../../assets/figures/arte-cap09-10-seguranca.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Seis campos descrevem acesso, quantidade, qualidade, confiabilidade, ecossistemas e continuidade dos serviços essenciais. Campos sem pesos, escores ou magnitudes; o conjunto orienta perguntas e não constitui um índice.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-seguranca-hidrica-dimensoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.10: Dimensões complementares de segurança hídrica para a saúde
@@ -907,10 +913,10 @@ Quadro&nbsp;9.1: Dimensões de segurança hídrica para a saúde
 <p>O <a href="../../backmatter/indice-fontes.html#vigiagua">Programa Nacional de Vigilância da Qualidade da Água para Consumo Humano (Vigiagua)</a> utiliza o Sisagua para registrar formas de abastecimento e resultados de controle e vigilância. A avaliação de sua cobertura deve verificar quais formas, pontos e populações estão representados. O SINISA fornece informações administrativas de prestadores, com universos e critérios próprios <span class="citation" data-cites="oliveira2019sisagua sinisa2025resultados">(<a href="../../backmatter/referencias.html#ref-sinisa2025resultados" role="doc-biblioref">Ministério das Cidades, 2025</a>; <a href="../../backmatter/referencias.html#ref-oliveira2019sisagua" role="doc-biblioref">Oliveira Júnior et al., 2019</a>)</span>.</p>
 <p>O <a href="../../backmatter/indice-fontes.html#ibge">Instituto Brasileiro de Geografia e Estatística (IBGE)</a> produz censos e pesquisas que caracterizam domicílios e população conforme as variáveis e o desenho de cada levantamento. O <a href="../../backmatter/indice-fontes.html#jmp">JMP</a> harmoniza definições e estimativas internacionais. Para uma análise municipal, é preciso verificar quais dados têm representatividade nessa escala e quais componentes requerem levantamento local. A <a href="#fig-agua-fontes" class="quarto-xref">Figura&nbsp;<span>9.11</span></a> relaciona essas fontes às perguntas que podem ajudar a responder <span class="citation" data-cites="un2026sdg611 un2026sdg621">(<a href="../../backmatter/referencias.html#ref-un2026sdg611" role="doc-biblioref">United Nations Statistics Division, 2026b</a>, <a href="../../backmatter/referencias.html#ref-un2026sdg621" role="doc-biblioref">2026a</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-fontes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-10-fontes-print.png" alt="Quatro linhas relacionam população e domicílios ao IBGE e levantamentos locais, amostras ao Sisagua, operação ao SINISA e comparação internacional ao JMP. Integrar exige compatibilizar ano, universo e denominador.">
+<div id="fig-agua-fontes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro linhas relacionam população e domicílios ao IBGE e levantamentos locais, amostras ao Sisagua, operação ao SINISA e comparação internacional ao JMP. Integrar exige compatibilizar ano, universo e denominador." data-print-src="arte-cap09-11-fontes-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-fontes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-10-fontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro linhas relacionam população e domicílios ao IBGE e levantamentos locais, amostras ao Sisagua, operação ao SINISA e comparação internacional ao JMP. Integrar exige compatibilizar ano, universo e denominador.">
+<img src="../../assets/figures/arte-cap09-11-fontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro linhas relacionam população e domicílios ao IBGE e levantamentos locais, amostras ao Sisagua, operação ao SINISA e comparação internacional ao JMP. Integrar exige compatibilizar ano, universo e denominador.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-fontes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.11: Da pergunta à fonte e à unidade de observação
@@ -971,10 +977,10 @@ Quadro&nbsp;9.2: Indicadores de água, saneamento e higiene usados em saúde pú
 <h2 data-number="9.7" class="anchored" data-anchor-id="protocolo-de-cálculo-e-disponibilidade"><span class="header-section-number">9.7</span> Protocolo de cálculo e disponibilidade</h2>
 <p>O cálculo começa pela identificação do universo elegível, isto é, do conjunto de pessoas, registros ou volumes que atende aos critérios de inclusão da medida. Em seguida, verificam-se a validade e as informações necessárias à classificação. A <a href="#fig-agua-protocolo" class="quarto-xref">Figura&nbsp;<span>9.12</span></a> organiza esse percurso até a publicação. As fichas do <a href="../part-4/20-fichas-agua-esgotamento-sanitario-e-higiene.html" class="quarto-xref"><span>Capítulo 20</span></a> especificam as regras de cada indicador.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-protocolo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-11-protocolo-print.png" alt="O fluxo separa elegibilidade, validade, classificação e publicação. Três bases são distintas: população, resultados de amostras e volumes de esgoto. Ausente, indeterminado e zero conservam significados próprios.">
+<div id="fig-agua-protocolo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="O fluxo separa elegibilidade, validade, classificação e publicação. Três bases são distintas: população, resultados de amostras e volumes de esgoto. Ausente, indeterminado e zero conservam significados próprios." data-print-src="arte-cap09-12-protocolo-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-protocolo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-11-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O fluxo separa elegibilidade, validade, classificação e publicação. Três bases são distintas: população, resultados de amostras e volumes de esgoto. Ausente, indeterminado e zero conservam significados próprios.">
+<img src="../../assets/figures/arte-cap09-12-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O fluxo separa elegibilidade, validade, classificação e publicação. Três bases são distintas: população, resultados de amostras e volumes de esgoto. Ausente, indeterminado e zero conservam significados próprios.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-protocolo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.12: Selecionar, classificar e publicar sem trocar denominadores
@@ -991,7 +997,7 @@ Figura&nbsp;9.12: Selecionar, classificar e publicar sem trocar denominadores
 <section id="aplicação-na-gestão" class="level2 page-columns page-full" data-number="9.8">
 <h2 data-number="9.8" class="anchored" data-anchor-id="aplicação-na-gestão"><span class="header-section-number">9.8</span> Aplicação na gestão</h2>
 <p>O diagnóstico deve reunir cobertura, continuidade, qualidade, alcance da vigilância e consequências para o cuidado. Prioridades podem surgir de baixa cobertura, falhas recorrentes ou ausência persistente de informações em territórios vulnerabilizados. Um município com poucos registros não deve parecer protegido apenas porque não há não conformidades cadastradas. O <a href="../part-3/15-analise-de-situacao-de-saude-e-decisao-publica.html" class="quarto-xref"><span>Capítulo 15</span></a> orienta a passagem da medida à pergunta gerencial.</p>
-<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Conceito-chave: serviço, vigilância e conformidade">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1006,10 +1012,10 @@ Figura&nbsp;9.12: Selecionar, classificar e publicar sem trocar denominadores
 </div>
 <p>A <a href="#fig-agua-gestao" class="quarto-xref">Figura&nbsp;<span>9.13</span></a> relaciona diagnóstico e resposta. Diante de um resultado relevante, a equipe verifica identificação, ponto, parâmetro e validade; avalia população potencialmente alcançada e gravidade; articula inspeção, medidas corretivas e comunicação; e acompanha a situação até verificar a resposta. A prioridade e o tempo de atuação dependem do risco, sem aguardar o fechamento de um painel anual. O registro deve permitir relacionar problema, responsável, providência e acompanhamento <span class="citation" data-cites="who2023wsp brasil2024agua">(<a href="../../backmatter/referencias.html#ref-brasil2024agua" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2023wsp" role="doc-biblioref">World Health Organization; International Water Association, 2023</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-gestao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-12-gestao-print.png" alt="Três cenas hipotéticas mostram planejamento, observação e comunicação. O ciclo conecta verificar, avaliar risco, agir e acompanhar, com retorno ao planejamento. A quantidade de ações não demonstra por si só proteção alcançada.">
+<div id="fig-agua-gestao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três cenas hipotéticas mostram planejamento, observação e comunicação. O ciclo conecta verificar, avaliar risco, agir e acompanhar, com retorno ao planejamento. A quantidade de ações não demonstra por si só proteção alcançada." data-print-src="arte-cap09-13-gestao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-gestao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-12-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram planejamento, observação e comunicação. O ciclo conecta verificar, avaliar risco, agir e acompanhar, com retorno ao planejamento. A quantidade de ações não demonstra por si só proteção alcançada.">
+<img src="../../assets/figures/arte-cap09-13-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram planejamento, observação e comunicação. O ciclo conecta verificar, avaliar risco, agir e acompanhar, com retorno ao planejamento. A quantidade de ações não demonstra por si só proteção alcançada.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-gestao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.13: Da identificação do problema à verificação da resposta
@@ -1032,10 +1038,10 @@ Figura&nbsp;9.13: Da identificação do problema à verificação da resposta
 <p>O <a href="../part-4/20-fichas-agua-esgotamento-sanitario-e-higiene.html" class="quarto-xref"><span>Capítulo 20</span></a> reúne as nove fichas deste tema. A <a href="#fig-agua-navegacao" class="quarto-xref">Figura&nbsp;<span>9.14</span></a> organiza a passagem da pergunta ao método e à fonte. Comece pela finalidade e pela interpretação; em seguida, confira universo, fórmula, disponibilidade e limitações. Os códigos distinguem medidas que podem ter nomes próximos e denominadores diferentes.</p>
 <p>Estudos integrados podem recorrer às fichas de precipitação e seca (<a href="../part-4/18-fichas-precipitacao-e-seca-meteorologica.html" class="quarto-xref"><span>Capítulo 18</span></a>), ambiente urbano (<a href="../part-4/21-fichas-vegetacao-espacos-publicos-e-calor-urbano.html" class="quarto-xref"><span>Capítulo 21</span></a>), desastres (<a href="../part-4/22-fichas-impactos-dos-desastres.html" class="quarto-xref"><span>Capítulo 22</span></a>), vulnerabilidade (<a href="../part-4/23-fichas-vulnerabilidade-social-e-adensamento-domiciliar.html" class="quarto-xref"><span>Capítulo 23</span></a>), mortalidade e internações (<a href="../part-4/24-fichas-mortalidade-e-internacoes-hospitalares.html" class="quarto-xref"><span>Capítulo 24</span></a>) e resposta (<a href="../part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.html" class="quarto-xref"><span>Capítulo 25</span></a>). A pergunta definida orienta a combinação, preservando os recortes de cada medida. Nas fichas, os vínculos de retorno permitem recuperar o contexto antes de interpretar o resultado ou orientar uma ação.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-navegacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap10-13-navegacao-print.png" alt="O percurso começa no contexto de água e saneamento, passa pelas nove fichas operacionais e chega à fonte e à decisão. Três famílias distinguem serviços populacionais, amostras de água e indicadores administrativos. Capítulos complementares apoiam estudos integrados.">
+<div id="fig-agua-navegacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="O percurso começa no contexto de água e saneamento, passa pelas nove fichas operacionais e chega à fonte e à decisão. Três famílias distinguem serviços populacionais, amostras de água e indicadores administrativos. Capítulos complementares apoiam estudos integrados." data-print-src="arte-cap09-14-navegacao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-navegacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap10-13-navegacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O percurso começa no contexto de água e saneamento, passa pelas nove fichas operacionais e chega à fonte e à decisão. Três famílias distinguem serviços populacionais, amostras de água e indicadores administrativos. Capítulos complementares apoiam estudos integrados.">
+<img src="../../assets/figures/arte-cap09-14-navegacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O percurso começa no contexto de água e saneamento, passa pelas nove fichas operacionais e chega à fonte e à decisão. Três famílias distinguem serviços populacionais, amostras de água e indicadores administrativos. Capítulos complementares apoiam estudos integrados.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-navegacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.14: Percurso entre contexto, fichas e aplicação
@@ -1198,50 +1204,15 @@ WORLD HEALTH ORGANIZATION; UNITED NATIONS CHILDREN’S FUND. <strong>Hygiene</st
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Alternar modo escuro");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Alternar modo escuro");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1316,30 +1287,11 @@ WORLD HEALTH ORGANIZATION; UNITED NATIONS CHILDREN’S FUND. <strong>Hygiene</st
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1353,70 +1305,8 @@ WORLD HEALTH ORGANIZATION; UNITED NATIONS CHILDREN’S FUND. <strong>Hygiene</st
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1430,7 +1320,6 @@ WORLD HEALTH ORGANIZATION; UNITED NATIONS CHILDREN’S FUND. <strong>Hygiene</st
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1593,54 +1482,44 @@ WORLD HEALTH ORGANIZATION; UNITED NATIONS CHILDREN’S FUND. <strong>Hygiene</st
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1739,10 +1618,7 @@ WORLD HEALTH ORGANIZATION; UNITED NATIONS CHILDREN’S FUND. <strong>Hygiene</st
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
-  </script>
-<nav class="page-navigation" aria-label="Página">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-2/08-qualidade-do-ar-queimadas-e-fumaca.html" class="pagination-link" aria-label="Qualidade do ar, queimadas e fumaça">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Qualidade do ar, queimadas e fumaça</span></span>

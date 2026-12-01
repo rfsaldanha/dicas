@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,19 +61,18 @@ div.csl-indent {
 <link href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -109,7 +108,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -132,7 +131,6 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -162,19 +160,13 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -268,7 +260,6 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -283,13 +274,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/07-precipitacao-secas-inundacoes-e-deslizamentos.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Precipitação, secas, inundações e deslizamentos</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/07-precipitacao-secas-inundacoes-e-deslizamentos.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Precipitação, secas, inundações e deslizamentos</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -300,13 +291,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -343,10 +334,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -381,10 +375,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -425,10 +422,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -463,10 +463,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -555,10 +558,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -585,7 +591,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -617,12 +623,12 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-2/07-precipitacao-secas-inundacoes-e-deslizamentos.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/07-precipitacao-secas-inundacoes-e-deslizamentos.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Precipitação, secas, inundações e deslizamentos</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html">Parte II — Fenômenos e indicadores de clima e ambiente</a></li><li class="breadcrumb-item"><a href="../../chapters/part-2/07-precipitacao-secas-inundacoes-e-deslizamentos.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Precipitação, secas, inundações e deslizamentos</span></a></li></ol></nav>
 <div class="chapter-opening">
-  <img src="../../assets/openings/cap8-precipitacao-secas-eventos-hidrologicos-web.webp" alt="Aquarela de vale brasileiro hipotético sem pessoas, com rio sinuoso, margens parcialmente expostas, vegetação seca no primeiro plano e chuva localizada sobre encostas distantes. A paisagem remete à distribuição da água e das chuvas." width="2400" height="600" class="no-lightbox" fetchpriority="high">
+  <img src="../../assets/openings/cap07-abertura-precipitacao-secas-eventos-hidrologicos-web.webp" alt="Aquarela de vale brasileiro hipotético sem pessoas, com rio sinuoso, margens parcialmente expostas, vegetação seca no primeiro plano e chuva localizada sobre encostas distantes. A paisagem remete à distribuição da água e das chuvas." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-precipitacao" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Precipitação, secas, inundações e deslizamentos</span></span></h1>
@@ -645,7 +651,7 @@ div.csl-indent {
 <p>A água conecta o clima às condições em que as pessoas vivem, trabalham e recebem cuidados de saúde. A quantidade e a distribuição das chuvas influenciam a disponibilidade de água para consumo e higiene, a produção de alimentos e a circulação de agentes infecciosos. Essas relações se manifestam tanto na sazonalidade das chuvas quanto em períodos de excesso ou déficit. Compreender como o regime pluviométrico modifica os riscos e as necessidades de proteção da população é fundamental para a saúde pública <span class="citation" data-cites="ipcc2022saude barcellos2009clima">(<a href="../../backmatter/referencias.html#ref-barcellos2009clima" role="doc-biblioref">Barcellos et al., 2009</a>; <a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>)</span>.</p>
 <p>Inundações e movimentos de massa podem causar afogamentos, lesões e danos à infraestrutura de água e aos serviços. As secas podem comprometer a alimentação, os meios de vida e o transporte, além de favorecer exposições à poeira e à fumaça. Em ambos os casos, perdas de moradia e renda e dificuldades de acesso ao cuidado podem persistir após o evento físico <span class="citation" data-cites="who2014floods who2026drought freitas2014desastres">(<a href="../../backmatter/referencias.html#ref-freitas2014desastres" role="doc-biblioref">Freitas et al., 2014</a>; <a href="../../backmatter/referencias.html#ref-who2026drought" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-who2014floods" role="doc-biblioref">World Health Organization Regional Office for Europe, 2014</a>)</span>.</p>
 <p>As relações com a saúde também se manifestam na rotina dos territórios. A chuva pode renovar habitats de vetores, enquanto períodos secos podem estimular o armazenamento inadequado de água. Temperatura, saneamento e manejo ambiental modificam esses mecanismos. Por isso, a análise precisa explicar como as condições hidrometeorológicas alteram as exposições e o funcionamento dos serviços, considerando o contexto e o tempo entre os processos <span class="citation" data-cites="lowe2021dengue who2023framework">(<a href="../../backmatter/referencias.html#ref-lowe2021dengue" role="doc-biblioref">Lowe et al., 2021</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: fenômeno, exposição e consequência">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -664,10 +670,10 @@ div.csl-indent {
 </div>
 <p>A <a href="#fig-cadeia-hidrometeorologica" class="quarto-xref">Figura&nbsp;<span>7.1</span></a> organiza essas relações. O capítulo parte da medição da chuva, examina o excesso e o déficit de água e desenvolve seus caminhos até a saúde. Ao final, reúne critérios para escolher fontes e indicadores e mostra como utilizá-los na gestão.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-cadeia-hidrometeorologica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três paisagens hipotéticas contrastam chuva regular, excesso e déficit. O esquema distingue precipitação, estiagem e seca, processos hidrológicos e movimentos de massa, exposição, efeitos sanitários e desastre. Água, vetores, alimento, ar e serviços mediam relações modificadas por vulnerabilidade e capacidade." data-print-src="arte-cap8-00-conceitos-print.png">
+<div id="fig-cadeia-hidrometeorologica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três paisagens hipotéticas contrastam chuva regular, excesso e déficit. O esquema distingue precipitação, estiagem e seca, processos hidrológicos e movimentos de massa, exposição, efeitos sanitários e desastre. Água, vetores, alimento, ar e serviços mediam relações modificadas por vulnerabilidade e capacidade." data-print-src="arte-cap07-01-conceitos-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-cadeia-hidrometeorologica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-00-conceitos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;7.1: Da precipitação às exposições e aos efeitos na saúde"><img src="../../assets/figures/arte-cap8-00-conceitos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três paisagens hipotéticas contrastam chuva regular, excesso e déficit. O esquema distingue precipitação, estiagem e seca, processos hidrológicos e movimentos de massa, exposição, efeitos sanitários e desastre. Água, vetores, alimento, ar e serviços mediam relações modificadas por vulnerabilidade e capacidade."></a>
+<a href="../../assets/figures/arte-cap07-01-conceitos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;7.1: Da precipitação às exposições e aos efeitos na saúde"><img src="../../assets/figures/arte-cap07-01-conceitos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três paisagens hipotéticas contrastam chuva regular, excesso e déficit. O esquema distingue precipitação, estiagem e seca, processos hidrológicos e movimentos de massa, exposição, efeitos sanitários e desastre. Água, vetores, alimento, ar e serviços mediam relações modificadas por vulnerabilidade e capacidade."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cadeia-hidrometeorologica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.1: Da precipitação às exposições e aos efeitos na saúde
@@ -680,10 +686,10 @@ Figura&nbsp;7.1: Da precipitação às exposições e aos efeitos na saúde
 <p>A precipitação é a água que chega à superfície terrestre em estado líquido ou sólido, como chuva, neve ou granizo. No Brasil, predomina a chuva. Seu volume acumulado em determinado intervalo é expresso como a altura de uma lâmina de água, geralmente em milímetros: 1 mm equivale a 1 litro por metro quadrado. Já a intensidade expressa a taxa de precipitação, geralmente em milímetros por hora (mm/h) <span class="citation" data-cites="wmo2024instrumentos wmo2023climatological">(<a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>, <a href="../../backmatter/referencias.html#ref-wmo2024instrumentos" role="doc-biblioref">2024</a>)</span>.</p>
 <p>A precipitação pode ser medida ou estimada por diferentes métodos. Pluviômetros registram a precipitação em pontos específicos; a precisão depende do vento, de obstruções, respingos, manutenção do equipamento e resolução do registro. Radares meteorológicos estimam campos de precipitação a partir do sinal refletido pelos hidrometeoros, enquanto produtos de satélite utilizam dados de sensores e algoritmos. Reanálises climáticas combinam modelos e observações para reconstruir estados passados do sistema climático. Cada produto possui cobertura, frequência e incertezas próprias. A <a href="#fig-precipitacao-observacao" class="quarto-xref">Figura&nbsp;<span>7.2</span></a> ilustra a relação entre medição e interpretação. Os instrumentos e instalações são descritos no <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-precipitacao-observacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Pluviômetro e técnico em terreno aberto, com cidade distante. Três etapas relacionam lâmina em milímetros, intervalo de acumulação e suporte espacial. A estação observa um ponto; a média territorial exige método próprio." data-print-src="arte-cap8-01-observacao-print.png">
+<div id="fig-precipitacao-observacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Pluviômetro e técnico em terreno aberto, com cidade distante. Três etapas relacionam lâmina em milímetros, intervalo de acumulação e suporte espacial. A estação observa um ponto; a média territorial exige método próprio." data-print-src="arte-cap07-02-observacao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-precipitacao-observacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-01-observacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;7.2: Observar a chuva, definir o intervalo e interpretar a medida"><img src="../../assets/figures/arte-cap8-01-observacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Pluviômetro e técnico em terreno aberto, com cidade distante. Três etapas relacionam lâmina em milímetros, intervalo de acumulação e suporte espacial. A estação observa um ponto; a média territorial exige método próprio."></a>
+<a href="../../assets/figures/arte-cap07-02-observacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;7.2: Observar a chuva, definir o intervalo e interpretar a medida"><img src="../../assets/figures/arte-cap07-02-observacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Pluviômetro e técnico em terreno aberto, com cidade distante. Três etapas relacionam lâmina em milímetros, intervalo de acumulação e suporte espacial. A estação observa um ponto; a média territorial exige método próprio."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-precipitacao-observacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.2: Observar a chuva, definir o intervalo e interpretar a medida
@@ -698,10 +704,10 @@ Figura&nbsp;7.2: Observar a chuva, definir o intervalo e interpretar a medida
 <p>Uma chuva intensa pode ser caracterizada por diferentes métricas, conforme o objetivo da análise. Percentis identificam a raridade de um evento em relação ao histórico local; valores absolutos expressam o volume precipitado; máximos identificam os maiores valores em intervalos definidos. Nenhuma dessas medidas estabelece, isoladamente, um limiar universal de dano <span class="citation" data-cites="climdex2024 wmo2023climatological">(<a href="../../backmatter/referencias.html#ref-climdex2024" role="doc-biblioref">Climdex, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
 <p>O indicador Rx1day registra a maior precipitação diária do período. Já o R95p soma a precipitação dos dias que superam o percentil 95 dos dias úmidos do período-base. R95p pode aumentar pela maior frequência desses dias, pelo maior volume precipitado neles ou por ambos. Sua unidade é mm; a contribuição percentual desses dias é expressa por R95pTOT. A <a href="#fig-chuvas-intensas" class="quarto-xref">Figura&nbsp;<span>7.3</span></a> distingue intensidade, máximo diário e volume em dias muito úmidos.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-chuvas-intensas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três linhas diferenciam intensidade por intervalo, Rx1day como máximo diário e R95p como soma acima do percentil 95. O período-base pertence à definição de R95p. Não há série numérica nem limiar sanitário proposto." data-print-src="arte-cap8-02-intensidade-print.png">
+<div id="fig-chuvas-intensas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Três linhas diferenciam intensidade por intervalo, Rx1day como máximo diário e R95p como soma acima do percentil 95. O período-base pertence à definição de R95p. Não há série numérica nem limiar sanitário proposto." data-print-src="arte-cap07-03-intensidade-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-chuvas-intensas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-02-intensidade.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;7.3: Intensidade, máximo diário e volume em dias muito úmidos"><img src="../../assets/figures/arte-cap8-02-intensidade.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três linhas diferenciam intensidade por intervalo, Rx1day como máximo diário e R95p como soma acima do percentil 95. O período-base pertence à definição de R95p. Não há série numérica nem limiar sanitário proposto."></a>
+<a href="../../assets/figures/arte-cap07-03-intensidade.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;7.3: Intensidade, máximo diário e volume em dias muito úmidos"><img src="../../assets/figures/arte-cap07-03-intensidade.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três linhas diferenciam intensidade por intervalo, Rx1day como máximo diário e R95p como soma acima do percentil 95. O período-base pertence à definição de R95p. Não há série numérica nem limiar sanitário proposto."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chuvas-intensas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.3: Intensidade, máximo diário e volume em dias muito úmidos
@@ -710,7 +716,7 @@ Figura&nbsp;7.3: Intensidade, máximo diário e volume em dias muito úmidos
 </div>
 </div>
 <p>Eventos subdiários, com duração de minutos ou horas, merecem atenção especial em pequenas bacias hidrográficas e áreas urbanas. O acumulado diário pode ocultar picos de intensidade que excedem a capacidade de drenagem. A análise de enxurradas e alagamentos rápidos requer séries de resolução subdiária e relações de intensidade-duração-frequência (IDF).</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Nota técnica: período de retorno">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -859,10 +865,10 @@ Quadro&nbsp;7.1: Tipos de seca e sua relação com saúde
 <p>O SPI-3 expressa a posição do acumulado trimestral em uma escala padronizada, enquanto a anomalia percentual expressa a diferença relativa em relação ao valor de referência. Em meses pouco chuvosos, pequenas variações absolutas podem produzir grandes diferenças percentuais. Nenhuma das duas medidas informa diretamente a quantidade de água disponível para consumo, que depende também do armazenamento, da vazão e da demanda <span class="citation" data-cites="wmo2012spi">(<a href="../../backmatter/referencias.html#ref-wmo2012spi" role="doc-biblioref">Svoboda; Hayes; Wood, 2012</a>)</span>.</p>
 <p>O Índice Padronizado de Precipitação e Evapotranspiração (SPEI) incorpora a demanda evaporativa ao considerar a diferença entre precipitação e evapotranspiração potencial. Sua interpretação depende do método de estimativa da evapotranspiração e do ajuste probabilístico. O SPEI caracteriza esse balanço climático; o SPI, a anomalia da precipitação; e o CDD, a persistência de dias secos. O SPEI é apresentado para comparação conceitual, enquanto as fichas deste domínio adotam o SPI-3 <span class="citation" data-cites="vicenteserrano2010spei">(<a href="../../backmatter/referencias.html#ref-vicenteserrano2010spei" role="doc-biblioref">Vicente-Serrano; Beguería; López-Moreno, 2010</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-propagacao-seca" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Paisagem hipotética com cultivo estressado, reservatório baixo e bairro. O esquema distingue precipitação, solo e vegetação, rios e reservatórios e acesso a água e alimentos. Demanda, calor, armazenamento e resposta modificam a propagação; o retorno da chuva não recupera tudo ao mesmo tempo." data-print-src="arte-cap8-05-seca-print.png">
+<div id="fig-propagacao-seca" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Paisagem hipotética com cultivo estressado, reservatório baixo e bairro. O esquema distingue precipitação, solo e vegetação, rios e reservatórios e acesso a água e alimentos. Demanda, calor, armazenamento e resposta modificam a propagação; o retorno da chuva não recupera tudo ao mesmo tempo." data-print-src="arte-cap07-04-seca-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-propagacao-seca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-05-seca.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;7.4: Propagação do déficit e diferentes tempos de recuperação"><img src="../../assets/figures/arte-cap8-05-seca.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética com cultivo estressado, reservatório baixo e bairro. O esquema distingue precipitação, solo e vegetação, rios e reservatórios e acesso a água e alimentos. Demanda, calor, armazenamento e resposta modificam a propagação; o retorno da chuva não recupera tudo ao mesmo tempo."></a>
+<a href="../../assets/figures/arte-cap07-04-seca.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;7.4: Propagação do déficit e diferentes tempos de recuperação"><img src="../../assets/figures/arte-cap07-04-seca.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Paisagem hipotética com cultivo estressado, reservatório baixo e bairro. O esquema distingue precipitação, solo e vegetação, rios e reservatórios e acesso a água e alimentos. Demanda, calor, armazenamento e resposta modificam a propagação; o retorno da chuva não recupera tudo ao mesmo tempo."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-propagacao-seca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.4: Propagação do déficit e diferentes tempos de recuperação
@@ -875,7 +881,7 @@ Figura&nbsp;7.4: Propagação do déficit e diferentes tempos de recuperação
 <section id="inundações-alagamentos-e-enxurradas" class="level2 page-columns page-full" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="inundações-alagamentos-e-enxurradas"><span class="header-section-number">7.3</span> Inundações, alagamentos e enxurradas</h2>
 <p>O ciclo hidrológico envolve interceptação, infiltração, armazenamento, evapotranspiração e escoamento. A distribuição da chuva entre esses processos depende das características do terreno e das condições antecedentes, como a umidade do solo. A resposta varia conforme a escala: um rio integra contribuições de toda a bacia, enquanto uma rua depende da infraestrutura de drenagem e de suas conexões. O volume precipitado e a área inundada são, portanto, medidas distintas: a inundação resulta da resposta do sistema hidrológico, não apenas da chuva <span class="citation" data-cites="wmo2023climatological cemaden2026ameacas">(<a href="../../backmatter/referencias.html#ref-cemaden2026ameacas" role="doc-biblioref">Centro Nacional de Monitoramento e Alertas de Desastres Naturais, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: cheia, inundação, alagamento e enxurrada">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -894,10 +900,10 @@ Figura&nbsp;7.4: Propagação do déficit e diferentes tempos de recuperação
 </div>
 <p>A <a href="#fig-processos-hidrologicos" class="quarto-xref">Figura&nbsp;<span>7.5</span></a> ilustra essas distinções. Não há sequência obrigatória entre os quatro fenômenos: alagamentos podem ocorrer sem transbordamento de rios, e enxurradas podem percorrer vertentes ou canais estreitos. Em áreas costeiras, a maré e as condições a jusante podem dificultar a drenagem. Em grandes bacias, a chuva a montante pode elevar o nível da água em locais onde pouco choveu. A análise deve preservar a localização e o horário das observações.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-processos-hidrologicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro cortes vetoriais sem escala mostram água elevada dentro do canal, transbordamento sobre margens, água acumulada em depressão urbana e escoamento concentrado sobre declive. Profundidade, velocidade e duração são dimensões complementares." data-print-src="arte-cap8-06-processos-print.png">
+<div id="fig-processos-hidrologicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro cortes vetoriais sem escala mostram água elevada dentro do canal, transbordamento sobre margens, água acumulada em depressão urbana e escoamento concentrado sobre declive. Profundidade, velocidade e duração são dimensões complementares." data-print-src="arte-cap07-05-processos-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-processos-hidrologicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-06-processos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;7.5: Distinção conceitual entre cheia, inundação, alagamento e enxurrada"><img src="../../assets/figures/arte-cap8-06-processos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro cortes vetoriais sem escala mostram água elevada dentro do canal, transbordamento sobre margens, água acumulada em depressão urbana e escoamento concentrado sobre declive. Profundidade, velocidade e duração são dimensões complementares."></a>
+<a href="../../assets/figures/arte-cap07-05-processos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;7.5: Distinção conceitual entre cheia, inundação, alagamento e enxurrada"><img src="../../assets/figures/arte-cap07-05-processos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro cortes vetoriais sem escala mostram água elevada dentro do canal, transbordamento sobre margens, água acumulada em depressão urbana e escoamento concentrado sobre declive. Profundidade, velocidade e duração são dimensões complementares."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-processos-hidrologicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.5: Distinção conceitual entre cheia, inundação, alagamento e enxurrada
@@ -914,10 +920,10 @@ Figura&nbsp;7.5: Distinção conceitual entre cheia, inundação, alagamento e e
 <p>Movimentos de massa são deslocamentos de solo, rocha ou detritos pela ação da gravidade e podem ser iniciados, dentre outros fatores, por chuvas intensas. Incluem deslizamentos, quedas de blocos e fluxos de detritos, que variam conforme o material, a geometria, a velocidade e a extensão. Embora a água possa desencadeá-los, são processos geomorfológicos distintos das inundações <span class="citation" data-cites="cemaden2022massa who2026landslides">(<a href="../../backmatter/referencias.html#ref-cemaden2022massa" role="doc-biblioref">Centro Nacional de Monitoramento e Alertas de Desastres Naturais, 2022</a>; <a href="../../backmatter/referencias.html#ref-who2026landslides" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>)</span>.</p>
 <p>A chuva pode alterar a umidade do solo e a pressão da água no terreno, comprometendo a estabilidade das encostas. A suscetibilidade depende da declividade, da geologia, da espessura do solo, da vegetação, da drenagem e de intervenções humanas, como cortes e aterros. A chuva acumulada e a intensidade recente ajudam a identificar possíveis gatilhos; a avaliação da estabilidade requer investigação geotécnica. A <a href="#fig-encostas-chuva" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> ilustra essas interações <span class="citation" data-cites="cemaden2022massa cemaden2026alerta">(<a href="../../backmatter/referencias.html#ref-cemaden2022massa" role="doc-biblioref">Centro Nacional de Monitoramento e Alertas de Desastres Naturais, 2022</a>, <a href="../../backmatter/referencias.html#ref-cemaden2026alerta" role="doc-biblioref"><em>[S.d.]</em></a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-encostas-chuva" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Encosta urbana hipotética com cicatriz de deslizamento e material sobre acesso viário. Chuva antecedente e recente interage com material, relevo e drenagem; pessoas, redes e acessos podem ser atingidos. A imagem não classifica o risco de um local real." data-print-src="arte-cap8-07-encostas-print.png">
+<div id="fig-encostas-chuva" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Encosta urbana hipotética com cicatriz de deslizamento e material sobre acesso viário. Chuva antecedente e recente interage com material, relevo e drenagem; pessoas, redes e acessos podem ser atingidos. A imagem não classifica o risco de um local real." data-print-src="arte-cap07-06-encostas-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-encostas-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-07-encostas.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;7.6: Chuva, suscetibilidade da encosta e consequências"><img src="../../assets/figures/arte-cap8-07-encostas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Encosta urbana hipotética com cicatriz de deslizamento e material sobre acesso viário. Chuva antecedente e recente interage com material, relevo e drenagem; pessoas, redes e acessos podem ser atingidos. A imagem não classifica o risco de um local real."></a>
+<a href="../../assets/figures/arte-cap07-06-encostas.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;7.6: Chuva, suscetibilidade da encosta e consequências"><img src="../../assets/figures/arte-cap07-06-encostas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Encosta urbana hipotética com cicatriz de deslizamento e material sobre acesso viário. Chuva antecedente e recente interage com material, relevo e drenagem; pessoas, redes e acessos podem ser atingidos. A imagem não classifica o risco de um local real."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-encostas-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.6: Chuva, suscetibilidade da encosta e consequências
@@ -934,10 +940,10 @@ Figura&nbsp;7.6: Chuva, suscetibilidade da encosta e consequências
 <p>Relacionar clima e saúde exige identificar os mecanismos entre a condição ambiental e o desfecho em saúde. Um fenômeno pode atuar por diferentes vias, e uma doença pode ter múltiplos determinantes. O excesso de água pode provocar contato com contaminantes, modificar habitats de vetores e interromper o acesso ao cuidado. O déficit pode comprometer a higiene, a produção e o transporte. Saneamento, moradia, trabalho, proteção social e capacidade de resposta modificam essas relações <span class="citation" data-cites="ipcc2022saude who2021edrmresearch">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-who2021edrmresearch" role="doc-biblioref">World Health Organization, 2022</a>)</span>.</p>
 <p>A <a href="#fig-vias-hidrossanitarias" class="quarto-xref">Figura&nbsp;<span>7.7</span></a> sintetiza essas vias. As setas representam relações conceituais sustentadas pela literatura; sua ocorrência em um território precisa ser investigada. O percurso a seguir distingue o dano imediato, as exposições mediadas pela água e pelo ambiente e as repercussões sobre as condições de vida e os serviços. A análise de associações entre exposição e desfecho é desenvolvida no <a href="../part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.html" class="quarto-xref"><span>Capítulo 13</span></a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-vias-hidrossanitarias" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Esquema relaciona chuva, déficit e resposta territorial a seis vias: energia da água e detritos; água e saneamento; habitats de vetores; alimentos e ar; perdas e deslocamentos; serviços e acesso. Efeitos dependem da exposição, vulnerabilidade, capacidade e tempo." data-print-src="arte-cap8-08-vias-print.png">
+<div id="fig-vias-hidrossanitarias" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Esquema relaciona chuva, déficit e resposta territorial a seis vias: energia da água e detritos; água e saneamento; habitats de vetores; alimentos e ar; perdas e deslocamentos; serviços e acesso. Efeitos dependem da exposição, vulnerabilidade, capacidade e tempo." data-print-src="arte-cap07-07-vias-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-vias-hidrossanitarias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-08-vias.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;7.7: Vias entre condições hidrometeorológicas e saúde"><img src="../../assets/figures/arte-cap8-08-vias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Esquema relaciona chuva, déficit e resposta territorial a seis vias: energia da água e detritos; água e saneamento; habitats de vetores; alimentos e ar; perdas e deslocamentos; serviços e acesso. Efeitos dependem da exposição, vulnerabilidade, capacidade e tempo."></a>
+<a href="../../assets/figures/arte-cap07-07-vias.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;7.7: Vias entre condições hidrometeorológicas e saúde"><img src="../../assets/figures/arte-cap07-07-vias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Esquema relaciona chuva, déficit e resposta territorial a seis vias: energia da água e detritos; água e saneamento; habitats de vetores; alimentos e ar; perdas e deslocamentos; serviços e acesso. Efeitos dependem da exposição, vulnerabilidade, capacidade e tempo."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vias-hidrossanitarias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.7: Vias entre condições hidrometeorológicas e saúde
@@ -950,10 +956,10 @@ Figura&nbsp;7.7: Vias entre condições hidrometeorológicas e saúde
 <p>Inundações rápidas e enxurradas podem causar afogamentos, traumas, quedas, ferimentos por detritos e acidentes elétricos. Movimentos de massa também podem provocar soterramento e asfixia. A profundidade e a velocidade da água, a estabilidade das estruturas, a visibilidade e o tempo disponível para saída condicionam o perigo. Pessoas em trânsito, trabalhadores e equipes de resposta podem estar expostos mesmo sem residir na área atingida <span class="citation" data-cites="who2014floods who2026landslides">(<a href="../../backmatter/referencias.html#ref-who2026landslides" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-who2014floods" role="doc-biblioref">World Health Organization Regional Office for Europe, 2014</a>)</span>.</p>
 <p>Após o recuo das águas, a umidade, a lama, os detritos e as instalações danificadas mantêm exposições relevantes durante o retorno e a limpeza. A <a href="#fig-recuperacao-exposicoes" class="quarto-xref">Figura&nbsp;<span>7.8</span></a> destaca essa persistência física; o <a href="11-eventos-meteorologicos-severos-e-desastres.html" class="quarto-xref"><span>Capítulo 11</span></a> desenvolve o acompanhamento dos danos e da recuperação.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-recuperacao-exposicoes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas cenas hipotéticas mostram rua inundada sem pessoas na água e preparação de limpeza após a água baixar. Adultos usam roupas compridas, botas e luvas. O esquema distingue perigos do evento, exposições no retorno e necessidade de acompanhamento; a cena não é um protocolo de limpeza." data-print-src="arte-cap8-09-recuperacao-print.png">
+<div id="fig-recuperacao-exposicoes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Duas cenas hipotéticas mostram rua inundada sem pessoas na água e preparação de limpeza após a água baixar. Adultos usam roupas compridas, botas e luvas. O esquema distingue perigos do evento, exposições no retorno e necessidade de acompanhamento; a cena não é um protocolo de limpeza." data-print-src="arte-cap07-08-recuperacao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-recuperacao-exposicoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-09-recuperacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;7.8: Exposições durante o evento, o retorno e a recuperação"><img src="../../assets/figures/arte-cap8-09-recuperacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas hipotéticas mostram rua inundada sem pessoas na água e preparação de limpeza após a água baixar. Adultos usam roupas compridas, botas e luvas. O esquema distingue perigos do evento, exposições no retorno e necessidade de acompanhamento; a cena não é um protocolo de limpeza."></a>
+<a href="../../assets/figures/arte-cap07-08-recuperacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;7.8: Exposições durante o evento, o retorno e a recuperação"><img src="../../assets/figures/arte-cap07-08-recuperacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas cenas hipotéticas mostram rua inundada sem pessoas na água e preparação de limpeza após a água baixar. Adultos usam roupas compridas, botas e luvas. O esquema distingue perigos do evento, exposições no retorno e necessidade de acompanhamento; a cena não é um protocolo de limpeza."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-recuperacao-exposicoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.8: Exposições durante o evento, o retorno e a recuperação
@@ -968,10 +974,10 @@ Figura&nbsp;7.8: Exposições durante o evento, o retorno e a recuperação
 <p>Chuvas e condições inadequadas de escoamento podem transportar matéria fecal, sedimentos e substâncias químicas para mananciais e locais de contato humano com a água. Falhas no tratamento e na distribuição ampliam a exposição a contaminantes. Durante secas, a redução da disponibilidade hídrica e a intermitência do abastecimento podem dificultar a higiene e aumentar a dependência de fontes alternativas sem garantia de segurança sanitária. Os efeitos sobre as doenças diarreicas dependem do patógeno, do saneamento, das condições ambientais antecedentes e do intervalo entre exposição e adoecimento <span class="citation" data-cites="levy2016waterborne">(<a href="../../backmatter/referencias.html#ref-levy2016waterborne" role="doc-biblioref">Levy et al., 2016</a>)</span>.</p>
 <p>A chuva pode transportar ou diluir contaminantes; a seca pode concentrá-los ou comprometer o abastecimento. A <a href="#fig-agua-contato" class="quarto-xref">Figura&nbsp;<span>7.9</span></a> destaca como essas perturbações modificam as rotas de exposição. Ingestão de água, contato com lama e condições de higiene precisam ser distinguidos para identificar as barreiras sanitárias pertinentes <span class="citation" data-cites="brasil2024agua">(<a href="../../backmatter/referencias.html#ref-brasil2024agua" role="doc-biblioref">Brasil. Ministério da Saúde, 2024</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-agua-contato" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="O mesmo bairro aparece sob inundação, com bueiro e soleiras cercados por água barrenta, e durante seca, com córrego baixo e armazenamento doméstico. Os rótulos distinguem contato com lama e ingestão de água e indicam barreiras sanitárias. Cenas hipotéticas." data-print-src="arte-cap8-10-agua-print.png">
+<div id="fig-agua-contato" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="O mesmo bairro aparece sob inundação, com bueiro e soleiras cercados por água barrenta, e durante seca, com córrego baixo e armazenamento doméstico. Os rótulos distinguem contato com lama e ingestão de água e indicam barreiras sanitárias. Cenas hipotéticas." data-print-src="arte-cap07-09-agua-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-agua-contato-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-10-agua.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;7.9: Excesso e déficit de chuva alteram as vias de exposição à água"><img src="../../assets/figures/arte-cap8-10-agua.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O mesmo bairro aparece sob inundação, com bueiro e soleiras cercados por água barrenta, e durante seca, com córrego baixo e armazenamento doméstico. Os rótulos distinguem contato com lama e ingestão de água e indicam barreiras sanitárias. Cenas hipotéticas."></a>
+<a href="../../assets/figures/arte-cap07-09-agua.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;7.9: Excesso e déficit de chuva alteram as vias de exposição à água"><img src="../../assets/figures/arte-cap07-09-agua.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O mesmo bairro aparece sob inundação, com bueiro e soleiras cercados por água barrenta, e durante seca, com córrego baixo e armazenamento doméstico. Os rótulos distinguem contato com lama e ingestão de água e indicam barreiras sanitárias. Cenas hipotéticas."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agua-contato-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.9: Excesso e déficit de chuva alteram as vias de exposição à água
@@ -979,7 +985,7 @@ Figura&nbsp;7.9: Excesso e déficit de chuva alteram as vias de exposição à �
 </figure>
 </div>
 <p><span class="figure-source">Fontes conceituais: <span class="citation" data-cites="levy2016waterborne brasil2026leptospirose">(<a href="../../backmatter/referencias.html#ref-brasil2026leptospirose" role="doc-biblioref">Brasil. Ministério da Saúde, <em>[S.d.]</em></a>; <a href="../../backmatter/referencias.html#ref-levy2016waterborne" role="doc-biblioref">Levy et al., 2016</a>)</span>.</span></p>
-<!-- Nova aquarela arte-cap8-10-v2.png. A direção de arte está em arte-cap8-10-v2.prompt.txt. Montagem e manifesto em scripts/build_cap8_art.py e assets/figures/arte-cap8-manifest.json. -->
+<!-- Nova aquarela arte-cap07-09-agua-v2.png. A direção de arte está em arte-cap07-09-agua-v2.prompt.txt. Montagem e manifesto em scripts/production/serie08_art.py e assets/figures/producao-serie08-manifest.json. -->
 </div>
 <p>Inundações podem ampliar o contato com água e lama contaminadas pela urina de animais infectados, particularmente roedores, favorecendo a transmissão da leptospirose. Na investigação pós-inundação, interessam o contato com ambientes contaminados, a limpeza e as exposições ocupacionais <span class="citation" data-cites="brasil2026leptospirose">(<a href="../../backmatter/referencias.html#ref-brasil2026leptospirose" role="doc-biblioref">Brasil. Ministério da Saúde, <em>[S.d.]</em></a>)</span>.</p>
 <p>O período entre exposição e início dos sintomas, somado ao tempo até o atendimento e a notificação, pode produzir uma defasagem entre a chuva e o registro do caso. A definição de casos e a investigação das exposições devem seguir as orientações oficiais: chuvas intensas ou inundações não confirmam o diagnóstico. O <a href="09-agua-saneamento-e-higiene.html" class="quarto-xref"><span>Capítulo 9</span></a> detalha as vias de transmissão, as barreiras de tratamento, distribuição e armazenamento e os indicadores de qualidade da água.</p>
@@ -989,10 +995,10 @@ Figura&nbsp;7.9: Excesso e déficit de chuva alteram as vias de exposição à �
 <p>A precipitação modifica a disponibilidade e a dinâmica dos habitats das formas imaturas de mosquitos, cujas características variam entre espécies. Recipientes domésticos, reservatórios, margens de corpos de água e outras coleções hídricas oferecem condições distintas para a reprodução e o desenvolvimento dos vetores. A temperatura e outras condições ambientais também influenciam esse desenvolvimento. A transmissão depende, ainda, da presença do agente infeccioso e do contato entre vetores e hospedeiros suscetíveis <span class="citation" data-cites="ipcc2022saude mordecai2017temperature">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-mordecai2017temperature" role="doc-biblioref"><span class="nocase">Mordecai et al.</span>, 2017</a>)</span>.</p>
 <p>Períodos chuvosos e secos podem favorecer a transmissão da dengue por mecanismos distintos. A chuva pode ampliar a disponibilidade de criadouros pelo acúmulo de água em recipientes. Durante a seca, sobretudo quando o abastecimento é irregular, o armazenamento doméstico inadequado pode manter esses ambientes. Por outro lado, chuvas muito intensas podem provocar transbordamento e remoção de formas imaturas, reduzindo temporariamente sua presença em determinados criadouros. A <a href="#fig-chuva-vetores" class="quarto-xref">Figura&nbsp;<span>7.10</span></a> ilustra esses mecanismos e a influência do manejo dos recipientes <span class="citation" data-cites="lowe2021dengue">(<a href="../../backmatter/referencias.html#ref-lowe2021dengue" role="doc-biblioref">Lowe et al., 2021</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-chuva-vetores" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quintais hipotéticos contrastam recipiente enchido pela chuva e tambor aberto usado para armazenamento durante período seco. Agente observa o segundo recipiente. O esquema relaciona água nos recipientes, manejo, temperatura e vetor à possibilidade de transmissão, condicionada ao agente e à população suscetível." data-print-src="arte-cap8-11-vetores-print.png">
+<div id="fig-chuva-vetores" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quintais hipotéticos contrastam recipiente enchido pela chuva e tambor aberto usado para armazenamento durante período seco. Agente observa o segundo recipiente. O esquema relaciona água nos recipientes, manejo, temperatura e vetor à possibilidade de transmissão, condicionada ao agente e à população suscetível." data-print-src="arte-cap07-10-vetores-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-chuva-vetores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-11-vetores.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;7.10: Chuva e seca podem modificar habitats por caminhos distintos"><img src="../../assets/figures/arte-cap8-11-vetores.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quintais hipotéticos contrastam recipiente enchido pela chuva e tambor aberto usado para armazenamento durante período seco. Agente observa o segundo recipiente. O esquema relaciona água nos recipientes, manejo, temperatura e vetor à possibilidade de transmissão, condicionada ao agente e à população suscetível."></a>
+<a href="../../assets/figures/arte-cap07-10-vetores.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;7.10: Chuva e seca podem modificar habitats por caminhos distintos"><img src="../../assets/figures/arte-cap07-10-vetores.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quintais hipotéticos contrastam recipiente enchido pela chuva e tambor aberto usado para armazenamento durante período seco. Agente observa o segundo recipiente. O esquema relaciona água nos recipientes, manejo, temperatura e vetor à possibilidade de transmissão, condicionada ao agente e à população suscetível."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chuva-vetores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.10: Chuva e seca podem modificar habitats por caminhos distintos
@@ -1009,10 +1015,10 @@ Figura&nbsp;7.10: Chuva e seca podem modificar habitats por caminhos distintos
 <p>A escassez hídrica pode comprometer a produção agrícola, a criação de animais e a disponibilidade de alimentos. O acesso à alimentação depende também da renda, dos preços, da distribuição e da proteção social. Para investigar insegurança alimentar durante períodos de baixa precipitação, utilize indicadores próprios de disponibilidade e acesso. Perdas produtivas podem atingir territórios não afetados diretamente pela seca, por meio das cadeias de abastecimento e dos mercados. A recuperação dos meios de subsistência pode ser mais lenta que a normalização das chuvas <span class="citation" data-cites="who2026drought ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-who2026drought" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>)</span>.</p>
 <p>A redução da umidade do solo e da vegetação pode favorecer a emissão e a ressuspensão de poeira e a propagação de incêndios. A ocorrência de fogo depende também de fontes de ignição e práticas de manejo. A exposição à fumaça resulta das emissões, do transporte e da dispersão dos poluentes e da presença de pessoas nas áreas atingidas. Combine CDD e SPI, que caracterizam as condições hidroclimáticas, com medidas de concentração de material particulado para investigar essa via de exposição. A <a href="#fig-seca-alimento-ar" class="quarto-xref">Figura&nbsp;<span>7.11</span></a> distingue as vias que relacionam a seca à segurança alimentar daquelas associadas ao fogo e à qualidade do ar.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-seca-alimento-ar" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Vinhetas hipotéticas de produção e acesso a alimentos e de ambiente seco com fumaça distante. Duas vias distinguem produção, renda e acesso de emissões, transporte e concentração. SPI e CDD não medem diretamente nutrição nem material particulado." data-print-src="arte-cap8-12-alimento-ar-print.png">
+<div id="fig-seca-alimento-ar" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Vinhetas hipotéticas de produção e acesso a alimentos e de ambiente seco com fumaça distante. Duas vias distinguem produção, renda e acesso de emissões, transporte e concentração. SPI e CDD não medem diretamente nutrição nem material particulado." data-print-src="arte-cap07-11-alimento-ar-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-seca-alimento-ar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-12-alimento-ar.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-11" title="Figura&nbsp;7.11: Seca, acesso a alimentos e exposição à poeira e fumaça"><img src="../../assets/figures/arte-cap8-12-alimento-ar.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Vinhetas hipotéticas de produção e acesso a alimentos e de ambiente seco com fumaça distante. Duas vias distinguem produção, renda e acesso de emissões, transporte e concentração. SPI e CDD não medem diretamente nutrição nem material particulado."></a>
+<a href="../../assets/figures/arte-cap07-11-alimento-ar.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-11" title="Figura&nbsp;7.11: Seca, acesso a alimentos e exposição à poeira e fumaça"><img src="../../assets/figures/arte-cap07-11-alimento-ar.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Vinhetas hipotéticas de produção e acesso a alimentos e de ambiente seco com fumaça distante. Duas vias distinguem produção, renda e acesso de emissões, transporte e concentração. SPI e CDD não medem diretamente nutrição nem material particulado."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-seca-alimento-ar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.11: Seca, acesso a alimentos e exposição à poeira e fumaça
@@ -1027,10 +1033,10 @@ Figura&nbsp;7.11: Seca, acesso a alimentos e exposição à poeira e fumaça
 <h3 data-number="7.5.5" class="anchored" data-anchor-id="deslocamento-perdas-e-saúde-mental"><span class="header-section-number">7.5.5</span> Deslocamento, perdas e saúde mental</h3>
 <p>A perda de moradia e renda durante inundações e a deterioração gradual dos meios de subsistência durante secas podem produzir sofrimento psíquico em temporalidades distintas. Estudos de inundações indicam que os efeitos podem persistir após o recuo das águas, inclusive entre pessoas cuja rotina foi perturbada sem inundação direta da residência <span class="citation" data-cites="ipcc2022saude who2026drought freitas2014desastres waite2017flooding">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-freitas2014desastres" role="doc-biblioref">Freitas et al., 2014</a>; <a href="../../backmatter/referencias.html#ref-waite2017flooding" role="doc-biblioref">Waite et al., 2017</a>; <a href="../../backmatter/referencias.html#ref-who2026drought" role="doc-biblioref">World Health Organization, <em>[S.d.]</em></a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-deslocamento-cuidado" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Pessoas com bagagem em acolhimento temporário ilustram a perda abrupta da moradia em inundação. O cultivo seco junto ao reservatório representa perdas graduais de produção e renda. As necessidades de apoio podem mudar e persistir em ambos os casos." data-print-src="arte-cap8-13-deslocamento-print.png">
+<div id="fig-deslocamento-cuidado" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Pessoas com bagagem em acolhimento temporário ilustram a perda abrupta da moradia em inundação. O cultivo seco junto ao reservatório representa perdas graduais de produção e renda. As necessidades de apoio podem mudar e persistir em ambos os casos." data-print-src="arte-cap07-12-deslocamento-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-deslocamento-cuidado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-13-deslocamento.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-12" title="Figura&nbsp;7.12: Perdas abruptas e graduais e o tempo do apoio"><img src="../../assets/figures/arte-cap8-13-deslocamento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Pessoas com bagagem em acolhimento temporário ilustram a perda abrupta da moradia em inundação. O cultivo seco junto ao reservatório representa perdas graduais de produção e renda. As necessidades de apoio podem mudar e persistir em ambos os casos."></a>
+<a href="../../assets/figures/arte-cap07-12-deslocamento.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-12" title="Figura&nbsp;7.12: Perdas abruptas e graduais e o tempo do apoio"><img src="../../assets/figures/arte-cap07-12-deslocamento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Pessoas com bagagem em acolhimento temporário ilustram a perda abrupta da moradia em inundação. O cultivo seco junto ao reservatório representa perdas graduais de produção e renda. As necessidades de apoio podem mudar e persistir em ambos os casos."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deslocamento-cuidado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.12: Perdas abruptas e graduais e o tempo do apoio
@@ -1038,7 +1044,7 @@ Figura&nbsp;7.12: Perdas abruptas e graduais e o tempo do apoio
 </figure>
 </div>
 <p><span class="figure-source">Fontes conceituais: <span class="citation" data-cites="freitas2014desastres waite2017flooding">(<a href="../../backmatter/referencias.html#ref-freitas2014desastres" role="doc-biblioref">Freitas et al., 2014</a>; <a href="../../backmatter/referencias.html#ref-waite2017flooding" role="doc-biblioref">Waite et al., 2017</a>)</span>.</span></p>
-<!-- Remontagem com recortes das aquarelas arte-cap8-13-v1.png e arte-cap8-05-v1.png. Montagem e manifesto em scripts/build_cap8_art.py e assets/figures/arte-cap8-manifest.json. -->
+<!-- Remontagem com recortes das aquarelas arte-cap07-12-deslocamento-v1.png e arte-cap07-04-seca-v1.png. Montagem e manifesto em scripts/production/serie08_art.py e assets/figures/producao-serie08-manifest.json. -->
 </div>
 <p>A <a href="#fig-deslocamento-cuidado" class="quarto-xref">Figura&nbsp;<span>7.12</span></a> ilustra como perdas e deslocamentos alteram redes de apoio. Os registros de pessoas afetadas contextualizam essas mudanças, mas a avaliação do sofrimento psíquico exige informações específicas <span class="citation" data-cites="who2014floods who2021edrmresearch">(<a href="../../backmatter/referencias.html#ref-who2021edrmresearch" role="doc-biblioref">World Health Organization, 2022</a>; <a href="../../backmatter/referencias.html#ref-who2014floods" role="doc-biblioref">World Health Organization Regional Office for Europe, 2014</a>)</span>. O acompanhamento precisa considerar também a possibilidade de manter o cuidado quando o acesso aos serviços se deteriora.</p>
 </section>
@@ -1052,10 +1058,10 @@ Figura&nbsp;7.12: Perdas abruptas e graduais e o tempo do apoio
 <h3 data-number="7.5.7" class="anchored" data-anchor-id="defasagens-e-interpretação-epidemiológica"><span class="header-section-number">7.5.7</span> Defasagens e interpretação epidemiológica</h3>
 <p>A precipitação, a resposta hidrológica, a exposição humana e o registro dos desfechos de saúde seguem dinâmicas temporais distintas. As defasagens podem envolver o escoamento, o deslocamento da água, o desenvolvimento de vetores, a incubação de doenças, a busca por atendimento e a notificação. Nas secas, impactos mediados pela produção agrícola, pelo abastecimento e pela renda podem se acumular e persistir após a normalização das condições climáticas. A <a href="#fig-relogios-hidrometeorologicos" class="quarto-xref">Figura&nbsp;<span>7.13</span></a> ilustra essas escalas temporais, relevantes para a interpretação das associações epidemiológicas <span class="citation" data-cites="gasparrini2010dlnm levy2016waterborne">(<a href="../../backmatter/referencias.html#ref-gasparrini2010dlnm" role="doc-biblioref">Gasparrini; Armstrong; Kenward, 2010</a>; <a href="../../backmatter/referencias.html#ref-levy2016waterborne" role="doc-biblioref">Levy et al., 2016</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-relogios-hidrometeorologicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro faixas distinguem precipitação ou déficit, resposta hidrológica, contato e deslocamento, e sintomas, atendimento e notificação. Setas não têm escala de tempo; defasagem física, biológica e atraso informacional são distintos." data-print-src="arte-cap8-15-relogios-print.png">
+<div id="fig-relogios-hidrometeorologicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Quatro faixas distinguem precipitação ou déficit, resposta hidrológica, contato e deslocamento, e sintomas, atendimento e notificação. Setas não têm escala de tempo; defasagem física, biológica e atraso informacional são distintos." data-print-src="arte-cap07-13-relogios-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-relogios-hidrometeorologicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-15-relogios.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-13" title="Figura&nbsp;7.13: Relógios do fenômeno, da exposição e do registro sanitário"><img src="../../assets/figures/arte-cap8-15-relogios.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro faixas distinguem precipitação ou déficit, resposta hidrológica, contato e deslocamento, e sintomas, atendimento e notificação. Setas não têm escala de tempo; defasagem física, biológica e atraso informacional são distintos."></a>
+<a href="../../assets/figures/arte-cap07-13-relogios.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-13" title="Figura&nbsp;7.13: Relógios do fenômeno, da exposição e do registro sanitário"><img src="../../assets/figures/arte-cap07-13-relogios.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro faixas distinguem precipitação ou déficit, resposta hidrológica, contato e deslocamento, e sintomas, atendimento e notificação. Setas não têm escala de tempo; defasagem física, biológica e atraso informacional são distintos."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-relogios-hidrometeorologicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.13: Relógios do fenômeno, da exposição e do registro sanitário
@@ -1064,7 +1070,7 @@ Figura&nbsp;7.13: Relógios do fenômeno, da exposição e do registro sanitári
 </div>
 </div>
 <p>O delineamento epidemiológico deve considerar defasagens fisicamente e biologicamente plausíveis, sazonalidade e tendências. Modelos de defasagens distribuídas podem representar associações não lineares ao longo do tempo <span class="citation" data-cites="gasparrini2010dlnm">(<a href="../../backmatter/referencias.html#ref-gasparrini2010dlnm" role="doc-biblioref">Gasparrini; Armstrong; Kenward, 2010</a>)</span>. A escolha dos dados e das janelas temporais deve acompanhar o mecanismo investigado: uma série anual não permite reconstruir, sozinha, a sequência de chuva, contato, sintomas e notificação.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Nota técnica: mecanismos e ajuste estatístico">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1084,7 +1090,7 @@ Figura&nbsp;7.13: Relógios do fenômeno, da exposição e do registro sanitári
 <p>A escolha metodológica deve partir da pergunta de pesquisa. Descrever um regime pluviométrico, investigar uma enxurrada e monitorar uma seca exigem escalas temporais distintas. Séries mensais longas são adequadas à análise de déficits prolongados, mas insuficientes para processos que evoluem em minutos. Dados de alerta rápido subsidiam a resposta imediata, mas devem ser avaliados antes de integrar séries históricas <span class="citation" data-cites="wmo2023climatological wmo2016drought">(<a href="../../backmatter/referencias.html#ref-wmo2016drought" role="doc-biblioref">Svoboda; Fuchs, 2016</a>; <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">World Meteorological Organization, 2023</a>)</span>.</p>
 <p>O <a href="../../backmatter/indice-fontes.html#inmet">Instituto Nacional de Meteorologia (INMET)</a> disponibiliza dados de estações, enquanto o <a href="../../backmatter/indice-fontes.html#cemaden">Centro Nacional de Monitoramento e Alertas de Desastres Naturais (Cemaden)</a> mantém redes voltadas ao monitoramento de riscos. A utilização desses dados exige verificar unidades, fusos horários, intervalos de coleta e situação de validação dos registros. Instrumentos e métodos são descritos no <a href="../../backmatter/apendice-estacoes.html">Apêndice B</a> e no <a href="../part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.html" class="quarto-xref"><span>Capítulo 5</span></a>.</p>
 <p>Produtos em grade ampliam a cobertura espacial, mas apresentam incertezas próprias. O <a href="../../backmatter/indice-fontes.html#era5-land">ERA5-Land</a> é uma reanálise, enquanto o <a href="../../backmatter/indice-fontes.html#chirps-v3">CHIRPS v3</a> estima a precipitação a partir de informações de satélite e estações pluviométricas. A representação dos extremos depende da rede de estações, do relevo e da resolução do método <span class="citation" data-cites="chirps2026v3 ecmwf2026daily">(<a href="../../backmatter/referencias.html#ref-chirps2026v3" role="doc-biblioref">Climate Hazards Center, 2026</a>; <a href="../../backmatter/referencias.html#ref-ecmwf2026daily" role="doc-biblioref">European Centre for Medium-Range Weather Forecasts, <em>[S.d.]</em></a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Nota técnica: comparação entre produtos em grade">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1099,10 +1105,10 @@ Figura&nbsp;7.13: Relógios do fenômeno, da exposição e do registro sanitári
 </div>
 <p>A <a href="#fig-fontes-hidrometeorologicas" class="quarto-xref">Figura&nbsp;<span>7.14</span></a> organiza a análise em cinco camadas: precipitação, processo físico, exposição, impacto registrado e desfecho sanitário. Radares e satélites complementam as informações sobre a distribuição espacial da chuva; sensores de nível e vazão caracterizam a resposta hidrológica; e cadastros de ocorrências documentam consequências. A pergunta determina qual camada precisa ser medida e quais fontes podem complementá-la <span class="citation" data-cites="undrr2017terminology">(<a href="../../backmatter/referencias.html#ref-undrr2017terminology" role="doc-biblioref">United Nations Office for Disaster Risk Reduction, 2017</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-fontes-hidrometeorologicas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Matriz relaciona precipitação a observações ou estimativas, processo físico a nível ou mancha, exposição a presença e território, impacto a cadastro de consequências e saúde a registros sanitários. Cada camada mantém fonte, tempo e definição." data-print-src="arte-cap8-16-fontes-print.png">
+<div id="fig-fontes-hidrometeorologicas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Matriz relaciona precipitação a observações ou estimativas, processo físico a nível ou mancha, exposição a presença e território, impacto a cadastro de consequências e saúde a registros sanitários. Cada camada mantém fonte, tempo e definição." data-print-src="arte-cap07-14-fontes-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-fontes-hidrometeorologicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-16-fontes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-14" title="Figura&nbsp;7.14: Cinco camadas de informação para perguntas diferentes"><img src="../../assets/figures/arte-cap8-16-fontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Matriz relaciona precipitação a observações ou estimativas, processo físico a nível ou mancha, exposição a presença e território, impacto a cadastro de consequências e saúde a registros sanitários. Cada camada mantém fonte, tempo e definição."></a>
+<a href="../../assets/figures/arte-cap07-14-fontes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-14" title="Figura&nbsp;7.14: Cinco camadas de informação para perguntas diferentes"><img src="../../assets/figures/arte-cap07-14-fontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Matriz relaciona precipitação a observações ou estimativas, processo físico a nível ou mancha, exposição a presença e território, impacto a cadastro de consequências e saúde a registros sanitários. Cada camada mantém fonte, tempo e definição."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fontes-hidrometeorologicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.14: Cinco camadas de informação para perguntas diferentes
@@ -1118,10 +1124,10 @@ Figura&nbsp;7.14: Cinco camadas de informação para perguntas diferentes
 <p>A classificação “Calculável com dados abertos” nas sete fichas indica que as entradas e os métodos estão disponíveis para o cálculo reproduzível. A série nacional consolidada ainda precisa ser produzida. O protocolo principal utiliza a precipitação do ERA5-Land (desde 1950), disponível no Climate Data Store (CDS), e adota o CHIRPS v3 daily RNL (desde 1981) como alternativa. Mantenha separadas as séries de produtos ou versões diferentes, registrando suas referências. Pluviômetros locais podem subsidiar comparações ou séries observacionais próprias <span class="citation" data-cites="chirps2026v3 ecmwf2026daily">(<a href="../../backmatter/referencias.html#ref-chirps2026v3" role="doc-biblioref">Climate Hazards Center, 2026</a>; <a href="../../backmatter/referencias.html#ref-ecmwf2026daily" role="doc-biblioref">European Centre for Medium-Range Weather Forecasts, <em>[S.d.]</em></a>)</span>.</p>
 <p>A <a href="#fig-protocolo-precipitacao" class="quarto-xref">Figura&nbsp;<span>7.15</span></a> sintetiza as etapas de preparação dos dados, definição do calendário, controle de qualidade, cálculo e publicação. As especificações constam nas fichas do <a href="../part-4/18-fichas-precipitacao-e-seca-meteorologica.html" class="quarto-xref"><span>Capítulo 18</span></a> e devem ser interpretadas em conjunto com o <a href="../part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html" class="quarto-xref"><span>Capítulo 4</span></a> e o <a href="../../backmatter/apendice-metodologico.html">Apêndice metodológico</a>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-protocolo-precipitacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Fluxo parte da precipitação diária qualificada e se divide. Índices anuais são calculados por célula antes da média municipal; SPI-3 começa pela precipitação média municipal, seguida de somas e ajuste. Ambos exigem documentação de versão, referência e cobertura." data-print-src="arte-cap8-17-protocolo-print.png">
+<div id="fig-protocolo-precipitacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Fluxo parte da precipitação diária qualificada e se divide. Índices anuais são calculados por célula antes da média municipal; SPI-3 começa pela precipitação média municipal, seguida de somas e ajuste. Ambos exigem documentação de versão, referência e cobertura." data-print-src="arte-cap07-15-protocolo-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-protocolo-precipitacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-17-protocolo.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-15" title="Figura&nbsp;7.15: Calendário, qualidade e ordem das operações"><img src="../../assets/figures/arte-cap8-17-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Fluxo parte da precipitação diária qualificada e se divide. Índices anuais são calculados por célula antes da média municipal; SPI-3 começa pela precipitação média municipal, seguida de somas e ajuste. Ambos exigem documentação de versão, referência e cobertura."></a>
+<a href="../../assets/figures/arte-cap07-15-protocolo.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-15" title="Figura&nbsp;7.15: Calendário, qualidade e ordem das operações"><img src="../../assets/figures/arte-cap07-15-protocolo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Fluxo parte da precipitação diária qualificada e se divide. Índices anuais são calculados por célula antes da média municipal; SPI-3 começa pela precipitação média municipal, seguida de somas e ajuste. Ambos exigem documentação de versão, referência e cobertura."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-protocolo-precipitacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.15: Calendário, qualidade e ordem das operações
@@ -1134,10 +1140,10 @@ Figura&nbsp;7.15: Calendário, qualidade e ordem das operações
 <h2 data-number="7.8" class="anchored" data-anchor-id="aplicação-na-gestão"><span class="header-section-number">7.8</span> Aplicação na gestão</h2>
 <p>Painéis de monitoramento ganham utilidade na gestão quando vinculados a decisões e responsabilidades. Dados históricos caracterizam a sazonalidade e as áreas historicamente expostas. O monitoramento operacional utiliza informações disponíveis em tempo útil para a ação. A avaliação posterior examina ações, acesso e consequências. A <a href="#fig-gestao-hidrometeorologica" class="quarto-xref">Figura&nbsp;<span>7.16</span></a> relaciona essas funções complementares de preparação, monitoramento, ação e aprendizagem <span class="citation" data-cites="who2023framework who2021edrmresearch">(<a href="../../backmatter/referencias.html#ref-who2021edrmresearch" role="doc-biblioref">World Health Organization, 2022</a>, <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">2023</a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-gestao-hidrometeorologica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Equipe em reunião e visita a uma comunidade, em cenas hipotéticas. Ciclo vetorial articula preparação, acompanhamento, ação e avaliação; gatilhos exigem responsabilidade e contexto. A cena não representa eficácia medida." data-print-src="arte-cap8-18-gestao-print.png">
+<div id="fig-gestao-hidrometeorologica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Equipe em reunião e visita a uma comunidade, em cenas hipotéticas. Ciclo vetorial articula preparação, acompanhamento, ação e avaliação; gatilhos exigem responsabilidade e contexto. A cena não representa eficácia medida." data-print-src="arte-cap07-16-gestao-print.png">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-gestao-hidrometeorologica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<a href="../../assets/figures/arte-cap8-18-gestao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-16" title="Figura&nbsp;7.16: Preparar, acompanhar, agir e aprender"><img src="../../assets/figures/arte-cap8-18-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Equipe em reunião e visita a uma comunidade, em cenas hipotéticas. Ciclo vetorial articula preparação, acompanhamento, ação e avaliação; gatilhos exigem responsabilidade e contexto. A cena não representa eficácia medida."></a>
+<a href="../../assets/figures/arte-cap07-16-gestao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-16" title="Figura&nbsp;7.16: Preparar, acompanhar, agir e aprender"><img src="../../assets/figures/arte-cap07-16-gestao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Equipe em reunião e visita a uma comunidade, em cenas hipotéticas. Ciclo vetorial articula preparação, acompanhamento, ação e avaliação; gatilhos exigem responsabilidade e contexto. A cena não representa eficácia medida."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gestao-hidrometeorologica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.16: Preparar, acompanhar, agir e aprender
@@ -1330,50 +1336,15 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://community.wmo.int/si
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Alternar modo escuro");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Alternar modo escuro");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1448,30 +1419,11 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://community.wmo.int/si
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1485,70 +1437,8 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://community.wmo.int/si
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1562,7 +1452,6 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://community.wmo.int/si
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1725,54 +1614,44 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://community.wmo.int/si
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1871,10 +1750,7 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong><a href="https://community.wmo.int/si
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
-  </script>
-<nav class="page-navigation" aria-label="Página">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="pagination-link" aria-label="Temperatura e condições térmicas">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Temperatura e condições térmicas</span></span>

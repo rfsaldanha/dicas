@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,19 +61,18 @@ div.csl-indent {
 <link href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -106,7 +105,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -129,7 +128,6 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -159,19 +157,13 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -265,7 +257,6 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -280,13 +271,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/02-mudanca-climatica-planejamento-e-resposta-do-sus.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/02-mudanca-climatica-planejamento-e-resposta-do-sus.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -297,13 +288,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -340,10 +331,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -378,10 +372,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -422,10 +419,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -460,10 +460,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -552,10 +555,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -582,7 +588,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -606,12 +612,12 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-1/02-mudanca-climatica-planejamento-e-resposta-do-sus.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/02-mudanca-climatica-planejamento-e-resposta-do-sus.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/02-mudanca-climatica-planejamento-e-resposta-do-sus.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></a></li></ol></nav>
 <div class="chapter-opening">
-  <img src="../../assets/openings/cap2-planejamento-resposta-sus-web.webp" alt="Paisagem urbana hipotética sem pessoas: unidade de saúde com entrada coberta e rampa, ruas arborizadas, casas e prédios, drenagem, jardim de chuva e reservatório de água, sob nuvens de chuva ao fundo. A infraestrutura remete ao acesso e ao funcionamento dos serviços diante das condições climáticas." width="2400" height="600" class="no-lightbox" fetchpriority="high">
+  <img src="../../assets/openings/cap02-abertura-planejamento-resposta-sus-web.webp" alt="Paisagem urbana hipotética sem pessoas: unidade de saúde com entrada coberta e rampa, ruas arborizadas, casas e prédios, drenagem, jardim de chuva e reservatório de água, sob nuvens de chuva ao fundo. A infraestrutura remete ao acesso e ao funcionamento dos serviços diante das condições climáticas." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-mudanca-climatica-resposta-sus" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mudança climática, planejamento e resposta do SUS</span></span></h1>
@@ -661,10 +667,10 @@ Ordem no texto:
 <p>O período de referência determina as condições com as quais uma medida será comparada. Uma base histórica fixa permite acompanhar mudanças em relação ao mesmo referencial. Já uma normal climatológica resume as condições de um período padronizado; uma normal recente ajuda a caracterizar as últimas décadas, sem dispensar a análise de tendências. A escolha depende da pergunta e precisa ficar documentada <span class="citation" data-cites="wmo2023climatological wmo2017normals">(<a href="../../backmatter/referencias.html#ref-wmo2017normals" role="doc-biblioref">World Meteorological Organization, 2017</a>, <a href="../../backmatter/referencias.html#ref-wmo2023climatological" role="doc-biblioref">2023a</a>)</span>.</p>
 <p>Há, portanto, duas perguntas: quanto as condições mudaram e quais condições os serviços enfrentam hoje? Na <a href="#fig-referencias-climaticas-sus" class="quarto-xref">Figura&nbsp;<span>2.1</span></a>, cada painel corresponde a uma dessas finalidades.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-referencias-climaticas-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-01-referencias-print.png" alt="Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas.">
+<div id="fig-referencias-climaticas-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap02-01-referencias-print.png" alt="Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-referencias-climaticas-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap2-01-referencias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas.">
+<img src="../../assets/figures/arte-cap02-01-referencias.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-referencias-climaticas-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2.1: Duas finalidades para escolher a referência climática
@@ -681,21 +687,21 @@ ARTE CAP2-01 — Revisão urbana v2
 
 Finalidade e descrição acessível: Duas equipes ilustram a comparação com uma base histórica fixa e o planejamento com uma normal recente. Ambas exigem documentar período e método e avaliar exposição, vulnerabilidade e capacidade de resposta. Referência estatística não é limite de segurança. Cenas conceituais, sem dados observados. As equipes trabalham junto a bairros com prédios, casas e arborização; as estações ficam em áreas abertas.
 
-Arte incorporada: assets/figures/arte-cap2-01-referencias.svg.
+Arte incorporada: assets/figures/arte-cap02-01-referencias.svg.
 
-Impressão: assets/figures/arte-cap2-01-referencias-print.png.
+Impressão: assets/figures/arte-cap02-01-referencias-print.png.
 
-Original da edição: assets/figures/arte-cap2-01-v1.png; preservado junto das versões anteriores.
+Original da edição: assets/figures/arte-cap02-01-referencias-v1.png; preservado junto das versões anteriores.
 
-Aquarela revisada: assets/figures/arte-cap2-01-v2.png.
+Aquarela revisada: assets/figures/arte-cap02-01-referencias-v2.png.
 
-Prompt completo utilizado: assets/figures/arte-cap2-01-v2.prompt.txt.
+Prompt completo utilizado: assets/figures/arte-cap02-01-referencias-v2.prompt.txt.
 
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
 
-Montagem: scripts/build_cap2_art.py 01; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie02_art.py 01; rótulos, setas e identificadores editáveis preservados.
 
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 
@@ -732,10 +738,10 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 <p>Efeitos em cascata são consequências que se propagam entre sistemas interdependentes. Uma inundação pode bloquear vias, dificultar a chegada de trabalhadores e medicamentos e interromper atendimentos. Outras consequências podem envolver energia e comunicação. Mesmo sem danos estruturais, um estabelecimento pode perder capacidade operacional. A análise deve considerar as dependências que sustentam o cuidado, além da extensão do fenômeno inicial <span class="citation" data-cites="who2023framework">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
 <p>Na <a href="#fig-eventos-compostos-cascatas" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>, observe onde começa cada caminho. No primeiro painel, perigos se combinam; no segundo, uma interrupção se propaga pelas redes que sustentam o cuidado. As duas situações podem coexistir. Para se preparar, a equipe identifica tanto as condições que podem ocorrer juntas quanto as dependências de transporte, energia, abastecimento e comunicação das unidades.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-eventos-compostos-cascatas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-02-cascatas-print.png" alt="À esquerda, calor e fumaça atingem simultaneamente um bairro urbano hipotético com edifícios, casas e comércio. À direita, uma via inundada entre prédios se ramifica em interrupção de acesso e falha de energia, comprometendo chegada de equipes e insumos, equipamentos e comunicação. Os caminhos convergem na redução da capacidade operacional de uma unidade de saúde com prédio intacto.">
+<div id="fig-eventos-compostos-cascatas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap02-02-cascatas-print.png" alt="À esquerda, calor e fumaça atingem simultaneamente um bairro urbano hipotético com edifícios, casas e comércio. À direita, uma via inundada entre prédios se ramifica em interrupção de acesso e falha de energia, comprometendo chegada de equipes e insumos, equipamentos e comunicação. Os caminhos convergem na redução da capacidade operacional de uma unidade de saúde com prédio intacto.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-eventos-compostos-cascatas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap2-02-cascatas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="À esquerda, calor e fumaça atingem simultaneamente um bairro urbano hipotético com edifícios, casas e comércio. À direita, uma via inundada entre prédios se ramifica em interrupção de acesso e falha de energia, comprometendo chegada de equipes e insumos, equipamentos e comunicação. Os caminhos convergem na redução da capacidade operacional de uma unidade de saúde com prédio intacto.">
+<img src="../../assets/figures/arte-cap02-02-cascatas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="À esquerda, calor e fumaça atingem simultaneamente um bairro urbano hipotético com edifícios, casas e comércio. À direita, uma via inundada entre prédios se ramifica em interrupção de acesso e falha de energia, comprometendo chegada de equipes e insumos, equipamentos e comunicação. Os caminhos convergem na redução da capacidade operacional de uma unidade de saúde com prédio intacto.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eventos-compostos-cascatas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2.2: Eventos combinados e efeitos em cascata: caminhos possíveis de impacto
@@ -751,23 +757,23 @@ Finalidade e leitura: À esquerda, calor e fumaça atingem simultaneamente um ba
 
 Identificador preservado: fig-eventos-compostos-cascatas.
 
-Arte incorporada: assets/figures/arte-cap2-02-cascatas.svg.
+Arte incorporada: assets/figures/arte-cap02-02-cascatas.svg.
 
-Versão de impressão: assets/figures/arte-cap2-02-cascatas-print.png, em escala de cinza.
+Versão de impressão: assets/figures/arte-cap02-02-cascatas-print.png, em escala de cinza.
 
-Aquarela utilizada: assets/figures/arte-cap2-02-v2.png.
+Aquarela utilizada: assets/figures/arte-cap02-02-cascatas-v2.png.
 
-Original anterior preservado: assets/figures/arte-cap2-02-v1.png.
+Original anterior preservado: assets/figures/arte-cap02-02-cascatas-v1.png.
 
-Prompt anterior preservado: assets/figures/arte-cap2-02-v1.prompt.txt.
+Prompt anterior preservado: assets/figures/arte-cap02-02-cascatas-v1.prompt.txt.
 
-Prompt efetivamente utilizado: assets/figures/arte-cap2-02-v2.prompt.txt.
+Prompt efetivamente utilizado: assets/figures/arte-cap02-02-cascatas-v2.prompt.txt.
 
 Referência visual: assets/references/aquarela-grafite-nanquim.png; original v1 como referência de composição.
 
 Produção: edição com a ferramenta integrada image_gen; versão da ferramenta não informada.
 
-Composição reproduzível: scripts/build_cap2_art.py 02; exportação por scripts/render_figure.py.
+Composição reproduzível: scripts/production/serie02_art.py 02; exportação por scripts/render_figure.py.
 
 Rótulos e relações conceituais editáveis; fontes e aquarela incorporadas verificadas antes da exportação.
 
@@ -812,7 +818,7 @@ Scene/backdrop: À esquerda, manter família e cachorro protegendo-se do calor e
 <li>Mudança do perfil de necessidade: deslocamentos, interrupção de tratamentos e sofrimento mental podem exigir outras modalidades e duração de acompanhamento.</li>
 </ol>
 <p>A contagem de dias quentes caracteriza o perigo; a de consultas descreve a produção assistencial. Para relacioná-las, a equipe precisa distinguir as etapas entre necessitar de cuidado e ter um atendimento registrado.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: necessidade, demanda e atendimento observado">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -828,10 +834,10 @@ Scene/backdrop: À esquerda, manter família e cachorro protegendo-se do calor e
 </div>
 <p>Na <a href="#fig-necessidade-oferta-atendimento" class="quarto-xref">Figura&nbsp;<span>2.3</span></a>, as cenas relacionam as pressões sobre o cuidado às condições de acesso e oferta. Ao ler os registros, a equipe investiga em que etapa houve dificuldade e que necessidade pode ter ficado sem atendimento.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-necessidade-oferta-atendimento" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-03-atendimento-print.png" alt="Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários.">
+<div id="fig-necessidade-oferta-atendimento" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap02-03-atendimento-print.png" alt="Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-necessidade-oferta-atendimento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap2-03-atendimento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários.">
+<img src="../../assets/figures/arte-cap02-03-atendimento.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-necessidade-oferta-atendimento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2.3: Necessidade, acesso e oferta condicionam o atendimento observado
@@ -845,21 +851,21 @@ ARTE CAP2-03 — Revisão urbana v2
 
 Finalidade e descrição acessível: Três cenas hipotéticas mostram procura por cuidado, acesso e oferta interrompidos e necessidades diversas após deslocamento. Precisar de cuidado, conseguir procurá-lo e ter atendimento registrado são situações diferentes. Menos consultas não comprovam menor adoecimento. Unidades de saúde, prédios residenciais, comércio e vias de um bairro urbano compõem os cenários.
 
-Arte incorporada: assets/figures/arte-cap2-03-atendimento.svg.
+Arte incorporada: assets/figures/arte-cap02-03-atendimento.svg.
 
-Impressão: assets/figures/arte-cap2-03-atendimento-print.png.
+Impressão: assets/figures/arte-cap02-03-atendimento-print.png.
 
-Original da edição: assets/figures/arte-cap2-03-v1.png; preservado junto das versões anteriores.
+Original da edição: assets/figures/arte-cap02-03-atendimento-v1.png; preservado junto das versões anteriores.
 
-Aquarela revisada: assets/figures/arte-cap2-03-v2.png.
+Aquarela revisada: assets/figures/arte-cap02-03-atendimento-v2.png.
 
-Prompt completo utilizado: assets/figures/arte-cap2-03-v2.prompt.txt.
+Prompt completo utilizado: assets/figures/arte-cap02-03-atendimento-v2.prompt.txt.
 
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
 
-Montagem: scripts/build_cap2_art.py 03; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie02_art.py 03; rótulos, setas e identificadores editáveis preservados.
 
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 
@@ -890,10 +896,10 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 <p>Uma adaptação inadequada pode transferir riscos entre grupos, territórios ou sistemas. A climatização de unidades, por exemplo, precisa considerar a segurança energética e a possibilidade de funcionamento durante interrupções; obras de drenagem podem deslocar problemas para áreas mais abaixo no curso da água. Examinar benefícios, custos e riscos que permanecem após a intervenção ajuda a reconhecer essas transferências <span class="citation" data-cites="who2023framework ipcc2022saude">(<a href="../../backmatter/referencias.html#ref-ipcc2022saude" role="doc-biblioref">Cissé et al., 2022</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>.</p>
 <p>As setas de retorno da <a href="#fig-adaptacao-continua-sus" class="quarto-xref">Figura&nbsp;<span>2.4</span></a> mostram como o aprendizado modifica a preparação e a continuidade do cuidado. As ações podem coexistir: enquanto uma equipe recupera o acesso, outra já pode rever rotinas para o próximo episódio.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-adaptacao-continua-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-04-adaptacao-print.png" alt="Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial.">
+<div id="fig-adaptacao-continua-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap02-04-adaptacao-print.png" alt="Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-adaptacao-continua-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap2-04-adaptacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial.">
+<img src="../../assets/figures/arte-cap02-04-adaptacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adaptacao-continua-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2.4: Acompanhamento, continuidade do cuidado e adaptação contínua
@@ -907,21 +913,21 @@ ARTE CAP2-04 — Revisão urbana v2
 
 Finalidade e descrição acessível: Quatro cenas ilustram preparação de uma unidade, continuidade do cuidado em território com acesso difícil, acompanhamento e recuperação do acesso e avaliação participativa. Setas pontilhadas retornam da avaliação à preparação e à continuidade. Calor e abastecimento irregular lembram mudanças graduais e eventos recorrentes. As ações podem coexistir. As ações ocorrem em bairro urbano com edifícios, casas, vias, unidade de saúde e acesso residencial.
 
-Arte incorporada: assets/figures/arte-cap2-04-adaptacao.svg.
+Arte incorporada: assets/figures/arte-cap02-04-adaptacao.svg.
 
-Impressão: assets/figures/arte-cap2-04-adaptacao-print.png.
+Impressão: assets/figures/arte-cap02-04-adaptacao-print.png.
 
-Original da edição: assets/figures/arte-cap2-04-v1.png; preservado junto das versões anteriores.
+Original da edição: assets/figures/arte-cap02-04-adaptacao-v1.png; preservado junto das versões anteriores.
 
-Aquarela revisada: assets/figures/arte-cap2-04-v2.png.
+Aquarela revisada: assets/figures/arte-cap02-04-adaptacao-v2.png.
 
-Prompt completo utilizado: assets/figures/arte-cap2-04-v2.prompt.txt.
+Prompt completo utilizado: assets/figures/arte-cap02-04-adaptacao-v2.prompt.txt.
 
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
 
-Montagem: scripts/build_cap2_art.py 04; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie02_art.py 04; rótulos, setas e identificadores editáveis preservados.
 
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 
@@ -949,7 +955,7 @@ Formato: mesma proporção do original 1536 × 1024; resolução igual ou superi
 <p>Para transformar esse acompanhamento em decisão, a secretaria relaciona as necessidades identificadas aos recursos que pode mobilizar. Esse é um dos usos da análise de situação de saúde apresentados no livro <em>Curso análise de situação de saúde ambiental: ASISA-Queimadas</em> <span class="citation" data-cites="gracie2024asisa">(<a href="../../backmatter/referencias.html#ref-gracie2024asisa" role="doc-biblioref">Gracie; Rodrigues, 2024, p. 11–13</a>)</span>.</p>
 <p>Uma decisão deve especificar a ação, os responsáveis, o prazo e as condições de execução. Na resposta aos riscos climáticos, isso exige articular vigilância, atenção primária, urgência e emergência, assistência farmacêutica, regulação, planejamento e participação social, respeitando as atribuições de cada área. O <a href="../../backmatter/apendice-clima-desastres.html#sec-apendice-clima-desastres">Apêndice C</a> identifica as áreas do Ministério da Saúde que coordenam a adaptação do SUS e a contribuição da Fiocruz para esse trabalho.</p>
 <p>No exemplo do calor, a mesma secretaria pode precisar preparar unidades para os próximos dias, organizar equipes para a temporada e planejar reformas para os próximos anos. Cada decisão pede informações e condições de execução próprias.</p>
-<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Boa prática: ligar a previsão de calor às ações das equipes">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1029,10 +1035,10 @@ Quadro&nbsp;2.1: Horizontes de informação para decisões no SUS
 <p>O indicador subsidia o protocolo, mas não o substitui. Um limiar torna-se gatilho de ação quando está associado a responsabilidades e condições de execução. Um alerta amplamente divulgado pode ter efeito limitado se as pessoas não dispõem de água, abrigo, transporte ou possibilidade de interromper o trabalho. Verificar quem recebeu a informação e quem conseguiu se proteger ajuda a identificar essas barreiras <span class="citation" data-cites="lacerdaFreitas2024justica">(<a href="../../backmatter/referencias.html#ref-lacerdaFreitas2024justica" role="doc-biblioref">Lacerda; Freitas, 2024</a>)</span>.</p>
 <p>Na <a href="#fig-horizontes-informacao-sus" class="quarto-xref">Figura&nbsp;<span>2.5</span></a>, a faixa de avaliação conecta as ações imediatas, sazonais e de longo prazo. Uma falha de abastecimento identificada durante o calor, por exemplo, pode orientar tanto uma providência imediata quanto uma intervenção permanente na unidade.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-horizontes-informacao-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-05-horizontes-print.png" alt="Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde.">
+<div id="fig-horizontes-informacao-sus" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap02-05-horizontes-print.png" alt="Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-horizontes-informacao-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap2-05-horizontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde.">
+<img src="../../assets/figures/arte-cap02-05-horizontes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-horizontes-informacao-sus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2.5: Informação e ação em diferentes horizontes, com avaliação contínua
@@ -1046,21 +1052,21 @@ ARTE CAP2-05 — Revisão urbana v2
 
 Finalidade e descrição acessível: Três cenas distinguem comunicação e preparação em horas a dias, organização de equipes e insumos em semanas a meses e adaptação dos serviços ao longo de anos. Uma faixa comum conecta avaliação e revisão contínuas aos três horizontes. Cenários representam futuros possíveis, sem probabilidades atribuídas. Prédios e quadras urbanas aparecem nas janelas e ao redor da unidade de saúde.
 
-Arte incorporada: assets/figures/arte-cap2-05-horizontes.svg.
+Arte incorporada: assets/figures/arte-cap02-05-horizontes.svg.
 
-Impressão: assets/figures/arte-cap2-05-horizontes-print.png.
+Impressão: assets/figures/arte-cap02-05-horizontes-print.png.
 
-Original da edição: assets/figures/arte-cap2-05-v1.png; preservado junto das versões anteriores.
+Original da edição: assets/figures/arte-cap02-05-horizontes-v1.png; preservado junto das versões anteriores.
 
-Aquarela revisada: assets/figures/arte-cap2-05-v2.png.
+Aquarela revisada: assets/figures/arte-cap02-05-horizontes-v2.png.
 
-Prompt completo utilizado: assets/figures/arte-cap2-05-v2.prompt.txt.
+Prompt completo utilizado: assets/figures/arte-cap02-05-horizontes-v2.prompt.txt.
 
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
 
-Montagem: scripts/build_cap2_art.py 05; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie02_art.py 05; rótulos, setas e identificadores editáveis preservados.
 
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 
@@ -1149,7 +1155,7 @@ Quadro&nbsp;2.2: Dimensões complementares para a leitura dos indicadores
 </figure>
 </div>
 <p>Ao acompanhar os atendimentos, a equipe cruza os registros de agravos com os horários de funcionamento e os relatos de quem tentou chegar à unidade. Se identificar interrupções de acesso, pode reorganizar transporte ou atendimento; se localizar necessidades em pessoas ainda não acompanhadas, pode direcionar a busca ativa. A distribuição dos moradores e suas condições de trabalho e moradia ajudam a escolher onde investigar primeiro, sobretudo quando a média municipal oculta diferenças entre bairros.</p>
-<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout callout-style-default callout-warning no-icon callout-titled" title="Atenção: atribuição de eventos e de efeitos em saúde">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1164,10 +1170,10 @@ Quadro&nbsp;2.2: Dimensões complementares para a leitura dos indicadores
 </div>
 <p>Para que a leitura conjunta possa ser revista, cada indicador precisa ter definição, referência e limitações documentadas. As fichas deste livro seguem a estrutura de qualificação da Rede Interagencial de Informações para a Saúde (RIPSA), adaptada no <a href="05-selecao-de-fontes-e-qualificacao-de-indicadores.html#sec-ficha-ripsa" class="quarto-xref"><span>Seção 5.6</span></a>. A <a href="#fig-leitura-conjunta-indicadores" class="quarto-xref">Figura&nbsp;<span>2.6</span></a> ajuda a conferir quais dimensões sustentam a decisão e quais perguntas ainda estão sem resposta. O <a href="../part-3/15-analise-de-situacao-de-saude-e-decisao-publica.html" class="quarto-xref"><span>Capítulo 15</span></a> aprofunda essa aplicação.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-leitura-conjunta-indicadores" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap2-06-indicadores-print.png" alt="Cinco módulos ilustram perigo, exposição, vulnerabilidade e proteção, efeitos em saúde e resposta e capacidade. Uma faixa transversal associa os registros de desastres a danos humanos, materiais e institucionais. A proteção pode modificar o contato, a vulnerabilidade e a resposta. Cenas conceituais.">
+<div id="fig-leitura-conjunta-indicadores" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap02-06-indicadores-print.png" alt="Cinco módulos ilustram perigo, exposição, vulnerabilidade e proteção, efeitos em saúde e resposta e capacidade. Uma faixa transversal associa os registros de desastres a danos humanos, materiais e institucionais. A proteção pode modificar o contato, a vulnerabilidade e a resposta. Cenas conceituais.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-leitura-conjunta-indicadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/figures/arte-cap2-06-indicadores.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco módulos ilustram perigo, exposição, vulnerabilidade e proteção, efeitos em saúde e resposta e capacidade. Uma faixa transversal associa os registros de desastres a danos humanos, materiais e institucionais. A proteção pode modificar o contato, a vulnerabilidade e a resposta. Cenas conceituais.">
+<img src="../../assets/figures/arte-cap02-06-indicadores.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco módulos ilustram perigo, exposição, vulnerabilidade e proteção, efeitos em saúde e resposta e capacidade. Uma faixa transversal associa os registros de desastres a danos humanos, materiais e institucionais. A proteção pode modificar o contato, a vulnerabilidade e a resposta. Cenas conceituais.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-leitura-conjunta-indicadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2.6: Cinco dimensões de análise e os impactos em desastres como domínio transversal
@@ -1178,27 +1184,27 @@ Figura&nbsp;2.6: Cinco dimensões de análise e os impactos em desastres como do
 </div>
 <!--
 
-ARTE CAP2-06 — Composição revista: cinco módulos e faixa transversal. Original preservado em arte-cap2-06-v2.png.
+ARTE CAP2-06 — Composição revista: cinco módulos e faixa transversal. Original preservado em arte-cap02-06-indicadores-v2.png.
 
 Histórico da primeira composição com a aquarela v2 (descrição anterior à remontagem)
 
 Finalidade e descrição acessível: Seis cenas com o mesmo destaque representam perigo, exposição e proteção, vulnerabilidade, efeito em saúde, impacto em desastres e resposta e capacidade. Cada dimensão possui uma pergunta própria. A disposição não define uma sequência causal nem soma as medidas em uma nota. Ausência de registro não comprova ausência de dano, e recursos disponíveis não comprovam desempenho. As cenas incluem prédios, casas, ruas e serviços urbanos; a estação permanece em terreno aberto.
 
-Arte incorporada: assets/figures/arte-cap2-06-indicadores.svg.
+Arte incorporada: assets/figures/arte-cap02-06-indicadores.svg.
 
-Impressão: assets/figures/arte-cap2-06-indicadores-print.png.
+Impressão: assets/figures/arte-cap02-06-indicadores-print.png.
 
-Original da edição: assets/figures/arte-cap2-06-v1.png; preservado junto das versões anteriores.
+Original da edição: assets/figures/arte-cap02-06-indicadores-v1.png; preservado junto das versões anteriores.
 
-Aquarela revisada: assets/figures/arte-cap2-06-v2.png.
+Aquarela revisada: assets/figures/arte-cap02-06-indicadores-v2.png.
 
-Prompt completo utilizado: assets/figures/arte-cap2-06-v2.prompt.txt.
+Prompt completo utilizado: assets/figures/arte-cap02-06-indicadores-v2.prompt.txt.
 
 Referência de estilo: assets/references/aquarela-grafite-nanquim.png.
 
 Produção: ferramenta integrada image_gen; original e referência de estilo inspecionados e fornecidos por referenced_image_paths.
 
-Montagem: scripts/build_cap2_art.py 06; rótulos, setas e identificadores editáveis preservados.
+Montagem: scripts/production/serie02_art.py 06; rótulos, setas e identificadores editáveis preservados.
 
 Exportação: Chromium com fontes e raster incorporados; ImageMagick para PNG de 8 bits em cinza.
 
@@ -1285,50 +1291,15 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Alternar modo escuro");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Alternar modo escuro");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1403,30 +1374,11 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1440,70 +1392,8 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1517,7 +1407,6 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1680,54 +1569,44 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1826,10 +1705,7 @@ XAVIER, Diego Ricardo <em>et al.</em> Climate change and health vulnerabilities:
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
-  </script>
-<nav class="page-navigation" aria-label="Página">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="pagination-link" aria-label="Clima, ambiente e saúde pública">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Clima, ambiente e saúde pública</span></span>

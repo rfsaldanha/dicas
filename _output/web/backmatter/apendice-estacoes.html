@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,19 +61,18 @@ div.csl-indent {
 <link href="../backmatter/apendice-metodologico.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -109,7 +108,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -132,7 +131,6 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -162,19 +160,13 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -268,7 +260,6 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -283,13 +274,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../backmatter/apendice-metodologico.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../backmatter/apendice-estacoes.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Estações meteorológicas e de qualidade do ar</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../backmatter/apendice-metodologico.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../backmatter/apendice-estacoes.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Estações meteorológicas e de qualidade do ar</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -300,13 +291,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -343,10 +334,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -381,10 +375,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -425,10 +422,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -463,10 +463,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -555,10 +558,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -585,7 +591,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -618,10 +624,10 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/backmatter/apendice-estacoes.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../backmatter/apendice-metodologico.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../backmatter/apendice-estacoes.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Estações meteorológicas e de qualidade do ar</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../backmatter/apendice-metodologico.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../backmatter/apendice-estacoes.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Estações meteorológicas e de qualidade do ar</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-apendice-estacoes" class="quarto-section-identifier">Apêndice B — Estações meteorológicas e de qualidade do ar</span></h1>
 </div>
@@ -652,7 +658,7 @@ div.csl-indent {
 <h2 data-number="B.2" class="anchored" data-anchor-id="convencional-automática-analógica-ou-digital"><span class="header-section-number">B.2</span> Convencional, automática, analógica ou digital?</h2>
 <p>Na estação convencional, o observador realiza leituras e registros em horários definidos, verifica os instrumentos e observa fenômenos como nuvens e tempo presente. A caderneta pode ser posteriormente digitada. Registradores mecânicos produzem traçados em papel, que também exigem identificação de horário, leitura e conservação.</p>
 <p>Na estação automática, sensores enviam sinais a um registrador eletrônico, ou <em>datalogger</em>. Ele aplica configurações de amostragem e processamento, associa horários, armazena registros e pode transmiti-los por rede celular, rádio, satélite ou internet. Alimentação elétrica, bateria, proteção e comunicação integram a instalação. A ausência de um observador a cada leitura não elimina a necessidade de equipe técnica <span class="citation" data-cites="wmo2024instrumentos">(<a href="referencias.html#ref-wmo2024instrumentos" role="doc-biblioref">World Meteorological Organization, 2024</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: duas classificações diferentes">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -721,7 +727,7 @@ Tabela&nbsp;B.1: Diferenças operacionais entre estações meteorológicas
 <h2 data-number="B.3" class="anchored" data-anchor-id="reconhecendo-os-equipamentos-meteorológicos"><span class="header-section-number">B.3</span> Reconhecendo os equipamentos meteorológicos</h2>
 <p>A <a href="#fig-estacoes-convencional" class="quarto-xref">Figura&nbsp;<span>B.1</span></a> apresenta instrumentos associados à observação convencional. São desenhos de reconhecimento, sem escala de instalação; os instrumentos representados não esgotam o programa de uma estação.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-estacoes-convencional" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Prancha em quatro partes: abrigo ventilado aberto com termômetros, pluviômetro com proveta, heliógrafo de esfera de vidro e registrador mecânico com tambor de papel. Rótulos identificam funções, sem valores observados." data-print-src="estacoes-convencional-print.png">
+<div id="fig-estacoes-convencional" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="estacoes-convencional-print.png" data-print-width="117mm" alt="Prancha em quatro partes: abrigo ventilado aberto com termômetros, pluviômetro com proveta, heliógrafo de esfera de vidro e registrador mecânico com tambor de papel. Rótulos identificam funções, sem valores observados.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-estacoes-convencional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../assets/figures/estacoes-convencional.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;B.1: Instrumentos de observação convencional"><img src="../assets/figures/estacoes-convencional.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Prancha em quatro partes: abrigo ventilado aberto com termômetros, pluviômetro com proveta, heliógrafo de esfera de vidro e registrador mecânico com tambor de papel. Rótulos identificam funções, sem valores observados."></a>
@@ -758,7 +764,7 @@ Figura&nbsp;B.1: Instrumentos de observação convencional
 <p>Termômetros de solo precisam ter profundidade documentada. Sensores de umidade do solo podem estimar conteúdo de água a partir de propriedades elétricas, com resposta dependente da calibração e das características do solo. O tanque Classe A e o evaporímetro de Piche medem evaporação em condições instrumentais próprias; suas leituras não são diretamente a evapotranspiração da vegetação.</p>
 <p>A <a href="#fig-estacoes-automatica" class="quarto-xref">Figura&nbsp;<span>B.2</span></a> destaca os componentes de uma estação automática. Bateria, painel solar, caixa de proteção, aterramento e comunicação sustentam a observação. Uma falha de transmissão pode ocorrer enquanto o registrador continua medindo; uma série ausente no portal não revela, por si, qual componente falhou.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-estacoes-automatica" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Estação em terreno aberto: anemômetro e veleta no alto do mastro, protetor de temperatura e umidade mais abaixo, pluviômetro e piranômetro separados, caixa de registro e painel solar. Chamadas identificam cada componente; as proporções são esquemáticas." data-print-src="estacoes-automatica-print.png">
+<div id="fig-estacoes-automatica" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="estacoes-automatica-print.png" data-print-width="117mm" alt="Estação em terreno aberto: anemômetro e veleta no alto do mastro, protetor de temperatura e umidade mais abaixo, pluviômetro e piranômetro separados, caixa de registro e painel solar. Chamadas identificam cada componente; as proporções são esquemáticas.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-estacoes-automatica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../assets/figures/estacoes-automatica.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;B.2: Componentes de uma estação meteorológica automática"><img src="../assets/figures/estacoes-automatica.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Estação em terreno aberto: anemômetro e veleta no alto do mastro, protetor de temperatura e umidade mais abaixo, pluviômetro e piranômetro separados, caixa de registro e painel solar. Chamadas identificam cada componente; as proporções são esquemáticas."></a>
@@ -842,7 +848,7 @@ Tabela&nbsp;B.2: Princípios de medição de poluentes em estações de ar ambie
 <p>A estação automática realiza medições frequentes e publica agregações, frequentemente horárias. A resolução exibida no portal pode diferir da amostragem interna. Zero, gás de referência, verificações de vazão, limpeza e substituição de componentes integram a rotina; períodos de manutenção devem ser identificados.</p>
 <p>Amostradores passivos recolhem determinadas substâncias por difusão, sem bombeamento ativo. Exigem tempo de exposição, taxa de amostragem e método analítico definidos. São úteis em campanhas espaciais, mas uma amostra integrada durante semanas não descreve variações horárias.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-estacoes-ar" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Três vinhetas mostram abrigo com entrada de ar e analisadores, balança em laboratório para filtros e sensor compacto de partículas. Abaixo, um fluxo distingue coleta com controle de vazão, acondicionamento e análise, e cálculo da concentração." data-print-src="estacoes-ar-print.png">
+<div id="fig-estacoes-ar" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="estacoes-ar-print.png" data-print-width="117mm" alt="Três vinhetas mostram abrigo com entrada de ar e analisadores, balança em laboratório para filtros e sensor compacto de partículas. Abaixo, um fluxo distingue coleta com controle de vazão, acondicionamento e análise, e cálculo da concentração.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-estacoes-ar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../assets/figures/estacoes-ar.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;B.3: Instrumentação de qualidade do ar e etapas da amostragem"><img src="../assets/figures/estacoes-ar.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três vinhetas mostram abrigo com entrada de ar e analisadores, balança em laboratório para filtros e sensor compacto de partículas. Abaixo, um fluxo distingue coleta com controle de vazão, acondicionamento e análise, e cálculo da concentração."></a>
@@ -865,7 +871,7 @@ Figura&nbsp;B.3: Instrumentação de qualidade do ar e etapas da amostragem
 <h2 data-number="B.5" class="anchored" data-anchor-id="localização-calibração-e-continuidade"><span class="header-section-number">B.5</span> Localização, calibração e continuidade</h2>
 <p>O objetivo orienta a implantação. Na meteorologia, uma observação de referência em terreno aberto e uma campanha de microclima dentro de uma rua respondem a perguntas diferentes. No monitoramento do ar, fundo urbano, tráfego e influência industrial descrevem situações que precisam acompanhar a interpretação. A <a href="#fig-estacoes-localizacao" class="quarto-xref">Figura&nbsp;<span>B.4</span></a> apresenta contextos hipotéticos, sem impor distâncias universais.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-estacoes-localizacao" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Três esquemas mostram uma estação meteorológica em terreno aberto, uma estação de ar próxima a uma via e outra em área urbana afastada da via. Cada painel liga o local a uma pergunta distinta, sem círculos de cobertura nem valores simulados." data-print-src="estacoes-localizacao-print.png">
+<div id="fig-estacoes-localizacao" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="estacoes-localizacao-print.png" data-print-width="117mm" alt="Três esquemas mostram uma estação meteorológica em terreno aberto, uma estação de ar próxima a uma via e outra em área urbana afastada da via. Cada painel liga o local a uma pergunta distinta, sem círculos de cobertura nem valores simulados.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-estacoes-localizacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../assets/figures/estacoes-localizacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;B.4: Objetivo de monitoramento e representatividade da estação"><img src="../assets/figures/estacoes-localizacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Três esquemas mostram uma estação meteorológica em terreno aberto, uma estação de ar próxima a uma via e outra em área urbana afastada da via. Cada painel liga o local a uma pergunta distinta, sem círculos de cobertura nem valores simulados."></a>
@@ -888,7 +894,7 @@ Figura&nbsp;B.4: Objetivo de monitoramento e representatividade da estação
 <p>O Sistema de Informação da OMM 2.0 (WIS 2.0) entrou em operação em janeiro de 2025, iniciando a transição do Sistema Global de Telecomunicações (GTS) e do WIS anterior. Ele apoia descoberta e intercâmbio de dados e metadados. A participação efetiva de uma estação depende da organização responsável, do cadastro e dos fluxos implementados; não decorre automaticamente da compra de um equipamento <span class="citation" data-cites="wmo2026wis2">(<a href="referencias.html#ref-wmo2026wis2" role="doc-biblioref">World Meteorological Organization, <em>[S.d.]</em></a>)</span>.</p>
 <p>Para composição atmosférica, o programa de Vigilância da Atmosfera Global, GAW (<em>Global Atmosphere Watch</em>), coordena observações e atividades científicas internacionais. As redes brasileiras de qualidade do ar e o MonitorAr possuem seus próprios arranjos de operação e divulgação. Não é correto apresentar toda estação ambiental como subordinada ao INMET ou vinculada ao GAW <span class="citation" data-cites="wmo2026gaw mma2026monitorar">(<a href="referencias.html#ref-mma2026monitorar" role="doc-biblioref">Brasil. Ministério do Meio Ambiente e Mudança do Clima, <em>[S.d.]</em></a>; <a href="referencias.html#ref-wmo2026gaw" role="doc-biblioref">World Meteorological Organization, <em>[S.d.]</em></a>)</span>.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-estacoes-redes" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Dois caminhos paralelos: observações meteorológicas chegam ao operador e ao INMET, com acesso nacional e intercâmbio internacional conforme participação; medições do ar chegam aos órgãos ambientais, suas bases e MonitorAr. WIGOS, OSCAR e WIS têm funções distintas; GAW aparece como programa de cooperação, sem vínculo automático." data-print-src="estacoes-redes-print.png">
+<div id="fig-estacoes-redes" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="estacoes-redes-print.png" data-print-width="117mm" alt="Dois caminhos paralelos: observações meteorológicas chegam ao operador e ao INMET, com acesso nacional e intercâmbio internacional conforme participação; medições do ar chegam aos órgãos ambientais, suas bases e MonitorAr. WIGOS, OSCAR e WIS têm funções distintas; GAW aparece como programa de cooperação, sem vínculo automático.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-estacoes-redes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../assets/figures/estacoes-redes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;B.5: Responsabilidades e caminhos de publicação das observações"><img src="../assets/figures/estacoes-redes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Dois caminhos paralelos: observações meteorológicas chegam ao operador e ao INMET, com acesso nacional e intercâmbio internacional conforme participação; medições do ar chegam aos órgãos ambientais, suas bases e MonitorAr. WIGOS, OSCAR e WIS têm funções distintas; GAW aparece como programa de cooperação, sem vínculo automático."></a>
@@ -1036,7 +1042,7 @@ Tabela&nbsp;B.4: Recorte observado em São Paulo–Mirante, 1º de janeiro de 20
 </div>
 <p>Fonte: INMET, arquivo anual de 2024, extraído em 5 de outubro de 2026. Travessão indica célula vazia na origem, não zero. O conjunto completo do exemplo mantém as 24 linhas.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-estacoes-inmet-dados" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Dois painéis com as 24 observações de 1º de janeiro de 2024 em UTC: temperatura entre 18,5 e 25,4 graus Celsius e umidade relativa entre 58 e 77 por cento. Pontos são observações; segmentos apenas ligam registros consecutivos." data-print-src="estacoes-inmet-dados-print.png">
+<div id="fig-estacoes-inmet-dados" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="estacoes-inmet-dados-print.png" data-print-width="117mm" alt="Dois painéis com as 24 observações de 1º de janeiro de 2024 em UTC: temperatura entre 18,5 e 25,4 graus Celsius e umidade relativa entre 58 e 77 por cento. Pontos são observações; segmentos apenas ligam registros consecutivos.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-estacoes-inmet-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../assets/figures/estacoes-inmet-dados.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;B.6: Temperatura e umidade horárias observadas em São Paulo–Mirante"><img src="../assets/figures/estacoes-inmet-dados.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Dois painéis com as 24 observações de 1º de janeiro de 2024 em UTC: temperatura entre 18,5 e 25,4 graus Celsius e umidade relativa entre 58 e 77 por cento. Pontos são observações; segmentos apenas ligam registros consecutivos."></a>
@@ -1114,7 +1120,7 @@ Tabela&nbsp;B.5: Recorte de médias de MP₂,₅ e representatividade temporal, 
 </div>
 <p>Fonte: CETESB (2022), Apêndice 4, Tabela D, p.&nbsp;183. S: atende ao critério anual; N: não atende. A média publicada para uma estação com N é preservada na transcrição, mas não é tratada como indicador anual representativo.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-estacoes-cetesb-dados" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Gráfico de pontos com médias anuais de cinco estações: Ibirapuera 16, Pico do Jaraguá 11, Pinheiros 17, Santana 17 e Osasco 21 microgramas por metro cúbico. São José do Rio Preto aparece sem ponto, identificado como sem representatividade anual." data-print-src="estacoes-cetesb-dados-print.png">
+<div id="fig-estacoes-cetesb-dados" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="estacoes-cetesb-dados-print.png" data-print-width="117mm" alt="Gráfico de pontos com médias anuais de cinco estações: Ibirapuera 16, Pico do Jaraguá 11, Pinheiros 17, Santana 17 e Osasco 21 microgramas por metro cúbico. São José do Rio Preto aparece sem ponto, identificado como sem representatividade anual.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-estacoes-cetesb-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../assets/figures/estacoes-cetesb-dados.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;B.7: Médias de MP₂,₅ com representatividade anual no recorte da CETESB"><img src="../assets/figures/estacoes-cetesb-dados.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Gráfico de pontos com médias anuais de cinco estações: Ibirapuera 16, Pico do Jaraguá 11, Pinheiros 17, Santana 17 e Osasco 21 microgramas por metro cúbico. São José do Rio Preto aparece sem ponto, identificado como sem representatividade anual."></a>
@@ -1147,7 +1153,7 @@ Figura&nbsp;B.7: Médias de MP₂,₅ com representatividade anual no recorte da
 <li>Registrar limitações da aproximação de exposição, comparando fontes quando isso ajudar a avaliar representatividade.</li>
 <li>Preservar arquivos, documentação e decisões para revisão e reprodução.</li>
 </ol>
-<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Atenção: disponibilidade não equivale a adequação">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1207,50 +1213,15 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong>Global Atmosphere Watch (GAW) program
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Alternar modo escuro");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Alternar modo escuro");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1325,30 +1296,11 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong>Global Atmosphere Watch (GAW) program
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1362,70 +1314,8 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong>Global Atmosphere Watch (GAW) program
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1439,7 +1329,6 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong>Global Atmosphere Watch (GAW) program
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1602,54 +1491,44 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong>Global Atmosphere Watch (GAW) program
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1748,10 +1627,7 @@ WORLD METEOROLOGICAL ORGANIZATION. <strong>Global Atmosphere Watch (GAW) program
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
-  </script>
-<nav class="page-navigation" aria-label="Página">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../backmatter/apendice-metodologico.html" class="pagination-link" aria-label="Apêndice metodológico">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apêndice metodológico</span></span>
