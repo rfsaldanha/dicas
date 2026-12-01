@@ -3,30 +3,39 @@ aliases:
   - /chapters/part-3/14-resposta-adaptacao-resiliencia.html
   - /chapters/part-3/15-resposta-adaptacao-resiliencia.html
   - /chapters/part-3/13-resposta-adaptacao-resiliencia.html
+lightbox: true
+format:
+  html:
+    template-partials:
+      - ../../includes/chapter-opening/title-block.html
+chapter-opening:
+  image: ../../assets/openings/cap14-abertura-resiliencia-saude-web.webp
+  alt: "Unidade de saúde hipotética com acesso desobstruído, reservatório fechado, painéis solares e abrigo técnico, integrada a um bairro brasileiro."
 ---
 
 # Resiliência dos sistemas de saúde {#sec-resposta}
+
+Uma unidade pode conservar seu edifício e, ainda assim, deixar de atender porque perdeu energia, água, acesso ou profissionais. Avaliar resiliência exige acompanhar essas dependências e as alternativas disponíveis na rede. O capítulo percorre a definição de responsabilidades, o conhecimento dos riscos, a continuidade dos serviços e a aprendizagem após exercícios e emergências.
 
 ::: {.callout-note icon=false title="Conceito-chave: resiliência do sistema de saúde"}
 Um sistema de saúde resiliente mantém funções essenciais diante de choques e estressores, adapta sua organização e aprende com a experiência. Resiliência não significa retornar exatamente à situação anterior. Se a situação anterior continha serviços frágeis, desigualdades e infraestrutura exposta, recuperar-se deve incluir correção dessas condições.
 
 :::
 
-O marco operacional da OMS (Organização Mundial da Saúde) organiza a resiliência climática em componentes como governança, força de trabalho, avaliação de riscos, vigilância, infraestrutura, tecnologias, financiamento e gestão de emergências [@who2023framework]. O pacote integrado de indicadores de resiliência dos sistemas de saúde acrescenta medidas com definições, numeradores, denominadores e fontes recomendadas [@who2024resilienceindicators]. Este capítulo apresenta diretamente sete dessas medidas, selecionadas por sua aplicação a riscos climáticos, ambientais e à continuidade do cuidado.
+O marco operacional da Organização Mundial da Saúde (OMS) organiza a resiliência climática em componentes como governança, força de trabalho, avaliação de riscos, vigilância, infraestrutura, tecnologias, financiamento e gestão de emergências [@who2023framework]. O pacote integrado de indicadores de resiliência dos sistemas de saúde acrescenta medidas com definições, numeradores, denominadores e fontes recomendadas [@who2024resilienceindicators]. Este capítulo apresenta diretamente sete dessas medidas, selecionadas por sua aplicação a riscos climáticos, ambientais e à continuidade do cuidado.
 
-```{mermaid}
-%%| label: fig-ciclo-resiliencia-saude
-%%| fig-cap: "Ciclo de capacidades do sistema de saúde diante de choques e estressores"
-%%| fig-alt: "Ciclo de antecipar, preparar, absorver, responder, recuperar e aprender, sustentado por governança, pessoas, informação e infraestrutura."
-%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
-flowchart TD
-  A["Antecipar<br/>perfil de riscos e alerta"] --> P["Preparar<br/>pessoas, planos e recursos"]
-  P --> B["Absorver<br/>manter serviços essenciais"]
-  B --> R["Responder<br/>coordenar e ampliar capacidade"]
-  R --> C["Recuperar<br/>restabelecer com segurança"]
-  C --> D["Adaptar e transformar<br/>corrigir vulnerabilidades"]
-  D --> A
-```
+<!-- ARTE REVISÃO CAP14-01: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-ciclo-resiliencia-saude apresenta capacidades que se articulam antes, durante e depois dos episódios.
+
+::: {.figure-with-source}
+
+![Capacidades que se articulam na resiliência](../../assets/figures/revisao-cap14-01-ciclo.svg){#fig-ciclo-resiliencia-saude fig-alt="Capacidades que se articulam na resiliência. Antecipar e preparar: Conhecer riscos e organizar recursos; Absorver e responder: Manter funções e coordenar o cuidado; Recuperar e adaptar: Restabelecer e corrigir fragilidades. Governança, pessoas, informação e infraestrutura sustentam todo o ciclo." width="100%" print-src="revisao-cap14-01-ciclo-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2023framework]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
+
 
 ## O que deve ser medido
 
@@ -47,21 +56,42 @@ Níveis complementares para avaliar capacidade e resiliência
 
 :::
 
-Uma lista de planos não mede preparação completa. Um gerador instalado não garante partida, combustível, autonomia e ligação às cargas críticas. Um alerta emitido não garante que tenha chegado em formato acessível, sido compreendido ou produzido uma ação possível. A avaliação deve ligar estrutura, implementação e desempenho [@who2024resilienceindicators; @cdc2024evaluation].
+A existência documental de planos é um ponto de partida para avaliar preparação. Um gerador instalado não garante partida, combustível, autonomia e ligação às cargas críticas. Um alerta emitido não garante que tenha chegado em formato acessível, sido compreendido ou produzido uma ação possível. A avaliação deve ligar estrutura, implementação e desempenho [@who2024resilienceindicators; @cdc2024evaluation].
+
+<!-- ARTE REVISÃO CAP14-02: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-resiliencia-avaliacao mostra por que a evidência de um recurso existente não substitui a verificação de seu funcionamento.
+
+::: {.figure-with-source}
+
+![Existência, funcionamento e resultado](../../assets/figures/revisao-cap14-02-avaliacao.svg){#fig-resiliencia-avaliacao fig-alt="Existência, funcionamento e resultado. Recurso disponível: Plano, equipe ou equipamento; Funcionamento verificado: Teste, entrega e continuidade; Resultado avaliado: Consequência para o serviço e a saúde. Cada nível exige evidências próprias; não há garantia automática de benefício." width="100%" print-src="revisao-cap14-02-avaliacao-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2024resilienceindicators; @cdc2024evaluation]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
 
 ## Governança e responsabilidade
 
-Emergências atravessam vigilância, atenção primária, urgência, hospitais, assistência farmacêutica, laboratório, regulação, infraestrutura, comunicação, saúde do trabalhador e gestão. Sem responsabilidade definida, tarefas críticas podem ficar sem dono ou ser duplicadas [@who2023framework; @who2021edrmresearch].
+Emergências atravessam vigilância, atenção primária, urgência, hospitais, assistência farmacêutica, laboratório, regulação, infraestrutura, comunicação, saúde do trabalhador e gestão. Sem responsabilidade definida, tarefas críticas podem ficar sem responsável ou ser executadas de forma duplicada [@who2023framework; @who2021edrmresearch].
 
 O indicador da OMS sobre equipe ou pessoa focal mede se há designação formal para gestão de emergências e continuidade dos serviços. Os termos de referência são essenciais: uma portaria com nome, mas sem atribuição, autoridade ou substituição, oferece pouca capacidade. Além do percentual, a análise deve verificar treinamento, tempo protegido, acesso à direção, meios de comunicação e suplência.
-
-`<span id="sec-res-gov-01"></span>`{=html}
-Consulte a [ficha RES-GOV-01 — Ponto focal de emergência e continuidade](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-gov-01), na Parte IV`~(p. #ref(<sec-res-gov-01>, form: "page", supplement: none))`{=typst}.
 
 
 O estabelecimento não é autossuficiente. Continuidade depende de transporte sanitário, regulação, referência e contrarreferência, laboratórios, fornecedores, telecomunicação, água, energia, limpeza, resíduos e segurança. Cada plano local deve identificar dependências externas, contatos, alternativas e critérios de escalonamento [@who2023framework; @who2024resilienceindicators].
 
-No SUS (Sistema Único de Saúde), municípios e estados possuem atribuições diferentes e capacidades compartilhadas. A unidade de avaliação deve respeitar a organização regional: perguntar apenas se cada unidade tem um recurso pode ocultar uma solução de rede; presumir que um recurso regional atende a todos pode ocultar tempo de deslocamento e perda simultânea de acesso.
+No Sistema Único de Saúde (SUS), municípios e estados possuem atribuições diferentes e capacidades compartilhadas. A unidade de avaliação deve respeitar a organização regional: perguntar apenas se cada unidade tem um recurso pode ocultar uma solução de rede; presumir que um recurso regional atende a todos pode ocultar tempo de deslocamento e perda simultânea de acesso.
+
+<!-- ARTE REVISÃO CAP14-03: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-resiliencia-governanca situa as responsabilidades locais em uma rede de dependências assistenciais e externas.
+
+::: {.figure-with-source}
+
+![Uma rede de responsabilidades para manter o cuidado](../../assets/figures/revisao-cap14-03-governanca.svg){#fig-resiliencia-governanca fig-alt="Uma rede de responsabilidades para manter o cuidado. Coordenação: Autoridade, atribuição e suplência; Rede assistencial: Referência, transporte e regulação; Apoio externo: Água, energia, insumos e comunicação. A unidade de saúde depende de relações pactuadas e verificadas." width="100%" print-src="revisao-cap14-03-governanca-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2023framework; @who2024resilienceindicators]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
 
 ## Perfis de risco
 
@@ -78,22 +108,28 @@ Um perfil de riscos de estabelecimento liga perigos do território à fragilidad
 
 O indicador 20 da OMS calcula o percentual de estabelecimentos com perfil documentado e atualizado. A publicação usa atualização nos últimos cinco anos como exemplo, mas o ciclo local deve reagir a obras, mudança de serviço, novos mapas de perigo e eventos. Uma unidade inundada após a última avaliação não deve aguardar cinco anos.
 
-`<span id="sec-res-ris-01"></span>`{=html}
-Consulte a [ficha RES-RIS-01 — Perfil de riscos do estabelecimento](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-ris-01), na Parte IV`~(p. #ref(<sec-res-ris-01>, form: "page", supplement: none))`{=typst}.
-
 
 O perfil só é útil se gerar uma lista priorizada de mitigação. Cada risco deve ter responsável, ação, custo, prazo, dependência e risco residual. Medidas simples — fixação de equipamentos, elevação de tomadas e insumos, limpeza de drenagem, proteção de arquivos e revisão de contatos — podem ser acompanhadas junto a obras estruturais de longo prazo.
 
 Priorizar apenas pela probabilidade é insuficiente. Uma interrupção rara pode ser intolerável quando ameaça unidade de terapia intensiva (UTI), diálise, parto, cadeia de frio ou fornecimento de oxigênio. Criticidade combina probabilidade, consequência, duração, população atendida, possibilidade de substituição e tempo para recuperar [@who2024resilienceindicators; @who2021edrmresearch].
 
+<!-- ARTE REVISÃO CAP14-04: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A unidade hipotética da @fig-estabelecimento-riscos orienta a leitura conjunta do território, dos serviços e das alternativas.
+
+::: {.figure-with-source}
+
+![Examinar o estabelecimento e suas dependências](../../assets/figures/revisao-cap14-04-riscos.svg){#fig-estabelecimento-riscos fig-alt="Examinar o estabelecimento e suas dependências. Território: Perigos e possibilidades de acesso; Serviço: Funções críticas e população atendida; Resposta: Alternativas e risco residual. Mudanças no território ou no serviço exigem rever o perfil." width="100%" print-src="revisao-cap14-04-riscos-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2024resilienceindicators; @who2023framework]. Cena hipotética; aquarela com auxílio de IA e composição autoral.]{.figure-source}
+
+:::
+
 ## Alertas, vigilância e comunicação
 
 Sistemas de alerta precoce transformam sinais em decisão antes que o dano se amplie. A vigilância baseada em indicadores usa dados estruturados e regulares; a vigilância baseada em eventos examina informações não estruturadas sobre ameaças emergentes. Ambas exigem triagem, verificação, análise, comunicação e resposta [@who2023framework; @who2021edrmresearch].
 
-O indicador 21 da OMS adota a escala C5.1 do SPAR, segunda edição (2021). A ficha transcreve o nível nacional brasileiro informado no eSPAR; não o extrapola aos municípios [@who2021spar]. Os cinco níveis são cumulativos: diretrizes ausentes ou em elaboração; diretrizes existentes, porém incompletamente implementadas; implementação nacional; implementação nacional e intermediária; e implementação até o nível local, exercitada, avaliada e atualizada. O nível não deve ser tratado como nota contínua nem convertido em percentual.
-
-`<span id="sec-res-alr-01"></span>`{=html}
-Consulte a [ficha RES-ALR-01 — Alerta precoce e resposta nacional — SPAR C5.1](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-alr-01), na Parte IV`~(p. #ref(<sec-res-alr-01>, form: "page", supplement: none))`{=typst}.
+O indicador 21 da OMS adota a escala C5.1 do instrumento de autoavaliação anual dos Estados Partes do Regulamento Sanitário Internacional (SPAR, na sigla em inglês), segunda edição (2021). A ficha transcreve o nível nacional brasileiro informado na plataforma eletrônica eSPAR; não o extrapola aos municípios [@who2021spar]. A classificação usa cinco níveis cumulativos: diretrizes ausentes ou em elaboração; diretrizes existentes, porém incompletamente implementadas; implementação nacional; implementação nacional e intermediária; e implementação até o nível local, exercitada, avaliada e atualizada. O nível não deve ser tratado como nota contínua nem convertido em percentual.
 
 
 Para calor, fumaça, qualidade da água, inundação e eventos severos, o sistema precisa conectar fontes ambientais à vigilância e à assistência. Um protocolo deve declarar:
@@ -113,14 +149,23 @@ A antecedência ideal varia. Um alerta de calor com dias de antecedência permit
 
 Cobertura nominal de telefone ou internet não representa alcance. Mensagens precisam de linguagem clara, Libras e outros formatos acessíveis, idiomas pertinentes, canais comunitários e ações viáveis para quem não pode interromper trabalho, comprar equipamento ou se deslocar. Comunicação de risco sem oferta de proteção pode transferir responsabilidade para a população. O @sec-comunicacao-risco desenvolve essa discussão e apresenta critérios para avaliar tanto a comunicação quanto a entrega dos serviços anunciados.
 
+<!-- ARTE REVISÃO CAP14-05: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-resiliencia-alertas acompanha o sinal desde a verificação até a ação e sua revisão.
+
+::: {.figure-with-source}
+
+![Do sinal verificado à ação possível](../../assets/figures/revisao-cap14-05-alertas.svg){#fig-resiliencia-alertas fig-alt="Do sinal verificado à ação possível. Monitorar: Fonte, regra, área e validade; Verificar: Triagem e análise do sinal; Decidir: Autoridade e ação prevista; Acompanhar: Recebimento, resposta e revisão. O nível nacional SPAR não deve ser extrapolado para cada município." width="100%" print-src="revisao-cap14-05-alertas-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2021spar; @who2023framework]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
+
 ## Planos de emergência e continuidade
 
 O plano de emergência coordena resposta ao perigo. O plano de continuidade identifica funções críticas, recursos mínimos e alternativas para mantê-las ou recuperá-las. Eles podem estar integrados, desde que os serviços essenciais não sejam um apêndice genérico [@who2023framework; @who2024resilienceindicators].
 
 O indicador 44 da OMS mede estabelecimentos com plano de gestão de emergências que incorpora continuidade dos serviços. Uma verificação robusta procura prioridades assistenciais, cadeia de comando, contatos, pessoal mínimo, suprimentos, referência, transporte, informação, comunicação, critérios de suspensão e sequência de recuperação.
-
-`<span id="sec-res-pla-01"></span>`{=html}
-Consulte a [ficha RES-PLA-01 — Plano de emergência com continuidade](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-pla-01), na Parte IV`~(p. #ref(<sec-res-pla-01>, form: "page", supplement: none))`{=typst}.
 
 
 Planos devem ser testados. Exercícios de mesa percorrem decisões e responsabilidades; simulações funcionais testam partes do processo; exercícios em escala ampliada testam coordenação e logística. A modalidade deve corresponder ao risco e não colocar pacientes em perigo [@who2021edrmresearch].
@@ -133,34 +178,63 @@ Depois de cada exercício ou evento, a equipe deve registrar: o que se esperava,
 
 O plano deve identificar nominalmente os serviços essenciais do estabelecimento e as ações que sustentam sua continuidade. A ficha verifica esse conteúdo documental com itens fixos; produção assistencial, perdas e recuperação exigem registros próprios e não compõem novos indicadores operacionais neste catálogo.
 
+<!-- ARTE REVISÃO CAP14-06: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+As cenas da @fig-resiliencia-continuidade relacionam o exercício do plano às dependências necessárias ao cuidado.
+
+::: {.figure-with-source}
+
+![Planejar a continuidade a partir das funções críticas](../../assets/figures/revisao-cap14-06-continuidade.svg){#fig-resiliencia-continuidade fig-alt="Planejar a continuidade a partir das funções críticas. Função essencial: Cuidado que precisa continuar; Dependências: Equipe, acesso, energia e insumos; Alternativa: Referência e recursos confirmados. Exercitar o plano, registrar falhas e verificar as correções." width="100%" print-src="revisao-cap14-06-continuidade-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2024resilienceindicators; @who2021edrmresearch]. Cena hipotética; aquarela com auxílio de IA e composição autoral.]{.figure-source}
+
+:::
+
 ## Água e energia em estabelecimentos
 
 Água segura e energia contínua sustentam prevenção de infecção, limpeza, esterilização, laboratório, alimentação, refrigeração, iluminação, equipamentos, climatização, tecnologia e comunicação. Interrupções ambientais e falhas de infraestrutura podem ocorrer juntas: enchentes contaminam fontes e desligam energia; secas reduzem abastecimento; calor eleva demanda elétrica [@who2023framework; @who2024resilienceindicators].
 
 Os indicadores 28 e 29 da OMS usam uma janela simples: percentual de estabelecimentos com interrupção na semana anterior. Essa definição favorece coleta rotineira e detecção rápida. Ela precisa ser complementada por duração, recorrência e impacto, pois uma oscilação breve e uma falha de dois dias entram igualmente no numerador básico.
 
-`<span id="sec-res-wat-01"></span>`{=html}
-Consulte a [ficha RES-WAT-01 — Interrupção de água em estabelecimentos](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-wat-01), na Parte IV`~(p. #ref(<sec-res-wat-01>, form: "page", supplement: none))`{=typst}.
-
-`<span id="sec-res-ene-01"></span>`{=html}
-Consulte a [ficha RES-ENE-01 — Interrupção de energia em estabelecimentos](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-ene-01), na Parte IV`~(p. #ref(<sec-res-ene-01>, form: "page", supplement: none))`{=typst}.
-
 
 Redundância deve ser testada como sistema. Para água, importa origem segura, reservação, tratamento, pressão, pontos de uso e plano de abastecimento alternativo. Para energia, importam partida automática, manutenção, combustível, autonomia, capacidade, prioridade de circuitos e proteção contra o mesmo perigo que derrubou a rede.
 
 Um gerador no subsolo de área inundável ou uma cisterna exposta à contaminação adicionam falsa segurança. A independência entre fonte principal e alternativa deve fazer parte do perfil de riscos. Testes precisam simular carga e duração, não apenas ligar o equipamento por alguns minutos [@who2024resilienceindicators; @who2021edrmresearch].
 
+<!-- ARTE REVISÃO CAP14-07: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+Na @fig-resiliencia-agua-energia, a presença dos equipamentos é apenas o ponto de partida para verificar proteção, manutenção e uso.
+
+::: {.figure-with-source}
+
+![A alternativa precisa resistir à mesma emergência](../../assets/figures/revisao-cap14-07-agua-energia.svg){#fig-resiliencia-agua-energia fig-alt="A alternativa precisa resistir à mesma emergência. Abastecimento principal: Água e energia disponíveis; Alternativa: Protegida, mantida e testada; Cargas e usos críticos: Continuidade verificada. Existência de reservatório ou gerador não comprova autonomia e funcionamento." width="100%" print-src="revisao-cap14-07-agua-energia-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2024resilienceindicators; @who2022washfit]. Cena hipotética; aquarela com auxílio de IA e composição autoral.]{.figure-source}
+
+:::
+
 ## Serviços básicos nos estabelecimentos
+
+Serviços básicos precisam estar disponíveis e utilizáveis no local em que o cuidado acontece. A avaliação combina inspeção, registros e informação das equipes; a presença de uma instalação, isoladamente, não demonstra que o serviço funciona.
 
 A ficha RES-WAS-01 usa os cinco componentes do indicador 30 da OMS 2024: água de fonte melhorada no terreno e disponível; sanitários melhorados e utilizáveis, destinados à equipe, separados por sexo com higiene menstrual e acessíveis; higiene das mãos nos pontos de cuidado e a até cinco metros dos sanitários; segregação, tratamento e destinação seguros de resíduos; protocolos de limpeza e equipe treinada. Os critérios de cada pergunta, as evidências e o denominador efetivamente avaliado estão na Parte IV [@who2024resilienceindicators].
 
-`<span id="sec-res-was-01"></span>`{=html}
-Consulte a [ficha RES-WAS-01 — Serviços básicos de água, saneamento, higiene, resíduos e limpeza](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-was-01), na Parte IV`~(p. #ref(<sec-res-was-01>, form: "page", supplement: none))`{=typst}.
 
-`<span id="sec-res-inf-01"></span>`{=html}
-O código RES-INF-01 está [reservado, com nota de substituição](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-inf-01).
+Publique os cinco percentuais e a conformidade conjunta. Um componente não compensa outro, e a ausência de resposta deve permanecer identificada. A medida não certifica toda a infraestrutura: segurança estrutural, energia e tecnologia exigem avaliações específicas.
 
-Publicar os cinco percentuais e a conformidade conjunta. Um componente não compensa outro; ausência de resposta não conta como ausência de falha. Esta medida não certifica toda a infraestrutura. Segurança estrutural, energia e tecnologia exigem avaliações específicas.
+O WASH FIT, ferramenta da OMS e do Fundo das Nações Unidas para a Infância (UNICEF), ajuda a transformar a avaliação de água, saneamento e higiene em melhoria dos serviços. O processo identifica problemas, prioriza medidas e acompanha sua implementação, incorporando clima, ambiente, equidade e inclusão [@who2022washfit]. Ele complementa a interpretação da ficha, sem substituir seus critérios ou acrescentar um escore ao catálogo.
+
+<!-- ARTE REVISÃO CAP14-08: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-resiliencia-servicos-basicos organiza os componentes que devem ser examinados, sem transformar uma instalação isolada em certificado de conformidade.
+
+::: {.figure-with-source}
+
+![Cinco componentes, sem compensação entre eles](../../assets/figures/revisao-cap14-08-servicos-basicos.svg){#fig-resiliencia-servicos-basicos fig-alt="Cinco componentes, sem compensação entre eles. Água e saneamento: Disponibilidade, uso e acessibilidade; Higiene das mãos: Nos locais necessários ao cuidado; Resíduos e limpeza: Manejo seguro, protocolos e equipe. Verificar cada componente e a conformidade conjunta; não resposta fica identificada." width="100%" print-src="revisao-cap14-08-servicos-basicos-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2024resilienceindicators; @who2022washfit]. Cena hipotética; aquarela com auxílio de IA e composição autoral.]{.figure-source}
+
+:::
 
 ## Força de trabalho e capacidade operacional
 
@@ -168,13 +242,37 @@ Pessoas mantêm o sistema. Preparação deve considerar número, competências, 
 
 Contar profissionais cadastrados mede estoque nominal, não presença em turno nem capacidade de mobilização. A gestão deve documentar escalas, competências, suplência e proteção da equipe como elementos do plano. Esses registros não constituem fichas adicionais nesta edição. As decisões devem respeitar vínculos e categorias sem supor que todos podem exercer a mesma função. Realocação exige competência, supervisão e proteção. Metas de produtividade não podem substituir segurança do trabalhador.
 
+<!-- ARTE REVISÃO CAP14-09: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+As cenas da @fig-resiliencia-equipes aproximam o cadastro nominal das condições concretas de atuação das equipes.
+
+::: {.figure-with-source}
+
+![Cadastro de profissionais e capacidade de atuação](../../assets/figures/revisao-cap14-09-equipes.svg){#fig-resiliencia-equipes fig-alt="Cadastro de profissionais e capacidade de atuação. Equipe disponível: Presença, competência e suplência; Condições de trabalho: Transporte, descanso e proteção; Mobilização: Funções e supervisão definidas. O cadastro nominal não mede, sozinho, a capacidade de responder." width="100%" print-src="revisao-cap14-09-equipes-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2023framework; @who2021edrmresearch]. Cena hipotética; aquarela com auxílio de IA e composição autoral.]{.figure-source}
+
+:::
+
 ## Laboratórios, produtos e cadeias de suprimento
 
 Capacidade laboratorial inclui coleta, transporte, processamento, biossegurança, energia, água, reagentes, pessoal, informação e devolução do resultado. O “número de laboratórios” pouco informa sem escopo, qualidade, tempo de resposta e funcionamento durante o choque [@who2023framework; @who2021edrmresearch].
 
-Para cada exame prioritário, devem ser definidos capacidade diária, tempo entre coleta e resultado, percentual de amostras adequadas, estoque, autonomia e contingência. Na vigilância de água ou surtos após desastre, transporte e comunicação podem ser o elo limitante.
+Para cada exame prioritário, a gestão deve conhecer a capacidade de processamento, o tempo entre coleta e resultado, a adequação das amostras, os estoques e a contingência. Esses registros têm finalidade operacional e não são novos indicadores padronizados do catálogo. Na vigilância de água ou surtos após desastre, transporte e comunicação podem ser o elo limitante.
 
 Medicamentos, vacinas, oxigênio, hemoderivados, filtros, reagentes e equipamentos dependem de fornecedores e rotas. Dias de estoque precisam ser estimados com demanda de emergência, não apenas consumo médio. Dois fornecedores que usam a mesma estrada não constituem redundância independente.
+
+<!-- ARTE REVISÃO CAP14-10: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A cadeia da @fig-resiliencia-suprimentos permite localizar dependências que a contagem de fornecedores ou estoques não revela.
+
+::: {.figure-with-source}
+
+![A continuidade depende de toda a cadeia](../../assets/figures/revisao-cap14-10-suprimentos.svg){#fig-resiliencia-suprimentos fig-alt="A continuidade depende de toda a cadeia. Obtenção: Fornecedor e estoque; Transporte: Rota e conservação; Uso no serviço: Pessoal, equipamento e informação. Fornecedores diferentes que dependem da mesma rota compartilham uma vulnerabilidade." width="100%" print-src="revisao-cap14-10-suprimentos-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2023framework; @who2021edrmresearch]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
 
 ## Resposta, recuperação e adaptação
 
@@ -184,21 +282,18 @@ Recuperação começa durante a resposta. O tempo até restabelecer um serviço 
 
 Adaptação é a mudança deliberada que reduz risco futuro. Instalar sombreamento, elevar equipamentos, redesenhar rotas, descentralizar estoque, ajustar protocolos e ampliar vigilância são medidas diferentes. Seu acompanhamento precisa de linha de base, entrega, cobertura, prazo, manutenção e resultado. O número de ações listadas em um plano não mede implementação [@who2023framework; @cdc2024evaluation].
 
-```{mermaid}
-%%| label: fig-ciclo-melhoria-capacidade
-%%| fig-cap: "Ciclo mínimo de melhoria da capacidade institucional"
-%%| fig-alt: "Sequência cíclica de avaliar riscos, planejar, implementar, testar, registrar falhas, corrigir e reavaliar."
-%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
-flowchart TD
-  R["Risco ou falha identificada"] --> A["Ação corretiva definida"]
-  A --> G["Responsável, recurso e prazo"]
-  G --> I["Implementação verificada"]
-  I --> T["Teste, exercício ou evento real"]
-  T --> Q{"Funcionou conforme o critério?"}
-  Q -->|sim| M["Manter e monitorar"]
-  Q -->|não| C["Corrigir desenho ou execução"]
-  C --> A
-```
+<!-- ARTE REVISÃO CAP14-11: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+O retorno na @fig-ciclo-melhoria-capacidade exige nova verificação: registrar uma falha não equivale a corrigi-la.
+
+::: {.figure-with-source}
+
+![Aprender exige fechar o ciclo de correção](../../assets/figures/revisao-cap14-11-melhoria.svg){#fig-ciclo-melhoria-capacidade fig-alt="Aprender exige fechar o ciclo de correção. Avaliar e planejar: Problema, prioridade e responsável; Implementar e testar: Recursos e evidências do funcionamento; Corrigir e reavaliar: Falhas, prazos e nova verificação. Reabrir um serviço exige condições seguras; rapidez, isoladamente, não basta." width="100%" print-src="revisao-cap14-11-melhoria-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2023framework; @cdc2024evaluation]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
+
 
 Resiliência não pode ser inferida apenas pela existência de recursos antes do choque. É necessário observar preparação, desempenho durante a perturbação, recuperação e mudança posterior. Um plano pode existir e não ser acionado; uma unidade pode manter atendimento reduzindo qualidade; um serviço pode reabrir sem segurança; uma obra pode corrigir a última falha e criar nova dependência. O conjunto de indicadores precisa acompanhar o ciclo inteiro [@who2023framework; @who2024resilienceindicators].
 
@@ -238,7 +333,19 @@ Indicadores de capacidade e resiliência apresentados no capítulo
 
 :::
 
-As sete fichas têm critérios fixos. Seis dependem de avaliação local, com modelos vazios e dicionário na Parte IV; o nível SPAR depende do relatório nacional. O CNES identifica o universo dos estabelecimentos, enquanto as respostas exigem inspeção e evidência. O prazo de revisão de cinco anos de RES-RIS-01 é uma escolha operacional baseada no exemplo da OMS. Para água e energia, a janela inclui D−7 a D−1, excluindo o dia D da avaliação.
+As sete fichas tornam comparáveis aspectos específicos da avaliação; não produzem uma nota geral de resiliência. Seis dependem de avaliação local, com modelos vazios e dicionário na Parte IV; o nível SPAR depende do relatório nacional. O Cadastro Nacional de Estabelecimentos de Saúde (CNES) identifica o universo dos estabelecimentos, enquanto as respostas exigem inspeção e evidência. O prazo de revisão de cinco anos de RES-RIS-01 é uma escolha operacional baseada no exemplo da OMS. Para água e energia, a janela inclui D−7 a D−1, excluindo o dia D da avaliação.
+
+<!-- ARTE REVISÃO CAP14-12: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+A @fig-resiliencia-indicadores distingue a coleta local da informação nacional utilizada no catálogo.
+
+::: {.figure-with-source}
+
+![Sete fichas com dois caminhos de informação](../../assets/figures/revisao-cap14-12-indicadores.svg){#fig-resiliencia-indicadores fig-alt="Sete fichas com dois caminhos de informação. Avaliação local: Seis fichas: inspeção e evidências; Relatório nacional: SPAR: nível informado pelo país. CNES identifica estabelecimentos; não fornece as respostas da inspeção." width="100%" print-src="revisao-cap14-12-indicadores-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2024resilienceindicators; @who2021spar]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
 
 ## Conjunto mínimo para gestão
 
@@ -259,8 +366,48 @@ Percentuais altos podem coexistir com risco concentrado. Se uma falha se concent
 
 A resiliência se torna mensurável quando cada capacidade é vinculada a evidências e ações: quem coordena, quais riscos foram avaliados, que alerta funciona, que serviço deve continuar, qual infraestrutura sustenta o cuidado e o que foi corrigido depois do teste. As fichas, os instrumentos e as regras de reprodução estão reunidos na Parte IV.
 
+<!-- ARTE REVISÃO CAP14-13: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
+
+Na @fig-resiliencia-painel, o acompanhamento retorna ao estabelecimento, ao critério e à providência necessária.
+
+::: {.figure-with-source}
+
+![Do percentual à correção no estabelecimento](../../assets/figures/revisao-cap14-13-painel.svg){#fig-resiliencia-painel fig-alt="Do percentual à correção no estabelecimento. Universo: Elegíveis e efetivamente avaliados; Critério: Conformidade e evidência; Pendência: Ausência de resposta ou falha; Ação: Responsável, prazo e confirmação. Preservar acesso protegido aos registros necessários ao acompanhamento." width="100%" print-src="revisao-cap14-13-painel-print.png" print-width="117mm"}
+
+[Fonte: elaboração conceitual a partir de [@who2024resilienceindicators; @cdc2024evaluation]. Esquema didático, sem dados observados.]{.figure-source}
+
+:::
+
 ## Síntese
 
 Capacidade e resiliência não se resumem à existência de planos. A avaliação deve combinar estrutura, processo, desempenho e resultado, abrir percentuais até os critérios e estabelecimentos relevantes e demonstrar que falhas identificadas foram corrigidas e novamente testadas.
 
 Quando a rede identifica uma falha, como o abastecimento irregular de água em um hospital de referência, ainda precisa decidir que providência tem prioridade e quem responde por ela. O @sec-indicador-decisao reúne essas informações às evidências sobre exposição e efeitos na saúde para orientar a decisão pública.
+
+## Localização das fichas operacionais
+
+As definições, fontes, regras de cálculo e limitações estão no @sec-fichas-resposta-adaptacao-resiliencia. As remissões abaixo incluem as notas de retirada dos códigos que não integram o catálogo operacional.
+
+`<span id="sec-res-gov-01"></span>`{=html}
+Consulte a [ficha RES-GOV-01 — Ponto focal de emergência e continuidade](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-gov-01), na Parte IV`~(p. #ref(<sec-res-gov-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-res-ris-01"></span>`{=html}
+Consulte a [ficha RES-RIS-01 — Perfil de riscos do estabelecimento](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-ris-01), na Parte IV`~(p. #ref(<sec-res-ris-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-res-alr-01"></span>`{=html}
+Consulte a [ficha RES-ALR-01 — Alerta precoce e resposta nacional — SPAR C5.1](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-alr-01), na Parte IV`~(p. #ref(<sec-res-alr-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-res-pla-01"></span>`{=html}
+Consulte a [ficha RES-PLA-01 — Plano de emergência com continuidade](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-pla-01), na Parte IV`~(p. #ref(<sec-res-pla-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-res-wat-01"></span>`{=html}
+Consulte a [ficha RES-WAT-01 — Interrupção de água em estabelecimentos](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-wat-01), na Parte IV`~(p. #ref(<sec-res-wat-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-res-ene-01"></span>`{=html}
+Consulte a [ficha RES-ENE-01 — Interrupção de energia em estabelecimentos](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-ene-01), na Parte IV`~(p. #ref(<sec-res-ene-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-res-was-01"></span>`{=html}
+Consulte a [ficha RES-WAS-01 — Serviços básicos de água, saneamento, higiene, resíduos e limpeza](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-was-01), na Parte IV`~(p. #ref(<sec-res-was-01>, form: "page", supplement: none))`{=typst}.
+
+`<span id="sec-res-inf-01"></span>`{=html}
+O código RES-INF-01 está [reservado, com nota de substituição](../../chapters/part-4/25-fichas-preparacao-e-continuidade-dos-servicos-de-saude.qmd#sec-res-inf-01).
