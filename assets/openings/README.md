@@ -1,24 +1,26 @@
 # Vinhetas de abertura
 
-As aberturas dos capítulos editoriais 1 a 11 e 15 usam aquarelas com cores suaves, grafite e nanquim delicados e bordas dissolvidas no papel branco. Todas são paisagens brasileiras hipotéticas sem pessoas, geradas pela ferramenta integrada `image_gen`. A abertura aprovada do capítulo 1 orienta a identidade visual da série.
+As aberturas dos capítulos 1 a 16 são paisagens brasileiras hipotéticas sem pessoas, em aquarela com grafite e nanquim, cores suaves e bordas dissolvidas. Cada capítulo tem uma composição própria; a técnica e a paleta formam a identidade comum.
 
-| Capítulo | Nome-base ativo | Versão |
-|---|---|---|
-| 1 — Clima, ambiente e saúde pública | `cap1-clima-ambiente-saude` | `v3` |
-| 2 — Mudança climática, planejamento e resposta do SUS | `cap2-planejamento-resposta-sus` | `v1` |
-| 3 — Dados, variáveis, índices e indicadores | `cap3-dados-indicadores` | `v2` |
-| 4 — Integração de dados: espaço, tempo e qualidade | `cap4-espaco-tempo-qualidade` | `v2` |
-| 5 — Seleção de fontes e qualificação de indicadores | `cap5-fontes-fichas` | `v2` |
-| 6 — Temperatura e condições térmicas | `cap7-temperatura-condicoes-termicas` | `v1` |
-| 7 — Precipitação, secas, inundações e deslizamentos | `cap8-precipitacao-secas-eventos-hidrologicos` | `v1` |
-| 8 — Qualidade do ar, queimadas e fumaça | `cap9-qualidade-ar-queimadas-fumaca` | `v1` |
-| 9 — Água, saneamento e higiene | `cap10-agua-saneamento-qualidade-ambiental` | `v1` |
-| 10 — Uso e cobertura da terra, vegetação e ambiente urbano | `cap11-uso-cobertura-terra-ambiente-urbano` | `v1` |
-| 11 — Eventos meteorológicos severos e desastres | `cap12-eventos-severos-desastres` | `v1` |
-| 15 — Análise de situação de saúde e decisão pública | `cap6-indicador-decisao` | `v1` |
+| Capítulo | Nome-base ativo |
+|---|---|
+| 1 — Clima, ambiente e saúde pública | `cap01-abertura-clima-ambiente-saude` |
+| 2 — Mudança climática, planejamento e resposta do SUS | `cap02-abertura-planejamento-resposta-sus` |
+| 3 — Dados, variáveis, índices e indicadores | `cap03-abertura-dados-indicadores` |
+| 4 — Integração de dados: espaço, tempo e qualidade | `cap04-abertura-espaco-tempo-qualidade` |
+| 5 — Seleção de fontes e qualificação de indicadores | `cap05-abertura-fontes-fichas` |
+| 6 — Temperatura e condições térmicas | `cap06-abertura-temperatura-condicoes-termicas` |
+| 7 — Precipitação, secas, inundações e deslizamentos | `cap07-abertura-precipitacao-secas-eventos-hidrologicos` |
+| 8 — Qualidade do ar, queimadas e fumaça | `cap08-abertura-qualidade-ar-queimadas-fumaca` |
+| 9 — Água, saneamento e higiene | `cap09-abertura-agua-saneamento-qualidade-ambiental` |
+| 10 — Uso e cobertura da terra, vegetação e ambiente urbano | `cap10-abertura-uso-cobertura-terra-ambiente-urbano` |
+| 11 — Eventos meteorológicos severos e desastres | `cap11-abertura-eventos-severos-desastres` |
+| 12 — Exposição e vulnerabilidade socioambiental | `cap12-abertura-exposicao-vulnerabilidade` |
+| 13 — Efeitos na saúde: mensuração e atribuição | `cap13-abertura-efeitos-saude` |
+| 14 — Resiliência dos sistemas de saúde | `cap14-abertura-resiliencia-saude` |
+| 15 — Análise de situação de saúde e decisão pública | `cap15-abertura-indicador-decisao` |
+| 16 — Comunicação de risco em saúde e clima | `cap16-abertura-comunicacao-risco` |
 
-O número no nome-base identifica a produção original. O nome-base seguido da versão e de `.png` identifica o original ativo. O prompt correspondente usa a extensão `.prompt.txt`. Os créditos estão em `credits.json` para o capítulo 1 e em `<nome-base>.credits.json` para os capítulos 2 a 11 e 15; incluem descrição alternativa, dimensões reais e recorte aplicado.
+`sh scripts/build_chapter_opening.sh` prepara toda a série; argumentos selecionam capítulos, como `12 13 14 16`. Os derivados têm 2400 × 600 pixels: WebP colorido e PNG em cinza. O recorte retira papel e acrescenta respiro, sem ampliar a pintura. Os originais, prompts e créditos registram versões e dimensões reais.
 
-`sh scripts/build_chapter_opening.sh` prepara a série completa. Para preparar apenas as novas aberturas, usar `sh scripts/build_chapter_opening.sh 6 7 8 9 10 11 15`. O script aceita ImageMagick 7 (`magick`) e 6 (`convert` e `identify`). Exporta `-web.webp` em cor e `-print.png` em cinza, ambos com 2400 × 600 pixels. O processo retira somente papel e acrescenta margens laterais, sem redimensionar a pintura. Na web, a imagem fica entre breadcrumb e título; no PDF, abaixo do título e na mesma página. As vinhetas não têm número, legenda nem entrada na lista de figuras.
-
-As versões com `-turner` dos capítulos 1 a 5 e 15 permanecem arquivadas com seus prompts, derivados e créditos. Os capítulos 1 a 5 voltaram às aquarelas originais por preferência do autor. A abertura do capítulo 15 foi reinterpretada na mesma identidade suave, preservando a cidade ribeirinha, a ponte e os equipamentos públicos. O registro inicial do teste está em `cap6-indicador-decisao-turner-teste.credit-history.json`.
+As aberturas ficam acima do título na web e abaixo dele no PDF, no mesmo bloco indivisível. Não recebem número ou legenda e não entram na lista de figuras. A abertura do capítulo 15 foi preservada na revisão da Parte III. Experiências anteriores, inclusive as variantes Turner, permanecem arquivadas e não são usadas nas aberturas ativas. A correspondência com os nomes anteriores está em `assets/artwork-renames.json`.

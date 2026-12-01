@@ -14,7 +14,7 @@ cams_file <- Sys.getenv(
 if (!file.exists(cams_file)) stop("Arquivo CAMS ausente: ", cams_file, call. = FALSE)
 
 data_dir <- file.path(root, "data-raw", "figures")
-asset_file <- file.path(root, "assets", "figures", "mudanca-suporte.svg")
+asset_file <- file.path(root, "assets", "figures", "arte-cap04-03-mudanca-suporte.svg")
 dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(dirname(asset_file), recursive = TRUE, showWarnings = FALSE)
 
@@ -248,7 +248,7 @@ utils::write.csv(
 )
 
 metadata <- c(
-  "figure: mudanca-suporte.svg",
+  "figure: arte-cap04-03-mudanca-suporte.svg",
   "territory: Estado do Rio de Janeiro",
   paste0("forecast_reference_utc: ", format(reference_time, "%Y-%m-%dT%H:%M:%SZ")),
   paste0("forecast_valid_utc: ", format(valid_time, "%Y-%m-%dT%H:%M:%SZ")),

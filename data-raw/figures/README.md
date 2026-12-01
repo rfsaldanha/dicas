@@ -1,6 +1,6 @@
 # Dados da figura de mudança de suporte
 
-A figura `assets/figures/mudanca-suporte.svg` usa somente dados reais e é reconstruída por `scripts/build_real_figures.R`.
+A figura `assets/figures/arte-cap04-03-mudanca-suporte.svg` usa somente dados reais e é reconstruída por `scripts/build_real_figures.R`.
 
 Fontes e proveniência:
 

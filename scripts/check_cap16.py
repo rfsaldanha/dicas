@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confere integração, proveniência e acessibilidade das oito figuras do capítulo 16."""
+"""Confere as oito figuras preservadas na sequência de dez figuras do capítulo 16."""
 import argparse
 import base64
 import hashlib
@@ -24,12 +24,14 @@ def png_size(data):
 def check(rendered=False):
     source = CHAPTER.read_text()
     visible = re.sub(r'<!--.*?-->', '', source, flags=re.S)
-    records = json.loads((ART / 'arte-cap16-manifest.json').read_text())
+    records = json.loads((ART / 'producao-serie16-manifest.json').read_text())
     assert [r['number'] for r in records] == [f'{n:02}' for n in range(1, 9)]
     assert sum(r['watercolor'] for r in records) == 5
     ids = [r['id'] for r in records]
     assert len(set(ids)) == 8
-    assert re.findall(r'\{#(fig-[\w-]+)', visible) == ids, 'Ordem ou identificação das oito figuras incorreta'
+    editorial_ids = re.findall(r'\{#(fig-[\w-]+)', visible)
+    assert [identifier for identifier in editorial_ids if identifier in ids] == ids, 'Ordem das figuras preservadas incorreta'
+    assert len(editorial_ids) == 10 and len(set(editorial_ids)) == 10
     assert len(re.findall(r'\{#qua-', visible)) == 3, 'Os três quadros devem permanecer no capítulo'
     assert '#sec-comunicacao-risco}' in visible
     assert len(re.findall(r'<!-- ARTE CAP16-', source)) == 8
@@ -91,7 +93,7 @@ def check(rendered=False):
             figure_id = record['id']
             assert page.count(f'id="{figure_id}"') == 1
             captions = re.findall(r'<figcaption\b[^>]*>(.*?)</figcaption>', page, re.S)
-            expected = f'Figura 16.{i}:'
+            expected = f'Figura 16.{editorial_ids.index(figure_id)+1}:'
             assert any(expected in ' '.join(html.unescape(re.sub('<[^>]+>', '', c)).split()) for c in captions), expected
             images = re.findall(r'<img\b[^>]*>', page)
             image_tag = next((t for t in images if record['svg'] in t), '')
@@ -99,7 +101,7 @@ def check(rendered=False):
             published = ROOT / '_output/web/assets/figures' / record['svg']
             assert published.read_bytes() == (ART / record['svg']).read_bytes()
         assert 'glightbox' in page, 'Ampliação das figuras não habilitada'
-    print('Capítulo 16: oito figuras (cinco aquarelas e três diagramas), três quadros, fontes, textos alternativos e resolução válidos.' + (' HTML: numeração 16.1–16.8 conferida.' if rendered else ''))
+    print('Capítulo 16: oito figuras preservadas na sequência de dez, três quadros, fontes, textos alternativos e resolução válidos.' + (' HTML: numeração editorial conferida.' if rendered else ''))
 
 
 if __name__ == '__main__':

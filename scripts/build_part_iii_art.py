@@ -5,6 +5,7 @@ Uso: python scripts/build_part_iii_art.py [12 13 14 15 16] [--integrate]
 As aquarelas originais são geradas separadamente por image_gen; nenhuma imagem
 de outro capítulo é utilizada. --vector-only exporta somente os esquemas.
 """
+from art_catalog import canonical_name
 import argparse
 import base64
 import hashlib
@@ -47,7 +48,7 @@ def footer(value,y):
 def compose(r):
     items=r['items'];kind=r['kind'];p=[];defs='';raster=None
     if 'scene' in r:
-        raster=ART/f"revisao-cap{r['chapter']}-{r['production_number']}-{r['slug']}-{r.get('raster_version','v1')}.png"
+        raster=ART/canonical_name(f"revisao-cap{r['chapter']}-{r['production_number']}-{r['slug']}-{r.get('raster_version','v1')}.png")
         w,h=Image.open(raster).size
         assert w*25.4/117>=300, f'Original insuficiente: {raster}'
         data=base64.b64encode(raster.read_bytes()).decode()
@@ -119,7 +120,7 @@ def compose(r):
         cols=2
         for i,(a,b) in enumerate(items):p.append(panel(60+(i%cols)*870,40+(i//cols)*365,810,325,a,b,PALE if i%2 else SAND))
         tail,height=footer(r['footer'],40+((len(items)+1)//2)*365+85);p.append(tail)
-    basename=f"revisao-cap{r['chapter']}-{r['production_number']}-{r['slug']}"
+    basename=canonical_name(f"revisao-cap{r['chapter']}-{r['production_number']}-{r['slug']}")
     meta={**r,'svg':basename+'.svg','print':basename+'-print.png','width':1800,'height':height,'print_width_mm':117,'watercolor':bool(raster),'conceptual':True,'author':'Raphael de Freitas Saldanha; direção editorial e composição','license':'GPL-3.0 para arquivos autorais; referências mantêm suas licenças.','composition':'scripts/build_part_iii_art.py','font':'Source Sans 3; fontes incorporadas'}
     if raster:
         meta.update(raster=raster.name,prompt=raster.with_suffix('.prompt.txt').name,tool='image_gen',tool_version='Não informada pela ferramenta',original_dimensions_px=[w,h],sha256_original=hashlib.sha256(raster.read_bytes()).hexdigest(),min_effective_raster_ppi=round(w*25.4/117,1))
@@ -131,14 +132,14 @@ def compose(r):
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="{height}" viewBox="0 0 1800 {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(r['title'])}</title><desc id="desc">{escape(r['alt'])}</desc>
 <metadata>{escape(json.dumps(meta,ensure_ascii=False))}</metadata><style id="parte-iii-fonts">{font}</style><defs>{defs}</defs>
-<rect width="1800" height="{height}" fill="white"/><g font-family="Source Sans 3, sans-serif" fill="{INK}">{''.join(p)}</g></svg>'''
+<rect width="1800" height="{height}" fill="white"/><g font-family="'Source Sans 3', sans-serif" fill="{INK}">{''.join(p)}</g></svg>'''
     (ART/meta['svg']).write_text(svg)
     export_print(ART/meta['svg'],ART/meta['print'],width=1800,require_raster=bool(raster))
     return meta
 
 def figure(r):
     marker=f"<!-- ARTE REVISÃO CAP{r['chapter']}-{r['production_number']}: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->"
-    link=f"A @{r['id']} organiza essa leitura."
+    link=r.get('link', '')
     source=f"[Fonte: elaboração conceitual a partir de {r['citations']}. "+('Cena hipotética; aquarela com auxílio de IA e composição autoral.' if r['watercolor'] else 'Esquema didático, sem dados observados.')+"]{.figure-source}"
     return f'''{marker}
 
@@ -178,11 +179,17 @@ def main():
     parser.add_argument('--vector-only',action='store_true')
     parser.add_argument('--integrate',action='store_true')
     parser.add_argument('--integrate-only',action='store_true')
+    parser.add_argument('--figures',help='Identificadores separados por vírgulas para recomposição seletiva')
     args=parser.parse_args()
     specs=json.loads(SPECS.read_text())
     specs=[r for r in specs if not args.chapters or r['chapter'] in args.chapters]
+    if args.figures:
+        requested=set(args.figures.split(','))
+        unknown=requested-{r['id'] for r in specs}
+        if unknown: raise SystemExit('Figuras desconhecidas: '+str(sorted(unknown)))
+        specs=[r for r in specs if r['id'] in requested]
     for ch in sorted({r['chapter'] for r in specs}):
-        manifest=ART/f'revisao-cap{ch}-manifest.json'
+        manifest=ART/canonical_name(f'revisao-cap{ch}-manifest.json')
         records={r['id']:r for r in json.loads(manifest.read_text())} if manifest.exists() else {}
         if not args.integrate_only:
             for r in specs:

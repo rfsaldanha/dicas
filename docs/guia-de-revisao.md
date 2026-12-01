@@ -55,3 +55,8 @@ Indicar arquivo ou página, seção e categoria:
 - Ajuste: correção localizada.
 
 Para fichas e fontes, citar o código ou ID.
+
+
+## Conferência após a revisão da Parte III
+
+Os capítulos 12 a 16 têm, respectivamente, 10, 12, 13, 15 e 10 figuras. Conferir cobertura por seção, distinção entre exemplos hipotéticos e casos documentados, preservação dos protocolos e ausência de vasos em circulação e atendimento. `python3 scripts/check_art_catalog.py --rendered` verifica numeração, propriedade por capítulo, originais, prompts, arquivos publicados e cobertura visual.

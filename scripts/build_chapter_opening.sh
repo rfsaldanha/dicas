@@ -53,22 +53,22 @@ build_opening() {
 if [ "$#" -eq 0 ]; then set -- 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; fi
 for chapter in "$@"; do
   case "$chapter" in
-    1) build_opening cap1-clima-ambiente-saude v3 ;;
-    2) build_opening cap2-planejamento-resposta-sus v1 ;;
-    3) build_opening cap3-dados-indicadores v2 ;;
-    4) build_opening cap4-espaco-tempo-qualidade v2 ;;
+    1) build_opening cap01-abertura-clima-ambiente-saude v3 ;;
+    2) build_opening cap02-abertura-planejamento-resposta-sus v1 ;;
+    3) build_opening cap03-abertura-dados-indicadores v2 ;;
+    4) build_opening cap04-abertura-espaco-tempo-qualidade v2 ;;
     # Preserva também a borda inferior da aguada do rio.
-    5) build_opening cap5-fontes-fichas v2 70 ;;
-    6) build_opening cap7-temperatura-condicoes-termicas v1 ;;
-    7) build_opening cap8-precipitacao-secas-eventos-hidrologicos v1 ;;
-    8) build_opening cap9-qualidade-ar-queimadas-fumaca v1 ;;
-    9) build_opening cap10-agua-saneamento-qualidade-ambiental v1 ;;
-    10) build_opening cap11-uso-cobertura-terra-ambiente-urbano v1 ;;
-    11) build_opening cap12-eventos-severos-desastres v1 ;;
+    5) build_opening cap05-abertura-fontes-fichas v2 70 ;;
+    6) build_opening cap06-abertura-temperatura-condicoes-termicas v1 ;;
+    7) build_opening cap07-abertura-precipitacao-secas-eventos-hidrologicos v1 ;;
+    8) build_opening cap08-abertura-qualidade-ar-queimadas-fumaca v1 ;;
+    9) build_opening cap09-abertura-agua-saneamento-qualidade-ambiental v1 ;;
+    10) build_opening cap10-abertura-uso-cobertura-terra-ambiente-urbano v1 ;;
+    11) build_opening cap11-abertura-eventos-severos-desastres v1 ;;
     12) build_opening cap12-abertura-exposicao-vulnerabilidade v1 130 ;;
     13) build_opening cap13-abertura-efeitos-saude v1 130 ;;
     14) build_opening cap14-abertura-resiliencia-saude v1 130 ;;
-    15) build_opening cap6-indicador-decisao v1 ;;
+    15) build_opening cap15-abertura-indicador-decisao v1 ;;
     16) build_opening cap16-abertura-comunicacao-risco v1 130 ;;
     *) printf 'Capítulo inválido: %s (use 1 a 16).\n' "$chapter" >&2; exit 1 ;;
   esac

@@ -42,6 +42,14 @@ def export_print(svg, output, width=2700, *, require_raster=True):
                     await document.fonts.ready;
                     if (!faces.length || faces.some(face => face.status !== 'loaded'))
                         throw new Error('Fontes incorporadas não foram carregadas.');
+                    // Loading a face does not ensure the SVG actually uses it.
+                    const familyName = name => name.trim().replace(/^["']|["']$/g, '');
+                    const embedded = new Set(faces.map(face => familyName(face.family)));
+                    for (const text of svg.querySelectorAll('text')) {
+                        const family = familyName(getComputedStyle(text).fontFamily.split(',')[0]);
+                        if (!embedded.has(family))
+                            throw new Error('Rótulo usa fonte não incorporada: ' + family);
+                    }
                     const images = [...document.querySelectorAll('image')];
                     if (requireRaster && !images.length)
                         throw new Error('SVG sem aquarela incorporada.');

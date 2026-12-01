@@ -18,6 +18,19 @@ if (length(chapter_files) != 25L) {
   fail("Esperados 25 capítulos em chapters/; encontrados ", length(chapter_files), ".")
 }
 
+
+# Resolve archived production selectors through the explicit migration table.
+canonical_paths <- local({
+  mapping <- yaml::read_yaml("assets/artwork-renames.json")$aliases
+  function(paths) vapply(paths, function(path) {
+    exact <- mapping[[path]]
+    if (!is.null(exact)) return(exact)
+    name <- basename(path)
+    value <- mapping[[name]]
+    if (!is.null(value)) return(if (dirname(path) == ".") value else file.path(dirname(path), value))
+    path
+  }, character(1L), USE.NAMES = FALSE)
+})
 required <- c(
   "_quarto.yml", "_quarto-web.yml", "_quarto-print.yml", "index.qmd",
   "README.md", "CONTRIBUTING.md", "references.bib",
@@ -34,41 +47,41 @@ required <- c(
   "backmatter/lista-fichas.qmd", "backmatter/lista-tabelas.qmd",
   "backmatter/lista-figuras.qmd", "indicators/generated-index-alphabetical.qmd",
   "indicators/generated-list.qmd", "scripts/figure_metadata.lua",
-  "assets/figures/arte-cap1-01-v1.png",
-  "assets/figures/arte-cap1-01-v2.png",
+  "assets/figures/arte-cap01-02-diagrama-v1.png",
+  "assets/figures/arte-cap01-02-diagrama-v2.png",
   "assets/references/aquarela-grafite-nanquim.png",
-  "assets/figures/arte-cap1-01-diagrama.svg",
-  "assets/figures/arte-cap1-01-diagrama-print.png",
-  "scripts/build_cap1_art.py",
-  "assets/figures/arte-cap1-02-v1.png",
-  "assets/figures/arte-cap1-02-v1.prompt.txt",
-  "assets/figures/arte-cap1-02-trajetorias.svg",
-  "assets/figures/arte-cap1-02-trajetorias-print.png",
-  "scripts/build_cap1_trajectories.py",
-  "assets/figures/arte-cap1-03-v1.png",
-  "assets/figures/arte-cap1-03-v1.prompt.txt",
-  "assets/figures/arte-cap1-03-v3.png",
-  "assets/figures/arte-cap1-03-v3.prompt.txt",
-  "assets/figures/arte-cap1-03-exposicao.svg",
-  "assets/figures/arte-cap1-03-exposicao-print.png",
-  "scripts/build_cap1_heat_exposure.py",
-  "scripts/build_cap1_remaining_art.py",
-  "assets/figures/arte-cap1-04-v1.png",
-  "assets/figures/arte-cap1-04-v1.prompt.txt",
-  "assets/figures/arte-cap1-04-dose.svg",
-  "assets/figures/arte-cap1-04-dose-print.png",
-  "assets/figures/arte-cap1-05-v1.png",
-  "assets/figures/arte-cap1-05-v1.prompt.txt",
-  "assets/figures/arte-cap1-05-territorios.svg",
-  "assets/figures/arte-cap1-05-territorios-print.png",
-  "assets/figures/arte-cap1-06-v1.png",
-  "assets/figures/arte-cap1-06-v1.prompt.txt",
-  "assets/figures/arte-cap1-06-justica.svg",
-  "assets/figures/arte-cap1-06-justica-print.png",
+  "assets/figures/arte-cap01-02-diagrama.svg",
+  "assets/figures/arte-cap01-02-diagrama-print.png",
+  "scripts/production/serie01_art.py",
+  "assets/figures/arte-cap01-05-trajetorias-v1.png",
+  "assets/figures/arte-cap01-05-trajetorias-v1.prompt.txt",
+  "assets/figures/arte-cap01-05-trajetorias.svg",
+  "assets/figures/arte-cap01-05-trajetorias-print.png",
+  "scripts/production/serie01_trajectories.py",
+  "assets/figures/arte-cap01-08-exposicao-v1.png",
+  "assets/figures/arte-cap01-08-exposicao-v1.prompt.txt",
+  "assets/figures/arte-cap01-08-exposicao-v3.png",
+  "assets/figures/arte-cap01-08-exposicao-v3.prompt.txt",
+  "assets/figures/arte-cap01-08-exposicao.svg",
+  "assets/figures/arte-cap01-08-exposicao-print.png",
+  "scripts/production/serie01_heat_exposure.py",
+  "scripts/production/serie01_remaining_art.py",
+  "assets/figures/arte-cap01-09-dose-v1.png",
+  "assets/figures/arte-cap01-09-dose-v1.prompt.txt",
+  "assets/figures/arte-cap01-09-dose.svg",
+  "assets/figures/arte-cap01-09-dose-print.png",
+  "assets/figures/arte-cap01-10-territorios-v1.png",
+  "assets/figures/arte-cap01-10-territorios-v1.prompt.txt",
+  "assets/figures/arte-cap01-10-territorios.svg",
+  "assets/figures/arte-cap01-10-territorios-print.png",
+  "assets/figures/arte-cap01-12-justica-v1.png",
+  "assets/figures/arte-cap01-12-justica-v1.prompt.txt",
+  "assets/figures/arte-cap01-12-justica.svg",
+  "assets/figures/arte-cap01-12-justica-print.png",
   "assets/figures/cadeia-representacao.svg",
-  "assets/figures/mudanca-suporte.svg",
-  "assets/figures/residencia-presenca-exposicao.svg",
-  "assets/figures/defasagem-exposicao-desfecho.svg",
+  "assets/figures/arte-cap04-03-mudanca-suporte.svg",
+  "assets/figures/historico/residencia-presenca-exposicao.svg",
+  "assets/figures/historico/defasagem-exposicao-desfecho.svg",
   "scripts/build_real_figures.R", "data-raw/figures/README.md",
   "data-raw/figures/mudanca-suporte-rj.csv",
   "data-raw/figures/mudanca-suporte-rj.yml",
@@ -83,24 +96,24 @@ chapter_two_art <- c(
   "04-adaptacao", "05-horizontes", "06-indicadores"
 )
 urban_art <- c(
-  paste0("1-", sprintf("%02d", 2:6)),
-  paste0("2-", sprintf("%02d", 1:7)),
-  paste0("3-", sprintf("%02d", 1:8)),
-  paste0("4-", sprintf("%02d", 1:7)),
-  paste0("5-", sprintf("%02d", 1:3))
+  canonical_paths(paste0("1-", sprintf("%02d", 2:6))),
+  canonical_paths(paste0("2-", sprintf("%02d", 1:7))),
+  canonical_paths(paste0("3-", sprintf("%02d", 1:8))),
+  canonical_paths(paste0("4-", sprintf("%02d", 1:7))),
+  canonical_paths(paste0("5-", sprintf("%02d", 1:3)))
 )
 required <- c(required, "scripts/render_figure.py",
-  "assets/figures/arte-cap1-01-v3.png",
-  "assets/figures/arte-cap1-01-v3.prompt.txt",
-  "assets/figures/arte-cap4-02-v2-refinamento.prompt.txt",
-  paste0("assets/figures/arte-cap", urban_art, "-v2.png"),
-  paste0("assets/figures/arte-cap", urban_art, "-v2.prompt.txt"))
-required <- c(required, "scripts/build_cap2_art.py", unlist(lapply(chapter_two_art, function(art) {
+  "assets/figures/arte-cap01-02-diagrama-v3.png",
+  "assets/figures/arte-cap01-02-diagrama-v3.prompt.txt",
+  "assets/figures/arte-cap04-05-zoneamento-v2-refinamento.prompt.txt",
+  canonical_paths(paste0("assets/figures/arte-cap", urban_art, "-v2.png")),
+  canonical_paths(paste0("assets/figures/arte-cap", urban_art, "-v2.prompt.txt")))
+required <- c(required, "scripts/production/serie02_art.py", unlist(lapply(chapter_two_art, function(art) {
   number <- substr(art, 1L, 2L)
-  paste0("assets/figures/arte-cap2-", c(
-    paste0(number, "-v1.png"), paste0(number, "-v1.prompt.txt"),
-    paste0(art, ".svg"), paste0(art, "-print.png")
-  ))
+  canonical_paths(paste0("assets/figures/arte-cap2-", c(
+    canonical_paths(paste0(number, "-v1.png")), canonical_paths(paste0(number, "-v1.prompt.txt")),
+    canonical_paths(paste0(art, ".svg")), canonical_paths(paste0(art, "-print.png"))
+  )))
 }), use.names = FALSE))
 chapter_three_art <- c(
   "01-cadeia", "02-tempo", "03-proxy", "04-indice",
@@ -111,40 +124,40 @@ chapter_three_ids <- c(
   "fig-indice-componentes", "fig-ficha-ripsa-livro", "fig-numerador-denominador",
   "fig-observacao-analise-populacao", "fig-indicadores-cadeia-risco"
 )
-required <- c(required, "scripts/build_cap3_art.py", "assets/figures/arte-cap3-manifest.json",
+required <- c(required, "scripts/production/serie03_art.py", "assets/figures/producao-serie03-manifest.json",
   unlist(lapply(chapter_three_art, function(art) {
     number <- substr(art, 1L, 2L)
-    paste0("assets/figures/arte-cap3-", c(
-      paste0(number, "-v1.png"), paste0(number, "-v1.prompt.txt"),
-      paste0(art, ".svg"), paste0(art, "-print.png")
-    ))
+    canonical_paths(paste0("assets/figures/arte-cap3-", c(
+      canonical_paths(paste0(number, "-v1.png")), canonical_paths(paste0(number, "-v1.prompt.txt")),
+      canonical_paths(paste0(art, ".svg")), canonical_paths(paste0(art, "-print.png"))
+    )))
   }), use.names = FALSE))
-chapter_four_manifest <- yaml::read_yaml("assets/figures/arte-cap4-manifest.json")
-chapter_four_art <- vapply(chapter_four_manifest, function(a) paste0(a$number, "-", a$slug), character(1L))
+chapter_four_manifest <- yaml::read_yaml("assets/figures/producao-serie04-manifest.json")
+chapter_four_art <- vapply(chapter_four_manifest, function(a) canonical_paths(paste0(a$number, "-", a$slug)), character(1L))
 chapter_four_ids <- vapply(chapter_four_manifest, function(a) a$id, character(1L))
 if (length(chapter_four_art) != 11L) fail("Esperadas onze composições no manifesto do capítulo 4.")
-required <- c(required, "scripts/build_cap4_art.py", "scripts/cap4_panels.py",
-  "scripts/check_cap4_timezones.py", "data-raw/figures/conversoes-utc-cap4.json",
-  "assets/figures/arte-cap4-manifest.json",
+required <- c(required, "scripts/production/serie04_art.py", "scripts/cap04_panels.py",
+  "scripts/check_cap04_timezones.py", "data-raw/figures/conversoes-utc-cap04.json",
+  "assets/figures/producao-serie04-manifest.json",
   unlist(lapply(chapter_four_manifest, function(a) {
-    paste0("assets/figures/", unlist(a[c("svg", "print", "prompt", "source", "source_prompt", "refinement_prompt")]))
+    canonical_paths(paste0("assets/figures/", unlist(a[c("svg", "print", "prompt", "source", "source_prompt", "refinement_prompt")])))
   }), use.names = FALSE))
 chapter_five_art <- c("01-identificacao", "02-selecao", "03-proveniencia")
 chapter_five_ids <- c("fig-identificacao-fonte", "fig-selecao-fontes", "fig-proveniencia")
-required <- c(required, "scripts/build_cap5_art.py", "assets/figures/arte-cap5-manifest.json",
+required <- c(required, "scripts/production/serie05_art.py", "assets/figures/producao-serie05-manifest.json",
   unlist(lapply(chapter_five_art, function(art) {
     number <- substr(art, 1L, 2L)
-    paste0("assets/figures/arte-cap5-", c(
-      paste0(number, "-v1.png"), paste0(number, "-v1.prompt.txt"),
-      paste0(art, ".svg"), paste0(art, "-print.png")
-    ))
+    canonical_paths(paste0("assets/figures/arte-cap5-", c(
+      canonical_paths(paste0(number, "-v1.png")), canonical_paths(paste0(number, "-v1.prompt.txt")),
+      canonical_paths(paste0(art, ".svg")), canonical_paths(paste0(art, "-print.png"))
+    )))
   }), use.names = FALSE))
-asis_manifest <- yaml::read_yaml("assets/figures/arte-cap6-manifest.json")
+asis_manifest <- yaml::read_yaml("assets/figures/producao-serie06-manifest.json")
 asis_art <- vapply(asis_manifest, function(a) a$svg, character(1L))
 asis_ids <- vapply(asis_manifest, function(a) a$id, character(1L))
-required <- c(required, "scripts/build_cap6_art.py", "assets/figures/arte-cap6-manifest.json",
+required <- c(required, "scripts/production/serie06_art.py", "assets/figures/producao-serie06-manifest.json",
   unlist(lapply(asis_manifest, function(a) {
-    paste0("assets/figures/", unlist(a[c("svg", "print", "prompt", "source")]))
+    canonical_paths(paste0("assets/figures/", unlist(a[c("svg", "print", "prompt", "source")])))
   }), use.names = FALSE))
 invisible(lapply(required, check_file))
 
@@ -185,7 +198,7 @@ bad_list_items <- unlist(lapply(markdown_files, function(path) {
         perl = TRUE
       )
     ) {
-      bad <- c(bad, paste0(path, ":", i, ": ", lines[[i]]))
+      bad <- c(bad, canonical_paths(paste0(path, ":", i, ": ", lines[[i]])))
     }
   }
   bad
@@ -208,9 +221,9 @@ mermaid_blocks <- unlist(lapply(chapter_files, function(path) {
     paste(lines[seq.int(start, start + relative_end)], collapse = "\n")
   }, character(1L))
 }), use.names = FALSE)
-# Os capítulos 10 e 11 usam composições SVG; permanecem quatro Mermaid na Parte III.
-if (length(mermaid_blocks) != 4L) {
-  fail("Esperados 4 diagramas Mermaid; encontrados ", length(mermaid_blocks), ".")
+# Os diagramas da Parte III também usam composições SVG acessíveis.
+if (length(mermaid_blocks) != 0L) {
+  fail("Esperados 0 diagramas Mermaid; encontrados ", length(mermaid_blocks), ".")
 }
 missing_alt <- mermaid_blocks[!grepl("(?m)^%%\\| fig-alt:", mermaid_blocks, perl = TRUE)]
 if (length(missing_alt)) fail("Há diagrama Mermaid sem texto alternativo.")
@@ -220,33 +233,15 @@ if (length(framebox_lines)) {
   fail("Há placeholders de arte remanescentes nos capítulos.")
 }
 
-chapter_seven_manifest <- yaml::read_yaml("assets/figures/arte-cap7-manifest.json")
-chapter_seven_art <- vapply(chapter_seven_manifest, function(a) a$svg, character(1L))
-chapter_nine_manifest <- yaml::read_yaml("assets/figures/arte-cap9-manifest.json")
-if (length(chapter_nine_manifest) != 11L) fail("O capítulo 8 deve ter onze figuras no manifesto.")
-chapter_nine_art <- vapply(chapter_nine_manifest, function(a) a$svg, character(1L))
-illustration_paths <- c(
-  paste0("assets/figures/", chapter_nine_art),
-  paste0("assets/figures/", chapter_seven_art),
-  paste0("assets/figures/", asis_art),
-  paste0("assets/figures/arte-cap5-", chapter_five_art, ".svg"),
-  paste0("assets/figures/arte-cap4-", chapter_four_art, ".svg"),
-  paste0("assets/figures/arte-cap3-", chapter_three_art, ".svg"),
-  "assets/figures/mudanca-suporte.svg",
-  "assets/figures/residencia-presenca-exposicao.svg",
-  "assets/figures/defasagem-exposicao-desfecho.svg"
-)
-illustration_mentions <- vapply(illustration_paths, function(path) {
-  sum(grepl(paste0("../../", path), source_text, fixed = TRUE))
-}, integer(1L))
-if (any(illustration_mentions != 1L)) {
-  fail("Cada ilustração editorial deve ser incorporada exatamente uma vez.")
-}
+art_catalog <- yaml::read_yaml("assets/artwork-catalog.json")
+illustration_paths <- vapply(art_catalog$figures, function(r) file.path("assets/figures", r$svg), character(1L))
 for (path in illustration_paths) {
-  svg <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-  if (!grepl("<svg[ >]", svg) || !grepl("<title[ >]", svg) || !grepl("<desc[ >]", svg)) {
-    fail("SVG sem estrutura acessível mínima: ", path)
+  check_file(path)
+  if (sum(grepl(paste0("../../", path), source_text, fixed = TRUE)) != 1L) {
+    fail("A figura deve aparecer em um único capítulo: ", path)
   }
+  svg <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  if (!grepl("<title[ >]", svg) || !grepl("<desc[ >]", svg)) fail("SVG sem texto acessível: ", path)
 }
 
 real_map <- utils::read.csv(
@@ -370,13 +365,13 @@ chapter_one_assets <- c(
 figure_list <- paste(readLines("backmatter/lista-figuras.qmd", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 for (i in seq_along(chapter_one_ids)) {
   id <- chapter_one_ids[[i]]
-  asset <- paste0("arte-cap1-", chapter_one_assets[[i]])
-  for (extension in c(".svg", "-print.png")) check_file(paste0("assets/figures/", asset, extension))
-  check_file(paste0(html_root, "/assets/figures/", asset, ".svg"))
-  if (!grepl(paste0('id="', id, '"'), chapter_one_html, fixed = TRUE) ||
-      !grepl(paste0("Figura&nbsp;1.", i, ":"), chapter_one_html, fixed = TRUE) ||
-      !grepl(paste0("@", id), chapter_one_source, fixed = TRUE) ||
-      !grepl(paste0("@", id), figure_list, fixed = TRUE)) {
+  asset <- canonical_paths(paste0("arte-cap1-", chapter_one_assets[[i]]))
+  for (extension in c(".svg", "-print.png")) check_file(canonical_paths(paste0("assets/figures/", asset, extension)))
+  check_file(canonical_paths(paste0(html_root, "/assets/figures/", asset, ".svg")))
+  if (!grepl(canonical_paths(paste0('id="', id, '"')), chapter_one_html, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("Figura&nbsp;1.", i, ":")), chapter_one_html, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("@", id)), chapter_one_source, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("@", id)), figure_list, fixed = TRUE)) {
     fail("Figura do capítulo 1 ausente, sem chamada ou com numeração incorreta: ", id)
   }
 }
@@ -399,9 +394,9 @@ chapter_two_html <- paste(readLines(
 # A arte 07-grades integra o capítulo 3; o inventário de produção permanece completo.
 chapter_two_display_art <- chapter_two_art[chapter_two_art != "07-grades"]
 for (i in seq_along(chapter_two_display_art)) {
-  art <- paste0("arte-cap2-", chapter_two_display_art[[i]], ".svg")
+  art <- canonical_paths(paste0("arte-cap2-", chapter_two_display_art[[i]], ".svg"))
   check_file(file.path(html_root, "assets/figures", art))
-  image_pattern <- paste0('<img[^>]+src="[^"]*', sub("[.]svg$", "[.]svg", art), '"')
+  image_pattern <- canonical_paths(paste0('<img[^>]+src="[^"]*', sub("[.]svg$", "[.]svg", art), '"'))
   if (!grepl(image_pattern, chapter_two_html, perl = TRUE)) {
     fail("A aquarela da Figura 2.", i, " não foi incorporada ao capítulo 2.")
   }
@@ -424,24 +419,24 @@ chapter_three_display_ids <- append(
   chapter_three_ids[chapter_three_order], "fig-dados-grade-sus", after = 3L
 )
 chapter_three_display_art <- append(
-  paste0("arte-cap3-", chapter_three_art[chapter_three_order], ".svg"),
-  "arte-cap2-07-grades.svg", after = 3L
+  canonical_paths(paste0("arte-cap3-", chapter_three_art[chapter_three_order], ".svg")),
+  "arte-cap03-04-grades.svg", after = 3L
 )
 for (i in seq_along(chapter_three_display_ids)) {
   art <- chapter_three_display_art[[i]]
   id <- chapter_three_display_ids[[i]]
   check_file(file.path(html_root, "assets/figures", art))
-  caption_pattern <- paste0('(?s)<figcaption[^>]+id="', id, '-caption-[^"]+"[^>]*>.*?</figcaption>')
+  caption_pattern <- canonical_paths(paste0('(?s)<figcaption[^>]+id="', id, '-caption-[^"]+"[^>]*>.*?</figcaption>'))
   caption <- regmatches(chapter_three_html, regexpr(caption_pattern, chapter_three_html, perl = TRUE))
-  image_pattern <- paste0('<img[^>]+src="[^"]*', sub("[.]svg$", "[.]svg", art), '"')
-  if (!grepl(paste0('id="', id, '"'), chapter_three_html, fixed = TRUE) ||
+  image_pattern <- canonical_paths(paste0('<img[^>]+src="[^"]*', sub("[.]svg$", "[.]svg", art), '"'))
+  if (!grepl(canonical_paths(paste0('id="', id, '"')), chapter_three_html, fixed = TRUE) ||
       length(caption) != 1L ||
-      !grepl(paste0("Figura&nbsp;3.", i, ":"), caption, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("Figura&nbsp;3.", i, ":")), caption, fixed = TRUE) ||
       !grepl(image_pattern, chapter_three_html, perl = TRUE)) {
     fail("Figura do capítulo 3 ausente ou com numeração incorreta: ", id)
   }
-  if (!grepl(paste0("@", id), chapter_three_source, fixed = TRUE) ||
-      !grepl(paste0("@", id), figure_list, fixed = TRUE)) {
+  if (!grepl(canonical_paths(paste0("@", id)), chapter_three_source, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("@", id)), figure_list, fixed = TRUE)) {
     fail("Figura do capítulo 3 sem chamada ou ausente da lista: ", id)
   }
 }
@@ -462,15 +457,15 @@ chapter_four_html <- paste(readLines(
 # As composições têm códigos de produção; a numeração segue a ordem no texto.
 chapter_four_numbers <- c(1L, 5L, 6L, 7L, 11L, 12L, 13L, 2L, 4L, 8L, 9L)
 for (i in seq_along(chapter_four_art)) {
-  art <- paste0("arte-cap4-", chapter_four_art[[i]], ".svg")
+  art <- canonical_paths(paste0("arte-cap4-", chapter_four_art[[i]], ".svg"))
   id <- chapter_four_ids[[i]]
   check_file(file.path(html_root, "assets/figures", art))
-  if (!grepl(paste0('id="', id, '"'), chapter_four_html, fixed = TRUE) ||
-      !grepl(paste0("Figura&nbsp;4.", chapter_four_numbers[[i]], ":"), chapter_four_html, fixed = TRUE)) {
+  if (!grepl(canonical_paths(paste0('id="', id, '"')), chapter_four_html, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("Figura&nbsp;4.", chapter_four_numbers[[i]], ":")), chapter_four_html, fixed = TRUE)) {
     fail("Figura do capítulo 4 ausente ou com numeração incorreta: ", id)
   }
-  if (!grepl(paste0("@", id), chapter_four_source, fixed = TRUE) ||
-      !grepl(paste0("@", id), figure_list, fixed = TRUE)) {
+  if (!grepl(canonical_paths(paste0("@", id)), chapter_four_source, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("@", id)), figure_list, fixed = TRUE)) {
     fail("Figura do capítulo 4 sem chamada ou ausente da lista: ", id)
   }
 }
@@ -494,7 +489,7 @@ if (!grepl('id="tbl-conversoes-utc"', chapter_four_html, fixed = TRUE) ||
     !grepl("@tbl-conversoes-utc", paste(readLines("backmatter/lista-tabelas.qmd"), collapse="\n"), fixed=TRUE)) {
   fail("Tabela de UTC ausente do capítulo ou da lista.")
 }
-if (system2("python3", "scripts/check_cap4_timezones.py") != 0L) fail("Conversões de UTC inconsistentes.")
+if (system2("python3", "scripts/check_cap04_timezones.py") != 0L) fail("Conversões de UTC inconsistentes.")
 if (grepl("ARTE CAP4-", gsub("(?s)<!--.*?-->", "", chapter_four_html, perl = TRUE), fixed = TRUE)) {
   fail("Instruções de produção do capítulo 4 aparecem no conteúdo renderizado.")
 }
@@ -505,22 +500,22 @@ chapter_five_html <- paste(readLines(
   file.path(html_root, sub("[.]qmd$", ".html", chapter_five_path)),
   warn = FALSE, encoding = "UTF-8"
 ), collapse = "\n")
-chapter_five_assets <- append(paste0("arte-cap5-", chapter_five_art, ".svg"), "arte-cap3-05-ficha.svg", after = 2L)
+chapter_five_assets <- append(canonical_paths(paste0("arte-cap5-", chapter_five_art, ".svg")), "arte-cap05-03-ficha.svg", after = 2L)
 chapter_five_display_ids <- append(chapter_five_ids, "fig-ficha-ripsa-livro", after = 2L)
 for (i in seq_along(chapter_five_assets)) {
   art <- chapter_five_assets[[i]]
   id <- chapter_five_display_ids[[i]]
   check_file(file.path(html_root, "assets/figures", art))
-  if (!grepl(paste0('id="', id, '"'), chapter_five_html, fixed = TRUE) ||
-      !grepl(paste0("Figura&nbsp;5.", i, ":"), chapter_five_html, fixed = TRUE) ||
-      !grepl(paste0("@", id), chapter_five_source, fixed = TRUE) ||
-      !grepl(paste0("@", id), figure_list, fixed = TRUE)) {
+  if (!grepl(canonical_paths(paste0('id="', id, '"')), chapter_five_html, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("Figura&nbsp;5.", i, ":")), chapter_five_html, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("@", id)), chapter_five_source, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("@", id)), figure_list, fixed = TRUE)) {
     fail("Figura do capítulo 5 ausente, sem chamada ou com numeração incorreta: ", id)
   }
 }
 for (id in c("sec-ficha-ripsa", "qua-campos-fqi-ripsa", "fig-ficha-ripsa-livro")) {
-  if (grepl(paste0("{#", id), chapter_three_source, fixed = TRUE) ||
-      !grepl(paste0('id="', id, '"'), chapter_five_html, fixed = TRUE)) {
+  if (grepl(canonical_paths(paste0("{#", id)), chapter_three_source, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0('id="', id, '"')), chapter_five_html, fixed = TRUE)) {
     fail("Transferência da seção RIPSA incompleta: ", id)
   }
 }
@@ -538,10 +533,10 @@ for (i in seq_along(asis_art)) {
   art <- asis_art[[i]]
   id <- asis_ids[[i]]
   check_file(file.path(html_root, "assets/figures", art))
-  if (!grepl(paste0('id="', id, '"'), asis_html, fixed = TRUE) ||
-      !grepl(paste0("Figura&nbsp;15.", i, ":"), asis_html, fixed = TRUE) ||
-      !grepl(paste0("@", id), asis_source, fixed = TRUE) ||
-      !grepl(paste0("@", id), figure_list, fixed = TRUE)) {
+  if (!grepl(canonical_paths(paste0('id="', id, '"')), asis_html, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("Figura&nbsp;15.", i, ":")), asis_html, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("@", id)), asis_source, fixed = TRUE) ||
+      !grepl(canonical_paths(paste0("@", id)), figure_list, fixed = TRUE)) {
     fail("Figura do capítulo 15 ausente, sem chamada ou com numeração incorreta: ", id)
   }
 }
@@ -553,7 +548,7 @@ references_html_path <- file.path(html_root, "backmatter/referencias.html")
 check_file(references_html_path)
 references_html <- paste(readLines(references_html_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 missing_entries <- unique(citations)[!vapply(unique(citations), function(key) {
-  grepl(paste0('id="ref-', key, '"'), references_html, fixed = TRUE)
+  grepl(canonical_paths(paste0('id="ref-', key, '"')), references_html, fixed = TRUE)
 }, logical(1L))]
 if (length(missing_entries)) fail("Obras citadas ausentes da bibliografia central: ", paste(missing_entries, collapse = ", "))
 
@@ -591,14 +586,14 @@ for (path in html_files) {
       path
     }
     if (!file.exists(resolved)) {
-      broken <- c(broken, paste0(path, " -> ", target))
+      broken <- c(broken, canonical_paths(paste0(path, " -> ", target)))
       next
     }
     if (nzchar(fragment) && grepl("\\.html$", resolved, ignore.case = TRUE)) {
       target_html <- paste(readLines(resolved, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
       decoded_fragment <- utils::URLdecode(fragment)
-      if (!grepl(paste0('id="', decoded_fragment, '"'), target_html, fixed = TRUE)) {
-        broken_anchors <- c(broken_anchors, paste0(path, " -> ", target))
+      if (!grepl(canonical_paths(paste0('id="', decoded_fragment, '"')), target_html, fixed = TRUE)) {
+        broken_anchors <- c(broken_anchors, canonical_paths(paste0(path, " -> ", target)))
       }
     }
   }
@@ -640,23 +635,23 @@ validate_book_structure(root, rendered = TRUE)
 if (system2("python3", "scripts/check_book_refs.py") != 0L) {
   fail("Falha na validação das remissões automáticas.")
 }
-if (system2("python3", c("scripts/check_cap7.py", "--rendered")) != 0L) {
+if (system2("python3", c("scripts/check_cap06.py", "--rendered")) != 0L) {
   fail("Integração editorial do capítulo 6 inválida.")
 }
 
-if (system2("python3", c("scripts/check_cap8.py", "--rendered")) != 0L) {
+if (system2("python3", c("scripts/check_cap07.py", "--rendered")) != 0L) {
   fail("Integração editorial do capítulo 7 inválida.")
 }
 
-if (system2("python3", c("scripts/check_cap10.py", "--rendered")) != 0L) {
+if (system2("python3", c("scripts/check_cap09.py", "--rendered")) != 0L) {
   fail("Integração editorial do capítulo 9 inválida.")
 }
 
-if (system2("python3", c("scripts/check_cap11.py", "--rendered")) != 0L) {
+if (system2("python3", c("scripts/check_cap10.py", "--rendered")) != 0L) {
   fail("Falha na integração das ilustrações do capítulo 10.")
 }
 
-if (system2("python3", c("scripts/check_cap12.py", "--rendered")) != 0L) {
+if (system2("python3", c("scripts/check_cap11.py", "--rendered")) != 0L) {
   fail("Falha na integração editorial do capítulo 11.")
 }
 
@@ -669,3 +664,7 @@ message(
   "Projeto validado: quatro partes; 25 capítulos; ", indicator_count, " fichas; HTML com ",
   length(html_files), " páginas; links e âncoras íntegros; PDF presente."
 )
+
+if (system2("python3", c("scripts/check_art_catalog.py", "--rendered")) != 0L) {
+  fail("Catálogo editorial de arte inconsistente.")
+}

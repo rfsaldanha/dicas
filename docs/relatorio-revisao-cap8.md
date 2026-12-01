@@ -40,8 +40,8 @@ foi atualizada; os dois quadros numerados conservaram seus identificadores.
 As aquarelas foram produzidas com a skill imagegen, a partir da referência visual
 do projeto e das composições da série. Os textos e as setas permanecem editáveis
 nos SVGs. Originais, prompts, dimensões, hashes, referências e procedimentos estão
-no [registro de produção](../assets/figures/arte-cap8-manifest.json) e no
-[gerador das composições](../scripts/build_cap8_art.py). As cenas são hipotéticas
+no [registro de produção](../assets/figures/producao-serie08-manifest.json) e no
+[gerador das composições](../scripts/production/serie08_art.py). As cenas são hipotéticas
 e os diagramas são conceituais; não representam observações quantitativas.
 
 Os identificadores `fig-cadeia-hidrometeorologica` e `fig-processos-hidrologicos`
@@ -69,7 +69,7 @@ O HTML permite ampliar as figuras por clique.
 
 A compilação completa foi executada sequencialmente: HTML, PDF e
 `Rscript scripts/validate_project.R`. O verificador específico é
-[`scripts/check_cap8.py`](../scripts/check_cap8.py), também integrado ao validador
+[`scripts/check_cap07.py`](../scripts/check_cap07.py), também integrado ao validador
 do projeto. As provas e os registros estão em
 [`_output/proofs/revisao-cap8`](../_output/proofs/revisao-cap8/).
 

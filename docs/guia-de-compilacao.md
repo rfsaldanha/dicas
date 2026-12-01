@@ -8,6 +8,16 @@
 - Typst 0.15.1, distribuído com o Quarto usado;
 - Poppler com `pdfinfo`, `pdftotext` e `pdffonts`.
 
+## Composição pela numeração editorial
+
+Os comandos `python3 scripts/build_capNN_art.py` usam a numeração atual do capítulo. Um argumento seleciona a figura pela ordem de leitura: `python3 scripts/build_cap03_art.py 4` recompõe a Figura 3.4, mesmo que seu código histórico de produção pertença a outra série. Sem argumentos, o comando recompõe as figuras daquele capítulo. O mapa empírico mantém seu gerador R e requer os dados originais e dependências documentados abaixo.
+
+As implementações históricas ficam em `scripts/production`, com seletores de produção preservados. Os exemplos históricos abaixo continuam úteis para reconstruir uma intervenção específica; o catálogo editorial é a referência para identificar o uso atual. Os manifestos `arte-capNN-manifest.json` descrevem a ordem de leitura; os manifestos `producao-*` preservam os agrupamentos dos compositores. Não substituir números de produção por números de figura dentro dos algoritmos de composição.
+
+Para as novas figuras da Parte III, o montador comum é `scripts/build_part_iii_art.py`; as aquarelas originais e os prompts já estão no repositório. Nenhum comando de composição chama novamente o serviço de geração de imagens. As aberturas de todos os capítulos 1 a 16 são preparadas por `sh scripts/build_chapter_opening.sh`.
+
+Na revisão de dezembro de 2026, as dependências Python de arte foram isoladas em `/tmp/dicas-revisao-deps`; a invocação usou `PYTHONPATH=/tmp/dicas-revisao-deps DICAS_BROWSER_CHANNEL=chrome`. Uma instalação própria de Pillow e Playwright é igualmente válida. O Chrome instalado é suficiente, sem baixar outro navegador. PyMuPDF também é usado na recompressão sem perda e na inspeção do PDF. Para que o pós-processamento encontre a instalação isolada, usar `PYTHONPATH=/tmp/dicas-revisao-deps quarto render --profile print`. Para uma instalação permanente, consultar `requirements-print.txt`.
+
 ## Comandos
 
 Versão web padrão:
@@ -73,33 +83,33 @@ Os montadores das artes dos capítulos 1 a 5 usam `scripts/render_figure.py` par
 Em um ambiente virtual Python, instalar `Pillow` e `playwright`, além do ImageMagick (`magick` no PATH). Usar `python -m playwright install chromium` para preparar o navegador. Alternativamente, com Google Chrome instalado, definir `DICAS_BROWSER_CHANNEL=chrome` no ambiente das chamadas abaixo.
 
 ```sh
-python scripts/build_cap1_art.py
-python scripts/build_cap1_trajectories.py
-python scripts/build_cap1_heat_exposure.py
-python scripts/build_cap1_remaining_art.py 04
-python scripts/build_cap1_remaining_art.py 05
-python scripts/build_cap1_remaining_art.py 06
-python scripts/build_cap2_art.py 01
-python scripts/build_cap2_art.py 02
-python scripts/build_cap2_art.py 03
-python scripts/build_cap2_art.py 04
-python scripts/build_cap2_art.py 05
-python scripts/build_cap2_art.py 06
-python scripts/build_cap2_art.py 07
-python scripts/build_cap3_art.py
-python scripts/build_cap4_art.py
-python scripts/build_cap5_art.py
+python scripts/production/serie01_art.py
+python scripts/production/serie01_trajectories.py
+python scripts/production/serie01_heat_exposure.py
+python scripts/production/serie01_remaining_art.py 04
+python scripts/production/serie01_remaining_art.py 05
+python scripts/production/serie01_remaining_art.py 06
+python scripts/production/serie02_art.py 01
+python scripts/production/serie02_art.py 02
+python scripts/production/serie02_art.py 03
+python scripts/production/serie02_art.py 04
+python scripts/production/serie02_art.py 05
+python scripts/production/serie02_art.py 06
+python scripts/production/serie02_art.py 07
+python scripts/production/serie03_art.py
+python scripts/production/serie04_art.py
+python scripts/production/serie05_art.py
 ```
 
 A revisão urbana abrange as 31 aquarelas: oito na primeira etapa e outras 23 na segunda. Os originais e prompts anteriores ficam preservados; os montadores selecionam `v2`, exceto CAP1-01 e CAP4-01, que usam `v3`. As revisões mantêm os identificadores, os nomes dos SVGs e dos PNGs de impressão. Conferir também a resolução efetiva do original em cada recorte: aumentar a largura do PNG exportado não aumenta o detalhe disponível na aquarela.
 
-No capítulo 4, CAP4-01 usa a vista vertical `v3`, com os originais anteriores preservados. CAP4-08 e CAP4-09 reutilizam essa aquarela em pranchas espaciais; CAP4-10 e CAP4-11 são vetoriais e dispensam raster incorporado. O montador lê o tipo de composição no manifesto. A tabela de fusos horários registra a versão IANA e as conversões em `data-raw/figures/conversoes-utc-cap4.json`; `python3 scripts/check_cap4_timezones.py` confere os valores publicados e casos de transição sazonal, também durante `make validate`.
+No capítulo 4, CAP4-01 usa a vista vertical `v3`, com os originais anteriores preservados. CAP4-08 e CAP4-09 reutilizam essa aquarela em pranchas espaciais; CAP4-10 e CAP4-11 são vetoriais e dispensam raster incorporado. O montador lê o tipo de composição no manifesto. A tabela de fusos horários registra a versão IANA e as conversões em `data-raw/figures/conversoes-utc-cap04.json`; `python3 scripts/check_cap04_timezones.py` confere os valores publicados e casos de transição sazonal, também durante `make validate`.
 
 Nas cenas de trabalho interno, a presença urbana aparece principalmente nas vistas das janelas. Instrumentos em áreas abertas, estados dos equipamentos, documentos sem dados, vinhetas vazias e relações conceituais devem permanecer coerentes. Os mapas empíricos e diagramas técnicos seguem suas próprias fontes e métodos.
 
 ### Revisão visual do capítulo 3
 
-A revisão das figuras de transformação temporal, acesso ao parque, unidades de observação e análise e risco por calor é recomposta por `python scripts/build_cap3_art.py 02 03 07 08`. Os nomes de produção não determinam a numeração editorial: essas artes ocupam as posições 3.2, 3.3, 3.7 e 3.8 na organização atual.
+A revisão das figuras de transformação temporal, acesso ao parque, unidades de observação e análise e risco por calor é recomposta por `python scripts/production/serie03_art.py 02 03 07 08`. Os nomes de produção não determinam a numeração editorial: essas artes ocupam as posições 3.2, 3.3, 3.7 e 3.8 na organização atual.
 
 CAP3-02 conserva a aquarela `v2`, usa recortes individuais e acrescenta um calendário vetorial com símbolos distintos para critério atendido, não atendido e dado ausente. CAP3-03 usa `v4`, com parque privado verde e entorno urbano predominantemente cinza, quase sem arborização. CAP3-07 e CAP3-08 usam `v3`, respectivamente com três vistas do mesmo bairro e cinco cenas de calor intenso. As versões anteriores e todos os prompts permanecem preservados; o manifesto registra os originais ativos, dimensões, hashes e histórico.
 
@@ -107,17 +117,17 @@ Conferir os quatro SVGs na web e os PNGs em cinza no PDF: alinhamento das seis e
 
 ### Figuras da revisão do capítulo 1
 
-As seis novas figuras (CAP1-07 a CAP1-12) são recompostas por `python scripts/build_cap1_revision.py`, no mesmo ambiente Python das demais artes. Os originais, os três prompts de aquarela e a proveniência estão em `assets/figures`; o manifesto é `arte-cap1-revisao-manifest.json`. O código acrescenta os rótulos editáveis e exporta as versões em cinza.
+As seis novas figuras (CAP1-07 a CAP1-12) são recompostas por `python scripts/production/serie01_revision.py`, no mesmo ambiente Python das demais artes. Os originais, os três prompts de aquarela e a proveniência estão em `assets/figures`; o manifesto é `producao-serie01-revisao-manifest.json`. O código acrescenta os rótulos editáveis e exporta as versões em cinza.
 
 Quadrantes, curvas e Venn são exclusivamente vetoriais e usam `export_print(..., require_raster=False)`. As aquarelas mantêm a exigência de raster válido, padrão do exportador. Execute `python scripts/test_render_figure.py` para conferir a opção vetorial e a preservação da saída quando a imagem incorporada é inválida. As chamadas aceitam `DICAS_BROWSER_CHANNEL=chrome`.
 
 A composição sobre desigualdades usa 90% da largura na impressão para preservar pelo menos 300 ppi efetivos no original, antes da rasterização. As curvas de impacto são uma elaboração didática sobre os horizontes de Freitas et al. (2014): sua Figura 1 contém blocos temporais, sem curvas ou dados quantitativos.
 
-### Vinhetas de abertura dos capítulos 1 a 11 e 15
+### Vinhetas de abertura dos capítulos 1 a 16
 
-Executar `sh scripts/build_chapter_opening.sh` para preparar WebP colorido e PNG em cinza para os doze capítulos, ou passar os números desejados, como `sh scripts/build_chapter_opening.sh 6 7 8 9 10 11 15`. O montador usa ImageMagick 7 (`magick`) ou ImageMagick 6 (`convert` e `identify`). Seleciona as aquarelas sem sufixo `-turner`: `v3` no capítulo 1, `v1` no 2, `v2` nos capítulos 3 a 5 e `v1` nos capítulos 6 a 11 e 15. As experiências Turner dos capítulos 1 a 5 e 15 estão arquivadas. O índice de arquivos ativos e históricos está em `assets/openings/README.md`.
+Executar `sh scripts/build_chapter_opening.sh` para preparar WebP colorido e PNG em cinza para os dezesseis capítulos, ou passar os números desejados, como `sh scripts/build_chapter_opening.sh 6 7 8 9 10 11 15`. O montador usa ImageMagick 7 (`magick`) ou ImageMagick 6 (`convert` e `identify`). Seleciona as aquarelas sem sufixo `-turner`: `v3` no capítulo 1, `v1` no 2, `v2` nos capítulos 3 a 5 e `v1` nos capítulos 6 a 16. As experiências Turner dos capítulos 1 a 5 e 15 estão arquivadas. O índice de arquivos ativos e históricos está em `assets/openings/README.md`.
 
-A composição de 2400 × 600 pixels remove apenas margens verticais de papel, previamente conferidas, e acrescenta respiro lateral. O script lê as dimensões reais dos originais; não redimensiona a pintura nem amplia artificialmente seu detalhe. A resolução efetiva é de 508 ppi a 120 mm de largura, ou aproximadamente 521 ppi na coluna de 117 mm do miolo. Originais, prompts e créditos por capítulo ficam preservados no diretório da arte. `credits.json` documenta o capítulo 1; os arquivos `<nome-base>.credits.json`, sem `-turner`, documentam os capítulos 2 a 11 e 15.
+A composição de 2400 × 600 pixels remove apenas margens verticais de papel, previamente conferidas, e acrescenta respiro lateral. O script lê as dimensões reais dos originais; não redimensiona a pintura nem amplia artificialmente seu detalhe. A resolução efetiva é de 508 ppi a 120 mm de largura, ou aproximadamente 521 ppi na coluna de 117 mm do miolo. Originais, prompts e créditos por capítulo ficam preservados no diretório da arte. `credits.json` documenta o capítulo 1; os arquivos `<nome-base>.credits.json`, sem `-turner`, documentam os capítulos 2 a 16.
 
 O parcial `includes/chapter-opening/title-block.html` é ativado no YAML de cada capítulo pelos campos `chapter-opening.image` e `chapter-opening.alt`. Na web, a vinheta fica entre breadcrumb e título. O modelo Typst consulta um mapa de títulos editoriais atuais, imagens e descrições e mantém a vinheta abaixo do título, no mesmo bloco indivisível. Conferir as aberturas em desktop e celular nos dois temas, e a paginação e a versão em cinza no PDF. As vinhetas não devem alterar a numeração ou a lista de figuras.
 
@@ -171,10 +181,10 @@ A revisão operacional da Parte III também é verificada por `python3 scripts/t
 
 ### Figuras da revisão do capítulo 6
 
-Recompor as 18 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap7_art.py`,
+Recompor as 18 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie07_art.py`,
 no ambiente de arte descrito acima. O montador aceita os códigos 00 a 17 para
 recomposição seletiva. São onze aquarelas e sete esquemas vetoriais: os originais,
-prompts, fontes e créditos estão em `assets/figures/arte-cap7-manifest.json`.
+prompts, fontes e créditos estão em `assets/figures/producao-serie07-manifest.json`.
 As cenas são conceituais e não contêm observações empíricas. Os identificadores das
 figuras de ar/superfície e índices biometeorológicos foram preservados.
 
@@ -182,7 +192,7 @@ CAP7-13 mostra o abrigo de Stevenson fechado e uma vista didática aberta;
 CAP7-14 mostra o termômetro infravermelho sem contato dirigido à testa.
 CAP7-15 compara a vista superior de uma área hipotética com sua representação LST
 em cores falsas; CAP7-16 distingue limiar absoluto, percentil e anomalia.
-Recompor essas adições com `python scripts/build_cap7_art.py 13 14 15 16`.
+Recompor essas adições com `python scripts/production/serie07_art.py 13 14 15 16`.
 Os códigos de produção não determinam a ordem editorial. O verificador associa
 figuras e seções pelos identificadores e aceita várias figuras por seção,
 mantendo as 23 âncoras existentes.
@@ -191,7 +201,7 @@ CAP7-17 usa a aquarela `v2` de uma cidade ao anoitecer, com o original e o promp
 anteriores preservados. O perfil vetorial separado da paisagem representa apenas
 o contraste conceitual da temperatura do ar, sem dados ou escala numérica.
 A linha de referência, a indicação de ΔT e os quadros de mecanismos permanecem
-editáveis. Recompor com `python scripts/build_cap7_art.py 17`; conferir a seção
+editáveis. Recompor com `python scripts/production/serie07_art.py 17`; conferir a seção
 6.6 e a legenda também na impressão em cinza.
 
 A exportação utiliza fontes incorporadas, SVG colorido e PNG de 8 bits em cinza.
@@ -199,7 +209,7 @@ O manifesto registra dimensões, hashes e resolução efetiva conservadora dos
 originais. Conferir especialmente as distinções entre observação e índice, as
 regras de persistência, as exceções de agregação e o ciclo de gestão.
 
-Executar `python3 scripts/check_cap7.py --rendered` após a renderização para
+Executar `python3 scripts/check_cap06.py --rendered` após a renderização para
 conferir figuras por seção, citações, links, âncoras legadas e arquivos gráficos.
 Essa verificação integra `make validate`. As 23 fichas conservam seus protocolos;
 os quadros da seção 6.9 reúnem os links diretos às 23 fichas. A seção 6.12
@@ -208,24 +218,24 @@ o capítulo na seção 6.13.
 
 ### Figuras da revisão do capítulo 7
 
-`DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap8_art.py` recompõe as 20 figuras de precipitação, seca e eventos hidrológicos no ambiente com Pillow e Playwright. O montador aceita números de produção para exportação seletiva, como `03 12`. Onze pranchas incorporam aquarelas produzidas com `image_gen`; nove são exclusivamente vetoriais. Os originais, prompts efetivamente enviados, composições SVG e variantes em cinza ficam em `assets/figures`, com proveniência em `arte-cap8-manifest.json`.
+`DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie08_art.py` recompõe as 20 figuras de precipitação, seca e eventos hidrológicos no ambiente com Pillow e Playwright. O montador aceita números de produção para exportação seletiva, como `03 12`. Onze pranchas incorporam aquarelas produzidas com `image_gen`; nove são exclusivamente vetoriais. Os originais, prompts efetivamente enviados, composições SVG e variantes em cinza ficam em `assets/figures`, com proveniência em `producao-serie08-manifest.json`.
 
-A cobertura inclui introdução, nove seções e dez subseções. Os identificadores `fig-cadeia-hidrometeorologica` e `fig-processos-hidrologicos` e as sete âncoras antigas das fichas foram preservados. Execute `python3 scripts/check_cap8.py` para validar cobertura, citações, remissões, arquivos e resolução dos originais. Depois da renderização web, `python3 scripts/check_cap8.py --rendered` confere também links HTML, destinos das fichas, retornos e redirecionamento. Essa verificação integra `scripts/validate_project.R`.
+A cobertura inclui introdução, nove seções e dez subseções. Os identificadores `fig-cadeia-hidrometeorologica` e `fig-processos-hidrologicos` e as sete âncoras antigas das fichas foram preservados. Execute `python3 scripts/check_cap07.py` para validar cobertura, citações, remissões, arquivos e resolução dos originais. Depois da renderização web, `python3 scripts/check_cap07.py --rendered` confere também links HTML, destinos das fichas, retornos e redirecionamento. Essa verificação integra `scripts/validate_project.R`.
 
 As cenas são hipotéticas; o calendário de persistência é apenas um esquema da regra, sem medições. Conferir em especial os quatro processos hidrológicos, a diferenciação entre CDD e SPI-3 e a ordem distinta de agregação dos seis índices anuais e do SPI-3. As provas visuais da revisão ficam em `_output/proofs/revisao-cap8/`.
 
 ### Figuras da revisão do capítulo 9
 
-Recompor as 14 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap10_art.py`,
+Recompor as 14 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie10_art.py`,
 no ambiente de arte descrito acima. O montador aceita os códigos 00 a 13.
 São sete aquarelas e sete esquemas vetoriais; originais, prompts, fontes e créditos
-constam em `assets/figures/arte-cap10-manifest.json`. As composições conservam
+constam em `assets/figures/producao-serie10-manifest.json`. As composições conservam
 rótulos editáveis, fontes incorporadas, SVG colorido e PNG de 8 bits em cinza.
 O manifesto registra dimensões, hashes e resolução efetiva conservadora dos originais.
 Os PNGs têm 1800 px de largura, equivalentes a 381 ppi em 120 mm; os originais
 das aquarelas conservam pelo menos 375 ppi nessa largura.
 
-Executar `python3 scripts/check_cap10.py --rendered` após a renderização para
+Executar `python3 scripts/check_cap09.py --rendered` após a renderização para
 verificar as figuras da introdução, das nove seções e das quatro subseções,
 as citações, os destinos das fichas e as nove âncoras legadas. Essa conferência
 integra `make validate`. Os protocolos das fichas e o recorte SINISA 2025,
@@ -234,11 +244,11 @@ observados; formas e rótulos mantêm as distinções na edição em cinza.
 
 ### Figuras da revisão do capítulo 8
 
-Recompor as 11 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap9_art.py`,
+Recompor as 11 figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie09_art.py`,
 no ambiente de arte descrito acima. O montador aceita os códigos 00 a 10 para
 recomposição seletiva. São sete aquarelas e quatro esquemas vetoriais; fontes,
 originais, prompts, dimensões, hashes e créditos constam de
-`assets/figures/arte-cap9-manifest.json`.
+`assets/figures/producao-serie09-manifest.json`.
 
 O código acrescenta rótulos e relações editáveis, incorpora fontes e exporta SVG
 colorido e PNG de 8 bits em cinza. As cenas são conceituais, sem dados observados.
@@ -279,23 +289,23 @@ A variável `DICAS_PYTHON` também pode ser usada com `make print` ou
 
 ### Revisão do capítulo 11: eventos severos e desastres
 
-O capítulo possui dez figuras: cinco composições com aquarela (00, 01, 03, 04 e 05) e cinco esquemas vetoriais (02, 06, 07, 08 e 09). Reproduzir com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap12_art.py`, no ambiente com Pillow e Playwright descrito acima. O exportador usa ImageMagick para os PNGs de impressão em cinza de 8 bits.
+O capítulo possui dez figuras: cinco composições com aquarela (00, 01, 03, 04 e 05) e cinco esquemas vetoriais (02, 06, 07, 08 e 09). Reproduzir com `DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie12_art.py`, no ambiente com Pillow e Playwright descrito acima. O exportador usa ImageMagick para os PNGs de impressão em cinza de 8 bits.
 
-Os originais produzidos com `image_gen`, os prompts efetivamente utilizados e o manifesto `arte-cap12-manifest.json` ficam em `assets/figures`. O manifesto registra a referência visual, as dimensões e os hashes dos originais e a resolução mínima conservadora a 120 mm. Textos, setas e relações são editáveis nos SVGs. As paisagens são hipotéticas e não representam contagens ou resultados empíricos. Os identificadores `fig-risco-desastre` e `fig-linha-tempo-desastre` permanecem preservados.
+Os originais produzidos com `image_gen`, os prompts efetivamente utilizados e o manifesto `producao-serie12-manifest.json` ficam em `assets/figures`. O manifesto registra a referência visual, as dimensões e os hashes dos originais e a resolução mínima conservadora a 120 mm. Textos, setas e relações são editáveis nos SVGs. As paisagens são hipotéticas e não representam contagens ou resultados empíricos. Os identificadores `fig-risco-desastre` e `fig-linha-tempo-desastre` permanecem preservados.
 
-Executar `python3 scripts/check_cap12.py` antes da renderização e acrescentar `--rendered` depois da compilação web. A verificação integra `make validate` e confere figuras, acessibilidade, citações, links e quatro âncoras de compatibilidade com as fichas. Na web, o capítulo habilita ampliação por lightbox; em tela estreita, as duas tabelas usam rolagem horizontal com largura mínima para preservar a leitura das colunas. As fichas e a edição do Atlas mantêm seus protocolos. Conferir também todas as figuras em desktop e celular, nos dois temas, e no PDF em tamanho real; provas da revisão ficam em `_output/proofs/revisao-cap12`. Renderizar os perfis web e print sequencialmente.
+Executar `python3 scripts/check_cap11.py` antes da renderização e acrescentar `--rendered` depois da compilação web. A verificação integra `make validate` e confere figuras, acessibilidade, citações, links e quatro âncoras de compatibilidade com as fichas. Na web, o capítulo habilita ampliação por lightbox; em tela estreita, as duas tabelas usam rolagem horizontal com largura mínima para preservar a leitura das colunas. As fichas e a edição do Atlas mantêm seus protocolos. Conferir também todas as figuras em desktop e celular, nos dois temas, e no PDF em tamanho real; provas da revisão ficam em `_output/proofs/revisao-cap12`. Renderizar os perfis web e print sequencialmente.
 
 ### Figuras da revisão do capítulo 10
 
-Recompor as nove figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap11_art.py`, no ambiente com Pillow e Playwright descrito acima. O montador aceita códigos de 00 a 08 para seleção. Seis figuras incorporam aquarelas produzidas com `image_gen`; três são vetoriais. Originais, prompts, SVGs com fontes e rótulos editáveis, PNGs em cinza e proveniência ficam em `assets/figures`, com manifesto `arte-cap11-manifest.json`. As cenas são conceituais, sem dados observados.
+Recompor as nove figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie11_art.py`, no ambiente com Pillow e Playwright descrito acima. O montador aceita códigos de 00 a 08 para seleção. Seis figuras incorporam aquarelas produzidas com `image_gen`; três são vetoriais. Originais, prompts, SVGs com fontes e rótulos editáveis, PNGs em cinza e proveniência ficam em `assets/figures`, com manifesto `producao-serie11-manifest.json`. As cenas são conceituais, sem dados observados.
 
-Executar `python3 scripts/check_cap11.py` antes da renderização e `python3 scripts/check_cap11.py --rendered` depois da web. A segunda verificação integra `make validate`. São conferidos oito seções, nove figuras, seis aquarelas, bibliografia, remissões, quatro âncoras legadas, redirecionamento e retorno das fichas. Os identificadores `fig-terra-saude` e `fig-camadas-urbanas` foram preservados. Conferir também as versões colorida e em cinza, a resolução efetiva dos originais e a distinção entre 300 m lineares e 400 m caminháveis. As provas visuais ficam em `_output/proofs/revisao-cap11/`.
+Executar `python3 scripts/check_cap10.py` antes da renderização e `python3 scripts/check_cap10.py --rendered` depois da web. A segunda verificação integra `make validate`. São conferidos oito seções, nove figuras, seis aquarelas, bibliografia, remissões, quatro âncoras legadas, redirecionamento e retorno das fichas. Os identificadores `fig-terra-saude` e `fig-camadas-urbanas` foram preservados. Conferir também as versões colorida e em cinza, a resolução efetiva dos originais e a distinção entre 300 m lineares e 400 m caminháveis. As provas visuais ficam em `_output/proofs/revisao-cap11/`.
 
 
 ### Figuras do capítulo 16: comunicação de risco
 
-Recompor as oito figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap16_art.py`, no ambiente com Pillow e Playwright descrito acima. O montador aceita os códigos `01` a `08` para exportação seletiva. Cinco aquarelas foram produzidas com a ferramenta integrada `image_gen`; os outros três diagramas são vetoriais. Os originais, os prompts completos, os SVGs editáveis, os PNGs em cinza e o manifesto `arte-cap16-manifest.json` ficam em `assets/figures`. CAP16-07 utiliza a versão `v2`, com a anterior preservada. Os oito comentários `ARTE CAP16-01` a `ARTE CAP16-08`, no capítulo, documentam finalidade, composição, rótulos, fontes, legenda e texto alternativo.
+Recompor a sequência atual de dez figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap16_art.py`, no ambiente com Pillow e Playwright descrito acima. O comando aceita números editoriais de `1` a `10` para exportação seletiva. A série original de oito figuras permanece em `scripts/production/serie16_art.py`, com seletores históricos `01` a `08`: cinco aquarelas e três diagramas. Dois novos diagramas completam o capítulo. Os originais, os prompts completos, os SVGs editáveis, os PNGs em cinza e os manifestos ficam em `assets/figures`. A figura editorial 16.8, de código histórico CAP16-07, utiliza a versão `v3`, sem vasos na área de acolhimento; as versões anteriores foram preservadas. Os oito comentários `ARTE CAP16-01` a `ARTE CAP16-08`, no capítulo, documentam finalidade, composição, rótulos, fontes, legenda e texto alternativo da série original.
 
 As composições incorporam Source Sans 3, mantêm texto e setas editáveis e usam largura de 117 mm na impressão. Os PNGs têm 1800 px, cerca de 391 ppi nessa largura; as aquarelas preservam aproximadamente 341 ppi efetivos nos originais. As cenas são hipotéticas e não apresentam dados observados. A imagem de sinos é genérica e não reconstitui um episódio histórico. O manifesto registra hashes, dimensões, referência de estilo e histórico de edição.
 
-Executar `python3 scripts/check_cap16.py` antes da renderização e acrescentar `--rendered` depois da web; a segunda verificação integra `make validate`. Conferir também todas as figuras no celular e no PDF em tamanho real, a numeração 16.1–16.8, o contraste em cinza, os três quadros e a permanência de arte, legenda e fonte na mesma página. As figuras possuem textos alternativos e ampliação por lightbox na web. Os fluxos de escuta e de falha do apoio devem manter explícitos os responsáveis, as devolutivas e o acompanhamento das demandas não atendidas.
+Executar `python3 scripts/check_cap16.py` antes da renderização e acrescentar `--rendered` depois da web; a segunda verificação integra `make validate`. O catálogo completo é conferido por `python3 scripts/check_art_catalog.py --rendered`. Conferir também todas as figuras no celular e no PDF em tamanho real, a numeração 16.1–16.10, o contraste em cinza, os três quadros e a permanência de arte, legenda e fonte na mesma página. As figuras possuem textos alternativos e ampliação por lightbox na web. Os fluxos de escuta e de falha do apoio devem manter explícitos os responsáveis, as devolutivas e o acompanhamento das demandas não atendidas.
