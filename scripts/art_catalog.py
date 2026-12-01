@@ -74,4 +74,3 @@ def build_chapter(chapter):
             commands=[[sys.executable,script,*[r['production_number'] for r in items]]]
         for command in commands:subprocess.run(command,cwd=ROOT,env=env,check=True)
     refresh_catalog()
-
