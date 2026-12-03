@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -137,7 +138,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -160,6 +161,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -189,13 +191,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -289,6 +297,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -303,13 +312,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -320,13 +329,13 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -363,13 +372,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -404,13 +410,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -451,13 +454,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -492,13 +492,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -587,13 +584,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -620,7 +614,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -652,10 +646,10 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html">Parte I — Fundamentos, métodos e decisão em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-1/05-selecao-de-fontes-e-qualificacao-de-indicadores.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seleção de fontes e qualificação de indicadores</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap05-abertura-fontes-fichas-web.webp" alt="Paisagem hipotética sem pessoas de um pequeno núcleo urbano: instalação de monitoramento ambiental, estação meteorológica em gramado aberto, sensor junto ao rio e estabelecimento de saúde integrado às ruas, casas e prédios. A cena remete a diferentes origens dos dados." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -689,7 +683,7 @@ window.Quarto = {
 <h2 data-number="5.2" class="anchored" data-anchor-id="identificar-a-fonte-além-do-nome-da-instituição"><span class="header-section-number">5.2</span> Identificar a fonte além do nome da instituição</h2>
 <p>Identificar uma fonte exige descrever o produto efetivamente utilizado, pois uma mesma instituição pode manter estações, séries e produtos distintos. Para uma série do Instituto Nacional de Meteorologia (INMET), por exemplo, a identificação da estação, da variável, do período e da edição consultada permite reconhecer os registros que sustentam o cálculo. No acompanhamento do calor, essa descrição ajuda a localizar a série e verificar sua adequação ao território.</p>
 <p>A distribuição do arquivo, sua produção e o cálculo do indicador também podem caber a organizações ou equipes diferentes. Distinguir essas responsabilidades esclarece a quem recorrer para compreender a origem dos registros, suas revisões e as transformações realizadas.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: responsabilidades na cadeia do dado">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -760,7 +754,7 @@ Quadro&nbsp;5.1: Entidade responsável e recurso usado
 </div>
 <p>A data de acesso e a versão do produto completam essa descrição, pois respondem a perguntas diferentes: a primeira situa a consulta; a segunda identifica a edição utilizada. Uma nova consulta ao mesmo endereço pode retornar registros corrigidos ou uma série ampliada, de modo que o endereço, sozinho, é insuficiente para reconhecer a entrada do cálculo. A <a href="#fig-identificacao-fonte" class="quarto-xref">Figura&nbsp;<span>5.1</span></a> reúne as informações necessárias para identificar uma extração e ilustra as atividades de observação, arquivamento e consulta que podem estar distribuídas entre organizações.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-identificacao-fonte" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap05-01-identificacao-print.png" data-print-width="120mm" alt="Seis blocos detalham instituição responsável, programa ou sistema, produto e versão, variável, via de acesso e extração datada. Cenas conceituais de observação, arquivo e consulta acompanham as perguntas. As setas indicam detalhamento documental, não subordinação institucional. As cenas mostram observação em terreno aberto, arquivo e consulta, com bairros de prédios, casas e vegetação ao fundo.">
+<div id="fig-identificacao-fonte" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap05-01-identificacao-print.png" alt="Seis blocos detalham instituição responsável, programa ou sistema, produto e versão, variável, via de acesso e extração datada. Cenas conceituais de observação, arquivo e consulta acompanham as perguntas. As setas indicam detalhamento documental, não subordinação institucional. As cenas mostram observação em terreno aberto, arquivo e consulta, com bairros de prédios, casas e vegetação ao fundo." data-print-width="120mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-identificacao-fonte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap05-01-identificacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;5.1: Da instituição à extração que pode ser reconstruída"><img src="../../assets/figures/arte-cap05-01-identificacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Seis blocos detalham instituição responsável, programa ou sistema, produto e versão, variável, via de acesso e extração datada. Cenas conceituais de observação, arquivo e consulta acompanham as perguntas. As setas indicam detalhamento documental, não subordinação institucional. As cenas mostram observação em terreno aberto, arquivo e consulta, com bairros de prédios, casas e vegetação ao fundo."></a>
@@ -818,7 +812,7 @@ Formato: mesma proporção do original 1086 × 1448; resolução igual ou superi
 <h2 data-number="5.3" class="anchored" data-anchor-id="reconhecer-como-o-dado-foi-produzido"><span class="header-section-number">5.3</span> Reconhecer como o dado foi produzido</h2>
 <p>A identificação do produto permite localizar os registros; compreender como foram produzidos permite avaliar o que representam. Medições instrumentais, declarações em entrevistas, registros de atendimento e estimativas modeladas resultam de processos distintos de observação e registro. Por isso, sua adequação depende da correspondência entre esses processos e o conceito do indicador.</p>
 <p>A qualidade da água oferece um exemplo dessa relação. Um resultado laboratorial descreve uma amostra coletada em certo ponto e momento. Registros produzidos pelo responsável pelo abastecimento para controle e coletas realizadas pelo setor saúde para vigilância têm finalidades e planos de amostragem próprios. Antes de reuni-los, a equipe precisa identificar esses contextos e verificar quais pontos e períodos estão representados. O Sistema de Informação de Vigilância da Qualidade da Água para Consumo Humano (Sisagua) organiza informações de cadastro, controle e vigilância que precisam ser distinguidas na análise <span class="citation" data-cites="oliveira2019sisagua">(<a href="../../backmatter/referencias.html#ref-oliveira2019sisagua" role="doc-biblioref">Oliveira Júnior et al., 2019</a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: dados primários e secundários">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -900,7 +894,7 @@ Quadro&nbsp;5.2: Critérios para selecionar a fonte de cálculo
 <p>Na aplicação desses critérios, a equipe precisa distinguir requisitos indispensáveis de características desejáveis. Correspondência conceitual, cobertura suficiente e condições de acesso definem quais fontes são elegíveis; entre elas, atraso, resolução, estabilidade e custo de manutenção ajudam a fundamentar a escolha. Para avaliar a qualidade da água distribuída, um arquivo fácil de baixar pode ser insuficiente se não identificar o ponto de coleta ou o parâmetro analisado. A facilidade de acesso só contribui para a escolha quando o conteúdo permite interpretar os resultados.</p>
 <p>A <a href="#fig-selecao-fontes" class="quarto-xref">Figura&nbsp;<span>5.2</span></a> sintetiza o percurso entre a pergunta e a escolha documentada. A exclusão das fontes incompatíveis antecede a comparação das alternativas elegíveis, tornando explícitas as razões da decisão. Se nenhuma fonte atender aos requisitos, a equipe terá de buscar outra opção ou rever a pergunta de forma justificada. Essa revisão precisa considerar o que os dados permitem investigar, preservando os critérios que sustentam a interpretação do resultado.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-selecao-fontes" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap05-02-selecao-print.png" data-print-width="120mm" alt="Fluxo parte da pergunta e dos requisitos de uso, examina fontes candidatas e separa opções incompatíveis das elegíveis. Apenas as elegíveis passam à comparação de vantagens e à escolha documentada. A revisão da pergunta ou a busca de outra fonte retorna ao início. Três profissionais examinam documentos; pela janela aparecem uma área aberta de observação e quarteirões com prédios, casas e árvores.">
+<div id="fig-selecao-fontes" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap05-02-selecao-print.png" alt="Fluxo parte da pergunta e dos requisitos de uso, examina fontes candidatas e separa opções incompatíveis das elegíveis. Apenas as elegíveis passam à comparação de vantagens e à escolha documentada. A revisão da pergunta ou a busca de outra fonte retorna ao início. Três profissionais examinam documentos; pela janela aparecem uma área aberta de observação e quarteirões com prédios, casas e árvores." data-print-width="120mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-selecao-fontes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap05-02-selecao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;5.2: Selecionar a fonte conforme a pergunta e os requisitos de uso"><img src="../../assets/figures/arte-cap05-02-selecao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Fluxo parte da pergunta e dos requisitos de uso, examina fontes candidatas e separa opções incompatíveis das elegíveis. Apenas as elegíveis passam à comparação de vantagens e à escolha documentada. A revisão da pergunta ou a busca de outra fonte retorna ao início. Três profissionais examinam documentos; pela janela aparecem uma área aberta de observação e quarteirões com prédios, casas e árvores."></a>
@@ -1063,7 +1057,7 @@ Quadro&nbsp;5.3: Campos da Ficha de Qualificação do Indicador da RIPSA: sínte
 <p>O cálculo também ocupa campos complementares, como se percebe ao consultar uma ficha de qualidade da água. A fórmula de uma proporção relaciona resultados conformes e classificáveis; o método define o parâmetro, a forma de abastecimento, os pontos de coleta, o período e o tratamento das informações desconhecidas. Esses recortes permitem compreender quais resultados entraram no numerador e no denominador. A ficha <a href="../../chapters/part-4/20-fichas-agua-esgotamento-sanitario-e-higiene.html#sec-san-agu-02">SAN-AGU-02</a> aplica essa organização à ausência de <em>Escherichia coli</em> em amostras de rotina.</p>
 <p>A <a href="#fig-ficha-ripsa-livro" class="quarto-xref">Figura&nbsp;<span>5.3</span></a> organiza essa leitura em cinco blocos didáticos e mostra a relação entre a FQI da RIPSA e as fichas deste livro. Esses blocos constituem uma síntese editorial própria, que destaca a origem metodológica e as informações acrescentadas para representar clima, ambiente e suas relações com a saúde.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ficha-ripsa-livro" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap05-03-ficha-print.png" data-print-width="120mm" alt="Organograma editorial: a ficha da RIPSA inspira a ficha do livro. Cinco blocos organizam identificação, significado, cálculo, recortes e gestão e comunicação. Uma faixa apresenta as extensões de clima, ambiente e saúde. Os códigos e as adaptações são próprios do livro. Duas profissionais examinam uma ficha diante de uma janela voltada para prédios, casas e árvores.">
+<div id="fig-ficha-ripsa-livro" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap05-03-ficha-print.png" alt="Organograma editorial: a ficha da RIPSA inspira a ficha do livro. Cinco blocos organizam identificação, significado, cálculo, recortes e gestão e comunicação. Uma faixa apresenta as extensões de clima, ambiente e saúde. Os códigos e as adaptações são próprios do livro. Duas profissionais examinam uma ficha diante de uma janela voltada para prédios, casas e árvores." data-print-width="120mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ficha-ripsa-livro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap05-03-ficha.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;5.3: Da ficha de qualificação da RIPSA às fichas deste livro"><img src="../../assets/figures/arte-cap05-03-ficha.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Organograma editorial: a ficha da RIPSA inspira a ficha do livro. Cinco blocos organizam identificação, significado, cálculo, recortes e gestão e comunicação. Uma faixa apresenta as extensões de clima, ambiente e saúde. Os códigos e as adaptações são próprios do livro. Duas profissionais examinam uma ficha diante de uma janela voltada para prédios, casas e árvores."></a>
@@ -1202,7 +1196,7 @@ Quadro&nbsp;5.4: Blocos das fichas de indicadores
 <h3 data-number="5.6.2" class="anchored" data-anchor-id="ler-uma-ficha-junto-das-fontes"><span class="header-section-number">5.6.2</span> Ler uma ficha junto das fontes</h3>
 <p>A leitura da ficha começa pela correspondência entre a medida e a pergunta da equipe. Conceito, usos previstos e limitações permitem avaliar essa correspondência, enquanto a documentação das fontes esclarece se os dados atendem ao recorte pretendido. A fórmula e o processamento podem então ser examinados à luz dessas condições. Essa sequência ajuda a reconhecer situações em que um cálculo é tecnicamente possível, mas seu resultado teria pouca utilidade para a finalidade proposta.</p>
 <p>Retomando o exemplo da qualidade do ar, a resolução temporal anual da ficha AMB-AR-01 favorece análises de exposição de longo prazo e limita seu uso na caracterização de episódios diários de fumaça. Além disso, a ponderação populacional exige conhecer a população de referência: uma alteração nessa população pode modificar o resultado mesmo sem mudanças na superfície de concentração. A leitura da ficha junto da documentação das entradas permite compreender essas diferenças antes de atribuir significado a uma variação do indicador <span class="citation" data-cites="whoSdg1162 who2026pm25">(<a href="../../backmatter/referencias.html#ref-who2026pm25" role="doc-biblioref">World Health Organization, 2026</a>, <a href="../../backmatter/referencias.html#ref-whoSdg1162" role="doc-biblioref"><em>[S.d.]</em></a>)</span>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Nota técnica: o que cada referência sustenta">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1227,7 +1221,7 @@ Quadro&nbsp;5.4: Blocos das fichas de indicadores
 <p>Para que os dados possam ser reutilizados, outras equipes precisam conseguir encontrá-los, compreender suas condições de acesso e interpretar sua estrutura. Os princípios FAIR, do inglês <em>Findable, Accessible, Interoperable and Reusable</em>, organizam essas condições em encontrabilidade, acessibilidade, interoperabilidade e reutilização. A acessibilidade pode envolver autenticação e autorização, conforme as regras do recurso. A adoção desses princípios favorece a reutilização e se soma à avaliação conceitual e metodológica que determina a adequação dos dados à pergunta de saúde <span class="citation" data-cites="wilkinson2016fair">(<a href="../../backmatter/referencias.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span>, 2016</a>)</span>.</p>
 <p>Na prática, a repetição de uma extração exige identificar o produto, a versão, a data da consulta, os filtros, as variáveis e o código utilizado. O dicionário acompanha os arquivos porque esclarece como interpretar os campos e importar seus valores. Ao relacionar resultados de amostras aos cadastros das formas de abastecimento, por exemplo, os identificadores precisam conservar sua integridade durante o processamento. Em arquivos CSV, a leitura de códigos como texto preserva zeros à esquerda que poderiam ser perdidos em uma conversão numérica.</p>
 <p>Quando o estudo inclui registros assistenciais, ferramentas como o pacote <code>microdatasus</code>, apresentado por Saldanha, Bastos e Barcellos, facilitam o download e o pré-processamento de microdados distribuídos pelo DATASUS <span class="citation" data-cites="saldanha2019microdatasus">(<a href="../../backmatter/referencias.html#ref-saldanha2019microdatasus" role="doc-biblioref">Saldanha; Bastos; Barcellos, 2019</a>)</span>. A automatização dessas operações depende das definições prévias de população, desfecho e recorte. Por isso, a documentação reúne tanto a identificação da base quanto a do software, sua versão e as transformações realizadas, permitindo compreender como a seleção dos registros foi executada.</p>
-<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Boa prática: preservar a extração verificável">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1246,7 +1240,7 @@ Quadro&nbsp;5.4: Blocos das fichas de indicadores
 <p>Os registros de acesso e processamento compõem a proveniência do indicador, isto é, a descrição de como o resultado foi produzido, com suas entradas, operações e responsáveis. O modelo PROV do Consórcio World Wide Web organiza essa descrição em entidades, atividades e agentes <span class="citation" data-cites="w3c2013prov">(<a href="../../backmatter/referencias.html#ref-w3c2013prov" role="doc-biblioref">World Wide Web Consortium, 2013</a>)</span>. Aplicado ao trabalho da equipe, ele permite relacionar os arquivos de origem às etapas de extração, tratamento, cálculo, verificação e publicação.</p>
 <p>Na qualidade da água, a proveniência permite acompanhar a passagem dos arquivos recebidos para os resultados classificáveis e, depois, para a proporção publicada. A seleção de amostras de rotina, a retirada de duplicatas e o tratamento de resultados desconhecidos precisam permanecer vinculados às etapas em que foram aplicados. A <a href="#fig-proveniencia" class="quarto-xref">Figura&nbsp;<span>5.4</span></a> sintetiza esse percurso e mostra como uma revisão pode exigir nova extração e recálculo. Ao longo dele, as verificações de software se articulam à avaliação científica do conceito e da interpretação da medida.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-proveniencia" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap05-04-proveniencia-print.png" data-print-width="120mm" alt="Oito etapas ligam fonte e versão, extração datada, originais preservados, tratamento e qualidade, cálculo, validação, publicação e uso, e revisão. Uma faixa indica a documentação de todas as etapas e uma seta retorna da revisão à fonte. Uma profissional compara duas folhas diante de um computador; a janela mostra uma estação em terreno aberto e prédios residenciais ao fundo.">
+<div id="fig-proveniencia" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap05-04-proveniencia-print.png" alt="Oito etapas ligam fonte e versão, extração datada, originais preservados, tratamento e qualidade, cálculo, validação, publicação e uso, e revisão. Uma faixa indica a documentação de todas as etapas e uma seta retorna da revisão à fonte. Uma profissional compara duas folhas diante de um computador; a janela mostra uma estação em terreno aberto e prédios residenciais ao fundo." data-print-width="120mm">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-proveniencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap05-04-proveniencia.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;5.4: Cadeia mínima de proveniência de um indicador"><img src="../../assets/figures/arte-cap05-04-proveniencia.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Oito etapas ligam fonte e versão, extração datada, originais preservados, tratamento e qualidade, cálculo, validação, publicação e uso, e revisão. Uma faixa indica a documentação de todas as etapas e uma seta retorna da revisão à fonte. Uma profissional compara duas folhas diante de um computador; a janela mostra uma estação em terreno aberto e prédios residenciais ao fundo."></a>
@@ -1309,7 +1303,7 @@ Formato: mesma proporção do original 1086 × 1448; resolução igual ou superi
 <h3 data-number="5.8.1" class="anchored" data-anchor-id="distinguir-atualização-de-dados-e-revisão-de-método"><span class="header-section-number">5.8.1</span> Distinguir atualização de dados e revisão de método</h3>
 <p>Após a publicação, mudanças de natureza distinta podem afetar o indicador. A entrada de um novo mês amplia a série sob as regras existentes, enquanto a correção de registros pode modificar valores de meses anteriores. Na qualidade da água, a retificação de um resultado laboratorial pode alterar sua classificação e a proporção publicada, mesmo que a definição do indicador permaneça a mesma. Conhecer a origem da mudança ajuda a interpretar por que o valor foi revisto.</p>
 <p>Uma alteração de algoritmo, população de referência ou malha territorial modifica as condições de produção e pode exigir o recálculo de todo o período. Para avaliar a continuidade da série, a equipe precisa saber o que mudou, quando, sob qual responsabilidade e quais resultados foram afetados. Uma nota de revisão vinculada ao resultado publicado torna essas informações acessíveis e esclarece a comparabilidade com a versão anterior <span class="citation" data-cites="w3c2017dwbp">(<a href="../../backmatter/referencias.html#ref-w3c2017dwbp" role="doc-biblioref">World Wide Web Consortium, 2017</a>)</span>.</p>
-<div class="callout callout-style-default callout-warning no-icon callout-titled" title="Atenção: ausência de atualização não é estabilidade">
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1464,15 +1458,50 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1547,11 +1576,30 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1565,8 +1613,70 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1580,6 +1690,7 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1742,44 +1853,54 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1878,7 +1999,10 @@ WORLD WIDE WEB CONSORTIUM. <strong>Data on the Web Best Practices</strong>. 31 j
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-1/04-integracao-de-dados-espaco-tempo-e-qualidade.html" class="pagination-link" aria-label="Integração de dados: espaço, tempo e qualidade">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Integração de dados: espaço, tempo e qualidade</span></span>

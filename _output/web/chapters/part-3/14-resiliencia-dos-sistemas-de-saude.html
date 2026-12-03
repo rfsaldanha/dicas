@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -108,7 +109,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -131,6 +132,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -160,13 +162,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -260,6 +268,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -274,13 +283,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/14-resiliencia-dos-sistemas-de-saude.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Resiliência dos sistemas de saúde</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/14-resiliencia-dos-sistemas-de-saude.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Resiliência dos sistemas de saúde</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -291,13 +300,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -334,13 +343,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -375,13 +381,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -422,13 +425,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -463,13 +463,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -558,13 +555,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -591,7 +585,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -616,10 +610,10 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-3/14-resiliencia-dos-sistemas-de-saude.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/14-resiliencia-dos-sistemas-de-saude.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Resiliência dos sistemas de saúde</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/14-resiliencia-dos-sistemas-de-saude.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Resiliência dos sistemas de saúde</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap14-abertura-resiliencia-saude-web.webp" alt="Unidade de saúde hipotética com acesso desobstruído, reservatório fechado, painéis solares e abrigo técnico, integrada a um bairro brasileiro." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -642,7 +636,7 @@ div.csl-indent {
 
 
 <p>Uma unidade pode conservar seu edifício e, ainda assim, deixar de atender porque perdeu energia, água, acesso ou profissionais. Avaliar resiliência exige acompanhar essas dependências e as alternativas disponíveis na rede. O capítulo percorre a definição de responsabilidades, o conhecimento dos riscos, a continuidade dos serviços e a aprendizagem após exercícios e emergências.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: resiliência do sistema de saúde">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -659,7 +653,7 @@ div.csl-indent {
 <!-- ARTE REVISÃO CAP14-01: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-ciclo-resiliencia-saude" class="quarto-xref">Figura&nbsp;<span>14.1</span></a> apresenta capacidades que se articulam antes, durante e depois dos episódios.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ciclo-resiliencia-saude" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Capacidades que se articulam na resiliência. Antecipar e preparar: Conhecer riscos e organizar recursos; Absorver e responder: Manter funções e coordenar o cuidado; Recuperar e adaptar: Restabelecer e corrigir fragilidades. Governança, pessoas, informação e infraestrutura sustentam todo o ciclo." data-print-width="117mm" data-print-src="arte-cap14-01-ciclo-print.png">
+<div id="fig-ciclo-resiliencia-saude" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-01-ciclo-print.png" alt="Capacidades que se articulam na resiliência. Antecipar e preparar: Conhecer riscos e organizar recursos; Absorver e responder: Manter funções e coordenar o cuidado; Recuperar e adaptar: Restabelecer e corrigir fragilidades. Governança, pessoas, informação e infraestrutura sustentam todo o ciclo.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ciclo-resiliencia-saude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-01-ciclo.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;14.1: Capacidades que se articulam na resiliência"><img src="../../assets/figures/arte-cap14-01-ciclo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Capacidades que se articulam na resiliência. Antecipar e preparar: Conhecer riscos e organizar recursos; Absorver e responder: Manter funções e coordenar o cuidado; Recuperar e adaptar: Restabelecer e corrigir fragilidades. Governança, pessoas, informação e infraestrutura sustentam todo o ciclo."></a>
@@ -741,7 +735,7 @@ Quadro&nbsp;14.1: Níveis complementares para avaliar capacidade e resiliência
 <!-- ARTE REVISÃO CAP14-02: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-resiliencia-avaliacao" class="quarto-xref">Figura&nbsp;<span>14.2</span></a> mostra por que a evidência de um recurso existente não substitui a verificação de seu funcionamento.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-avaliacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Existência, funcionamento e resultado. Recurso disponível: Plano, equipe ou equipamento; Funcionamento verificado: Teste, entrega e continuidade; Resultado avaliado: Consequência para o serviço e a saúde. Cada nível exige evidências próprias; não há garantia automática de benefício." data-print-width="117mm" data-print-src="arte-cap14-02-avaliacao-print.png">
+<div id="fig-resiliencia-avaliacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-02-avaliacao-print.png" alt="Existência, funcionamento e resultado. Recurso disponível: Plano, equipe ou equipamento; Funcionamento verificado: Teste, entrega e continuidade; Resultado avaliado: Consequência para o serviço e a saúde. Cada nível exige evidências próprias; não há garantia automática de benefício.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-avaliacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-02-avaliacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;14.2: Existência, funcionamento e resultado"><img src="../../assets/figures/arte-cap14-02-avaliacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Existência, funcionamento e resultado. Recurso disponível: Plano, equipe ou equipamento; Funcionamento verificado: Teste, entrega e continuidade; Resultado avaliado: Consequência para o serviço e a saúde. Cada nível exige evidências próprias; não há garantia automática de benefício."></a>
@@ -763,7 +757,7 @@ Figura&nbsp;14.2: Existência, funcionamento e resultado
 <!-- ARTE REVISÃO CAP14-03: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-resiliencia-governanca" class="quarto-xref">Figura&nbsp;<span>14.3</span></a> situa as responsabilidades locais em uma rede de dependências assistenciais e externas.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-governanca" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Uma rede de responsabilidades para manter o cuidado. Coordenação: Autoridade, atribuição e suplência; Rede assistencial: Referência, transporte e regulação; Apoio externo: Água, energia, insumos e comunicação. A unidade de saúde depende de relações pactuadas e verificadas." data-print-width="117mm" data-print-src="arte-cap14-03-governanca-print.png">
+<div id="fig-resiliencia-governanca" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-03-governanca-print.png" alt="Uma rede de responsabilidades para manter o cuidado. Coordenação: Autoridade, atribuição e suplência; Rede assistencial: Referência, transporte e regulação; Apoio externo: Água, energia, insumos e comunicação. A unidade de saúde depende de relações pactuadas e verificadas.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-governanca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-03-governanca.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;14.3: Uma rede de responsabilidades para manter o cuidado"><img src="../../assets/figures/arte-cap14-03-governanca.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Uma rede de responsabilidades para manter o cuidado. Coordenação: Autoridade, atribuição e suplência; Rede assistencial: Referência, transporte e regulação; Apoio externo: Água, energia, insumos e comunicação. A unidade de saúde depende de relações pactuadas e verificadas."></a>
@@ -795,7 +789,7 @@ Figura&nbsp;14.3: Uma rede de responsabilidades para manter o cuidado
 <!-- ARTE REVISÃO CAP14-04: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A unidade hipotética da <a href="#fig-estabelecimento-riscos" class="quarto-xref">Figura&nbsp;<span>14.4</span></a> orienta a leitura conjunta do território, dos serviços e das alternativas.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-estabelecimento-riscos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Examinar o estabelecimento e suas dependências. Território: Perigos e possibilidades de acesso; Serviço: Funções críticas e população atendida; Resposta: Alternativas e risco residual. Mudanças no território ou no serviço exigem rever o perfil." data-print-width="117mm" data-print-src="arte-cap14-04-riscos-print.png">
+<div id="fig-estabelecimento-riscos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-04-riscos-print.png" alt="Examinar o estabelecimento e suas dependências. Território: Perigos e possibilidades de acesso; Serviço: Funções críticas e população atendida; Resposta: Alternativas e risco residual. Mudanças no território ou no serviço exigem rever o perfil.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-estabelecimento-riscos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-04-riscos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;14.4: Examinar o estabelecimento e suas dependências"><img src="../../assets/figures/arte-cap14-04-riscos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Examinar o estabelecimento e suas dependências. Território: Perigos e possibilidades de acesso; Serviço: Funções críticas e população atendida; Resposta: Alternativas e risco residual. Mudanças no território ou no serviço exigem rever o perfil."></a>
@@ -830,7 +824,7 @@ Figura&nbsp;14.4: Examinar o estabelecimento e suas dependências
 <!-- ARTE REVISÃO CAP14-05: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-resiliencia-alertas" class="quarto-xref">Figura&nbsp;<span>14.5</span></a> acompanha o sinal desde a verificação até a ação e sua revisão.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-alertas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Do sinal verificado à ação possível. Monitorar: Fonte, regra, área e validade; Verificar: Triagem e análise do sinal; Decidir: Autoridade e ação prevista; Acompanhar: Recebimento, resposta e revisão. O nível nacional SPAR não deve ser extrapolado para cada município." data-print-width="117mm" data-print-src="arte-cap14-05-alertas-print.png">
+<div id="fig-resiliencia-alertas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-05-alertas-print.png" alt="Do sinal verificado à ação possível. Monitorar: Fonte, regra, área e validade; Verificar: Triagem e análise do sinal; Decidir: Autoridade e ação prevista; Acompanhar: Recebimento, resposta e revisão. O nível nacional SPAR não deve ser extrapolado para cada município.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-alertas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-05-alertas.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;14.5: Do sinal verificado à ação possível"><img src="../../assets/figures/arte-cap14-05-alertas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Do sinal verificado à ação possível. Monitorar: Fonte, regra, área e validade; Verificar: Triagem e análise do sinal; Decidir: Autoridade e ação prevista; Acompanhar: Recebimento, resposta e revisão. O nível nacional SPAR não deve ser extrapolado para cada município."></a>
@@ -856,7 +850,7 @@ Figura&nbsp;14.5: Do sinal verificado à ação possível
 <!-- ARTE REVISÃO CAP14-06: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>As cenas da <a href="#fig-resiliencia-continuidade" class="quarto-xref">Figura&nbsp;<span>14.6</span></a> relacionam o exercício do plano às dependências necessárias ao cuidado.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-continuidade" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Planejar a continuidade a partir das funções críticas. Função essencial: Cuidado que precisa continuar; Dependências: Equipe, acesso, energia e insumos; Alternativa: Referência e recursos confirmados. Exercitar o plano, registrar falhas e verificar as correções." data-print-width="117mm" data-print-src="arte-cap14-06-continuidade-print.png">
+<div id="fig-resiliencia-continuidade" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-06-continuidade-print.png" alt="Planejar a continuidade a partir das funções críticas. Função essencial: Cuidado que precisa continuar; Dependências: Equipe, acesso, energia e insumos; Alternativa: Referência e recursos confirmados. Exercitar o plano, registrar falhas e verificar as correções.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-continuidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-06-continuidade.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;14.6: Planejar a continuidade a partir das funções críticas"><img src="../../assets/figures/arte-cap14-06-continuidade.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Planejar a continuidade a partir das funções críticas. Função essencial: Cuidado que precisa continuar; Dependências: Equipe, acesso, energia e insumos; Alternativa: Referência e recursos confirmados. Exercitar o plano, registrar falhas e verificar as correções."></a>
@@ -879,7 +873,7 @@ Figura&nbsp;14.6: Planejar a continuidade a partir das funções críticas
 <!-- ARTE REVISÃO CAP14-07: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>Na <a href="#fig-resiliencia-agua-energia" class="quarto-xref">Figura&nbsp;<span>14.7</span></a>, a presença dos equipamentos é apenas o ponto de partida para verificar proteção, manutenção e uso.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-agua-energia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="A alternativa precisa resistir à mesma emergência. Abastecimento principal: Água e energia disponíveis; Alternativa: Protegida, mantida e testada; Cargas e usos críticos: Continuidade verificada. Existência de reservatório ou gerador não comprova autonomia e funcionamento." data-print-width="117mm" data-print-src="arte-cap14-07-agua-energia-print.png">
+<div id="fig-resiliencia-agua-energia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-07-agua-energia-print.png" alt="A alternativa precisa resistir à mesma emergência. Abastecimento principal: Água e energia disponíveis; Alternativa: Protegida, mantida e testada; Cargas e usos críticos: Continuidade verificada. Existência de reservatório ou gerador não comprova autonomia e funcionamento.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-agua-energia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-07-agua-energia.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;14.7: A alternativa precisa resistir à mesma emergência"><img src="../../assets/figures/arte-cap14-07-agua-energia.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="A alternativa precisa resistir à mesma emergência. Abastecimento principal: Água e energia disponíveis; Alternativa: Protegida, mantida e testada; Cargas e usos críticos: Continuidade verificada. Existência de reservatório ou gerador não comprova autonomia e funcionamento."></a>
@@ -901,7 +895,7 @@ Figura&nbsp;14.7: A alternativa precisa resistir à mesma emergência
 <!-- ARTE REVISÃO CAP14-08: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-resiliencia-servicos-basicos" class="quarto-xref">Figura&nbsp;<span>14.8</span></a> organiza os componentes que devem ser examinados, sem transformar uma instalação isolada em certificado de conformidade.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-servicos-basicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Cinco componentes, sem compensação entre eles. Água e saneamento: Disponibilidade, uso e acessibilidade; Higiene das mãos: Nos locais necessários ao cuidado; Resíduos e limpeza: Manejo seguro, protocolos e equipe. Verificar cada componente e a conformidade conjunta; não resposta fica identificada." data-print-width="117mm" data-print-src="arte-cap14-08-servicos-basicos-print.png">
+<div id="fig-resiliencia-servicos-basicos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-08-servicos-basicos-print.png" alt="Cinco componentes, sem compensação entre eles. Água e saneamento: Disponibilidade, uso e acessibilidade; Higiene das mãos: Nos locais necessários ao cuidado; Resíduos e limpeza: Manejo seguro, protocolos e equipe. Verificar cada componente e a conformidade conjunta; não resposta fica identificada.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-servicos-basicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-08-servicos-basicos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;14.8: Cinco componentes, sem compensação entre eles"><img src="../../assets/figures/arte-cap14-08-servicos-basicos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cinco componentes, sem compensação entre eles. Água e saneamento: Disponibilidade, uso e acessibilidade; Higiene das mãos: Nos locais necessários ao cuidado; Resíduos e limpeza: Manejo seguro, protocolos e equipe. Verificar cada componente e a conformidade conjunta; não resposta fica identificada."></a>
@@ -921,7 +915,7 @@ Figura&nbsp;14.8: Cinco componentes, sem compensação entre eles
 <!-- ARTE REVISÃO CAP14-09: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>As cenas da <a href="#fig-resiliencia-equipes" class="quarto-xref">Figura&nbsp;<span>14.9</span></a> aproximam o cadastro nominal das condições concretas de atuação das equipes.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-equipes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Cadastro de profissionais e capacidade de atuação. Equipe disponível: Presença, competência e suplência; Condições de trabalho: Transporte, descanso e proteção; Mobilização: Funções e supervisão definidas. O cadastro nominal não mede, sozinho, a capacidade de responder." data-print-width="117mm" data-print-src="arte-cap14-09-equipes-print.png">
+<div id="fig-resiliencia-equipes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-09-equipes-print.png" alt="Cadastro de profissionais e capacidade de atuação. Equipe disponível: Presença, competência e suplência; Condições de trabalho: Transporte, descanso e proteção; Mobilização: Funções e supervisão definidas. O cadastro nominal não mede, sozinho, a capacidade de responder.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-equipes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-09-equipes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;14.9: Cadastro de profissionais e capacidade de atuação"><img src="../../assets/figures/arte-cap14-09-equipes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Cadastro de profissionais e capacidade de atuação. Equipe disponível: Presença, competência e suplência; Condições de trabalho: Transporte, descanso e proteção; Mobilização: Funções e supervisão definidas. O cadastro nominal não mede, sozinho, a capacidade de responder."></a>
@@ -942,7 +936,7 @@ Figura&nbsp;14.9: Cadastro de profissionais e capacidade de atuação
 <!-- ARTE REVISÃO CAP14-10: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A cadeia da <a href="#fig-resiliencia-suprimentos" class="quarto-xref">Figura&nbsp;<span>14.10</span></a> permite localizar dependências que a contagem de fornecedores ou estoques não revela.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-suprimentos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="A continuidade depende de toda a cadeia. Obtenção: Fornecedor e estoque; Transporte: Rota e conservação; Uso no serviço: Pessoal, equipamento e informação. Fornecedores diferentes que dependem da mesma rota compartilham uma vulnerabilidade." data-print-width="117mm" data-print-src="arte-cap14-10-suprimentos-print.png">
+<div id="fig-resiliencia-suprimentos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-10-suprimentos-print.png" alt="A continuidade depende de toda a cadeia. Obtenção: Fornecedor e estoque; Transporte: Rota e conservação; Uso no serviço: Pessoal, equipamento e informação. Fornecedores diferentes que dependem da mesma rota compartilham uma vulnerabilidade.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-suprimentos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-10-suprimentos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;14.10: A continuidade depende de toda a cadeia"><img src="../../assets/figures/arte-cap14-10-suprimentos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="A continuidade depende de toda a cadeia. Obtenção: Fornecedor e estoque; Transporte: Rota e conservação; Uso no serviço: Pessoal, equipamento e informação. Fornecedores diferentes que dependem da mesma rota compartilham uma vulnerabilidade."></a>
@@ -963,7 +957,7 @@ Figura&nbsp;14.10: A continuidade depende de toda a cadeia
 <!-- ARTE REVISÃO CAP14-11: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>O retorno na <a href="#fig-ciclo-melhoria-capacidade" class="quarto-xref">Figura&nbsp;<span>14.11</span></a> exige nova verificação: registrar uma falha não equivale a corrigi-la.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-ciclo-melhoria-capacidade" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Aprender exige fechar o ciclo de correção. Avaliar e planejar: Problema, prioridade e responsável; Implementar e testar: Recursos e evidências do funcionamento; Corrigir e reavaliar: Falhas, prazos e nova verificação. Reabrir um serviço exige condições seguras; rapidez, isoladamente, não basta." data-print-width="117mm" data-print-src="arte-cap14-11-melhoria-print.png">
+<div id="fig-ciclo-melhoria-capacidade" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-11-melhoria-print.png" alt="Aprender exige fechar o ciclo de correção. Avaliar e planejar: Problema, prioridade e responsável; Implementar e testar: Recursos e evidências do funcionamento; Corrigir e reavaliar: Falhas, prazos e nova verificação. Reabrir um serviço exige condições seguras; rapidez, isoladamente, não basta.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-ciclo-melhoria-capacidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-11-melhoria.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-11" title="Figura&nbsp;14.11: Aprender exige fechar o ciclo de correção"><img src="../../assets/figures/arte-cap14-11-melhoria.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Aprender exige fechar o ciclo de correção. Avaliar e planejar: Problema, prioridade e responsável; Implementar e testar: Recursos e evidências do funcionamento; Corrigir e reavaliar: Falhas, prazos e nova verificação. Reabrir um serviço exige condições seguras; rapidez, isoladamente, não basta."></a>
@@ -976,7 +970,7 @@ Figura&nbsp;14.11: Aprender exige fechar o ciclo de correção
 <p><span class="figure-source">Fonte: elaboração conceitual a partir de <span class="citation" data-cites="who2023framework cdc2024evaluation">(<a href="../../backmatter/referencias.html#ref-cdc2024evaluation" role="doc-biblioref">Centers for Disease Control and Prevention, 2024</a>; <a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>)</span>. Esquema didático, sem dados observados.</span></p>
 </div>
 <p>Resiliência não pode ser inferida apenas pela existência de recursos antes do choque. É necessário observar preparação, desempenho durante a perturbação, recuperação e mudança posterior. Um plano pode existir e não ser acionado; uma unidade pode manter atendimento reduzindo qualidade; um serviço pode reabrir sem segurança; uma obra pode corrigir a última falha e criar nova dependência. O conjunto de indicadores precisa acompanhar o ciclo inteiro <span class="citation" data-cites="who2023framework who2024resilienceindicators">(<a href="../../backmatter/referencias.html#ref-who2023framework" role="doc-biblioref">World Health Organization, 2023</a>, <a href="../../backmatter/referencias.html#ref-who2024resilienceindicators" role="doc-biblioref">2024</a>)</span>.</p>
-<div class="callout callout-style-default callout-important no-icon callout-titled" title="Conceito-chave: capacidade nominal, prontidão e desempenho">
+<div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1057,7 +1051,7 @@ Quadro&nbsp;14.2: Indicadores de capacidade e resiliência apresentados no capí
 <!-- ARTE REVISÃO CAP14-12: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-resiliencia-indicadores" class="quarto-xref">Figura&nbsp;<span>14.12</span></a> distingue a coleta local da informação nacional utilizada no catálogo.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-indicadores" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Sete fichas com dois caminhos de informação. Avaliação local: Seis fichas: inspeção e evidências; Relatório nacional: SPAR: nível informado pelo país. CNES identifica estabelecimentos; não fornece as respostas da inspeção." data-print-width="117mm" data-print-src="arte-cap14-12-indicadores-print.png">
+<div id="fig-resiliencia-indicadores" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-12-indicadores-print.png" alt="Sete fichas com dois caminhos de informação. Avaliação local: Seis fichas: inspeção e evidências; Relatório nacional: SPAR: nível informado pelo país. CNES identifica estabelecimentos; não fornece as respostas da inspeção.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-indicadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-12-indicadores.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-12" title="Figura&nbsp;14.12: Sete fichas com dois caminhos de informação"><img src="../../assets/figures/arte-cap14-12-indicadores.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Sete fichas com dois caminhos de informação. Avaliação local: Seis fichas: inspeção e evidências; Relatório nacional: SPAR: nível informado pelo país. CNES identifica estabelecimentos; não fornece as respostas da inspeção."></a>
@@ -1090,7 +1084,7 @@ Figura&nbsp;14.12: Sete fichas com dois caminhos de informação
 <!-- ARTE REVISÃO CAP14-13: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>Na <a href="#fig-resiliencia-painel" class="quarto-xref">Figura&nbsp;<span>14.13</span></a>, o acompanhamento retorna ao estabelecimento, ao critério e à providência necessária.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-resiliencia-painel" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Do percentual à correção no estabelecimento. Universo: Elegíveis e efetivamente avaliados; Critério: Conformidade e evidência; Pendência: Ausência de resposta ou falha; Ação: Responsável, prazo e confirmação. Preservar acesso protegido aos registros necessários ao acompanhamento." data-print-width="117mm" data-print-src="arte-cap14-13-painel-print.png">
+<div id="fig-resiliencia-painel" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" data-print-src="arte-cap14-13-painel-print.png" alt="Do percentual à correção no estabelecimento. Universo: Elegíveis e efetivamente avaliados; Critério: Conformidade e evidência; Pendência: Ausência de resposta ou falha; Ação: Responsável, prazo e confirmação. Preservar acesso protegido aos registros necessários ao acompanhamento.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-resiliencia-painel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap14-13-painel.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-13" title="Figura&nbsp;14.13: Do percentual à correção no estabelecimento"><img src="../../assets/figures/arte-cap14-13-painel.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Do percentual à correção no estabelecimento. Universo: Elegíveis e efetivamente avaliados; Critério: Conformidade e evidência; Pendência: Ausência de resposta ou falha; Ação: Responsável, prazo e confirmação. Preservar acesso protegido aos registros necessários ao acompanhamento."></a>
@@ -1154,15 +1148,50 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1237,11 +1266,30 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1255,8 +1303,70 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1270,6 +1380,7 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1432,44 +1543,54 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1568,7 +1689,10 @@ WORLD METEOROLOGICAL ORGANIZATION; WORLD HEALTH ORGANIZATION. <strong><a href="h
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.html" class="pagination-link" aria-label="Efeitos na saúde: mensuração e atribuição">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Efeitos na saúde: mensuração e atribuição</span></span>

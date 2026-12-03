@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,18 +61,19 @@ div.csl-indent {
 <link href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdd2e9c9119fd81cafe9a82057eefc34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-bb162014f31ff550f3668977ab0f7733.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-836399c6032137787afe16b4f2810e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c618dbef33cec1a27af74609ac83b121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -108,7 +109,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../../styles/web/styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -131,6 +132,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -160,13 +162,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -260,6 +268,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -274,13 +283,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Efeitos na saúde: mensuração e atribuição</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Efeitos na saúde: mensuração e atribuição</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -291,13 +300,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Dados e Indicadores de Clima e Ambiente para a Saúde</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/rfsaldanha/dicas" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -334,13 +343,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte I — Fundamentos, métodos e decisão em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I — Fundamentos, métodos e decisão em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-1/01-clima-ambiente-e-saude-publica.html" class="sidebar-item-text sidebar-link">
@@ -375,13 +381,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte II — Fenômenos e indicadores de clima e ambiente</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II — Fenômenos e indicadores de clima e ambiente</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-2/06-temperatura-e-condicoes-termicas.html" class="sidebar-item-text sidebar-link">
@@ -422,13 +425,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="sidebar-item-text sidebar-link">
@@ -463,13 +463,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte IV — Fichas de indicadores e fontes de dados</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Parte IV — Fichas de indicadores e fontes de dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/lista-fichas.html" class="sidebar-item-text sidebar-link">
@@ -558,13 +555,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Apêndices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../backmatter/apendice-metodologico.html" class="sidebar-item-text sidebar-link">
@@ -591,7 +585,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Índice</h2>
    
   <ul>
@@ -628,10 +622,10 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/rfsaldanha/dicas/blob/main/chapters/part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.qmd" class="toc-action"><i class="bi bi-github"></i>Ver o código fonte</a></li><li><a href="https://github.com/rfsaldanha/dicas/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Efeitos na saúde: mensuração e atribuição</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default has-chapter-opening"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html">Parte III — Exposição, vulnerabilidade, efeitos e resposta em saúde</a></li><li class="breadcrumb-item"><a href="../../chapters/part-3/13-efeitos-na-saude-mensuracao-e-atribuicao.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Efeitos na saúde: mensuração e atribuição</span></a></li></ol></nav>
 <div class="chapter-opening">
   <img src="../../assets/openings/cap13-abertura-efeitos-saude-web.webp" alt="Território brasileiro hipotético com moradias, comércio, unidade básica de saúde e hospital, mostrando diferentes espaços relacionados ao cuidado." width="2400" height="600" class="no-lightbox" fetchpriority="high">
 </div>
@@ -654,7 +648,7 @@ div.csl-indent {
 
 
 <p>Uma pergunta sobre saúde pode exigir contar eventos, comparar populações ou estimar consequências de uma exposição. Cada finalidade pede uma medida e permite uma conclusão diferente. O capítulo começa pelos registros de mortalidade e morbidade, examina as relações temporais e chega às condições necessárias para discutir atribuição.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Conceito-chave: efeitos sobre a saúde">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -672,7 +666,7 @@ div.csl-indent {
 <!-- ARTE REVISÃO CAP13-01: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-cadeia-efeitos-saude" class="quarto-xref">Figura&nbsp;<span>13.1</span></a> apresenta três perguntas que permanecerão distintas ao longo do capítulo.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-cadeia-efeitos-saude" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Do evento registrado à pergunta analítica. Observado: Eventos segundo uma definição; Excesso: Observado menos esperado; Atribuível: Contraste com outra exposição. O excesso e a atribuição exigem referências e hipóteses próprias." data-print-src="arte-cap13-01-medidas-print.png">
+<div id="fig-cadeia-efeitos-saude" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-01-medidas-print.png" data-print-width="117mm" alt="Do evento registrado à pergunta analítica. Observado: Eventos segundo uma definição; Excesso: Observado menos esperado; Atribuível: Contraste com outra exposição. O excesso e a atribuição exigem referências e hipóteses próprias.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-cadeia-efeitos-saude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-01-medidas.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;13.1: Do evento registrado à pergunta analítica"><img src="../../assets/figures/arte-cap13-01-medidas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Do evento registrado à pergunta analítica. Observado: Eventos segundo uma definição; Excesso: Observado menos esperado; Atribuível: Contraste com outra exposição. O excesso e a atribuição exigem referências e hipóteses próprias."></a>
@@ -766,7 +760,7 @@ Quadro&nbsp;13.1: Perguntas respondidas por diferentes medidas de efeito em saú
 <!-- ARTE REVISÃO CAP13-02: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>Na <a href="#fig-efeitos-perguntas" class="quarto-xref">Figura&nbsp;<span>13.2</span></a>, a finalidade orienta a escolha da medida antes da interpretação do resultado.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-efeitos-perguntas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Medidas diferentes apoiam decisões diferentes. Contagem: Dimensionar eventos e demanda; Taxa: Relacionar eventos à população; Padronização: Comparar estruturas etárias; Modelagem: Estimar contrastes definidos. Publicar a unidade, o denominador ou a referência e o desenho da análise." data-print-src="arte-cap13-02-perguntas-print.png">
+<div id="fig-efeitos-perguntas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-02-perguntas-print.png" data-print-width="117mm" alt="Medidas diferentes apoiam decisões diferentes. Contagem: Dimensionar eventos e demanda; Taxa: Relacionar eventos à população; Padronização: Comparar estruturas etárias; Modelagem: Estimar contrastes definidos. Publicar a unidade, o denominador ou a referência e o desenho da análise.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-efeitos-perguntas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-02-perguntas.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;13.2: Medidas diferentes apoiam decisões diferentes"><img src="../../assets/figures/arte-cap13-02-perguntas.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Medidas diferentes apoiam decisões diferentes. Contagem: Dimensionar eventos e demanda; Taxa: Relacionar eventos à população; Padronização: Comparar estruturas etárias; Modelagem: Estimar contrastes definidos. Publicar a unidade, o denominador ou a referência e o desenho da análise."></a>
@@ -790,7 +784,7 @@ Figura&nbsp;13.2: Medidas diferentes apoiam decisões diferentes
 <!-- ARTE REVISÃO CAP13-03: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-mortalidade-padronizacao" class="quarto-xref">Figura&nbsp;<span>13.3</span></a> mostra o papel comum dos pesos etários na comparação, sem usar populações ou taxas simuladas.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-mortalidade-padronizacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Padronizar é aplicar os mesmos pesos. População A: Taxas por faixa etária; População padrão: Um conjunto comum de pesos; População B: Taxas por faixa etária. As taxas padronizadas são construções comparativas, não taxas brutas observadas." data-print-src="arte-cap13-03-padronizacao-print.png">
+<div id="fig-mortalidade-padronizacao" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-03-padronizacao-print.png" data-print-width="117mm" alt="Padronizar é aplicar os mesmos pesos. População A: Taxas por faixa etária; População padrão: Um conjunto comum de pesos; População B: Taxas por faixa etária. As taxas padronizadas são construções comparativas, não taxas brutas observadas.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-mortalidade-padronizacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-03-padronizacao.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;13.3: Padronizar é aplicar os mesmos pesos"><img src="../../assets/figures/arte-cap13-03-padronizacao.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Padronizar é aplicar os mesmos pesos. População A: Taxas por faixa etária; População padrão: Um conjunto comum de pesos; População B: Taxas por faixa etária. As taxas padronizadas são construções comparativas, não taxas brutas observadas."></a>
@@ -812,7 +806,7 @@ Figura&nbsp;13.3: Padronizar é aplicar os mesmos pesos
 <!-- ARTE REVISÃO CAP13-04: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>O percurso da <a href="#fig-morbidade-registros" class="quarto-xref">Figura&nbsp;<span>13.4</span></a> ajuda a reconhecer por que os registros dos serviços captam apenas parte do adoecimento.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-morbidade-registros" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Adoecimento e registro passam pelo acesso ao cuidado. Necessidade: Sintomas e problemas de saúde; Acesso: Condições para procurar cuidado; Registro: Evento captado pelo sistema. Uma queda nos atendimentos pode refletir interrupção do serviço." data-print-src="arte-cap13-04-servicos-print.png">
+<div id="fig-morbidade-registros" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-04-servicos-print.png" data-print-width="117mm" alt="Adoecimento e registro passam pelo acesso ao cuidado. Necessidade: Sintomas e problemas de saúde; Acesso: Condições para procurar cuidado; Registro: Evento captado pelo sistema. Uma queda nos atendimentos pode refletir interrupção do serviço.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-morbidade-registros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-04-servicos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;13.4: Adoecimento e registro passam pelo acesso ao cuidado"><img src="../../assets/figures/arte-cap13-04-servicos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Adoecimento e registro passam pelo acesso ao cuidado. Necessidade: Sintomas e problemas de saúde; Acesso: Condições para procurar cuidado; Registro: Evento captado pelo sistema. Uma queda nos atendimentos pode refletir interrupção do serviço."></a>
@@ -861,7 +855,7 @@ Figura&nbsp;13.4: Adoecimento e registro passam pelo acesso ao cuidado
 <section id="definição-e-rastreabilidade" class="level3 page-columns page-full" data-number="13.4.7">
 <h3 data-number="13.4.7" class="anchored" data-anchor-id="definição-e-rastreabilidade"><span class="header-section-number">13.4.7</span> Definição e rastreabilidade</h3>
 <p>Antes da extração, documente evento, unidade de registro, códigos, critérios de inclusão, território, campo de data, faixa etária e tratamento de duplicidades. A especificação deve permitir reconstruir o resultado e reconhecer mudanças de método. Caso clínico, atendimento, internação e pessoa não são unidades intercambiáveis <span class="citation" data-cites="ripsa2026 who2023dqa">(<a href="../../backmatter/referencias.html#ref-ripsa2026" role="doc-biblioref">Organização Pan-Americana da Saúde, 2026</a>; <a href="../../backmatter/referencias.html#ref-who2023dqa" role="doc-biblioref">World Health Organization, 2023a</a>)</span>.</p>
-<div class="callout callout-style-default callout-important no-icon callout-titled" title="Conceito-chave: observado, excesso e atribuível">
+<div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -878,7 +872,7 @@ Figura&nbsp;13.4: Adoecimento e registro passam pelo acesso ao cuidado
 <!-- ARTE REVISÃO CAP13-05: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-familias-desfechos" class="quarto-xref">Figura&nbsp;<span>13.5</span></a> reúne as decisões que precisam estar explícitas em qualquer família de desfechos.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-familias-desfechos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Definir o desfecho antes de extrair os dados. Evento e códigos: Definição clínica ou de vigilância; Pessoa ou contato: Unidade que será contada; Lugar e data: Campos compatíveis com o mecanismo; Cobertura: Quem pode aparecer no registro. Respiratórios, vetoriais, hídricos, lesões, saúde mental e gestação exigem recortes próprios." data-print-src="arte-cap13-05-desfechos-print.png">
+<div id="fig-familias-desfechos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-05-desfechos-print.png" data-print-width="117mm" alt="Definir o desfecho antes de extrair os dados. Evento e códigos: Definição clínica ou de vigilância; Pessoa ou contato: Unidade que será contada; Lugar e data: Campos compatíveis com o mecanismo; Cobertura: Quem pode aparecer no registro. Respiratórios, vetoriais, hídricos, lesões, saúde mental e gestação exigem recortes próprios.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-familias-desfechos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-05-desfechos.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;13.5: Definir o desfecho antes de extrair os dados"><img src="../../assets/figures/arte-cap13-05-desfechos.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Definir o desfecho antes de extrair os dados. Evento e códigos: Definição clínica ou de vigilância; Pessoa ou contato: Unidade que será contada; Lugar e data: Campos compatíveis com o mecanismo; Cobertura: Quem pode aparecer no registro. Respiratórios, vetoriais, hídricos, lesões, saúde mental e gestação exigem recortes próprios."></a>
@@ -899,7 +893,7 @@ Figura&nbsp;13.5: Definir o desfecho antes de extrair os dados
 <!-- ARTE REVISÃO CAP13-06: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-series-recortes" class="quarto-xref">Figura&nbsp;<span>13.6</span></a> destaca a diferença entre os campos temporais das duas séries operacionais.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-series-recortes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Duas séries, dois calendários de registro. Mortalidade: SIM: ocorrência, residência e causa básica; Internações: SIH/SUS: processamento e diagnóstico principal. Os protocolos fixam causas, população e exclusões; processamento não equivale à data clínica." data-print-src="arte-cap13-06-recortes-print.png">
+<div id="fig-series-recortes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-06-recortes-print.png" data-print-width="117mm" alt="Duas séries, dois calendários de registro. Mortalidade: SIM: ocorrência, residência e causa básica; Internações: SIH/SUS: processamento e diagnóstico principal. Os protocolos fixam causas, população e exclusões; processamento não equivale à data clínica.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-series-recortes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-06-recortes.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;13.6: Duas séries, dois calendários de registro"><img src="../../assets/figures/arte-cap13-06-recortes.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Duas séries, dois calendários de registro. Mortalidade: SIM: ocorrência, residência e causa básica; Internações: SIH/SUS: processamento e diagnóstico principal. Os protocolos fixam causas, população e exclusões; processamento não equivale à data clínica."></a>
@@ -921,7 +915,7 @@ Figura&nbsp;13.6: Duas séries, dois calendários de registro
 <p>A linha do tempo da <a href="#fig-defasagem-exposicao-desfecho" class="quarto-xref">Figura&nbsp;<span>13.7</span></a> separa a latência biológica do atraso assistencial e do atraso de registro, distinção necessária antes de escolher a janela analítica.</p>
 <!-- ARTE REVISÃO CAP13-07: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <div class="figure-with-source page-columns page-full">
-<div id="fig-defasagem-exposicao-desfecho" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="A resposta biológica e o registro têm tempos distintos. Exposição: Janela e intensidade; Resposta: Tempo do mecanismo biológico; Cuidado: Procura e atendimento; Registro: Digitação e processamento. As distâncias gráficas não indicam duração; não existe janela universal." data-print-src="arte-cap13-07-defasagens-print.png">
+<div id="fig-defasagem-exposicao-desfecho" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-07-defasagens-print.png" data-print-width="117mm" alt="A resposta biológica e o registro têm tempos distintos. Exposição: Janela e intensidade; Resposta: Tempo do mecanismo biológico; Cuidado: Procura e atendimento; Registro: Digitação e processamento. As distâncias gráficas não indicam duração; não existe janela universal.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-defasagem-exposicao-desfecho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-07-defasagens.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;13.7: A resposta biológica e o registro têm tempos distintos"><img src="../../assets/figures/arte-cap13-07-defasagens.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="A resposta biológica e o registro têm tempos distintos. Exposição: Janela e intensidade; Resposta: Tempo do mecanismo biológico; Cuidado: Procura e atendimento; Registro: Digitação e processamento. As distâncias gráficas não indicam duração; não existe janela universal."></a>
@@ -947,7 +941,7 @@ Figura&nbsp;13.7: A resposta biológica e o registro têm tempos distintos
 <!-- ARTE REVISÃO CAP13-08: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A comparação esquemática da <a href="#fig-excesso-referencia" class="quarto-xref">Figura&nbsp;<span>13.8</span></a> deixa explícito que o esperado é uma referência construída por método.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-excesso-referencia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="O excesso depende da referência estimada. Observado: Eventos registrados no período; Esperado: Referência com método documentado; Diferença: Excesso absoluto e relativo. O excesso não identifica, sozinho, qual exposição produziu a diferença." data-print-src="arte-cap13-08-excesso-print.png">
+<div id="fig-excesso-referencia" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-08-excesso-print.png" data-print-width="117mm" alt="O excesso depende da referência estimada. Observado: Eventos registrados no período; Esperado: Referência com método documentado; Diferença: Excesso absoluto e relativo. O excesso não identifica, sozinho, qual exposição produziu a diferença.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-excesso-referencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-08-excesso.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;13.8: O excesso depende da referência estimada"><img src="../../assets/figures/arte-cap13-08-excesso.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O excesso depende da referência estimada. Observado: Eventos registrados no período; Esperado: Referência com método documentado; Diferença: Excesso absoluto e relativo. O excesso não identifica, sozinho, qual exposição produziu a diferença."></a>
@@ -969,7 +963,7 @@ Figura&nbsp;13.8: O excesso depende da referência estimada
 <!-- ARTE REVISÃO CAP13-09: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-atribuicao-contrafactual" class="quarto-xref">Figura&nbsp;<span>13.9</span></a> relaciona a exposição observada, o contrafactual e o modelo necessário para estimar a diferença.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-atribuicao-contrafactual" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Carga atribuível: comparar cenários de exposição. Cenário observado: Distribuição de exposição e desfechos; Contrafactual: Exposição de referência definida; Modelo: Relação exposição–resposta e hipóteses. A diferença estimada tem incerteza e depende da validade do contraste causal." data-print-src="arte-cap13-09-contrafactual-print.png">
+<div id="fig-atribuicao-contrafactual" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-09-contrafactual-print.png" data-print-width="117mm" alt="Carga atribuível: comparar cenários de exposição. Cenário observado: Distribuição de exposição e desfechos; Contrafactual: Exposição de referência definida; Modelo: Relação exposição–resposta e hipóteses. A diferença estimada tem incerteza e depende da validade do contraste causal.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-atribuicao-contrafactual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-09-contrafactual.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;13.9: Carga atribuível: comparar cenários de exposição"><img src="../../assets/figures/arte-cap13-09-contrafactual.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Carga atribuível: comparar cenários de exposição. Cenário observado: Distribuição de exposição e desfechos; Contrafactual: Exposição de referência definida; Modelo: Relação exposição–resposta e hipóteses. A diferença estimada tem incerteza e depende da validade do contraste causal."></a>
@@ -1024,7 +1018,7 @@ Quadro&nbsp;13.2: Indicadores de efeito em saúde apresentados no capítulo
 <!-- ARTE REVISÃO CAP13-10: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>A <a href="#fig-efeitos-catalogo" class="quarto-xref">Figura&nbsp;<span>13.10</span></a> separa o alcance das fichas de cálculo direto das análises que dependem de modelagem própria.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-efeitos-catalogo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="O catálogo operacional e as análises modeladas. Três fichas operacionais: Mortalidade bruta, padronizada e internações; Conceitos com protocolo próprio: Excesso, P-score, atribuição e DALY. A apresentação de um conceito não o transforma em ficha de cálculo direto." data-print-src="arte-cap13-10-catalogo-print.png">
+<div id="fig-efeitos-catalogo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-10-catalogo-print.png" data-print-width="117mm" alt="O catálogo operacional e as análises modeladas. Três fichas operacionais: Mortalidade bruta, padronizada e internações; Conceitos com protocolo próprio: Excesso, P-score, atribuição e DALY. A apresentação de um conceito não o transforma em ficha de cálculo direto.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-efeitos-catalogo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-10-catalogo.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;13.10: O catálogo operacional e as análises modeladas"><img src="../../assets/figures/arte-cap13-10-catalogo.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="O catálogo operacional e as análises modeladas. Três fichas operacionais: Mortalidade bruta, padronizada e internações; Conceitos com protocolo próprio: Excesso, P-score, atribuição e DALY. A apresentação de um conceito não o transforma em ficha de cálculo direto."></a>
@@ -1055,7 +1049,7 @@ Figura&nbsp;13.10: O catálogo operacional e as análises modeladas
 <p>Esses requisitos correspondem a problemas diferentes de identificação causal. Confundimento, seleção, erro de mensuração e variabilidade aleatória não são corrigidos por uma única variável de ajuste ou por maior complexidade do modelo; precisam ser examinados a partir do processo que gerou exposição, desfecho e inclusão nos dados <span class="citation" data-cites="hernan2020causal">(<a href="../../backmatter/referencias.html#ref-hernan2020causal" role="doc-biblioref">Hernán; Robins, 2020</a>)</span>.</p>
 <p>Erro de exposição costuma ocorrer quando uma estação ou célula de grade é atribuída a toda a população. O erro pode ser maior para calor interno, poluição em microambientes, pessoas que se deslocam e territórios extensos. A resolução mais fina não garante maior validade: um produto modelado de alta resolução ainda precisa de calibração e correspondência com o lugar onde as pessoas estavam.</p>
 <p>Modificação de efeito também não deve ser confundida com confundimento. Se a associação é maior entre pessoas idosas, trabalhadores expostos ou territórios com privação, isso pode indicar suscetibilidade ou menor proteção. A análise precisa definir interações antes de estratificar excessivamente; pequenas contagens produzem estimativas instáveis. Resultados por raça ou cor, gênero e condição social devem discutir mecanismos de desigualdade, não naturalizar diferenças.</p>
-<div class="callout callout-style-default callout-warning no-icon callout-titled" title="Atenção: três afirmações, três exigências de evidência">
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1076,7 +1070,7 @@ Figura&nbsp;13.10: O catálogo operacional e as análises modeladas
 <!-- ARTE REVISÃO CAP13-11: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>As perguntas da <a href="#fig-inferencia-limites" class="quarto-xref">Figura&nbsp;<span>13.11</span></a> tratam de fontes distintas de erro e incerteza; precisam ser examinadas em conjunto.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-inferencia-limites" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Interrogar o processo que gerou os dados. Confundimento: Causas comuns de exposição e desfecho; Seleção: Quem entrou na base; Mensuração: Como exposição e efeito foram medidos; Variabilidade: Incerteza e estabilidade das estimativas. Um ajuste estatístico não resolve todos esses problemas." data-print-src="arte-cap13-11-causalidade-print.png">
+<div id="fig-inferencia-limites" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-11-causalidade-print.png" data-print-width="117mm" alt="Interrogar o processo que gerou os dados. Confundimento: Causas comuns de exposição e desfecho; Seleção: Quem entrou na base; Mensuração: Como exposição e efeito foram medidos; Variabilidade: Incerteza e estabilidade das estimativas. Um ajuste estatístico não resolve todos esses problemas.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-inferencia-limites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-11-causalidade.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-11" title="Figura&nbsp;13.11: Interrogar o processo que gerou os dados"><img src="../../assets/figures/arte-cap13-11-causalidade.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Interrogar o processo que gerou os dados. Confundimento: Causas comuns de exposição e desfecho; Seleção: Quem entrou na base; Mensuração: Como exposição e efeito foram medidos; Variabilidade: Incerteza e estabilidade das estimativas. Um ajuste estatístico não resolve todos esses problemas."></a>
@@ -1111,7 +1105,7 @@ Figura&nbsp;13.11: Interrogar o processo que gerou os dados
 <!-- ARTE REVISÃO CAP13-12: finalidade e montagem em assets/figures/parte-iii-artes.json; composição scripts/build_part_iii_art.py. -->
 <p>O percurso da <a href="#fig-efeitos-rastreabilidade" class="quarto-xref">Figura&nbsp;<span>13.12</span></a> permite retornar do resultado às escolhas que o produziram.</p>
 <div class="figure-with-source page-columns page-full">
-<div id="fig-efeitos-rastreabilidade" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-width="117mm" alt="Um resultado precisa poder ser reconstruído. Definição: Evento, população e período; Fonte: Extração e versão; Análise: Transformações, modelo e incerteza; Decisão: Interpretação e aplicação. Registre mudanças para distinguir atualização dos dados e revisão do método." data-print-src="arte-cap13-12-rastreabilidade-print.png">
+<div id="fig-efeitos-rastreabilidade" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-print-src="arte-cap13-12-rastreabilidade-print.png" data-print-width="117mm" alt="Um resultado precisa poder ser reconstruído. Definição: Evento, população e período; Fonte: Extração e versão; Análise: Transformações, modelo e incerteza; Decisão: Interpretação e aplicação. Registre mudanças para distinguir atualização dos dados e revisão do método.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-efeitos-rastreabilidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <a href="../../assets/figures/arte-cap13-12-rastreabilidade.svg" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-12" title="Figura&nbsp;13.12: Um resultado precisa poder ser reconstruído"><img src="../../assets/figures/arte-cap13-12-rastreabilidade.svg" class="img-fluid figure-img column-page-right" style="width:100.0%" alt="Um resultado precisa poder ser reconstruído. Definição: Evento, população e período; Fonte: Extração e versão; Análise: Transformações, modelo e incerteza; Decisão: Interpretação e aplicação. Registre mudanças para distinguir atualização dos dados e revisão do método."></a>
@@ -1212,15 +1206,50 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1295,11 +1324,30 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1313,8 +1361,70 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1328,6 +1438,7 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1490,44 +1601,54 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1626,7 +1747,10 @@ WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>. 30 abr. 2
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/part-3/12-exposicao-e-vulnerabilidade-socioambiental.html" class="pagination-link" aria-label="Exposição e vulnerabilidade socioambiental">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Exposição e vulnerabilidade socioambiental</span></span>
