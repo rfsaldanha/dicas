@@ -33,7 +33,7 @@ def check(rendered=False):
     bib=re.findall(r'(?m)^@\w+\{([^,]+)',(ROOT/'references.bib').read_text())
     assert len(bib)==len(set(bib)),'Chaves bibliográficas repetidas'
     refs=set(re.findall(r'@([A-Za-z][\w-]+)',body))
-    crossrefs={r['id'] for r in records}|{'qua-indicadores-desastre'}|section_ids()
+    crossrefs={r['id'] for r in records}|{'qua-indicadores-desastre','qua-cobrade-desastres','qua-fontes-alertas-desastres'}|section_ids()
     assert not (refs-set(bib)-crossrefs),'Citação não resolvida: '+str(refs-set(bib)-crossrefs)
     listing=(ROOT/'backmatter/lista-figuras.qmd').read_text()
     ns={'s':'http://www.w3.org/2000/svg'}

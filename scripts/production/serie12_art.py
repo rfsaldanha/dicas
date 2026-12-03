@@ -19,9 +19,13 @@ ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / 'assets/figures'
 INK, GREEN, BLUE, TERRA = '#303B36', '#536B50', '#597482', '#AE6B50'
 SAND, PALE = '#F3F0E8', '#EEF2F4'
+REVISED_ORIGINALS = {
+    '00': 'arte-cap11-01-conceitos-v2.png',
+    '05': 'arte-cap11-06-recuperacao-v2.png',
+}
 SPECS = [
 ('00', 'conceitos', 'fig-risco-desastre', 'Evento, risco, desastre e saúde: conceitos complementares',
- 'Paisagem hipotética mostra chuva, moradias próximas ao rio e uma unidade de saúde em área mais alta. Oito campos distinguem extremo, severo, perigo, exposição, vulnerabilidade, capacidade, risco e desastre. Efeitos diretos e indiretos na saúde dependem da interação no território; não há uma sequência inevitável de risco para desastre.', True,
+ 'Paisagem hipotética com quatro chamadas: A identifica chuva e elevação do rio como perigo; B localiza moradores, moradias e bens expostos; C aponta telhado e acesso precários como condições de vulnerabilidade; D localiza equipe e recursos de apoio como capacidade a verificar. Campos separados distinguem extremo, severo, risco e desastre. A cena não comprova raridade, capacidade efetiva ou desastre; efeitos na saúde exigem investigação.', True,
  'UNDRR (2017); IPCC (2021, 2022); OMS (2019).'),
 ('01', 'perigos', 'fig-desastre-perigos', 'Perigos distintos e vias de dano em tempestades',
  'Quatro vinhetas hipotéticas mostram tempestade com raio, vento, granizo e tornado. Os rótulos relacionam perigos a lesões, danos à moradia e falhas de infraestrutura. Não representam frequência, escala comparável ou intensidade observada.', True,
@@ -36,7 +40,7 @@ SPECS = [
  'Unidade de saúde hipotética permanece fisicamente intacta, enquanto um poste danificado e uma via alagada afetam seu entorno. Água, energia, acesso, equipes e insumos são dependências do funcionamento. Dano físico, interrupção e alternativa assistencial são registros distintos; equipamentos desenhados não comprovam funcionamento.', True,
  'Nações Unidas (2024), metadados ODS 11.5.3; OMS (2023, 2024).'),
 ('05', 'recuperacao', 'fig-desastre-recuperacao', 'Acompanhamento da saúde durante o deslocamento e a recuperação',
- 'Três vinhetas conceituais mostram acolhimento de uma família, consulta de acompanhamento e cuidado no território em recuperação. Uma faixa temporal qualitativa destaca necessidades sobrepostas, continuidade do tratamento e apoio psicossocial. Não há duração fixa nem promessa de recuperação linear.', True,
+ 'A mesma família, formada por mãe, pai e filha com ursinho, aparece no acolhimento, na consulta de acompanhamento e no território em recuperação. Roupas, idades e características dos três permanecem reconhecíveis. A sala de atendimento não contém vasos. Uma faixa temporal qualitativa destaca necessidades sobrepostas, continuidade do tratamento e apoio psicossocial, sem duração fixa nem promessa de recuperação linear.', True,
  'Freitas et al. (2014); Ministério da Saúde (2024); OMS (2025).'),
 ('06', 'vigilancia', 'fig-desastre-vigilancia', 'Da informação verificada à ação e ao acompanhamento',
  'Fluxo liga alerta, verificação local, decisão, ação e acompanhamento. Retorno tracejado orienta revisar a informação e a decisão. Um identificador de episódio conecta registros preservando fonte, horário, versão, unidade e incerteza.', False,
@@ -69,26 +73,35 @@ def arrow(d, dashed=False, head=True):
     return f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="3" '+('stroke-dasharray="12 9" ' if dashed else '')+('marker-end="url(#arrow)"' if head else '')+'/>'
 
 
+def original_path(n):
+    return ART / REVISED_ORIGINALS.get(n, canonical_name(f'arte-cap12-{n}-v1.png'))
+
+
 def picture(n, y=0, h=750):
-    sw,sh=Image.open(ART/canonical_name(f'arte-cap12-{n}-v1.png')).size
+    sw,sh=Image.open(original_path(n)).size
     return f'<svg x="30" y="{y}" width="1740" height="{h}" viewBox="0 0 {sw} {sh}"><use href="#aquarela"/></svg>'
 
 
 def layout(n):
     if n == '00':
-        p=[picture(n,0,680)]
-        pairs=[('Extremo',['Raridade na distribuição'], 'Severo',['Intensidade ou potencial de dano']),
-               ('Perigo',['Potencial de causar dano'], 'Exposição',['Pessoas e bens onde pode atuar']),
-               ('Vulnerabilidade',['Condições de suscetibilidade'], 'Capacidade',['Recursos e condições para agir']),
-               ('Risco',['Possibilidade de perdas'], 'Desastre',['Perturbação grave concretizada'])]
-        for i,(a,b,c,d) in enumerate(pairs):
-            y=690+190*i
-            p += [panel(40,y,830,165,a,b,PALE if i%2==0 else SAND),panel(930,y,830,165,c,d,PALE if i%2==0 else SAND)]
-        p += [text(900,1510,'Saúde: efeitos diretos e indiretos, imediatos e tardios.',size=49),
-              text(900,1575,'Perigo, exposição, vulnerabilidade e capacidade interagem no risco.',size=45),
-              text(900,1640,'Prevenção e preparação reduzem riscos.',size=45),
-              text(900,1705,'Resposta e recuperação podem modificar capacidades.',size=45)]
-        return 1770,p
+        p=[panel(40,20,830,165,'Extremo',['Raridade na distribuição'],PALE),
+           panel(930,20,830,165,'Severo',['Intensidade ou potencial de dano'],PALE,body_size=45)]
+        sw,sh=Image.open(original_path(n)).size
+        p.append(f'<svg x="180" y="195" width="1440" height="720" viewBox="0 0 {sw} {sh}"><use href="#aquarela"/></svg>')
+        # Letters attach each concept to an identifiable feature of the scene.
+        # They are locators, not scores, stages, or a causal sequence.
+        for letter,x,y in [('A',490,420),('B',585,700),('C',1015,470),('D',1385,465)]:
+            p += [f'<circle cx="{x}" cy="{y}" r="31" fill="white" stroke="{INK}" stroke-width="3"/>',
+                  text(x,y+15,letter,size=45,weight=700)]
+        p += [panel(40,935,830,165,'A · Perigo',['Chuva e elevação do rio']),
+              panel(930,935,830,165,'B · Exposição',['Moradores, moradias e bens']),
+              panel(40,1125,830,165,'C · Vulnerabilidade',['Telhado e acesso precários'],PALE),
+              panel(930,1125,830,165,'D · Capacidade',['Equipe e recursos de apoio'],PALE),
+              panel(40,1315,830,175,'Risco',['Possibilidade de perdas']),
+              panel(930,1315,830,175,'Desastre',['Perturbação grave verificada']),
+              text(900,1560,'Saúde: investigar efeitos diretos e indiretos, imediatos e tardios.',size=45),
+              text(900,1625,'A cena não comprova raridade, capacidade efetiva ou desastre.',size=45)]
+        return 1690,p
     if n == '01':
         p=[picture(n,0,780)]
         for x,title,lines in [(40,'Chuva e raios',['Inundação, lesões','e falhas em redes']), (480,'Vento',['Objetos projetados','e danos estruturais']), (920,'Granizo',['Lesões e danos','às coberturas']), (1360,'Tornado',['Faixa localizada','de ventos intensos'])]:
@@ -195,7 +208,7 @@ def build(spec):
               print_width_mm=120)
     definition=''
     if watercolor:
-        original=ART/canonical_name(f'arte-cap12-{number}-v1.png')
+        original=original_path(number)
         sw,sh=Image.open(original).size
         meta.update(raster=original.name,prompt=original.with_suffix('.prompt.txt').name,
                     tool='image_gen',tool_version='Não informada pela ferramenta',
@@ -203,6 +216,17 @@ def build(spec):
                     reference_delivery='Prévia JPEG de 600 × 400 px exibida na conversa; num_last_images_to_include=1.',
                     original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
                     min_effective_raster_ppi=round(sw/(120/25.4),1))
+        if number in REVISED_ORIGINALS:
+            previous=ART/canonical_name(f'arte-cap12-{number}-v1.png')
+            meta.update(
+                reference_delivery='Arquivos locais: referência de estilo da série e original v1 como alvo ou referência de conteúdo.',
+                generation_inputs=(['assets/references/aquarela-grafite-nanquim.png', str(previous.relative_to(ROOT))]
+                                   if number=='00' else [str(previous.relative_to(ROOT)), 'assets/references/aquarela-grafite-nanquim.png']),
+                previous_raster=previous.name,
+                previous_prompt=previous.with_suffix('.prompt.txt').name,
+                sha256_previous=hashlib.sha256(previous.read_bytes()).hexdigest(),
+                revision='Chamadas A–D ligadas à paisagem.' if number=='00' else 'Mesma família nas três cenas; atendimento sem vasos.',
+            )
         assert meta['min_effective_raster_ppi']>=300
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
         definition=f'<image id="aquarela" width="{sw}" height="{sh}" href="data:image/png;base64,{encoded}"/>'
