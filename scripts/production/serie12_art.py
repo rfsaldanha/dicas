@@ -20,12 +20,12 @@ ART = ROOT / 'assets/figures'
 INK, GREEN, BLUE, TERRA = '#303B36', '#536B50', '#597482', '#AE6B50'
 SAND, PALE = '#F3F0E8', '#EEF2F4'
 REVISED_ORIGINALS = {
-    '00': 'arte-cap11-01-conceitos-v2.png',
+    '00': 'arte-cap11-01-conceitos-v3.png',
     '05': 'arte-cap11-06-recuperacao-v2.png',
 }
 SPECS = [
 ('00', 'conceitos', 'fig-risco-desastre', 'Evento, risco, desastre e saúde: conceitos complementares',
- 'Paisagem hipotética com quatro chamadas: A identifica chuva e elevação do rio como perigo; B localiza moradores, moradias e bens expostos; C aponta telhado e acesso precários como condições de vulnerabilidade; D localiza equipe e recursos de apoio como capacidade a verificar. Campos separados distinguem extremo, severo, risco e desastre. A cena não comprova raridade, capacidade efetiva ou desastre; efeitos na saúde exigem investigação.', True,
+ 'Paisagem hipotética com ruas conectadas por um cruzamento e subida gradual até a unidade de saúde. A identifica chuva e elevação do rio como perigo; B localiza moradores, moradias e bens expostos; C aponta telhado e entrada da casa por degraus irregulares como condições de vulnerabilidade; D localiza equipe e recursos de apoio como capacidade a verificar. Campos separados distinguem extremo, severo, risco e desastre. A cena não comprova raridade, capacidade efetiva ou desastre; efeitos na saúde exigem investigação.', True,
  'UNDRR (2017); IPCC (2021, 2022); OMS (2019).'),
 ('01', 'perigos', 'fig-desastre-perigos', 'Perigos distintos e vias de dano em tempestades',
  'Quatro vinhetas hipotéticas mostram tempestade com raio, vento, granizo e tornado. Os rótulos relacionam perigos a lesões, danos à moradia e falhas de infraestrutura. Não representam frequência, escala comparável ou intensidade observada.', True,
@@ -90,7 +90,7 @@ def layout(n):
         p.append(f'<svg x="180" y="195" width="1440" height="720" viewBox="0 0 {sw} {sh}"><use href="#aquarela"/></svg>')
         # Letters attach each concept to an identifiable feature of the scene.
         # They are locators, not scores, stages, or a causal sequence.
-        for letter,x,y in [('A',490,420),('B',585,700),('C',1015,470),('D',1385,465)]:
+        for letter,x,y in [('A',490,420),('B',585,700),('C',900,450),('D',1385,465)]:
             p += [f'<circle cx="{x}" cy="{y}" r="31" fill="white" stroke="{INK}" stroke-width="3"/>',
                   text(x,y+15,letter,size=45,weight=700)]
         p += [panel(40,935,830,165,'A · Perigo',['Chuva e elevação do rio']),
@@ -217,15 +217,16 @@ def build(spec):
                     original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
                     min_effective_raster_ppi=round(sw/(120/25.4),1))
         if number in REVISED_ORIGINALS:
-            previous=ART/canonical_name(f'arte-cap12-{number}-v1.png')
+            previous=(ART/'arte-cap11-01-conceitos-v2.png' if number=='00'
+                      else ART/canonical_name(f'arte-cap12-{number}-v1.png'))
             meta.update(
-                reference_delivery='Arquivos locais: referência de estilo da série e original v1 como alvo ou referência de conteúdo.',
-                generation_inputs=(['assets/references/aquarela-grafite-nanquim.png', str(previous.relative_to(ROOT))]
-                                   if number=='00' else [str(previous.relative_to(ROOT)), 'assets/references/aquarela-grafite-nanquim.png']),
+                reference_delivery=('Arquivos locais: original v2 como alvo de correção espacial e referência de estilo da série.'
+                                    if number=='00' else 'Arquivos locais: referência de estilo da série e original v1 como alvo ou referência de conteúdo.'),
+                generation_inputs=[str(previous.relative_to(ROOT)), 'assets/references/aquarela-grafite-nanquim.png'],
                 previous_raster=previous.name,
                 previous_prompt=previous.with_suffix('.prompt.txt').name,
                 sha256_previous=hashlib.sha256(previous.read_bytes()).hexdigest(),
-                revision='Chamadas A–D ligadas à paisagem.' if number=='00' else 'Mesma família nas três cenas; atendimento sem vasos.',
+                revision='Malha viária conectada, relevo gradual e escada restrita à casa; chamadas A–D reposicionadas.' if number=='00' else 'Mesma família nas três cenas; atendimento sem vasos.',
             )
         assert meta['min_effective_raster_ppi']>=300
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
