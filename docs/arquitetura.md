@@ -52,4 +52,9 @@ A versão online começa por Bem-vindo, Agradecimentos, Prefácio do autor e Lis
 
 ## Publicação
 
-`_output/web` pode ser publicado por GitHub Pages. Antes disso, confirmar URL canônica, repositório público, política de versões, analytics e domínio.
+Durante o pré-lançamento, o GitHub Pages recebe exclusivamente `_output/pre-lancamento/`.
+O gerador lê os títulos e a ordem dos capítulos, conta as fichas e os registros de fontes
+e publica apenas a página de divulgação, seus recursos e as páginas de retorno.
+O inventário de endereços históricos independe das futuras renomeações de capítulos.
+As edições completas e a prévia local mantêm seus próprios processos de compilação.
+O [README](../README.md#pré-lançamento-no-github-pages) descreve a publicação e a restauração da prévia.

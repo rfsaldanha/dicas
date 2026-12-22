@@ -59,14 +59,62 @@ quarto render --profile print
 make
 ```
 
-## Edição preliminar no GitHub Pages
+## Pré-lançamento no GitHub Pages
 
-A edição pública em <https://rfsaldanha.github.io/dicas/> reúne a página de
-boas-vindas, a lista de siglas, as partes I e II (capítulos 1–11) e as referências.
-O botão **Começar a leitura** leva ao primeiro capítulo. As remissões a conteúdos
-exclusivos da edição completa aparecem como texto, sem links. Os agradecimentos,
-o prefácio do autor, as partes III e IV, o glossário e os apêndices permanecem
-nas versões completas em HTML e PDF do repositório.
+A [página de divulgação](https://rfsaldanha.github.io/dicas/) é independente do
+Quarto. A cada publicação manual, o gerador lê os títulos dos originais na ordem
+do perfil web e conta as fichas e os registros do catálogo de fontes. O repositório
+público mantém os originais, o histórico e as duas edições completas acessíveis.
+
+### Teste local
+
+Na raiz do projeto, crie um ambiente virtual com Python (3.12 no GitHub Actions).
+
+```sh
+python3 -m venv /tmp/dicas-pre-lancamento
+source /tmp/dicas-pre-lancamento/bin/activate
+python -m pip install -r pre-lancamento/requirements.txt
+python pre-lancamento/pagina.py build
+python pre-lancamento/test_pagina.py
+python pre-lancamento/pagina.py check
+python pre-lancamento/pagina.py serve
+```
+
+Abra <http://127.0.0.1:8000/dicas/>. Para mudar a porta, acrescente
+`--port 8001` ao comando `serve`. Confira a página em computador e celular,
+abra o sumário com o teclado e verifique o destino do aviso sem enviar a mensagem.
+Teste também `/dicas/compartilhar.jpg`, o retorno de
+`/dicas/chapters/part-1/01-clima-ambiente-saude.html#sec-clima-ambiente-saude`
+e um caminho inexistente. Encerre o servidor com Ctrl+C antes de repetir a geração.
+
+### Atualização e publicação
+
+Edite `previsao` em [config.yml](pre-lancamento/config.yml) para ajustar o anúncio.
+Para substituir o aviso por e-mail, informe em `formulario` o endereço HTTPS do
+formulário oficial entre aspas. Use `null` para voltar ao e-mail. A página não
+coleta endereços. Repita a geração e os testes após editar a configuração.
+
+Após enviar as alterações para `main`, selecione **Actions → Publicar página de
+pré-lançamento → Run workflow → main**. O fluxo manual valida e envia somente
+`_output/pre-lancamento/`, fora do Git. Execuções em outras branches não publicam.
+Confira a página inicial e os endereços de [enderecos.txt](pre-lancamento/enderecos.txt)
+no site publicado. Uma alteração exclusiva da página dispensa a compilação do livro.
+
+### Restauração da edição preliminar
+
+Quando o autor decidir voltar a publicar a prévia, gere-a e valide-a localmente
+com os comandos abaixo. Recupere somente o fluxo anterior com
+`git restore --source=c18e1fe -- .github/workflows/publish-pages.yml`.
+Atualize as orientações de publicação em `agents.md`, neste README e em
+`docs/arquitetura.md`. Registre a mudança em novo commit e envie-o para `main`.
+Execute **Actions → Publicar edição preliminar → Run workflow → main** e confira
+a navegação pelos capítulos 1 a 11. A visibilidade do repositório permanece a mesma.
+
+## Edição preliminar local
+
+A prévia inclui as boas-vindas, a lista de siglas, as partes I e II (capítulos
+1 a 11) e as referências. A compilação requer também Python 3.10 ou superior
+com a biblioteca padrão.
 
 ```sh
 make preliminar
@@ -80,25 +128,12 @@ valida as páginas, os redirecionamentos, a busca, as âncoras e os recursos loc
 Somente depois copia o resultado para `_output/preliminar/`, que não é
 versionado. Uma falha de compilação ou validação preserva a última prévia válida.
 Para repetir somente a validação, execute `make validate-preliminar`.
-Os testes de regressão rodam com `python3 scripts/test_preliminar.py` após a
-compilação e também são executados pelo workflow antes da publicação.
+Após a compilação, execute `python3 scripts/test_preliminar.py` para testar
+as remissões e a proteção da prévia.
 
 O perfil `preliminar` é independente: não o combine com `web` ou `print`, pois
 o Quarto pode reunir as listas de capítulos. Os comandos existentes continuam
-compilando as quatro partes. Para publicar, use **Actions → Publicar edição
-preliminar → Run workflow → main**. O workflow compila os fontes daquele commit,
-valida o resultado e publica apenas `_output/preliminar/`. Pushes e pull requests
-não acionam a publicação; execuções selecionadas em outras branches não publicam.
-
-Na configuração inicial do repositório, selecione visibilidade **Public** e,
-em **Settings → Pages → Build and deployment → Source**, **GitHub Actions**.
-O workflow usa o ambiente `github-pages`; suas regras devem permitir a branch
-`main`. A alteração de visibilidade torna também as partes III e IV e o histórico
-do repositório acessíveis no GitHub, embora esses capítulos não integrem o Pages.
-
-Requisitos adicionais dessa compilação: Python 3.10 ou superior (somente
-biblioteca padrão). O workflow fixa Quarto 1.10.18 e R 4.3.3 e instala `yaml`;
-não precisa baixar o PDF completo via Git LFS.
+compilando as quatro partes.
 
 ## Adicionar um capítulo
 

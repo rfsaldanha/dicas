@@ -85,8 +85,12 @@ Este projeto consiste em um livro didático sobre clima e saúde.
   em HTML e PDF e a edição preliminar. Inclua no commit os fontes e
   as saídas completas versionadas. Mantenha `_output/preliminar/`
   fora do Git.
-- Após o push para `main`, execute o fluxo `publish-pages.yml` e
-  confira a edição preliminar no site publicado.
+- Enquanto durar o pré-lançamento, mantenha a edição preliminar para
+  uso local. O GitHub Pages deve receber apenas `_output/pre-lancamento/`,
+  que fica fora do Git. Alterações exclusivas da página de divulgação
+  dispensam a recompilação do livro.
+- Após o push para `main`, execute o fluxo manual `publish-pages.yml` e
+  confira a página de pré-lançamento e os redirecionamentos publicados.
 
 ## Relatório de revisão
 
