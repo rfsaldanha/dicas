@@ -171,7 +171,7 @@ def build(spec):
     basename=canonical_name(f'arte-cap10-{number}-{slug}')
     meta=dict(number=number,slug=slug,id=identifier,title=title,alt=alt,svg=basename+'.svg',print=basename+'-print.png',watercolor=watercolor,
               composition='scripts/production/serie10_art.py',source=source,conceptual=True,
-              license='Composição autoral sob GPL-3.0, conforme LICENSE; fontes externas mantêm suas condições de uso.',
+              license='Composição autoral sob CC BY-NC-ND 4.0, conforme LICENSE; fontes externas mantêm suas condições de uso.',
               max_print_width_mm=120,print_export_width_px=1800,review='Cenas conceituais; relações, rótulos e legibilidade verificados em provas de web e impressão.')
     definition=''
     if watercolor:

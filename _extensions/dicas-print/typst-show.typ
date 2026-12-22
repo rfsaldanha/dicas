@@ -26,8 +26,11 @@
 
     Esta publicação e seu código-fonte estão disponíveis em
     #link("https://github.com/rfsaldanha/dicas")[github.com/rfsaldanha/dicas].
-    Os arquivos autorais seguem a licença GNU General Public License, versão 3;
-    fontes de terceiros mantêm suas licenças próprias.
+    O texto e as ilustrações autorais seguem a licença
+    #link("https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br")[CC BY-NC-ND 4.0].
+    O código do projeto está sob a
+    #link("https://github.com/rfsaldanha/dicas/blob/main/LICENSE-CODE")[GPL-3.0].
+    Os materiais de terceiros mantêm suas próprias condições de uso.
 
     #v(6mm)
 
@@ -85,8 +88,7 @@
   #place(bottom + left, dx: 25mm, dy: -24mm)[
     #set text(font: "Source Sans 3", size: 9pt)
     #set par(justify: false, leading: 3pt)
-    Brasil · Edição do autor \
-    2026
+    Brasil · Edição do autor
   ]
 ]
 

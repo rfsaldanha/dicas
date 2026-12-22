@@ -221,7 +221,7 @@ def compose(a):
               f"Prompt: {a['prompt']}. Referência: aquarela-grafite-nanquim.png, fornecida junto do original à ferramenta de edição. "
               f"Intervenções editoriais: {a.get('review', 'disposição de vinhetas, rótulos e setas em SVG')}. "
               f"Exportação em escala de cinza com Chromium e ImageMagick. "
-              f"Reprodução da montagem: python3 scripts/production/serie03_art.py {a['number']}. Arquivos autorais: GPL-3.0; fontes mantêm suas licenças.")
+              f"Reprodução da montagem: python3 scripts/production/serie03_art.py {a['number']}. Arquivos autorais: CC BY-NC-ND 4.0; fontes mantêm suas licenças.")
     svg=ART/a['svg'];out=ART/a['print']
     write_svg(svg, f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(a['title'])}</title><desc id="desc">{escape(a['alt'])}</desc>

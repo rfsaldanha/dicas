@@ -126,7 +126,7 @@ def compose(a):
                 f"Prompt: {a['prompt']}. Referência de estilo: aquarela-grafite-nanquim.png, fornecida junto do original à ferramenta de edição. "
                 f"Geração sequencial: {a['generation_order']} de 3. Composição editorial: rótulos e setas editáveis; "
                 f"exportação em escala de cinza com Chromium e ImageMagick. Revisão técnica e visual pelo assistente; revisão do autor pendente. "
-                f"Reprodução: python3 scripts/production/serie05_art.py {a['number']}. Arquivos autorais: GPL-3.0.")
+                f"Reprodução: python3 scripts/production/serie05_art.py {a['number']}. Arquivos autorais: CC BY-NC-ND 4.0.")
     svg = ART / a['svg']
     write_svg(svg, f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(a['title'])}</title><desc id="desc">{escape(a['alt'])}</desc>

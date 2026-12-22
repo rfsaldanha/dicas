@@ -211,7 +211,7 @@ def build(spec):
     meta=dict(number=number,slug=slug,id=identifier,title=title,alt=alt,svg=base+'.svg',
               print=base+'-print.png',watercolor=watercolor,source=source,conceptual=True,
               composition='scripts/production/serie08_art.py',max_print_width_mm=120,
-              license='Composição autoral sob GPL-3.0, conforme LICENSE; fontes externas mantêm suas condições de uso.')
+              license='Composição autoral sob CC BY-NC-ND 4.0, conforme LICENSE; fontes externas mantêm suas condições de uso.')
     definition=''
     if watercolor:
         version = 'v2' if number == '10' else 'v1'

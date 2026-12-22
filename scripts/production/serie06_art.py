@@ -120,7 +120,7 @@ def compose(a):
                 f"Prompt: {a['prompt']}. Referência visual inspecionada pelo assistente: {a['reference']}; "
                 f"estilo descrito no prompt, sem anexação do arquivo por falha do sandbox. "
                 f"Composição editorial com rótulos e setas editáveis. Cenas conceituais sem dados observados. "
-                f"Reprodução: python3 scripts/production/serie06_art.py {a['number']}. Arquivos autorais: GPL-3.0.")
+                f"Reprodução: python3 scripts/production/serie06_art.py {a['number']}. Arquivos autorais: CC BY-NC-ND 4.0.")
     svg = ART/a['svg']
     write_svg(svg, f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(a['title'])}</title><desc id="desc">{escape(a['alt'])}</desc>

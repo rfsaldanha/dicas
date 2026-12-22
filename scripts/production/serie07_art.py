@@ -421,7 +421,7 @@ def build(spec):
     meta=dict(number=number,slug=slug,id=identifier,title=title,alt=alt,
               svg=basename+'.svg',print=basename+'-print.png',watercolor=watercolor,
               composition='scripts/production/serie07_art.py',source=source,
-              license='Composição autoral sob GPL-3.0, conforme LICENSE; fontes externas mantêm suas condições de uso.',
+              license='Composição autoral sob CC BY-NC-ND 4.0, conforme LICENSE; fontes externas mantêm suas condições de uso.',
               conceptual=True,print_width='100%',max_print_width_mm=120,
               review='Relações conceituais, legibilidade, anatomia e instrumentos conferidos; sem dados observados.')
     if number in {'06', '16'}:

@@ -44,7 +44,7 @@ def save(number, slug, identifier, title, alt, height, parts, *, watercolor=Fals
         'print': basename + '-print.png', 'title': title, 'alt': alt,
         'print_width': print_width, 'watercolor': watercolor,
         'composition': 'scripts/production/serie01_revision.py',
-        'license': 'GPL-3.0 para a composição autoral; referências mantêm suas condições de uso.',
+        'license': 'CC BY-NC-ND 4.0 para a composição autoral; referências mantêm suas condições de uso.',
     }
     image_definition = ''
     if watercolor:

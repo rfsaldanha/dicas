@@ -184,7 +184,7 @@ def build(spec):
     meta=dict(number=number,slug=slug,id=identifier,title=title,alt=alt,svg=basename+'.svg',
               print=basename+'-print.png',watercolor=watercolor,source=source,
               composition='scripts/production/serie09_art.py',conceptual=True,max_print_width_mm=120,export_width_px=1600 if watercolor else 1800,
-              license='Composição autoral sob GPL-3.0, conforme LICENSE; fontes externas mantêm suas condições de uso.')
+              license='Composição autoral sob CC BY-NC-ND 4.0, conforme LICENSE; fontes externas mantêm suas condições de uso.')
     definition=''
     if watercolor:
         original=raster(number); sw,sh=Image.open(original).size

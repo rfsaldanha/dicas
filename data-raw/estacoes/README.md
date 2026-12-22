@@ -28,4 +28,4 @@ O relatório de 2021 foi escolhido por permitir conferência direta dos dados e 
 
 Executar `python3 scripts/build_estacoes_data.py` na raiz do projeto para recriar os CSV. Executar `python3 scripts/build_estacoes_data.py --check` para comparar os derivados com os arquivos originais sem reescrevê-los. A extração usa apenas a biblioteca padrão Python e `pdftotext`; não acessa a rede. As figuras são compostas por `scripts/build_estacoes_art.py`.
 
-Os dados e documentos conservam as condições de uso de INMET e CETESB. Citar instituição, produto, estação, período e data de acesso. A licença GPL-3.0 dos códigos e desenhos autorais não é atribuída aos documentos das instituições. O relatório CETESB permite reprodução com citação da fonte.
+Os dados e documentos conservam as condições de uso de INMET e CETESB. Citar instituição, produto, estação, período e data de acesso. Os desenhos autorais seguem a licença [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br) e o código do projeto segue a [GPL-3.0](../../LICENSE-CODE). O relatório CETESB permite reprodução com citação da fonte.

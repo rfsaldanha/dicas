@@ -121,7 +121,7 @@ def compose(r):
         for i,(a,b) in enumerate(items):p.append(panel(60+(i%cols)*870,40+(i//cols)*365,810,325,a,b,PALE if i%2 else SAND))
         tail,height=footer(r['footer'],40+((len(items)+1)//2)*365+85);p.append(tail)
     basename=canonical_name(f"revisao-cap{r['chapter']}-{r['production_number']}-{r['slug']}")
-    meta={**r,'svg':basename+'.svg','print':basename+'-print.png','width':1800,'height':height,'print_width_mm':117,'watercolor':bool(raster),'conceptual':True,'author':'Raphael de Freitas Saldanha; direção editorial e composição','license':'GPL-3.0 para arquivos autorais; referências mantêm suas licenças.','composition':'scripts/build_part_iii_art.py','font':'Source Sans 3; fontes incorporadas'}
+    meta={**r,'svg':basename+'.svg','print':basename+'-print.png','width':1800,'height':height,'print_width_mm':117,'watercolor':bool(raster),'conceptual':True,'author':'Raphael de Freitas Saldanha; direção editorial e composição','license':'CC BY-NC-ND 4.0 para arquivos autorais; referências mantêm suas licenças.','composition':'scripts/build_part_iii_art.py','font':'Source Sans 3; fontes incorporadas'}
     if raster:
         meta.update(raster=raster.name,prompt=raster.with_suffix('.prompt.txt').name,tool='image_gen',tool_version='Não informada pela ferramenta',original_dimensions_px=[w,h],sha256_original=hashlib.sha256(raster.read_bytes()).hexdigest(),min_effective_raster_ppi=round(w*25.4/117,1))
     font=''

@@ -134,6 +134,6 @@ sh scripts/check_pdf.sh
 
 Detalhes estão em `docs/guia-de-compilacao.md`. As contribuições seguem `CONTRIBUTING.md`.
 
-## Licença
+## Licenças
 
-O repositório e os arquivos autorais usam a GNU General Public License, versão 3. Recursos e dados de terceiros mantêm suas licenças e termos próprios, registrados quando aplicável.
+O livro e suas ilustrações autorais estão sob a licença [Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br). O código do projeto permanece sob a [GNU General Public License, versão 3 (GPL-3.0)](LICENSE-CODE). Os materiais de terceiros mantêm suas próprias condições de uso. Consulte o [alcance das licenças](LICENSE).

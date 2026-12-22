@@ -51,7 +51,7 @@ def build(slug, height, parts, title, alt, sources=(), prompts=()):
                 'tool': 'image_gen integrada; versão não informada' if sources else 'Python/SVG',
                 'style_reference': 'assets/references/aquarela-grafite-nanquim.png' if sources else None,
                 'reference_transport': 'Prévia JPEG da referência fornecida na conversa; artes seguintes usaram a prancha anterior para continuidade.' if sources else None,
-                'license': 'GPL-3.0 para arquivos autorais; fontes de dados mantêm seus termos.',
+                'license': 'CC BY-NC-ND 4.0 para arquivos autorais; fontes de dados mantêm seus termos.',
                 'review': 'Revisão técnica e visual pelo assistente; esquemas sem escala, sem dados inventados.',
                 'reproduce': 'python3 scripts/build_estacoes_art.py'}
     for name in sources:
@@ -187,7 +187,7 @@ def save_plot(fig,slug,title,data):
     import matplotlib.pyplot as plt
     path=ART/f'estacoes-{slug}.svg';fig.savefig(path,format='svg',metadata={'Title':title,'Description':f'Dados reais: data-raw/estacoes/{data}. Sem imputação.'});plt.close(fig)
     write_svg(path,path.read_text());export_print(path,ART/f'estacoes-{slug}-print.png',require_raster=False)
-    META.append({'title':title,'svg':path.name,'print':f'estacoes-{slug}-print.png','type':'gráfico de dados reais','data':f'data-raw/estacoes/{data}','data_sha256':hashlib.sha256((DATA/data).read_bytes()).hexdigest(),'reproduce':'python3 scripts/build_estacoes_data.py && python3 scripts/build_estacoes_art.py','license':'Desenho autoral GPL-3.0; dados mantêm condições das instituições produtoras.'})
+    META.append({'title':title,'svg':path.name,'print':f'estacoes-{slug}-print.png','type':'gráfico de dados reais','data':f'data-raw/estacoes/{data}','data_sha256':hashlib.sha256((DATA/data).read_bytes()).hexdigest(),'reproduce':'python3 scripts/build_estacoes_data.py && python3 scripts/build_estacoes_art.py','license':'Desenho autoral CC BY-NC-ND 4.0; dados mantêm condições das instituições produtoras.'})
     print(path.name,flush=True)
 
 
