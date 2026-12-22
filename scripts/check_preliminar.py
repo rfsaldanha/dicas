@@ -20,6 +20,7 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = set()
         self.links = []
+        self.start_links = []
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -30,6 +31,8 @@ class Document(HTMLParser):
         for key in ("href", "src", "poster", "data-src"):
             if attrs.get(key):
                 self.links.append((attrs[key], tag == "a" and key == "href"))
+        if tag == "a" and "book-start" in attrs.get("class", "").split():
+            self.start_links.append(urljoin(BASE, attrs.get("href", "")))
         if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
             match = re.search(r"url=(.*)", attrs.get("content", ""), re.I)
             if match:
@@ -64,10 +67,7 @@ def check_site(root, output):
     require(chapter_paths == expected_chapters and len(chapter_paths) == 11,
             "O perfil deve conter exatamente os capítulos 1–11, na ordem.")
     expected_inputs = [
-        "index.qmd", "frontmatter/agradecimentos.qmd", "frontmatter/prefacio.qmd",
-        "frontmatter/siglas.qmd", *expected_chapters, "backmatter/glossario.qmd",
-        "backmatter/referencias.qmd", "backmatter/apendice-metodologico.qmd",
-        "backmatter/apendice-estacoes.qmd", "backmatter/apendice-clima-desastres.qmd",
+        "index.qmd", "frontmatter/siglas.qmd", *expected_chapters, "backmatter/referencias.qmd",
     ]
     require(inputs == expected_inputs, "Páginas editoriais ou ordem diferentes da edição aprovada.")
     require(book["site-url"] == BASE, "Endereço público incorreto.")
@@ -86,6 +86,10 @@ def check_site(root, output):
     for relative in sorted(actual_html):
         text = (output / relative).read_text(encoding="utf-8")
         documents[relative] = Document(text)
+        if relative == "index.html" and expected_chapters:
+            first = Path(expected_chapters[0]).with_suffix(".html").as_posix()
+            require(documents[relative].start_links == [urljoin(BASE, first)],
+                    "O botão Começar a leitura deve levar ao primeiro capítulo.")
         if relative in pages:
             require(EDITION in text, f"Identificação preliminar ausente: {relative}")
             require("quarto-sidebar" in text, f"Navegação ausente: {relative}")
@@ -159,9 +163,9 @@ def check_site(root, output):
                 f"Material fora da edição: {relative}")
         require(path.suffix not in (".qmd", ".typ", ".R", ".lua", ".yml", ".yaml"),
                 f"Arquivo-fonte no artefato: {relative}")
-        if path.suffix == ".pdf":
-            require(relative.as_posix().startswith("data-raw/estacoes/") and
-                    path.name.endswith("-original.pdf"), f"PDF editorial no artefato: {relative}")
+        require(relative.parts[:2] != ("data-raw", "estacoes"),
+                f"Dados do apêndice no artefato: {relative}")
+        require(path.suffix != ".pdf", f"PDF editorial no artefato: {relative}")
         with path.open("rb") as stream:
             require(not stream.read(80).startswith(b"version https://git-lfs.github.com/spec/v1"),
                     f"Ponteiro LFS sem conteúdo: {relative}")

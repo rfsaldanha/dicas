@@ -47,6 +47,10 @@ class References(unittest.TestCase):
         links = {
             "ficha": "../../chapters/part-4/17-fichas-extremos-de-temperatura-e-estresse-termico.qmd#sec-cli-tem-01",
             "catálogo": "../../backmatter/indice-fontes.qmd#inmet",
+            "agradecimentos": "../../frontmatter/agradecimentos.qmd",
+            "prefácio": "../../frontmatter/prefacio.html",
+            "glossário": "../../backmatter/glossario.qmd#termo",
+            "siglas": "../../frontmatter/siglas.qmd",
             "capítulo": "../../chapters/part-1/01-clima-ambiente-e-saude-publica.qmd",
             "antigo": "/chapters/part-1/06-indicador-decisao.html",
             "asis": "../../chapters/part-3/15-analise-de-situacao-de-saude-e-decisao-publica.qmd",
@@ -55,8 +59,17 @@ class References(unittest.TestCase):
         }
         document = self.filtered(" ".join(f"[**{label}**]({url})" for label, url in links.items()))
         self.assertEqual([node["c"][2][0] for node in nodes(document, "Link")],
-                         [links[key] for key in ("capítulo", "fonte")])
+                         [links[key] for key in ("siglas", "capítulo", "fonte")])
         self.assertEqual(len(list(nodes(document, "Strong"))), len(links))
+
+    def test_appendix_remissions_identify_full_edition(self):
+        for target in ("apendice-metodologico.qmd", "apendice-estacoes.html",
+                       "apendice-clima-desastres.qmd#sec-apendice-clima-desastres"):
+            with self.subTest(target=target):
+                document = self.filtered(f"[Apêndice](../../backmatter/{target})")
+                self.assertFalse(list(nodes(document, "Link")))
+                self.assertEqual(" ".join(node["c"] for node in nodes(document, "Str")),
+                                 "Apêndice da edição completa")
 
 
 class Artifact(unittest.TestCase):
@@ -89,11 +102,21 @@ class Artifact(unittest.TestCase):
         path = self.site / "index.html"
         original = path.read_text()
         try:
-            path.write_text(original + '<a href="frontmatter/prefacio.html#ancora-inexistente">Teste</a>')
+            path.write_text(original + '<a href="frontmatter/siglas.html#ancora-inexistente">Teste</a>')
             with self.assertRaisesRegex(RuntimeError, "Âncora inexistente"):
                 self.check()
         finally:
             path.write_text(original)
+
+    def test_rejects_appendix_data(self):
+        path = self.site / "data-raw/estacoes/inmet-a701-2024-01-01.csv"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            path.write_text("data,valor\n")
+            with self.assertRaisesRegex(RuntimeError, "Dados do apêndice"):
+                self.check()
+        finally:
+            path.unlink()
 
     def test_rejects_relative_link_to_sibling_project(self):
         path = self.site / "index.html"

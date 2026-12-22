@@ -1,5 +1,5 @@
 -- As remissões editoriais continuam legíveis na edição parcial, sem links
--- para capítulos ou catálogos que não fazem parte dela.
+-- para páginas que não fazem parte dela.
 local directory = PANDOC_SCRIPT_FILE:match('^(.*[/\\])') or './'
 local metadata = dofile(directory .. 'chapter_metadata.lua')
 local present = {}
@@ -51,8 +51,17 @@ function Link(link)
   if target:match("^%a[%w+.-]*:") or target:match("^//") then
     return
   end
+  if target:match("backmatter/apendice%-[^/]+%.[%w]+$") then
+    local label = link.content
+    label:insert(pandoc.Space())
+    label:extend(pandoc.Inlines("da edição completa"))
+    return label
+  end
   if target:match("chapters/part%-[34]/")
       or target:match("chapters/part%-1/06%-indicador%-decisao%.html$")
+      or target:match("frontmatter/agradecimentos%.[%w]+$")
+      or target:match("frontmatter/prefacio%.[%w]+$")
+      or target:match("backmatter/glossario%.[%w]+$")
       or target:match("backmatter/indice%-fontes%.[%w]+$")
       or target:match("backmatter/indice%-instituicoes%.[%w]+$")
       or target:match("backmatter/indice%-indicadores%.[%w]+$")
