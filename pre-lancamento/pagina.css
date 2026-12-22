@@ -33,7 +33,7 @@ body {
   font-size: 1.25rem;
   overflow-wrap: anywhere;
 }
-h1, h2, p, ul, ol { margin: 0; }
+h1, h2, p, ol { margin: 0; }
 h1, h2 { color: var(--verde); font-weight: 400; line-height: 1.06; }
 h1 { font-size: clamp(2.5rem, 4.65vw, 4rem); letter-spacing: -.025em; }
 h1 span { display: block; }
@@ -50,7 +50,7 @@ svg { stroke: currentColor; stroke-width: 1.7; fill: none; flex-shrink: 0; }
   grid-template-columns: 46% 52%;
   column-gap: 2%;
   align-content: center;
-  padding-block: clamp(3rem, 6vw, 6rem) clamp(3rem, 5vw, 5rem);
+  padding-top: clamp(3rem, 6vw, 6rem);
 }
 .capa { align-self: end; }
 .rubrica {
@@ -89,26 +89,6 @@ nav { align-self: start; flex-wrap: wrap; gap: 1.2rem 1.75rem; margin-top: 1.45r
 }
 .botao:hover { background: var(--texto); color: white; }
 
-.estrutura {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem 0;
-  padding: 1.38rem 0;
-  border-block: 1px solid var(--linha);
-  font: 1.12rem/1.4 var(--apoio);
-}
-.estrutura li + li::before {
-  content: "";
-  display: inline-block;
-  vertical-align: .2em;
-  width: .25rem;
-  height: .25rem;
-  border-radius: 50%;
-  margin-inline: clamp(.8rem, 2vw, 2.15rem);
-  background: #ae6b50;
-}
 section {
   display: grid;
   grid-template-columns: 29% 1fr;
@@ -167,7 +147,6 @@ footer {
 @media (max-width: 71rem) {
   nav { gap: 1.1rem; font-size: 1rem; }
   .botao { padding-inline: 1rem; font-size: 1rem; }
-  .estrutura { font-size: 1rem; }
 }
 @media (min-width: 55.01rem) and (max-width: 63rem) {
   nav { flex-direction: column; align-items: flex-start; }
@@ -175,7 +154,7 @@ footer {
 @media (max-width: 55rem) {
   body { max-width: 40rem; font-size: 1.18rem; }
   .abertura, section { grid-template-columns: 100%; }
-  .abertura { padding-block: 2.6rem; }
+  .abertura { padding-top: 2.6rem; }
   .abertura img { grid-area: auto; width: min(100%, 32rem); justify-self: center; margin-top: 1.7rem; }
   h1 { font-size: clamp(2rem, 10vw, 3.9rem); }
   .autor { font-size: 1.32rem; }

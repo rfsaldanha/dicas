@@ -184,7 +184,7 @@ def public_files():
                          'e interpretar indicadores de clima e ambiente em saúde pública.'),
         alternativo="Aquarela de um bairro visto do alto, com moradias, uma praça arborizada, "
                     "uma unidade de saúde e um córrego.",
-        sumario=toc, partes=parts, capitulos=chapters,
+        sumario=toc,
     )
     files = {
         "index.html": home,

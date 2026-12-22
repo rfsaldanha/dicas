@@ -104,10 +104,8 @@ class Page(unittest.TestCase):
             self.assertIn(f'<ol start="{number}">', block)
             self.assertNotIn("href=", block)
             number += len(titles)
-        structure = re.search(r'<ul class="estrutura"[^>]*>(.*?)</ul>', self.home, re.S)
-        self.assertIsNotNone(structure)
-        self.assertEqual(HTML(structure[1]).text, [f"{len(parts)} partes", f"{number - 1} capítulos"])
-        self.assertNotRegex(self.home, r"(?i)\b\d+\s+(?:fichas|registros no catálogo de fontes)\b")
+        self.assertNotIn("estrutura", self.html.values("class"))
+        self.assertNotRegex(self.home, r"(?i)\b\d+\s+(?:partes|capítulos|fichas|registros no catálogo de fontes)\b")
 
     def test_metadata_and_images(self):
         self.assertIn(("link", {"rel": "canonical", "href": pagina.URL}), self.html.tags)
