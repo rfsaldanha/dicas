@@ -1,5 +1,6 @@
 """Testes do artefato e regressões de isolamento, depois de pagina.py build."""
 
+from html import unescape
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
@@ -7,7 +8,7 @@ import re
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import unquote
 
 from PIL import Image
 
@@ -77,11 +78,10 @@ class Page(unittest.TestCase):
         self.assertIn('lang="pt-BR"', self.home)
         self.assertIn("https://rfsaldanha.github.io/", self.html.values("href"))
         self.assertIn("#sumario", self.html.values("href"))
-        self.assertIn("#aviso", self.html.values("href"))
         for href in self.html.values("href") + self.html.values("src"):
             if href.startswith("#"):
                 self.assertIn(href[1:], self.html.values("id"))
-            elif not href.startswith(("https://", "mailto:")):
+            elif not href.startswith("https://"):
                 self.assertTrue(href.startswith("/dicas/"))
                 self.assertIn(href.removeprefix("/dicas/"), self.files)
         for srcset in self.html.values("srcset"):
@@ -120,25 +120,15 @@ class Page(unittest.TestCase):
                 self.assertEqual(image.format, "JPEG" if name.endswith(".jpg") else "WEBP")
                 image.verify()
 
-    def test_contact(self):
-        form = self.config["formulario"]
-        if form:
-            self.assertIn(form, self.html.values("href"))
-            self.assertNotIn("mailto:", self.home)
-        else:
-            links = [urlsplit(url) for url in self.html.values("href") if url.startswith("mailto:")]
-            self.assertEqual(len(links), 1)
-            self.assertEqual(links[0].path, pagina.EMAIL)
-            self.assertIn(pagina.EMAIL, self.html.text)
-            query = parse_qs(links[0].query)
-            self.assertIn("lançamento", query["subject"][0])
-            self.assertIn("Gostaria de receber", query["body"][0])
-        sample = "https://example.org/aviso?a=1&b=2"
-        alt = pagina.contact(sample, "Título")
-        self.assertIn(sample, HTML(alt).values("href"))
-        self.assertNotIn("mailto:", alt)
-        with self.assertRaises(ValueError):
-            pagina.contact("http://example.org", "Título")
+    def test_no_launch_notifications_or_email(self):
+        self.assertNotIn("aviso", self.html.values("id"))
+        self.assertNotIn("#aviso", self.html.values("href"))
+        self.assertNotRegex(" ".join(self.html.text), r"(?i)\baviso de (?:pré-)?lançamento\b|solicitar aviso")
+        for name, data in self.files.items():
+            if name.endswith(".html"):
+                with self.subTest(name=name):
+                    html = unescape(unquote(data.decode("utf-8")))
+                    self.assertNotRegex(html, r"(?i)mailto:|[\w.+-]+@[\w.-]+\.\w+")
 
     def test_unexpected_or_modified_files(self):
         with TemporaryDirectory() as tmp:

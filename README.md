@@ -82,7 +82,7 @@ python pre-lancamento/pagina.py serve
 
 Abra <http://127.0.0.1:8000/dicas/>. Para mudar a porta, acrescente
 `--port 8001` ao comando `serve`. Confira a página em computador e celular,
-abra o sumário com o teclado e verifique o destino do aviso sem enviar a mensagem.
+abra o sumário com o teclado e confira o link para a página do autor.
 Teste também `/dicas/compartilhar.jpg`, o retorno de
 `/dicas/chapters/part-1/01-clima-ambiente-saude.html#sec-clima-ambiente-saude`
 e um caminho inexistente. Encerre o servidor com Ctrl+C antes de repetir a geração.
@@ -90,9 +90,7 @@ e um caminho inexistente. Encerre o servidor com Ctrl+C antes de repetir a gera�
 ### Atualização e publicação
 
 Edite `previsao` em [config.yml](pre-lancamento/config.yml) para ajustar o anúncio.
-Para substituir o aviso por e-mail, informe em `formulario` o endereço HTTPS do
-formulário oficial entre aspas. Use `null` para voltar ao e-mail. A página não
-coleta endereços. Repita a geração e os testes após editar a configuração.
+Repita a geração e os testes após editar a configuração.
 
 Após enviar as alterações para `main`, selecione **Actions → Publicar página de
 pré-lançamento → Run workflow → main**. O fluxo manual valida e envia somente

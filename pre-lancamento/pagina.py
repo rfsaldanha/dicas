@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from string import Template
 from tempfile import TemporaryDirectory
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import urlsplit
 
 import yaml
 from PIL import Image, ImageDraw, ImageFont
@@ -20,7 +20,6 @@ ROOT = SITE.parent
 OUTPUT = ROOT / "_output/pre-lancamento"
 FONTS = ROOT / "assets/fonts"
 URL = "https://rfsaldanha.github.io/dicas/"
-EMAIL = "raphael.saldanha@fiocruz.br"
 LINES = ("Dados e Indicadores", "de Clima e Ambiente", "para a Saúde")
 REDIRECT = b"""<!doctype html>
 <html lang="pt-BR">
@@ -107,29 +106,6 @@ def indicators(root):
         yield from data.get("indicators", [data])
 
 
-def contact(form, title):
-    if form is not None:
-        parsed = urlsplit(form)
-        if parsed.scheme != "https" or not parsed.hostname or any(c.isspace() for c in form):
-            raise ValueError("Informe a URL HTTPS do formulário oficial ou null.")
-        return (
-            '        <p>Para receber o aviso de lançamento, preencha o formulário do livro.</p>\n'
-            f'        <a class="botao" href="{escape(form)}">Abrir formulário de aviso</a>'
-        )
-    query = urlencode({
-        "subject": f"Aviso de lançamento do livro {title}",
-        "body": f"Olá, Raphael!\r\n\r\nGostaria de receber um aviso por e-mail quando o livro "
-                f"“{title}” for lançado.\r\n\r\nAgradeço.",
-    }, quote_via=quote)
-    return f"""        <p>O botão abrirá uma mensagem no seu aplicativo de e-mail.
-          Envie a mensagem ao autor para receber um aviso quando o livro for lançado.</p>
-        <a class="botao" href="mailto:{EMAIL}?{escape(query)}">
-          <svg width="20" height="20" viewBox="0 0 22 20" aria-hidden="true"><rect x="1" y="3" width="20" height="14" rx="1.5"/><path d="m2 4 9 7 9-7"/></svg>
-          Solicitar aviso por e-mail
-        </a>
-        <p class="alternativa">Se preferir, escreva para <strong>{EMAIL}</strong>.</p>"""
-
-
 def images(author):
     with Image.open(ROOT / "assets/cover/territorio-e-cuidado-v4.png") as cover:
         if cover.size != (1536, 1024):
@@ -179,7 +155,7 @@ def public_files():
     home = render(
         "index.html", url=URL, titulo=escape(title), autor=escape(author),
         titulo_linhas=" ".join(f"<span>{line}</span>" for line in LINES),
-        previsao=escape(config["previsao"]), contato=contact(config["formulario"], title),
+        previsao=escape(config["previsao"]),
         descricao=escape(f'{config["previsao"]}. O livro apresentará métodos para construir '
                          'e interpretar indicadores de clima e ambiente em saúde pública.'),
         alternativo="Aquarela de um bairro visto do alto, com moradias, uma praça arborizada, "

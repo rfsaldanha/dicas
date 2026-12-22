@@ -72,14 +72,13 @@ svg { stroke: currentColor; stroke-width: 1.7; fill: none; flex-shrink: 0; }
   width: 100%;
   height: auto;
 }
-nav, .botao, .perfil {
-  display: flex;
+.botao, .perfil {
+  display: inline-flex;
   align-items: center;
   gap: .6rem;
   font: 600 1.08rem/1.35 var(--apoio);
 }
-nav { align-self: start; flex-wrap: wrap; gap: 1.2rem 1.75rem; margin-top: 1.45rem; }
-.botao, .perfil { display: inline-flex; }
+.abertura .botao { place-self: start; margin-top: 1.45rem; }
 .botao {
   padding: .8rem 1.25rem;
   border-radius: .25rem;
@@ -100,7 +99,6 @@ section {
 section + section { border-top: 1px solid var(--linha); }
 section p { line-height: 1.57; }
 section a { margin-top: 1.25rem; }
-.alternativa { font: 1rem/1.5 var(--apoio); margin-top: 1.25rem; }
 
 .partes { margin-top: -.86rem; }
 details + details { border-top: 1px solid var(--linha); }
@@ -145,11 +143,7 @@ footer {
 .erro h1 + p, .erro a { margin-top: 1.5rem; }
 
 @media (max-width: 71rem) {
-  nav { gap: 1.1rem; font-size: 1rem; }
   .botao { padding-inline: 1rem; font-size: 1rem; }
-}
-@media (min-width: 55.01rem) and (max-width: 63rem) {
-  nav { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 55rem) {
   body { max-width: 40rem; font-size: 1.18rem; }
@@ -160,12 +154,11 @@ footer {
   .autor { font-size: 1.32rem; }
   .rubrica { margin-bottom: 1.3rem; font-size: .8rem; }
   .previsao { margin-top: 1.1rem; text-wrap: balance; }
-  nav { justify-content: center; }
+  .abertura .botao { justify-self: center; }
   .partes { margin: -.5rem 0 -1rem; }
   footer { text-align: left; }
 }
 @media (max-width: 31rem) {
-  nav { flex-direction: column; align-items: stretch; text-align: center; }
-  nav .botao { justify-content: center; }
+  .abertura .botao { justify-self: stretch; justify-content: center; }
   summary { font-size: 1.2rem; }
 }
