@@ -70,6 +70,8 @@ class Page(unittest.TestCase):
     def test_public_content_and_links(self):
         visible = " ".join(self.html.text)
         self.assertIn(self.config["previsao"], visible)
+        self.assertNotIn("A aquarela da capa", visible)
+        self.assertIn("CC BY-NC-ND 4.0", visible)
         self.assertNotRegex(visible, r"(?i)\bDICAS\b|preliminar|começar a leitura|como citar")
         self.assertNotRegex(self.home, r"(?i)<(?:script|iframe|form|input)\b|github\.com/|\.qmd\b")
         self.assertIn('lang="pt-BR"', self.home)
@@ -102,12 +104,10 @@ class Page(unittest.TestCase):
             self.assertIn(f'<ol start="{number}">', block)
             self.assertNotIn("href=", block)
             number += len(titles)
-        self.assertIn(f"{number - 1} capítulos", self.html.text)
-        self.assertIn(f"{len(parts)} partes", self.html.text)
-        cards = {card["codigo"] for card in pagina.indicators(pagina.ROOT)}
-        sources = pagina.read_yaml(pagina.ROOT / "sources/data/sources.yml")
-        self.assertIn(f"{len(cards)} fichas de indicadores", self.html.text)
-        self.assertIn(f"{len(sources)} registros no catálogo de fontes", self.html.text)
+        structure = re.search(r'<ul class="estrutura"[^>]*>(.*?)</ul>', self.home, re.S)
+        self.assertIsNotNone(structure)
+        self.assertEqual(HTML(structure[1]).text, [f"{len(parts)} partes", f"{number - 1} capítulos"])
+        self.assertNotRegex(self.home, r"(?i)\b\d+\s+(?:fichas|registros no catálogo de fontes)\b")
 
     def test_metadata_and_images(self):
         self.assertIn(("link", {"rel": "canonical", "href": pagina.URL}), self.html.tags)
