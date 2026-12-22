@@ -53,7 +53,8 @@ Este projeto consiste em um livro didático sobre clima e saúde.
 - Preserve equações e expressões matemáticas.
 - Preserve blocos de configuração YAML.
 - Preserve callouts e demais recursos do Quarto.
-- Não altere arquivos gerados automaticamente.
+- Atualize os arquivos gerados apenas por meio dos respectivos
+  processos de compilação ou geração.
 - Não edite diretamente o diretório _book.
 
 ## Código R
@@ -72,9 +73,20 @@ Este projeto consiste em um livro didático sobre clima e saúde.
 - Edite diretamente os arquivos-fonte quando solicitado.
 - Não modifique arquivos alheios à tarefa.
 - Não descarte alterações existentes do usuário.
-- Não realize commits ou push sem solicitação explícita.
 - Revise as diferenças produzidas antes de concluir.
 - Verifique se as alterações preservaram a estrutura do documento.
+
+## Versionamento e publicação
+
+- Estão autorizados o commit e o push das alterações solicitadas,
+  sem necessidade de nova confirmação. Inclua apenas os arquivos
+  relacionados à tarefa.
+- A cada alteração do livro, recompile e valide as edições completas
+  em HTML e PDF e a edição preliminar. Inclua no commit os fontes e
+  as saídas completas versionadas. Mantenha `_output/preliminar/`
+  fora do Git.
+- Após o push para `main`, execute o fluxo `publish-pages.yml` e
+  confira a edição preliminar no site publicado.
 
 ## Relatório de revisão
 
