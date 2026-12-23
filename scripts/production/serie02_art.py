@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Compõe as sete aquarelas do capítulo 2 com textos e relações editáveis."""
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 from pathlib import Path
 from figure_style import write_svg
 from render_figure import export_print
 from xml.sax.saxutils import escape
 import base64
+import json
 import struct
 import sys
 
@@ -242,7 +243,7 @@ def layout(number, sw, sh):
 
 def compose(number):
     version = 'v2'
-    source = ART / canonical_name(f'arte-cap2-{number}-{version}.png')
+    source = ART / current_raster(canonical_name(f'arte-cap2-{number}-{version}.png'))
     data = source.read_bytes()
     assert data[:8] == b'\x89PNG\r\n\x1a\n'
     sw, sh = struct.unpack('>II', data[16:24])
@@ -252,12 +253,12 @@ def compose(number):
     out = ART / canonical_name(f'arte-cap2-{number}-{slug}-print.png')
     document = canonical_name(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>
-<metadata>Elaboração para esta obra. Ilustração: ferramenta integrada image_gen. Prompt: arte-cap2-{number}-{version}.prompt.txt. Referência visual: aquarela-grafite-nanquim.png, fornecida pelo autor e apresentada na conversa. Montagem: scripts/production/serie02_art.py {number}. Licença: a mesma dos textos autorais da obra.</metadata>
+<metadata>{escape(json.dumps(watercolor_credits(source, composition=__file__), ensure_ascii=False))}</metadata>
 <defs><image id="aquarela" width="{sw}" height="{sh}" xlink:href="data:image/png;base64,{encoded}"/><marker id="arrow" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L16 7 L0 14 Z" fill="#555"/></marker></defs>
 <rect width="{width}" height="{height}" fill="white"/>
 <g font-family="Libertinus Serif, Georgia, serif" fill="#353535">''')
     write_svg(svg, document + '\n'.join(parts) + '</g></svg>\n')
-    export_print(svg, out)
+    export_print(svg, out, width=1800)
     print(svg.relative_to(ROOT))
     print(out.relative_to(ROOT))
 

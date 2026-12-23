@@ -2,11 +2,11 @@
 
 ## Ambiente validado
 
-- Quarto 1.10.18;
-- R 4.6.1;
-- Pacote R `yaml`;
-- Typst 0.15.1, distribuído com o Quarto usado;
-- Poppler com `pdfinfo`, `pdftotext` e `pdffonts`.
+- Quarto 1.11.10
+- R 4.6.2
+- Pacote R `yaml`
+- Typst 0.15.1, distribuído com o Quarto
+- Poppler com `pdfinfo`, `pdftotext`, `pdfimages` e `pdffonts`
 
 ## Composição pela numeração editorial
 
@@ -14,7 +14,9 @@ Os comandos `python3 scripts/build_capNN_art.py` usam a numeração atual do cap
 
 As implementações históricas ficam em `scripts/production`, com seletores de produção preservados. Os exemplos históricos abaixo continuam úteis para reconstruir uma intervenção específica; o catálogo editorial é a referência para identificar o uso atual. Os manifestos `arte-capNN-manifest.json` descrevem a ordem de leitura; os manifestos `producao-*` preservam os agrupamentos dos compositores. Não substituir números de produção por números de figura dentro dos algoritmos de composição.
 
-Para as novas figuras da Parte III, o montador comum é `scripts/build_part_iii_art.py`; as aquarelas originais e os prompts já estão no repositório. Nenhum comando de composição chama novamente o serviço de geração de imagens. As aberturas de todos os capítulos 1 a 16 são preparadas por `sh scripts/build_chapter_opening.sh`.
+A edição em nanquim e aquarela utiliza 121 originais. A capa ativa está em `assets/cover/credits.json`. O script `sh scripts/build_chapter_opening.sh` prepara 16 aberturas. O arquivo `assets/figures/aquarelas.json` relaciona as versões anteriores e atuais dos 101 originais usados em 103 figuras dos capítulos e das três pranchas do apêndice B. As figuras 4.1, 4.2 e 4.4 compartilham a vista do território. A figura 7.12 combina duas imagens, uma delas também presente na figura 7.4.
+
+Os montadores usam os originais locais. As novas composições da Parte III ficam em `scripts/build_part_iii_art.py`. Para exportar somente as aquarelas do apêndice, executar `python3 scripts/build_estacoes_art.py --plates-only`. Depois de recompilar, `python3 scripts/check_art_catalog.py --rendered` verifica as imagens incorporadas, os créditos, os arquivos publicados localmente e os vínculos entre versões. O comando também integra `make validate`.
 
 Na revisão de dezembro de 2026, as dependências Python de arte foram isoladas em `/tmp/dicas-revisao-deps`; a invocação usou `PYTHONPATH=/tmp/dicas-revisao-deps DICAS_BROWSER_CHANNEL=chrome`. Uma instalação própria de Pillow e Playwright é igualmente válida. O Chrome instalado é suficiente, sem baixar outro navegador. PyMuPDF também é usado na recompressão sem perda e na inspeção do PDF. Para que o pós-processamento encontre a instalação isolada, usar `PYTHONPATH=/tmp/dicas-revisao-deps quarto render --profile print`. Para uma instalação permanente, consultar `requirements-print.txt`.
 
@@ -101,9 +103,9 @@ python scripts/production/serie04_art.py
 python scripts/production/serie05_art.py
 ```
 
-A revisão urbana abrange as 31 aquarelas: oito na primeira etapa e outras 23 na segunda. Os originais e prompts anteriores ficam preservados; os montadores selecionam `v2`, exceto CAP1-01 e CAP4-01, que usam `v3`. As revisões mantêm os identificadores, os nomes dos SVGs e dos PNGs de impressão. Conferir também a resolução efetiva do original em cada recorte: aumentar a largura do PNG exportado não aumenta o detalhe disponível na aquarela.
+A revisão urbana anterior abrangeu 31 aquarelas. As versões de produção citadas no histórico ficam preservadas com seus respectivos prompts. Para identificar as versões atuais, consultar `assets/figures/aquarelas.json` e o catálogo editorial. Os SVGs e PNGs de impressão mantêm os nomes publicados. Conferir a resolução efetiva de cada recorte no tamanho de uso, independentemente da largura da exportação.
 
-No capítulo 4, CAP4-01 usa a vista vertical `v3`, com os originais anteriores preservados. CAP4-08 e CAP4-09 reutilizam essa aquarela em pranchas espaciais; CAP4-10 e CAP4-11 são vetoriais e dispensam raster incorporado. O montador lê o tipo de composição no manifesto. A tabela de fusos horários registra a versão IANA e as conversões em `data-raw/figures/conversoes-utc-cap04.json`; `python3 scripts/check_cap04_timezones.py` confere os valores publicados e casos de transição sazonal, também durante `make validate`.
+No capítulo 4, CAP4-01 usa a vista vertical `v4`, com os originais anteriores preservados. CAP4-08 e CAP4-09 reutilizam essa aquarela em pranchas espaciais; CAP4-10 e CAP4-11 são vetoriais e dispensam raster incorporado. O montador lê o tipo de composição no manifesto. A tabela de fusos horários registra a versão IANA e as conversões em `data-raw/figures/conversoes-utc-cap04.json`; `python3 scripts/check_cap04_timezones.py` confere os valores publicados e casos de transição sazonal, também durante `make validate`.
 
 Nas cenas de trabalho interno, a presença urbana aparece principalmente nas vistas das janelas. Instrumentos em áreas abertas, estados dos equipamentos, documentos sem dados, vinhetas vazias e relações conceituais devem permanecer coerentes. Os mapas empíricos e diagramas técnicos seguem suas próprias fontes e métodos.
 
@@ -111,7 +113,7 @@ Nas cenas de trabalho interno, a presença urbana aparece principalmente nas vis
 
 A revisão das figuras de transformação temporal, acesso ao parque, unidades de observação e análise e risco por calor é recomposta por `python scripts/production/serie03_art.py 02 03 07 08`. Os nomes de produção não determinam a numeração editorial: essas artes ocupam as posições 3.2, 3.3, 3.7 e 3.8 na organização atual.
 
-CAP3-02 conserva a aquarela `v2`, usa recortes individuais e acrescenta um calendário vetorial com símbolos distintos para critério atendido, não atendido e dado ausente. CAP3-03 usa `v4`, com parque privado verde e entorno urbano predominantemente cinza, quase sem arborização. CAP3-07 e CAP3-08 usam `v3`, respectivamente com três vistas do mesmo bairro e cinco cenas de calor intenso. As versões anteriores e todos os prompts permanecem preservados; o manifesto registra os originais ativos, dimensões, hashes e histórico.
+CAP3-02 usa recortes individuais da aquarela `v3` e um calendário vetorial com símbolos distintos para critério atendido, não atendido e dado ausente. CAP3-03 usa `v5`, com parque privado e entorno urbano. CAP3-07 e CAP3-08 usam `v4`, respectivamente com três vistas do mesmo bairro e cinco cenas de calor intenso. O manifesto registra os originais ativos, dimensões, resumos criptográficos e versões anteriores.
 
 Conferir os quatro SVGs na web e os PNGs em cinza no PDF: alinhamento das seis etapas, calendário e lacuna, acesso restrito ao parque, correspondência da estação com a vista territorial e exposição de pessoas ao sol sem cobertura. As dimensões completas dos novos originais são usadas nas figuras do parque e das unidades; os recortes da prancha de calor respeitam os limites individuais das vinhetas. A resolução efetiva deve ser verificada sobre esses originais, além do pré-voo dos PNGs exportados.
 
@@ -125,9 +127,9 @@ A composição sobre desigualdades usa 90% da largura na impressão para preserv
 
 ### Vinhetas de abertura dos capítulos 1 a 16
 
-Executar `sh scripts/build_chapter_opening.sh` para preparar WebP colorido e PNG em cinza para os dezesseis capítulos, ou passar os números desejados, como `sh scripts/build_chapter_opening.sh 6 7 8 9 10 11 15`. O montador usa ImageMagick 7 (`magick`) ou ImageMagick 6 (`convert` e `identify`). Seleciona as aquarelas sem sufixo `-turner`: `v3` no capítulo 1, `v1` no 2, `v2` nos capítulos 3 a 5 e `v1` nos capítulos 6 a 16. As experiências Turner dos capítulos 1 a 5 e 15 estão arquivadas. O índice de arquivos ativos e históricos está em `assets/openings/README.md`.
+Executar `sh scripts/build_chapter_opening.sh` para preparar as 16 aberturas ou indicar os capítulos desejados, como em `sh scripts/build_chapter_opening.sh 6 7 8`. O montador usa ImageMagick 7 (`magick`) ou 6 (`convert` e `identify`). Os originais ativos são `v4` no capítulo 1, `v3` nos capítulos 3 a 5 e `v2` nos demais. O índice está em `assets/openings/README.md`.
 
-A composição de 2400 × 600 pixels remove apenas margens verticais de papel, previamente conferidas, e acrescenta respiro lateral. O script lê as dimensões reais dos originais; não redimensiona a pintura nem amplia artificialmente seu detalhe. A resolução efetiva é de 508 ppi a 120 mm de largura, ou aproximadamente 521 ppi na coluna de 117 mm do miolo. Originais, prompts e créditos por capítulo ficam preservados no diretório da arte. `credits.json` documenta o capítulo 1; os arquivos `<nome-base>.credits.json`, sem `-turner`, documentam os capítulos 2 a 16.
+A composição de 2400 × 600 pixels usa o recorte vertical central de 600 pixels e acrescenta respiro lateral. O script lê as dimensões reais dos originais; não redimensiona a pintura nem amplia artificialmente seu detalhe. A resolução efetiva é de 508 ppi a 120 mm de largura, ou aproximadamente 521 ppi na coluna de 117 mm do miolo. Originais, prompts e créditos por capítulo ficam preservados no diretório da arte. `credits.json` documenta o capítulo 1; os arquivos `<nome-base>.credits.json`, sem `-turner`, documentam os capítulos 2 a 16.
 
 O parcial `includes/chapter-opening/title-block.html` é ativado no YAML de cada capítulo pelos campos `chapter-opening.image` e `chapter-opening.alt`. Na web, a vinheta fica entre breadcrumb e título. O modelo Typst consulta um mapa de títulos editoriais atuais, imagens e descrições e mantém a vinheta abaixo do título, no mesmo bloco indivisível. Conferir as aberturas em desktop e celular nos dois temas, e a paginação e a versão em cinza no PDF. As vinhetas não devem alterar a numeração ou a lista de figuras.
 
@@ -197,7 +199,7 @@ Os códigos de produção não determinam a ordem editorial. O verificador assoc
 figuras e seções pelos identificadores e aceita várias figuras por seção,
 mantendo as 23 âncoras existentes.
 
-CAP7-17 usa a aquarela `v2` de uma cidade ao anoitecer, com o original e o prompt
+CAP7-17 usa a aquarela `v3` de uma cidade ao anoitecer, com o original e o prompt
 anteriores preservados. O perfil vetorial separado da paisagem representa apenas
 o contraste conceitual da temperatura do ar, sem dados ou escala numérica.
 A linha de referência, a indicação de ΔT e os quadros de mecanismos permanecem
@@ -253,8 +255,9 @@ originais, prompts, dimensões, hashes e créditos constam de
 O código acrescenta rótulos e relações editáveis, incorpora fontes e exporta SVG
 colorido e PNG de 8 bits em cinza. As cenas são conceituais, sem dados observados.
 As exportações têm 1600 px nas aquarelas e 1800 px nos esquemas, preservando
-mais de 300 ppi a 120 mm e reduzindo o peso do PDF. A arte de monitoramento usa a versão v2, com tomadas de ar afastadas da vegetação;
-a versão v1 permanece no histórico. A figura de fogo reutiliza o mesmo recorte
+mais de 300 ppi a 120 mm e reduzindo o peso do PDF. A arte de monitoramento usa
+a versão `v3`, com tomadas de ar afastadas da vegetação. As versões anteriores
+permanecem no histórico. A figura de fogo reutiliza o mesmo recorte
 nos painéis de ocorrência e detecção, com grade meramente ilustrativa.
 
 Conferir as 11 figuras na introdução e no desenvolvimento, as três subseções
@@ -304,7 +307,7 @@ Executar `python3 scripts/check_cap10.py` antes da renderização e `python3 scr
 
 ### Figuras do capítulo 16: comunicação de risco
 
-Recompor a sequência atual de dez figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap16_art.py`, no ambiente com Pillow e Playwright descrito acima. O comando aceita números editoriais de `1` a `10` para exportação seletiva. A série original de oito figuras permanece em `scripts/production/serie16_art.py`, com seletores históricos `01` a `08`: cinco aquarelas e três diagramas. Dois novos diagramas completam o capítulo. Os originais, os prompts completos, os SVGs editáveis, os PNGs em cinza e os manifestos ficam em `assets/figures`. A figura editorial 16.8, de código histórico CAP16-07, utiliza a versão `v3`, sem vasos na área de acolhimento; as versões anteriores foram preservadas. Os oito comentários `ARTE CAP16-01` a `ARTE CAP16-08`, no capítulo, documentam finalidade, composição, rótulos, fontes, legenda e texto alternativo da série original.
+Recompor a sequência atual de dez figuras com `DICAS_BROWSER_CHANNEL=chrome python scripts/build_cap16_art.py`, no ambiente com Pillow e Playwright descrito acima. O comando aceita números editoriais de `1` a `10` para exportação seletiva. A série original de oito figuras permanece em `scripts/production/serie16_art.py`, com seletores históricos `01` a `08`: cinco aquarelas e três diagramas. Dois novos diagramas completam o capítulo. Os originais, os prompts completos, os SVGs editáveis, os PNGs em cinza e os manifestos ficam em `assets/figures`. A figura editorial 16.8, de código histórico CAP16-07, utiliza a versão `v4`, sem vasos na área de acolhimento. As versões anteriores foram preservadas. Os oito comentários `ARTE CAP16-01` a `ARTE CAP16-08`, no capítulo, documentam finalidade, composição, rótulos, fontes, legenda e texto alternativo da série original.
 
 As composições incorporam Source Sans 3, mantêm texto e setas editáveis e usam largura de 117 mm na impressão. Os PNGs têm 1800 px, cerca de 391 ppi nessa largura; as aquarelas preservam aproximadamente 341 ppi efetivos nos originais. As cenas são hipotéticas e não apresentam dados observados. A imagem de sinos é genérica e não reconstitui um episódio histórico. O manifesto registra hashes, dimensões, referência de estilo e histórico de edição.
 

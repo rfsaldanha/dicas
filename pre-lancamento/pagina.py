@@ -107,7 +107,7 @@ def indicators(root):
 
 
 def images(author):
-    with Image.open(ROOT / "assets/cover/territorio-e-cuidado-v4.png") as cover:
+    with Image.open(ROOT / "assets/cover/territorio-e-cuidado-v5.png") as cover:
         if cover.size != (1536, 1024):
             raise ValueError("Confira as proporções da aquarela da capa.")
         small = cover.resize((720, 480), Image.Resampling.LANCZOS)
@@ -158,8 +158,8 @@ def public_files():
         previsao=escape(config["previsao"]),
         descricao=escape(f'{config["previsao"]}. O livro apresentará métodos para construir '
                          'e interpretar indicadores de clima e ambiente em saúde pública.'),
-        alternativo="Aquarela de um bairro visto do alto, com moradias, uma praça arborizada, "
-                    "uma unidade de saúde e um córrego.",
+        alternativo="Praça arborizada vista de cima, com crianças jogando bola, moradores nos bancos, "
+                    "um córrego e uma unidade de saúde.",
         sumario=toc,
     )
     files = {

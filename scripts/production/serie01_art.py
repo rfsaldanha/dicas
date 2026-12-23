@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Compõe a aquarela existente com rótulos vetoriais e exporta o miolo em cinza."""
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 from pathlib import Path
 from figure_style import write_svg
 from render_figure import export_print
 import base64
+import json
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / 'assets/figures'
-SOURCE = ART / 'arte-cap01-02-diagrama-v3.png'
+SOURCE = ART / current_raster('arte-cap01-02-diagrama-v3.png')
 SVG = ART / 'arte-cap01-02-diagrama.svg'
 PRINT = ART / 'arte-cap01-02-diagrama-print.png'
 
@@ -26,7 +27,7 @@ encoded = base64.b64encode(SOURCE.read_bytes()).decode('ascii')
 parts = [canonical_name(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="1400" viewBox="0 0 1500 1400" role="img" aria-labelledby="title desc">
 <title id="title">Do fenômeno ambiental à ação em saúde</title>
 <desc id="desc">Cinco cenas hipotéticas em aquarela ilustram perigo, exposição, efeitos, resposta e proteção. As setas ligam perigo e proteção à exposição, exposição a efeitos e efeitos à resposta. Duas setas pontilhadas indicam a ação sobre exposição e proteção. As cenas se passam em bairro urbano com prédios residenciais, casas, comércio, calçadas e arborização.</desc>
-<metadata>Composição editorial para Dados e Indicadores de Clima e Ambiente para a Saúde. Aquarela: ferramenta integrada image_gen; prompt em arte-cap01-02-diagrama-v3.prompt.txt. Referência visual: assets/references/aquarela-grafite-nanquim.png, fornecida pelo autor. Montagem: scripts/production/serie01_art.py. Licença: a mesma dos textos autorais da obra.</metadata>
+<metadata>{escape(json.dumps(watercolor_credits(SOURCE, composition=__file__), ensure_ascii=False))}</metadata>
 <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 L0 8 Z" fill="#555"/></marker></defs>
 <rect width="1500" height="1400" fill="white"/>
 <image x="560" y="65" width="930" height="1162.14" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,{encoded}"/>
@@ -52,6 +53,6 @@ parts += [
     '</g></svg>'
 ]
 write_svg(SVG, '\n'.join(parts))
-export_print(SVG, PRINT)
+export_print(SVG, PRINT, width=1800)
 print(SVG.relative_to(ROOT))
 print(PRINT.relative_to(ROOT))

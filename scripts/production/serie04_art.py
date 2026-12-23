@@ -219,7 +219,7 @@ def compose(a):
         dpi=native_width/(used_mm/25.4)
         if dpi < 300:
             raise ValueError(f"Resolução efetiva insuficiente: {a['number']} {item['name']} {dpi:.1f} dpi")
-    metadata=json.dumps({
+    info = {
         'kind':a.get('kind','raster'),'tool':a['tool'],'tool_version':a['tool_version'],'prompt':a['prompt'],
         'reference':a.get('reference'),'reference_delivery':a.get('reference_delivery'),
         'previous_source':a.get('previous_source'),
@@ -228,8 +228,11 @@ def compose(a):
         'sha256_original':hashlib.sha256(data).hexdigest() if raster else None,
         'interventions':a.get('assembly','Inspeção visual; disposição e recorte de vinhetas; limites, conexões e rótulos em SVG; exportação em cinza.'),
         'license':a['license'],'reproduce':'python3 scripts/production/serie04_art.py '+a['number'],
-        'maximum_print_width_mm':120,'placements':placements},ensure_ascii=False)
+        'maximum_print_width_mm':120,'placements':placements}
     encoded=base64.b64encode(data).decode('ascii')
+    if raster:
+        info.update(a)
+    metadata = json.dumps(info, ensure_ascii=False)
     raster_def = f'<image id="aquarela" width="{sw}" height="{sh}" xlink:href="data:image/png;base64,{encoded}"/>' if raster else ''
     svg=ART/a['svg'];out=ART/a['print']
     write_svg(svg, f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
@@ -239,7 +242,7 @@ def compose(a):
 <marker id="arrow" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L16 7 L0 14 Z" fill="#4c5553"/></marker></defs>
 <rect width="{width}" height="{height}" fill="white"/>
 <g font-family="Libertinus Serif, Georgia, serif" fill="{INK}">'''+ '\n'.join(parts)+'</g></svg>\n')
-    export_print(svg, out, width=2400, require_raster=raster)
+    export_print(svg, out, width=1800 if raster else 2400, require_raster=raster)
     print(svg.relative_to(ROOT),flush=True)
 
 

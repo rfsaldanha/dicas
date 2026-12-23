@@ -1,6 +1,6 @@
 # Vinhetas de abertura
 
-As aberturas dos capítulos 1 a 16 são paisagens brasileiras hipotéticas sem pessoas, em aquarela com grafite e nanquim, cores suaves e bordas dissolvidas. Cada capítulo tem uma composição própria; a técnica e a paleta formam a identidade comum.
+Os capítulos 1 a 16 abrem com paisagens brasileiras hipotéticas em nanquim e aquarela. O traço solto e as aguadas de amarelo, ocre, verde e azul seguem a nova capa. Pedestres, moradores e equipes de saúde aparecem quando ajudam a situar a cena.
 
 | Capítulo | Nome-base ativo |
 |---|---|
@@ -21,6 +21,6 @@ As aberturas dos capítulos 1 a 16 são paisagens brasileiras hipotéticas sem p
 | 15 — Análise de situação de saúde e decisão pública | `cap15-abertura-indicador-decisao` |
 | 16 — Comunicação de risco em saúde e clima | `cap16-abertura-comunicacao-risco` |
 
-`sh scripts/build_chapter_opening.sh` prepara toda a série; argumentos selecionam capítulos, como `12 13 14 16`. Os derivados têm 2400 × 600 pixels: WebP colorido e PNG em cinza. O recorte retira papel e acrescenta respiro, sem ampliar a pintura. Os originais, prompts e créditos registram versões e dimensões reais.
+O comando `sh scripts/build_chapter_opening.sh` prepara toda a série. Argumentos selecionam capítulos, como `12 13 14 16`. Os originais ativos são `v4` no capítulo 1, `v3` nos capítulos 3 a 5 e `v2` nos demais. O recorte central de 600 pixels recebe margens laterais brancas. Os derivados têm 2400 × 600 pixels, em WebP colorido e PNG em cinza. Os créditos indicam a versão, a descrição acessível, as dimensões e o arquivo de instruções de cada aquarela.
 
-As aberturas ficam acima do título na web e abaixo dele no PDF, no mesmo bloco indivisível. Não recebem número ou legenda e não entram na lista de figuras. A abertura do capítulo 15 foi preservada na revisão da Parte III. Experiências anteriores, inclusive as variantes Turner, permanecem arquivadas e não são usadas nas aberturas ativas. A correspondência com os nomes anteriores está em `assets/artwork-renames.json`.
+As aberturas ficam acima do título na web e abaixo dele no PDF, no mesmo bloco indivisível. Não recebem número ou legenda e não entram na lista de figuras. Experiências anteriores, inclusive as variantes Turner, permanecem arquivadas e não são usadas nas aberturas ativas. A correspondência com os nomes anteriores está em `assets/artwork-renames.json`.

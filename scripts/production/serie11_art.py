@@ -4,9 +4,8 @@
 DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie11_art.py [00 ... 08]
 Os originais são produzidos com image_gen; rótulos e relações são editáveis.
 """
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 import base64
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -38,7 +37,7 @@ def arrow(d,dashed=False):
 
 
 def picture(n):
-    sw,sh=Image.open(ART/canonical_name(f'arte-cap11-{n}-v1.png')).size
+    sw,sh=Image.open(ART/current_raster(canonical_name(f'arte-cap11-{n}-v1.png'))).size
     return f'<svg x="30" y="0" width="1740" height="{1740*sh/sw}" viewBox="0 0 {sw} {sh}"><use href="#aquarela"/></svg>'
 
 def three(y,items,h=220):
@@ -101,12 +100,10 @@ def build(spec):
               max_print_width_mm=120,print_export_width_px=1800)
     definition=''
     if watercolor:
-        original=ART/canonical_name(f'arte-cap11-{number}-v1.png')
+        original=ART/current_raster(canonical_name(f'arte-cap11-{number}-v1.png'))
         sw,sh=Image.open(original).size
-        meta.update(raster=original.name,prompt=original.with_suffix('.prompt.txt').name,tool='image_gen',tool_version='Não informada pela ferramenta',
-                    reference='assets/references/aquarela-grafite-nanquim.png',reference_delivery='Prévia JPEG de 800 × 533 px exibida antes de cada geração; num_last_images_to_include=1. Leitura direta indisponível por falha de isolamento.',
-                    original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
-                    min_effective_raster_ppi=round(sw/(120/25.4),1))
+        meta.update(watercolor_credits(original))
+        meta['min_effective_raster_ppi']=round(sw/(120/25.4),1)
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
         definition=f'<image id="aquarela" width="{sw}" height="{sh}" href="data:image/png;base64,{encoded}"/>'
     document=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="{height}" viewBox="0 0 1800 {height}" role="img" aria-labelledby="title desc">

@@ -168,71 +168,71 @@
   }
 }
 
-// Vinhetas dos capítulos 1 a 11 e 15, identificadas pelo título editorial.
+// Vinhetas dos capítulos 1 a 16, identificadas pelo título editorial.
 #let dicas-chapter-openings = (
   "Exposição e vulnerabilidade socioambiental": (
     source: "assets/openings/cap12-abertura-exposicao-vulnerabilidade-print.png",
-    alt: "Bairro brasileiro hipotético com moradias, comércio, acessos, arborização, córrego e unidade de saúde; diferentes condições de exposição e proteção no território.",
+    alt: "Moradores circulam por trechos ensolarados e arborizados de um bairro com comércio, ponto de ônibus, córrego e unidade de saúde.",
   ),
   "Efeitos na saúde: mensuração e atribuição": (
     source: "assets/openings/cap13-abertura-efeitos-saude-print.png",
-    alt: "Território brasileiro hipotético com moradias, comércio, unidade básica de saúde e hospital, mostrando diferentes espaços relacionados ao cuidado.",
+    alt: "Uma rua liga as moradias a uma unidade de saúde com rampa. À direita, uma ambulância está estacionada diante de um hospital.",
   ),
   "Resiliência dos sistemas de saúde": (
     source: "assets/openings/cap14-abertura-resiliencia-saude-print.png",
-    alt: "Unidade de saúde hipotética com acesso desobstruído, reservatório fechado, painéis solares e abrigo técnico, integrada a um bairro brasileiro.",
+    alt: "A unidade de saúde tem rampa livre, painéis solares na cobertura, reservatório elevado e abrigo técnico. Pessoas conversam à sombra de uma árvore.",
   ),
   "Comunicação de risco em saúde e clima": (
     source: "assets/openings/cap16-abertura-comunicacao-risco-print.png",
-    alt: "Praça, centro comunitário, unidade de saúde e ruas acessíveis em bairro hipotético, com quadro de avisos vazio e antena de rádio discretos.",
+    alt: "Moradores conversam em roda na praça entre o centro comunitário e a unidade de saúde. Há um quadro de avisos e uma antena de rádio.",
   ),
   "Análise de situação de saúde e decisão pública": (
     source: "assets/openings/cap15-abertura-indicador-decisao-print.png",
-    alt: "Aquarela de cidade brasileira hipotética sem pessoas, com rio, ponte ligando bairros, vias ribeirinhas, praça arborizada e edifícios públicos. Luz suave e traços delicados destacam as conexões entre território, acesso e serviços.",
+    alt: "Pedestres atravessam a ponte entre dois bairros. Na margem do rio, uma via acompanha a praça arborizada e os edifícios públicos.",
   ),
   "Clima, ambiente e saúde pública": (
     source: "assets/openings/cap01-abertura-clima-ambiente-saude-print.png",
-    alt: "Aquarela panorâmica de um bairro brasileiro hipotético, sem pessoas: casas e prédios, ruas arborizadas, rio com margens vegetadas e ponte, sob sol à esquerda e nuvens de chuva à direita. Uma pequena edificação com rampa integra a paisagem.",
+    alt: "Pedestres e ciclistas passam diante de uma unidade de saúde sob o sol. Uma ponte atravessa o rio e, na outra margem, chove sobre parte do bairro.",
   ),
   "Mudança climática, planejamento e resposta do SUS": (
     source: "assets/openings/cap02-abertura-planejamento-resposta-sus-print.png",
-    alt: "Paisagem urbana hipotética sem pessoas: unidade de saúde com entrada coberta e rampa, ruas arborizadas, casas e prédios, drenagem, jardim de chuva e reservatório de água, sob nuvens de chuva ao fundo. A infraestrutura remete ao acesso e ao funcionamento dos serviços diante das condições climáticas.",
+    alt: "Uma rua molhada passa diante de uma unidade de saúde com rampa, entrada coberta, jardim de chuva e reservatório elevado. Pessoas chegam ao prédio enquanto chove ao longe.",
   ),
   "Dados, variáveis, índices e indicadores": (
     source: "assets/openings/cap03-abertura-dados-indicadores-print.png",
-    alt: "Paisagem hipotética sem pessoas: estação meteorológica em amplo terreno de grama baixa, com abrigo ventilado de sensores, pluviômetro e mastro com anemômetro. Ao fundo, curso d’água, vegetação e cidade, com edifícios e árvores afastados dos instrumentos.",
+    alt: "Em um gramado aberto, um abrigo meteorológico, um pluviômetro e um mastro com sensores de vento ficam afastados das árvores e dos edifícios do outro lado do rio.",
   ),
   "Integração de dados: espaço, tempo e qualidade": (
     source: "assets/openings/cap04-abertura-espaco-tempo-qualidade-print.png",
-    alt: "Panorama hipotético sem pessoas de uma bacia com encosta arborizada, área agrícola, rio no vale e bairro denso. Pequenos conjuntos de instrumentos ocupam terrenos abertos em cotas distintas, destacando diferenças de relevo, entorno e representatividade das observações.",
+    alt: "Duas estações de observação ocupam terrenos abertos em diferentes altitudes. O rio percorre o vale entre a encosta arborizada, as lavouras e o bairro.",
   ),
   "Seleção de fontes e qualificação de indicadores": (
     source: "assets/openings/cap05-abertura-fontes-fichas-print.png",
-    alt: "Paisagem hipotética sem pessoas de um pequeno núcleo urbano: instalação de monitoramento ambiental, estação meteorológica em gramado aberto, sensor junto ao rio e estabelecimento de saúde integrado às ruas, casas e prédios. A cena remete a diferentes origens dos dados.",
+    alt: "Uma estação meteorológica ocupa um gramado aberto. Uma pessoa verifica um sensor junto ao rio. Na outra margem, há uma cabine de monitoramento e uma unidade de saúde.",
   ),
   "Temperatura e condições térmicas": (
     source: "assets/openings/cap06-abertura-temperatura-condicoes-termicas-print.png",
-    alt: "Aquarela de bairro brasileiro hipotético sem pessoas, sob sol: rua pavimentada e telhados expostos contrastam com uma praça arborizada e caminhos sombreados, remetendo às diferentes condições térmicas do território.",
+    alt: "Um pedestre atravessa um trecho ensolarado da rua. Na praça vizinha, pessoas caminham ou descansam à sombra das árvores.",
   ),
   "Precipitação, secas, inundações e deslizamentos": (
     source: "assets/openings/cap07-abertura-precipitacao-secas-eventos-hidrologicos-print.png",
-    alt: "Aquarela de vale brasileiro hipotético sem pessoas, com rio sinuoso, margens parcialmente expostas, vegetação seca no primeiro plano e chuva localizada sobre encostas distantes. A paisagem remete à distribuição da água e das chuvas.",
+    alt: "Um rio com trechos de margem expostos atravessa o vale. Há vegetação seca em primeiro plano e chuva localizada sobre as encostas ao fundo.",
   ),
   "Qualidade do ar, queimadas e fumaça": (
     source: "assets/openings/cap08-abertura-qualidade-ar-queimadas-fumaca-print.png",
-    alt: "Aquarela de transição rural e urbana brasileira hipotética sem pessoas. Uma queimada distante em vegetação baixa emite fumaça que se dispersa sobre o vale em direção a um bairro, mantendo relevo e construções visíveis.",
+    alt: "A fumaça de uma queimada na vegetação baixa se dispersa pelo vale em direção a uma área residencial.",
   ),
   "Água, saneamento e higiene": (
     source: "assets/openings/cap09-abertura-agua-saneamento-qualidade-ambiental-print.png",
-    alt: "Aquarela de bairro brasileiro hipotético sem pessoas, articulando manancial, instalação de tratamento, reservatório fechado, moradias, equipamento de saúde e drenagem de rua. A cena remete à infraestrutura de água e saneamento.",
+    alt: "Um manancial, tanques de tratamento e um reservatório elevado integram a paisagem do bairro. Moradores passam pela unidade de saúde, perto de uma grelha de drenagem.",
   ),
   "Uso e cobertura da terra, vegetação e ambiente urbano": (
     source: "assets/openings/cap10-abertura-uso-cobertura-terra-ambiente-urbano-print.png",
-    alt: "Aquarela em vista elevada de território brasileiro hipotético sem pessoas: mata, cultivos, curso d’água com vegetação ciliar, bairros de diferentes densidades, parque e áreas pavimentadas formam um mosaico contínuo.",
+    alt: "Vista elevada de uma área de mata e cultivo, de um rio com vegetação nas margens e de um bairro com casas, edifícios, ruas pavimentadas e um parque.",
   ),
   "Eventos meteorológicos severos e desastres": (
     source: "assets/openings/cap11-abertura-eventos-severos-desastres-print.png",
-    alt: "Aquarela de bairro brasileiro hipotético sem pessoas após tempestade: galhos e uma árvore caída interrompem uma rua lateral, há alagamento localizado e uma via seca conduz a um edifício público. A cena relaciona danos e acesso aos serviços.",
+    alt: "Uma árvore caída bloqueia a rua alagada após a tempestade. Moradores seguem por uma via seca até um edifício público.",
   ),
 )
 

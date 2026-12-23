@@ -116,11 +116,7 @@ def compose(a):
     sw, sh = struct.unpack('>II', data[16:24])
     width, height, parts = layout(a['number'], sw, sh)
     encoded = base64.b64encode(data).decode('ascii')
-    metadata = (f"Elaboração para esta obra. Ferramenta integrada image_gen; versão não informada. "
-                f"Prompt: {a['prompt']}. Referência visual inspecionada pelo assistente: {a['reference']}; "
-                f"estilo descrito no prompt, sem anexação do arquivo por falha do sandbox. "
-                f"Composição editorial com rótulos e setas editáveis. Cenas conceituais sem dados observados. "
-                f"Reprodução: python3 scripts/production/serie06_art.py {a['number']}. Arquivos autorais: CC BY-NC-ND 4.0.")
+    metadata = json.dumps(a, ensure_ascii=False)
     svg = ART/a['svg']
     write_svg(svg, f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(a['title'])}</title><desc id="desc">{escape(a['alt'])}</desc>
@@ -129,7 +125,7 @@ def compose(a):
 <marker id="arrow" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L16 7 L0 14 Z" fill="#4c5553"/></marker></defs>
 <rect width="{width}" height="{height}" fill="white"/>
 <g font-family="Libertinus Serif, Georgia, serif" fill="#303b36">'''+'\n'.join(parts)+'</g></svg>\n')
-    export_print(svg, ART/a['print'])
+    export_print(svg, ART/a['print'], width=1800)
     print(svg.relative_to(ROOT), flush=True)
 
 

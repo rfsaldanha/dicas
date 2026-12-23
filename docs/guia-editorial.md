@@ -101,17 +101,17 @@ As fontes estão incorporadas ao projeto em `assets/fonts`, com versões, licen�
 
 Na impressão, colocar a rubrica “CAPÍTULO” e o número acima do título. Na web, manter número e título na mesma linha tipográfica, formando um único cabeçalho; o número não deve aparecer isolado. Aberturas de parte usam algarismo romano, título e um filete de 0,5 pt, com espaço generoso. Os cabeçalhos correntes são discretos e as páginas deliberadamente vazias não recebem fólio.
 
-As aberturas dos capítulos 1 a 16 usam vinhetas em aquarela com grafite e nanquim delicados, cores suaves e bordas dissolvidas, na largura da coluna e em proporção 4:1. Na web, ficam entre o breadcrumb e o título; no PDF, abaixo do título e no mesmo bloco indivisível. As paisagens são hipotéticas e não contêm pessoas, nem silhuetas em janelas. Equipamentos podem integrar a cena, com escala e instalação plausíveis; estações devem ocupar terrenos abertos, afastadas de árvores e edificações próximas. Como partes da abertura, as vinhetas não recebem número nem legenda de figura e não entram na lista de figuras. Cada uma tem texto alternativo; originais, prompts, créditos e condições de uso ficam em `assets/openings`. A web usa cor; o miolo usa escala de cinza.
+Os capítulos 1 a 16 abrem com vinhetas em nanquim e aquarela na largura da coluna, em proporção 4:1. Na web, a vinheta colorida fica entre o caminho de navegação e o título. No miolo em cinza, fica abaixo do título, no mesmo bloco indivisível. A paisagem é hipotética. Pessoas em atividades cotidianas ajudam a mostrar a escala e o uso dos espaços quando pertinentes à cena. Estações meteorológicas devem ocupar terrenos abertos, afastadas de árvores e edificações próximas. As vinhetas têm texto alternativo, dispensam numeração e legenda e ficam fora da lista de figuras. Originais, instruções de geração, créditos e condições de uso ficam em `assets/openings`.
 
-A série distingue contexto ambiental e saúde (capítulo 1), infraestrutura e continuidade dos serviços (2), observação dos fenômenos (3), diversidade territorial e representatividade (4) e diferentes origens dos dados (5). As paisagens sintetizam esses temas sem codificar magnitudes, resultados empíricos ou garantias de desempenho. A abertura aprovada do capítulo 1 permanece como referência de composição e tratamento visual dos capítulos 1 a 16. A série continua com condições térmicas (6), distribuição da água e das chuvas (7), transporte de fumaça (8), infraestrutura de água e saneamento (9), mosaico de usos e coberturas (10), danos e acesso após tempestade (11) exposição e condições de proteção (12), território e cuidado (13), infraestrutura dos serviços (14), conexões territoriais e serviços públicos (15) e espaços de comunicação e participação (16).
+A série distingue contexto ambiental e saúde (capítulo 1), infraestrutura e continuidade dos serviços (2), observação dos fenômenos (3), diversidade territorial e representatividade (4) e diferentes origens dos dados (5). As paisagens sintetizam esses temas sem codificar magnitudes, resultados empíricos ou garantias de desempenho. A série continua com condições térmicas (6), distribuição da água e das chuvas (7), transporte de fumaça (8), infraestrutura de água e saneamento (9), mosaico de usos e coberturas (10), danos e acesso após tempestade (11), exposição e condições de proteção (12), território e cuidado (13), infraestrutura dos serviços (14), conexões territoriais e serviços públicos (15) e espaços de comunicação e participação (16).
 
-A abertura do capítulo 15 foi reinterpretada na mesma aquarela suave dos capítulos anteriores, preservando rio, ponte, bairros e equipamentos públicos. As experiências inspiradas em William Turner dos capítulos 1 a 5 e 15 permanecem arquivadas com seus prompts e créditos, sem uso nas aberturas ativas.
+A capa orienta a paleta e o traço das 16 aberturas. Os originais e as instruções de geração das séries anteriores permanecem arquivados.
 
 ### Capa e abertura web
 
 A capa frontal usa fundo branco, título verde alinhado à esquerda em três linhas — “Dados e Indicadores”, “de Clima e Ambiente”, “para a Saúde” — em Libertinus Serif 28 pt, entrelinha de 32 pt. A cena contínua ocupa a metade inferior; o autor aparece no rodapé em Source Sans 3, 11 pt. A composição editável está em `assets/cover/capa.typ`; prompt, referência, ferramenta e intervenções da ilustração constam no mesmo diretório. A largura de uso da arte é 128 mm, equivalente a 304,8 ppi no original de 1536 pixels.
 
-A ilustração atual da capa (`territorio-e-cuidado-v4.png`) é uma vista aérea oblíqua de poucas quadras. Moradias, pequenos edifícios, comércio, praça, unidade de saúde e um córrego com margens vegetadas formam um território contínuo. Pessoas aparecem pequenas, na escala dos passeios e edifícios. A leitura da malha urbana e dos acessos tem prioridade sobre detalhes; manter a mesma perspectiva em toda a imagem. A composição foi criada do zero, usando a referência da série apenas para técnica e paleta. As alternativas anteriores e seus prompts ficam arquivados no mesmo diretório.
+A capa (`territorio-e-cuidado-v5.png`) mostra uma praça brasileira vista de cima. Bancos curvos acompanham o espaço de brincar. As pessoas circulam entre as árvores, o córrego e a unidade de saúde. A praça e as ruas formam uma cena contínua. A página de pré-lançamento e a imagem de compartilhamento usam essa mesma aquarela. As alternativas anteriores e seus créditos ficam em `assets/cover`.
 
 A página inicial retoma título, autoria e cena da capa. A coluna de leitura usa 672 px no grid nativo do Quarto, aproximadamente 76 caracteres na tipografia adotada; links no texto são sublinhados e controles têm foco visível. Figuras usam `column-page-right` apenas na web: ocupam também a margem direita, com recolhimento automático do índice lateral nas regiões de sobreposição. As legendas permanecem abaixo da figura. No celular, as figuras retornam à largura disponível; fórmulas e tabelas extensas podem rolar dentro da coluna.
 
@@ -145,18 +145,18 @@ Na etapa de planejamento de arte, marcar o local com um comentário HTML no QMD 
 
 Ao incorporar a arte aprovada, atribuir identificador `fig-` apenas às figuras novas e acrescentar sua referência no texto, legenda, fonte, autoria, licença e texto alternativo. Nos redesenhos, preservar o identificador existente e a integridade das relações conceituais. A numeração acompanha a ordem das figuras; na revisão do capítulo 1, a ilustração de tempo, clima e ambiente passa a abrir a sequência. Códigos de produção como CAP1-07 não são números editoriais.
 
-### Direção de arte: aquarela, grafite e nanquim
+### Direção de arte em nanquim e aquarela
 
-Ilustração editorial em aquarela tradicional translúcida, combinada com traços finos e espontâneos de lápis grafite e nanquim. Contornos parcialmente abertos, hachuras leves e marcas discretas de rascunho. Textura sutil de papel aquarela, pigmentação irregular e transições suaves. Paleta de verdes naturais, azuis acinzentados, ocres e terracota, com saturação moderada. Preservar áreas de papel branco e bordas irregulares que se dissolvem no fundo. Pessoas com proporções naturais e diversidade de tons de pele. Linguagem visual madura, acolhedora e adequada à divulgação científica para adultos.
+Usar traços finos de nanquim preto, com contornos abertos e linhas que se cruzam nos cantos de fachadas, árvores e bancos. Aplicar aquarela translúcida em manchas soltas, com pequenas variações entre os limites da tinta e os do desenho. Reservar áreas de papel claro entre as cenas e nas margens. Distribuir verdes, amarelo, ocre e azuis com pequenos acentos de vermelho. Usar respingos esparsos longe dos instrumentos, letras e setas. Nas vistas de conjunto, representar as pessoas com poucos traços e gestos legíveis. Nas cenas de cuidado e trabalho, manter a clareza das ações e dos instrumentos.
 
-A referência visual da série foi fornecida pelo autor e está preservada em `assets/references/aquarela-grafite-nanquim.png`. Usá-la em todas as gerações para manter o tratamento de luz, pigmentos, contornos e figuras humanas.
+A referência de estilo desta edição é uma aquarela de praça fornecida pelo autor. A capa `assets/cover/territorio-e-cuidado-v5.png` registra a interpretação adotada para a série. A referência `assets/references/aquarela-grafite-nanquim.png` pertence à edição anterior.
 
 | Elemento | Padrão para toda a série |
 |---|---|
-| Traço | Traços finos e espontâneos de grafite e nanquim; contornos parcialmente abertos, hachuras leves e marcas discretas de rascunho |
-| Água e infraestrutura | Azuis acinzentados, com pigmentação irregular e transições suaves |
-| Vegetação e proteção | Verdes naturais, com variação de pigmentos e saturação moderada |
-| Calor e pressão ambiental | Ocres e terracota, com saturação moderada |
+| Traço | Nanquim preto, contornos abertos, linhas rápidas, por vezes duplas |
+| Água e infraestrutura | Aguadas de azul cerúleo e azul-petróleo com reservas de papel |
+| Vegetação e proteção | Verde-folha, amarelo e verde-oliva em manchas translúcidas |
+| Calor e pressão ambiental | Ocre, amarelo, terracota e pequenos acentos de vermelho |
 | Perspectiva | Levemente elevada nas cenas; frontal nos esquemas abstratos |
 | Pessoas | Proporções naturais, diversidade de tons de pele, idades e condições de vida; dignidade e ausência de caricaturas |
 | Composição | Poucos elementos por vinheta, margens generosas e espaços previstos para textos e conexões |
@@ -175,9 +175,9 @@ Em cenas internas, usar as vistas das janelas e a arquitetura dos serviços para
 
 Nas revisões de paisagem, preservar o original e seu prompt e salvar a nova arte e o prompt efetivamente utilizado em arquivos versionados. Atualizar a fonte nos montadores e manifestos, os créditos e os textos alternativos, mantendo os identificadores e os nomes das composições publicadas. Conferir a correspondência entre vistas do mesmo bairro e reutilizar o mesmo raster nos painéis que comparam suportes, escalas ou zoneamentos.
 
-Cada prompt deve conter o padrão visual completo, seguido de função conceitual, composição, proporção e elementos obrigatórios da cena. Os prompts das aquarelas do capítulo 1 usam o mesmo parágrafo de direção de arte. Manter esse parágrafo idêntico nas próximas solicitações e alterar apenas a parte específica de cada imagem. Diagramas exclusivamente vetoriais dispensam geração de aquarela, mantendo tipografia, paleta e acessibilidade.
+Registrar a técnica, a função conceitual, a proporção e os elementos necessários à cena em cada instrução de geração. Guardar o texto integral junto ao respectivo original. Os diagramas exclusivamente vetoriais mantêm a tipografia, a paleta e os recursos de acessibilidade do livro.
 
-Anexar `assets/references/aquarela-grafite-nanquim.png` como referência de estilo às solicitações. Quando uma arte existente servir também de referência de conteúdo ou disposição, identificar separadamente o papel de cada imagem. Conferir lado a lado paleta, peso do traço, textura, perspectiva, simplificação dos personagens e densidade de elementos. A constância da série depende da referência visual e da revisão, além do texto do prompt.
+Usar a capa como referência de estilo nas próximas gerações. Quando uma arte anterior orientar a disposição dos elementos, identificar separadamente a função de cada imagem. Conferir lado a lado a paleta, o peso do traço, a textura, a perspectiva, a representação das pessoas e a densidade dos elementos.
 
 Gerar as cenas sem palavras ou números e reservar áreas para os rótulos. Compor setas, textos e legendas na diagramação, conferindo cada relação com o texto científico. Distinguir ilustração conceitual de observação empírica; identificar territórios hipotéticos e propostas conceituais em desenvolvimento quando aplicável.
 

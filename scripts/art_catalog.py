@@ -3,15 +3,49 @@
 O catálogo usa a ordem de leitura; os compositores preservam seus seletores de
 produção. A tabela de migração torna explícita a correspondência entre ambos.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 from functools import lru_cache
 
 ROOT=Path(__file__).resolve().parent.parent
+
+@lru_cache(maxsize=1)
+def watercolor_editions():
+    """Pares de originais, independentes da migração de nomes editoriais."""
+    return json.loads((ROOT/'assets/figures/aquarelas.json').read_text())
+
+def current_raster(filename):
+    """Resolve uma única edição. Artes arquivadas conservam a versão anterior."""
+    return watercolor_editions().get(filename, filename)
+
+def watercolor_credits(path, *, composition=None):
+    """Metadados do original efetivamente incorporado ao SVG."""
+    data = path.read_bytes()
+    before = next((old for old, new in watercolor_editions().items() if new == path.name), None)
+    if before is None:
+        raise ValueError(f'Original sem registro em aquarelas.json: {path.name}')
+    credits = {
+        'watercolor': True,
+        'raster': path.name,
+        'prompt': path.with_suffix('.prompt.txt').name,
+        'previous_raster': before,
+        'original_dimensions_px': list(struct.unpack('>II', data[16:24])),
+        'sha256_original': hashlib.sha256(data).hexdigest(),
+        'tool': 'image_gen',
+        'tool_version': 'Não informada pela ferramenta',
+        'reference': 'assets/cover/territorio-e-cuidado-v5.png',
+        'reference_delivery': 'Prévia do original anterior como guia de composição e nova capa como referência de nanquim e aquarela.',
+    }
+    if composition:
+        credits['composition'] = str(Path(composition).resolve().relative_to(ROOT))
+        credits['license'] = 'CC BY-NC-ND 4.0 para os arquivos autorais. Referências mantêm suas licenças.'
+    return credits
 
 @lru_cache(maxsize=1)
 def names():
@@ -41,6 +75,10 @@ def refresh_catalog():
             except ValueError:continue
             if isinstance(provenance,dict):
                 record['provenance']=provenance
+                if provenance.get('raster') in watercolor_editions().values():
+                    for key in ['refinement_prompt', 'source_prompt']:
+                        if not provenance.get(key):
+                            record.pop(key, None)
                 for key in ['raster','prompt','source','source_prompt','refinement_prompt']:
                     value=provenance.get(key)
                     if isinstance(value,str) and (ROOT/'assets/figures'/value).is_file():record[key]=value

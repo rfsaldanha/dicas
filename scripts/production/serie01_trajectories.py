@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Compõe as trajetórias com vinhetas da aquarela e conexões editáveis."""
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 from pathlib import Path
 from figure_style import write_svg
 from render_figure import export_print
 import base64
+import json
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / 'assets/figures'
-SOURCE = ART / 'arte-cap01-05-trajetorias-v2.png'
+SOURCE = ART / current_raster('arte-cap01-05-trajetorias-v2.png')
 SVG = ART / 'arte-cap01-05-trajetorias.svg'
 PRINT = ART / 'arte-cap01-05-trajetorias-print.png'
 
@@ -34,7 +35,7 @@ encoded=base64.b64encode(SOURCE.read_bytes()).decode('ascii')
 parts=[canonical_name(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1800" viewBox="0 0 1600 1800" role="img" aria-labelledby="title desc">
 <title id="title">Trajetórias possíveis após uma inundação</title>
 <desc id="desc">Vinhetas em aquarela mostram uma inundação com três ramificações: lesão, falha de energia e acesso e perda de moradia. A lesão pode exigir reabilitação. A falha de serviços pode interromper o cuidado e, junto da perda de moradia, dificultar o acompanhamento. Retomada do tratamento e recuperação da moradia aparecem como possibilidades de apoio. Uma seta pontilhada liga um novo episódio de chuva à família ainda em recuperação. Os caminhos podem coexistir e não têm escala temporal fixa; processos graduais também podem iniciar trajetórias. Prédios, comércio, casas e calçadas situam as trajetórias em um bairro urbano hipotético.</desc>
-<metadata>Elaboração para esta obra. Ilustração: image_gen. Prompt: arte-cap01-05-trajetorias-v2.prompt.txt. Referência visual: aquarela-grafite-nanquim.png. Montagem: scripts/production/serie01_trajectories.py. Licença: a mesma dos textos autorais da obra.</metadata>
+<metadata>{escape(json.dumps(watercolor_credits(SOURCE, composition=__file__), ensure_ascii=False))}</metadata>
 <defs>
 <image id="aquarela" width="1536" height="1024" xlink:href="data:image/png;base64,{encoded}"/>
 <marker id="arrow" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10 Z" fill="#555"/></marker>
@@ -82,6 +83,6 @@ parts += [
     '</g></svg>'
 ]
 write_svg(SVG, '\n'.join(parts))
-export_print(SVG, PRINT)
+export_print(SVG, PRINT, width=1800)
 print(SVG.relative_to(ROOT))
 print(PRINT.relative_to(ROOT))

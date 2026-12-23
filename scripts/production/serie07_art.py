@@ -4,9 +4,8 @@
 Uso: DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie07_art.py [00 ... 17]
 Cenas produzidas com image_gen; rótulos e relações permanecem editáveis.
 """
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 import base64
-import hashlib
 import json
 import io
 import sys
@@ -122,7 +121,7 @@ def arrow(d, dashed=False):
 
 def raster_path(number):
     version = RASTER_VERSIONS.get(number, 'v1')
-    return ART / canonical_name(f'arte-cap7-{number}-{version}.png')
+    return ART / current_raster(canonical_name(f'arte-cap7-{number}-{version}.png'))
 
 
 def picture(number, x, y, w, h, crop=None):
@@ -136,7 +135,7 @@ def layout(n):
     p = []
     if n == '00':
         sw, sh = Image.open(raster_path(n)).size
-        p += [picture(n, 30, 0, 1740, 590, (0, 0, sw, sh*.74)),
+        p += [picture(n, 30, 0, 1740, 590, (0, 0, sw, sh*.88)),
               text(450, 610, 'Calor'), text(1350, 610, 'Frio'),
               panel(40, 660, 750, 210, 'Condições térmicas',
                     ['Ar e superfície: alvos distintos', 'Umidade, radiação e vento']),
@@ -387,7 +386,7 @@ def layout(n):
               text(280, 140, 'Entorno aberto', size=46),
               text(900, 140, 'Área urbana', size=46, weight=700),
               text(1550, 140, 'Entorno aberto', size=46),
-              picture(n, 30, 150, 1740, 710, (0, sh*.19, sw, sh*.81)),
+              picture(n, 30, 150, 1740, 710, (0, 0, sw, sh)),
               text(900, 885, 'Perfil esquemático da temperatura do ar', size=49, weight=700),
               arrow('M145 1170 V920'), arrow('M145 1170 H1730'),
               '<text x="68" y="1050" text-anchor="middle" font-size="43" '
@@ -430,42 +429,12 @@ def build(spec):
     if watercolor:
         original=raster_path(number)
         sw,sh=Image.open(original).size
-        meta.update(raster=original.name,prompt=original.with_suffix('.prompt.txt').name,
-                    tool='image_gen',tool_version='Não informada pela ferramenta',
-                    reference='assets/references/aquarela-grafite-nanquim.png',
-                    reference_delivery='Prévia JPEG de 800 × 533 px da referência, exibida na conversa.',
-                    original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
-                    min_effective_raster_ppi=round(sw/(120/25.4),1))
+        meta.update(watercolor_credits(original))
+        meta['min_effective_raster_ppi']=round(sw/(120/25.4),1)
         if number == '17':
-            meta.update(
-                reference_delivery='Arquivo original inspecionado e fornecido por referenced_image_paths; referência apenas de estilo.',
-                generation_date='2026-11-27', previous_raster='arte-cap06-10-ilhas-medicao-v1.png',
-                previous_prompt='arte-cap06-10-ilhas-medicao-v1.prompt.txt',
-                revision='v2: paisagem ao anoitecer e perfil vetorial conceitual do contraste da temperatura do ar, com referência, delta T e mecanismos de aquecimento e resfriamento.',
-                profile='Traçado conceitual sem dados, valores numéricos, unidade de distância ou escala térmica; não representa relevo nem temperatura de superfície.',
-                review='Paisagem, contraste urbano, referência, perfil separado e distinção entre ar e superfície conferidos; sem dados observados.')
-        if number=='00':
-            meta.update(
-                previous_raster='arte-cap06-01-conceitos-v1.png',
-                previous_prompt='arte-cap06-01-conceitos-v1.prompt.txt',
-                reference_delivery='Prévias JPEG exibidas na conversa: alvo v1 em 1000 × 500 px e referência visual em 975 × 650 px.',
-                revision='v2: trabalhador da construção civil no calor e pessoa em situação de rua no frio; expressões sérias, sem cenas felizes.',
-                review='Cenas, anatomia, dignidade da representação e contraste em cinza conferidos; esquema vetorial preservado; sem dados observados.')
-        if number=='07':
-            meta['reference_delivery']='Aquarela CAP7-06 como referência imediata de continuidade, derivada da referência visual da série.'
-        if number in {'13', '14'}:
-            meta.update(
-                reference_delivery='Arquivo original inspecionado e fornecido por referenced_image_paths; referência apenas de estilo.',
-                generation_date='2026-11-11',
-                review='Original inspecionado: instrumentos e anatomia plausíveis; sem números, feixes luminosos ou dados observados. Rótulos editáveis acrescentados pelo montador.')
-        if number=='15':
-            meta.update(reference_delivery='Referência original fornecida por referenced_image_paths, apenas para estilo.',
-                        generation_date='2026-11-12', previous_raster='arte-cap06-05-lst-v1.png',
-                        previous_prompt='arte-cap06-05-lst-v1.prompt.txt',
-                        previous_variants=['arte-cap06-05-lst-v1.png', 'arte-cap06-05-lst-v2.png', 'arte-cap06-05-lst-v3.png'],
-                        revision='v4 solicitada pelo autor: ponte liga a rua à outra margem em ambos os painéis; vista superior e raster térmico técnico com escala relativa vetorial, sem temperaturas numéricas.',
-                        print_processing='No painel térmico, a matiz da paleta azul–vermelho é convertida em cinza crescente; a escala acompanha a conversão. Não são calculadas temperaturas.',
-                        review='Correspondência entre rio, copas, casas, rua e solo conferida; mapa esquemático sem dados observados. Rótulos editáveis.')
+            meta['profile']='Traçado conceitual sem dados, valores numéricos, unidade de distância ou escala térmica. Não representa relevo nem temperatura de superfície.'
+        if number == '15':
+            meta['print_processing']='No painel térmico, a matiz da paleta azul–vermelho é convertida em cinza crescente. A escala acompanha a conversão. Não são calculadas temperaturas.'
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
         definition=f'<image id="aquarela" width="{sw}" height="{sh}" href="data:image/png;base64,{encoded}"/>'
     document=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="{height}" viewBox="0 0 1800 {height}" role="img" aria-labelledby="title desc">
@@ -504,9 +473,9 @@ def build(spec):
         with tempfile.TemporaryDirectory(prefix='dicas-lst-print-') as folder:
             source = Path(folder)/'lst.svg'
             source.write_text(print_svg)
-            export_print(source,ART/meta['print'],require_raster=True)
+            export_print(source,ART/meta['print'],width=1800,require_raster=True)
     else:
-        export_print(ART/meta['svg'],ART/meta['print'],require_raster=watercolor)
+        export_print(ART/meta['svg'],ART/meta['print'],width=1800 if watercolor else 2700,require_raster=watercolor)
     print(basename,flush=True)
     return meta
 

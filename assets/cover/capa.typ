@@ -16,8 +16,8 @@
 ]
 // 1536 px a 128 mm: resolução efetiva de 304,8 ppi, sem reamostragem.
 #place(top + left, dx: 16mm, dy: 100mm)[
-  #image("territorio-e-cuidado-v4.png", width: 128mm,
-    alt: "Vista aérea oblíqua de um bairro brasileiro em aquarela. Casas, pequenos edifícios e comércio se distribuem em quadras com ruas e calçadas conectadas. Uma praça arborizada fica junto a uma unidade de saúde, e um córrego com margens vegetadas acompanha a borda do bairro. Pessoas pequenas ocupam os passeios e a praça.")
+  #image("territorio-e-cuidado-v5.png", width: 128mm,
+    alt: "Vista elevada de uma praça arborizada em um bairro brasileiro. Crianças jogam bola, moradores conversam em bancos curvos e pedestres circulam entre o córrego e a unidade de saúde. Ao fundo, uma rua reúne casas, comércio e edifícios.")
 ]
 #place(bottom + left, dx: 18mm, dy: -21mm)[
   #text(font: "Source Sans 3", size: 11pt, fill: rgb("#303b36"), book.author)

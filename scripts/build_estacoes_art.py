@@ -6,7 +6,7 @@ import base64
 import csv
 import hashlib
 import json
-import sys
+import argparse
 from PIL import Image
 from figure_style import write_svg
 from render_figure import export_print
@@ -49,8 +49,8 @@ def build(slug, height, parts, title, alt, sources=(), prompts=()):
                 'type': 'aquarela e composição vetorial' if sources else 'vetorial',
                 'sources': list(sources), 'prompts': list(prompts),
                 'tool': 'image_gen integrada; versão não informada' if sources else 'Python/SVG',
-                'style_reference': 'assets/references/aquarela-grafite-nanquim.png' if sources else None,
-                'reference_transport': 'Prévia JPEG da referência fornecida na conversa; artes seguintes usaram a prancha anterior para continuidade.' if sources else None,
+                'style_reference': ('Aquarela de praça fornecida pelo autor' if 'estacoes-convencional-v2.png' in sources else 'assets/cover/territorio-e-cuidado-v5.png') if sources else None,
+                'reference_transport': 'Referência visual anexada pelo autor para a estação convencional. Para as demais, prévia da composição anterior e referência de estilo da capa.' if sources else None,
                 'license': 'CC BY-NC-ND 4.0 para arquivos autorais; fontes de dados mantêm seus termos.',
                 'review': 'Revisão técnica e visual pelo assistente; esquemas sem escala, sem dados inventados.',
                 'reproduce': 'python3 scripts/build_estacoes_art.py'}
@@ -64,7 +64,7 @@ def build(slug, height, parts, title, alt, sources=(), prompts=()):
                f'<rect width="1800" height="{height}" fill="white"/><g fill="{INK}" font-family="Libertinus Serif, Georgia, serif">' +
                ''.join(parts) + '</g></svg>')
     write_svg(svg, content)
-    export_print(svg, ART / metadata['print'], require_raster=bool(sources))
+    export_print(svg, ART / metadata['print'], width=1800 if sources else 2700, require_raster=bool(sources))
     META.append(metadata)
     print(svg.name, flush=True)
 
@@ -75,12 +75,12 @@ def plates():
               ('Heliógrafo', 'Duração do brilho solar'), ('Registrador em papel', 'Traçado ao longo do tempo')]
     for i, (title, detail) in enumerate(labels):
         x, y = 35 + (i % 2) * 900, (i // 2) * 725
-        parts += [image('estacoes-convencional-v1.png', x, y, 830, 552, ((i % 2)*768, (i // 2)*512, 768, 512)),
+        parts += [image('estacoes-convencional-v2.png', x, y, 830, 552, ((i % 2)*768, (i // 2)*512, 768, 512)),
                   text(x+415, y+613, title, 49), text(x+415, y+671, detail, 44)]
     build('convencional', 1450, parts, 'Instrumentos de observação convencional',
           'Abrigo com psicrômetro, pluviômetro, heliógrafo e registrador de papel em quatro painéis.',
-          ['estacoes-convencional-v1.png'], ['estacoes-convencional.prompt.txt'])
-    parts = [image('estacoes-automatica-v1.png', 0, 0, 1800, 1200)]
+          ['estacoes-convencional-v2.png'], ['estacoes-convencional-v2.prompt.txt'])
+    parts = [image('estacoes-automatica-v2.png', 0, 0, 1800, 1200)]
     marks = [(1210, 115), (780, 650), (430, 785), (1370, 815), (920, 985), (1090, 850)]
     labels = ['Vento: velocidade e direção', 'Temperatura e umidade protegidas', 'Pluviômetro', 'Piranômetro', 'Registrador e armazenamento', 'Painel solar e alimentação']
     for i, ((x, y), label) in enumerate(zip(marks, labels), 1):
@@ -88,8 +88,8 @@ def plates():
                   text(70+(i-1)%2*900, 1260+(i-1)//2*77, f'{i}. {label}', 45, anchor='start')]
     build('automatica', 1490, parts, 'Componentes de uma estação meteorológica automática',
           'Mastro com sensores de vento, proteção de temperatura e umidade, pluviômetro, piranômetro, registrador e painel solar.',
-          ['estacoes-automatica-v1.png'], ['estacoes-automatica.prompt.txt'])
-    parts = [image('estacoes-ar-v2.png', 0, 0, 1800, 1030, (0, 0, 1536, 880))]
+          ['estacoes-automatica-v2.png'], ['estacoes-automatica-v2.prompt.txt'])
+    parts = [image('estacoes-ar-v3.png', 0, 0, 1800, 1030, (0, 0, 1536, 880))]
     for x, title, detail in [(295, 'Analisadores automáticos', 'Entrada de ar e instrumentos'), (890, 'Análise em laboratório', 'Pesagem controlada do filtro'), (1500, 'Sensor compacto', 'Resposta a avaliar em campo')]:
         parts += [text(x, 1090, title, 47), text(x, 1150, detail, 40)]
     steps = [['Coleta com', 'vazão conhecida'], ['Acondicionamento', 'e transporte'], ['Análise e', 'controles'], ['Concentração', 'e validação']]
@@ -100,7 +100,7 @@ def plates():
     parts.append(text(900, 1485, 'Na gravimetria: massa coletada ÷ volume de ar amostrado.', 43))
     build('ar', 1530, parts, 'Instrumentação de qualidade do ar e etapas da amostragem',
           'Abrigo de analisadores, balança em laboratório e sensor compacto. Fluxo da coleta até a concentração.',
-          ['estacoes-ar-v2.png'], ['estacoes-ar.prompt.txt', 'estacoes-ar-v2.prompt.txt'])
+          ['estacoes-ar-v3.png'], ['estacoes-ar-v3.prompt.txt'])
 
 
 def location():
@@ -192,5 +192,16 @@ def save_plot(fig,slug,title,data):
 
 
 if __name__ == '__main__':
-    plates();location();networks();graphs()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--plates-only', action='store_true', help='Recompor apenas as três pranchas ilustradas.')
+    args = parser.parse_args()
+    plates()
+    if args.plates_only:
+        records = json.loads((ART/'estacoes-manifest.json').read_text())
+        updated = {r['svg'] for r in META}
+        META.extend(r for r in records if r['svg'] not in updated)
+    else:
+        location()
+        networks()
+        graphs()
     (ART/'estacoes-manifest.json').write_text(json.dumps(META,ensure_ascii=False,indent=2)+'\n')

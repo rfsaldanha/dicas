@@ -5,10 +5,9 @@ Uso: python scripts/build_part_iii_art.py [12 13 14 15 16] [--integrate]
 As aquarelas originais são geradas separadamente por image_gen; nenhuma imagem
 de outro capítulo é utilizada. --vector-only exporta somente os esquemas.
 """
-from art_catalog import canonical_name
+from art_catalog import canonical_name, watercolor_credits
 import argparse
 import base64
-import hashlib
 import json
 import re
 import textwrap
@@ -48,7 +47,7 @@ def footer(value,y):
 def compose(r):
     items=r['items'];kind=r['kind'];p=[];defs='';raster=None
     if 'scene' in r:
-        raster=ART/canonical_name(f"revisao-cap{r['chapter']}-{r['production_number']}-{r['slug']}-{r.get('raster_version','v1')}.png")
+        raster=ART/r['raster']
         w,h=Image.open(raster).size
         assert w*25.4/117>=300, f'Original insuficiente: {raster}'
         data=base64.b64encode(raster.read_bytes()).decode()
@@ -123,7 +122,8 @@ def compose(r):
     basename=canonical_name(f"revisao-cap{r['chapter']}-{r['production_number']}-{r['slug']}")
     meta={**r,'svg':basename+'.svg','print':basename+'-print.png','width':1800,'height':height,'print_width_mm':117,'watercolor':bool(raster),'conceptual':True,'author':'Raphael de Freitas Saldanha; direção editorial e composição','license':'CC BY-NC-ND 4.0 para arquivos autorais; referências mantêm suas licenças.','composition':'scripts/build_part_iii_art.py','font':'Source Sans 3; fontes incorporadas'}
     if raster:
-        meta.update(raster=raster.name,prompt=raster.with_suffix('.prompt.txt').name,tool='image_gen',tool_version='Não informada pela ferramenta',original_dimensions_px=[w,h],sha256_original=hashlib.sha256(raster.read_bytes()).hexdigest(),min_effective_raster_ppi=round(w*25.4/117,1))
+        meta.update(watercolor_credits(raster))
+        meta['min_effective_raster_ppi']=round(w*25.4/117,1)
     font=''
     for name,weight in [('Regular',400),('Bold',700)]:
         data=base64.b64encode((ROOT/f'assets/fonts/SourceSans3-{name}.woff2').read_bytes()).decode()

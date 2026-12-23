@@ -4,7 +4,7 @@
 Uso: DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie08_art.py [00 ... 19]
 Aquarelas originais produzidas por image_gen; textos e conexões em SVG editável.
 """
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 import base64
 import hashlib
 import json
@@ -215,23 +215,19 @@ def build(spec):
     definition=''
     if watercolor:
         version = 'v2' if number == '10' else 'v1'
-        original = ART / canonical_name(f'arte-cap8-{number}-{version}.png')
+        original = ART / current_raster(canonical_name(f'arte-cap8-{number}-{version}.png'))
         sw,sh=Image.open(original).size
-        meta.update(raster=original.name,prompt=original.with_suffix('.prompt.txt').name,
-                    tool='image_gen',tool_version='Não informada pela ferramenta',
-                    reference='assets/references/aquarela-grafite-nanquim.png',
-                    reference_delivery='Referência original exibida antes da primeira geração; demais chamadas usam a aquarela anterior da série como referência imediata de continuidade, com o mesmo parágrafo de direção de arte.',
-                    original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
-                    min_effective_raster_ppi=round(sw/(120/25.4),1))
-        if number=='14':
-            meta['reference_delivery']='Folha de contato das composições 00 a 11, 15 a 17 e 19 exibida como referência imediata; mesmo parágrafo de direção de arte da série.'
+        if number == '14':
+            # A arte arquivada pode ser recomposta com os créditos originais.
+            archived = json.loads((ART/'producao-serie08-manifest.json').read_text())
+            meta = next(r for r in archived if r['number'] == number)
+        else:
+            meta.update(watercolor_credits(original))
+        meta['min_effective_raster_ppi']=round(sw/(120/25.4),1)
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
         definition=f'<image id="aquarela" width="1740" height="580" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{encoded}"/>'
-        if number == '10':
-            meta['reference_delivery'] = 'Referência de estilo da obra e arte CAP8-10 v1 fornecidas à ferramenta.'
-            meta['previous_raster'] = 'arte-cap07-09-agua-v1.png'
         if number == '13':
-            drought = ART / 'arte-cap07-04-seca-v1.png'
+            drought = ART / current_raster('arte-cap07-04-seca-v1.png')
             meta['additional_raster'] = drought.name
             meta['additional_prompt'] = drought.with_suffix('.prompt.txt').name
             meta['sha256_additional'] = hashlib.sha256(drought.read_bytes()).hexdigest()
@@ -248,7 +244,8 @@ def build(spec):
 <rect width="1800" height="{height}" fill="white"/>
 <g font-family="Libertinus Serif, Georgia, serif" fill="{INK}">{''.join(parts)}</g></svg>'''
     write_svg(ART/meta['svg'],document)
-    export_print(ART/meta['svg'],ART/meta['print'],require_raster=watercolor)
+    width = 1800 if watercolor and number != '14' else 2700
+    export_print(ART/meta['svg'],ART/meta['print'],width=width,require_raster=watercolor)
     print(base,flush=True)
     return meta
 

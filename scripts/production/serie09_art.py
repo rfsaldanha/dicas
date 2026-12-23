@@ -4,9 +4,8 @@
 DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie09_art.py [00 ... 10]
 Aquarelas produzidas por image_gen; texto e relações permanecem vetoriais.
 """
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 import base64
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -74,7 +73,7 @@ def arrow(d,dashed=False):
     return f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="3"{dash} marker-end="url(#arrow)"/>'
 
 
-def raster(n): return ART/canonical_name(f'arte-cap9-{n}-{VERSIONS.get(n,"v1")}.png')
+def raster(n): return ART/current_raster(canonical_name(f'arte-cap9-{n}-{VERSIONS.get(n,"v1")}.png'))
 
 
 def picture(n,x=40,y=0,w=1720,h=1000,crop=None):
@@ -188,16 +187,8 @@ def build(spec):
     definition=''
     if watercolor:
         original=raster(number); sw,sh=Image.open(original).size
-        meta.update(raster=original.name,prompt=original.with_suffix('.prompt.txt').name,
-                    tool='image_gen',tool_version='Não informada pela ferramenta',
-                    reference='assets/references/aquarela-grafite-nanquim.png',
-                    reference_delivery=('Prévia JPEG de 700 px da referência exibida na conversa.' if number=='00' else 'Aquarela CAP9-00 como referência imediata, derivada da referência visual da série.'),
-                    original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
-                    min_effective_raster_ppi=round(sw/(120/25.4),1))
-        if number=='04':
-            meta.update(previous_raster='arte-cap08-05-observacao-v1.png',previous_prompt='arte-cap08-05-observacao-v1.prompt.txt',
-                        reference_delivery='Prévia JPEG de 900 px da versão v1 exibida para edição.',
-                        revision='Remoção de copa e arbustos junto à cabine; sensor compacto ventilado.')
+        meta.update(watercolor_credits(original))
+        meta['min_effective_raster_ppi']=round(sw/(120/25.4),1)
         if number=='05':meta['assembly']='Primeiro recorte repetido nos painéis de ocorrência e detecção; terceiro painel usa a vinheta de cicatriz.'
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
         definition=f'<image id="aquarela" width="{sw}" height="{sh}" href="data:image/png;base64,{encoded}"/>'

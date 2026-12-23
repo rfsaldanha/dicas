@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compõe as seis figuras da revisão do capítulo 1; mantém textos editáveis."""
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 import base64
 import json
 from pathlib import Path
@@ -26,7 +26,7 @@ def label(x, y, lines, size=46, step=54, anchor='middle', weight=400, fill=INK):
 
 
 def raster(number, x, y, width, height, crop=None):
-    source = ART / canonical_name(f'arte-cap1-{number}-v1.png')
+    source = ART / current_raster(canonical_name(f'arte-cap1-{number}-v1.png'))
     sw, sh = Image.open(source).size
     if crop is None:
         crop = (0, 0, sw, sh)
@@ -48,11 +48,8 @@ def save(number, slug, identifier, title, alt, height, parts, *, watercolor=Fals
     }
     image_definition = ''
     if watercolor:
-        metadata.update(raster=canonical_name(f'arte-cap1-{number}-v1.png'),
-                        prompt=canonical_name(f'arte-cap1-{number}-v1.prompt.txt'),
-                        tool='image_gen; versão não informada',
-                        reference='assets/references/aquarela-grafite-nanquim.png')
-        original = ART / metadata['raster']
+        original = ART / current_raster(canonical_name(f'arte-cap1-{number}-v1.png'))
+        metadata.update(watercolor_credits(original))
         sw, sh = Image.open(original).size
         encoded = base64.b64encode(original.read_bytes()).decode('ascii')
         image_definition = (f'<image id="aquarela-{number}" width="{sw}" height="{sh}" '
@@ -73,7 +70,7 @@ def save(number, slug, identifier, title, alt, height, parts, *, watercolor=Fals
 {''.join(parts)}
 </g></svg>'''
     write_svg(ART / metadata['svg'], svg)
-    export_print(ART / metadata['svg'], ART / metadata['print'], require_raster=watercolor)
+    export_print(ART / metadata['svg'], ART / metadata['print'], width=1800 if watercolor else 2700, require_raster=watercolor)
     RECORDS.append(metadata)
     print(basename, flush=True)
 
@@ -200,7 +197,7 @@ def compose():
          'Localização, frequência e probabilidade completam a caracterização. Não se representam medidas observadas.',
          1410, parts, watercolor=True)
 
-    sw, sh = Image.open(ART / 'arte-cap01-11-desigualdades-v1.png').size
+    sw, sh = Image.open(ART / current_raster('arte-cap01-11-desigualdades-v1.png')).size
     parts = []
     panels = [
         (80, 115, 0, 0, 'Moradia', ['Materiais, ventilação', 'e condições do entorno']),

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Monta as aquarelas conceituais finais do capítulo 1, sem alterar os originais."""
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 from pathlib import Path
 from figure_style import write_svg
 from render_figure import export_print
 import base64
+import json
 import sys
 from xml.sax.saxutils import escape
 
@@ -31,7 +32,7 @@ def vignette(name, crop, x, y, w, h):
 
 def compose(number):
     version = 'v2'
-    source = ART / canonical_name(f'arte-cap1-{number}-{version}.png')
+    source = ART / current_raster(canonical_name(f'arte-cap1-{number}-{version}.png'))
     from PIL import Image
     with Image.open(source) as im:
         sw, sh = im.size
@@ -112,18 +113,17 @@ def compose(number):
         ]
     else:
         raise SystemExit('Arte ainda não configurada: '+number)
-    source = ART / canonical_name(f'arte-cap1-{number}-{version}.png')
     encoded = base64.b64encode(source.read_bytes()).decode('ascii')
     svg = ART / canonical_name(f'arte-cap1-{number}-{slug}.svg')
     out = ART / canonical_name(f'arte-cap1-{number}-{slug}-print.png')
     document = canonical_name(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>
-<metadata>Elaboração para esta obra. Ilustração: ferramenta integrada image_gen. Prompt: arte-cap1-{number}-{version}.prompt.txt. Referência: aquarela-grafite-nanquim.png, fornecida pelo autor. Montagem: scripts/production/serie01_remaining_art.py {number}. Licença: a mesma dos textos autorais da obra.</metadata>
+<metadata>{escape(json.dumps(watercolor_credits(source, composition=__file__), ensure_ascii=False))}</metadata>
 <defs><image id="aquarela" width="{sw}" height="{sh}" xlink:href="data:image/png;base64,{encoded}"/></defs>
 <rect width="{width}" height="{height}" fill="white"/>
 <g font-family="Libertinus Serif, Georgia, serif" fill="#353535">''')
     write_svg(svg, document + '\n'.join(parts) + '</g></svg>')
-    export_print(svg, out)
+    export_print(svg, out, width=1800)
     print(svg.relative_to(ROOT))
     print(out.relative_to(ROOT))
 

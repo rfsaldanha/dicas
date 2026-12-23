@@ -4,9 +4,8 @@
 DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie16_art.py [01 ... 08]
 Rótulos e relações conceituais são vetoriais; não há dados empíricos nas cenas.
 """
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 import base64
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -100,9 +99,8 @@ def arrow(path, dashed=False):
 
 def original_path(n):
     if n == '07':
-        return ART/'arte-cap16-08-fumaca-v3.png'
-    version = 'v2' if n == '07' else 'v1'
-    return ART/canonical_name(f'arte-cap16-{n}-{version}.png')
+        return ART/current_raster('arte-cap16-08-fumaca-v3.png')
+    return ART/current_raster(canonical_name(f'arte-cap16-{n}-v1.png'))
 
 
 def raster(n):
@@ -210,17 +208,11 @@ def build(spec):
         # A aquarela ocupa no máximo 1760/1800 da largura de impressão.
         ppi=w/((PRINT_WIDTH*1760/WIDTH)/25.4)
         if ppi<300: raise ValueError(f'{n}: resolução efetiva abaixo de 300 ppi ({ppi:.1f})')
-        meta.update(raster=original.name,prompt=original.with_suffix('.prompt.txt').name,
-                    tool='image_gen',tool_version='Não informada pela ferramenta',
-                    reference='assets/references/aquarela-grafite-nanquim.png',
-                    reference_delivery='Prévia JPEG de 600 × 400 px exibida na conversa; num_last_images_to_include=1.',
-                    original_dimensions_px=[w,h],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
-                    min_effective_raster_ppi=round(ppi,1),
-                    interventions='Direção de arte, revisão visual, rótulos vetoriais e conversão para impressão em cinza; raster original preservado.')
-        if n == '07':
-            meta.update(previous_versions=[{'raster':f'arte-cap16-08-fumaca-v{v}.png', 'prompt':f'arte-cap16-08-fumaca-v{v}.prompt.txt'} for v in (1,2)],
-                        edit_reference='arte-cap16-08-fumaca-v2.png',
-                        reference_delivery='Edição da versão v2 com referenced_image_paths; retirada de vasos do espaço de acolhimento e atendimento, preservando a paisagem externa.')
+        meta.update(watercolor_credits(original))
+        meta['min_effective_raster_ppi']=round(ppi,1)
+        meta['interventions']='Direção de arte, revisão visual, rótulos vetoriais e conversão para impressão em cinza.'
+        previous = [original.with_name(f'arte-cap16-08-fumaca-v{v}.png') for v in (1,2,3)] if n == '07' else [ART/meta['previous_raster']]
+        meta['previous_versions'] = [{'raster': p.name, 'prompt': p.with_suffix('.prompt.txt').name} for p in previous]
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
         definition=f'<image id="aquarela" width="{w}" height="{h}" href="data:image/png;base64,{encoded}"/>'
     fonts=[]

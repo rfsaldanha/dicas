@@ -4,9 +4,8 @@
 DICAS_BROWSER_CHANNEL=chrome python scripts/production/serie12_art.py [00 ... 09]
 Originais image_gen preservados; textos e conexões permanecem editáveis.
 """
-from art_catalog import canonical_name
+from art_catalog import canonical_name, current_raster, watercolor_credits
 import base64
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -74,7 +73,7 @@ def arrow(d, dashed=False, head=True):
 
 
 def original_path(n):
-    return ART / REVISED_ORIGINALS.get(n, canonical_name(f'arte-cap12-{n}-v1.png'))
+    return ART / current_raster(REVISED_ORIGINALS.get(n, canonical_name(f'arte-cap12-{n}-v1.png')))
 
 
 def picture(n, y=0, h=750):
@@ -90,7 +89,7 @@ def layout(n):
         p.append(f'<svg x="180" y="195" width="1440" height="720" viewBox="0 0 {sw} {sh}"><use href="#aquarela"/></svg>')
         # Letters attach each concept to an identifiable feature of the scene.
         # They are locators, not scores, stages, or a causal sequence.
-        for letter,x,y in [('A',490,420),('B',585,700),('C',900,450),('D',1385,465)]:
+        for letter,x,y in [('A',490,420),('B',585,700),('C',900,450),('D',1343,371)]:
             p += [f'<circle cx="{x}" cy="{y}" r="31" fill="white" stroke="{INK}" stroke-width="3"/>',
                   text(x,y+15,letter,size=45,weight=700)]
         p += [panel(40,935,830,165,'A · Perigo',['Chuva e elevação do rio']),
@@ -210,24 +209,8 @@ def build(spec):
     if watercolor:
         original=original_path(number)
         sw,sh=Image.open(original).size
-        meta.update(raster=original.name,prompt=original.with_suffix('.prompt.txt').name,
-                    tool='image_gen',tool_version='Não informada pela ferramenta',
-                    reference='assets/references/aquarela-grafite-nanquim.png',
-                    reference_delivery='Prévia JPEG de 600 × 400 px exibida na conversa; num_last_images_to_include=1.',
-                    original_dimensions_px=[sw,sh],sha256_original=hashlib.sha256(original.read_bytes()).hexdigest(),
-                    min_effective_raster_ppi=round(sw/(120/25.4),1))
-        if number in REVISED_ORIGINALS:
-            previous=(ART/'arte-cap11-01-conceitos-v2.png' if number=='00'
-                      else ART/canonical_name(f'arte-cap12-{number}-v1.png'))
-            meta.update(
-                reference_delivery=('Arquivos locais: original v2 como alvo de correção espacial e referência de estilo da série.'
-                                    if number=='00' else 'Arquivos locais: referência de estilo da série e original v1 como alvo ou referência de conteúdo.'),
-                generation_inputs=[str(previous.relative_to(ROOT)), 'assets/references/aquarela-grafite-nanquim.png'],
-                previous_raster=previous.name,
-                previous_prompt=previous.with_suffix('.prompt.txt').name,
-                sha256_previous=hashlib.sha256(previous.read_bytes()).hexdigest(),
-                revision='Malha viária conectada, relevo gradual e escada restrita à casa; chamadas A–D reposicionadas.' if number=='00' else 'Mesma família nas três cenas; atendimento sem vasos.',
-            )
+        meta.update(watercolor_credits(original))
+        meta['min_effective_raster_ppi']=round(sw/(120/25.4),1)
         assert meta['min_effective_raster_ppi']>=300
         encoded=base64.b64encode(original.read_bytes()).decode('ascii')
         definition=f'<image id="aquarela" width="{sw}" height="{sh}" href="data:image/png;base64,{encoded}"/>'
